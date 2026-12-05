@@ -1,0 +1,116 @@
+
+> erkan-ingilizce@0.1.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: modal detector
+ok 1 - modal detector
+  ---
+  duration_ms: 1.875611
+  type: 'test'
+  ...
+# Subtest: unknown no invented lesson
+ok 2 - unknown no invented lesson
+  ---
+  duration_ms: 0.407362
+  type: 'test'
+  ...
+# Subtest: text match not acoustic
+ok 3 - text match not acoustic
+  ---
+  duration_ms: 1.510552
+  type: 'test'
+  ...
+# Subtest: insertion
+ok 4 - insertion
+  ---
+  duration_ms: 0.330776
+  type: 'test'
+  ...
+# Subtest: whatsapp removes dates and media
+ok 5 - whatsapp removes dates and media
+  ---
+  duration_ms: 2.076086
+  type: 'test'
+  ...
+# Subtest: candidate never autoapproves
+ok 6 - candidate never autoapproves
+  ---
+  duration_ms: 0.326339
+  type: 'test'
+  ...
+# Subtest: missing pair
+ok 7 - missing pair
+  ---
+  duration_ms: 0.217494
+  type: 'test'
+  ...
+# Subtest: schedules error earlier
+ok 8 - schedules error earlier
+  ---
+  duration_ms: 0.202185
+  type: 'test'
+  ...
+# Subtest: no pending question
+ok 9 - no pending question
+  ---
+  duration_ms: 0.453398
+  type: 'test'
+  ...
+# Subtest: empty metric
+ok 10 - empty metric
+  ---
+  duration_ms: 0.403273
+  type: 'test'
+  ...
+# Subtest: prompt
+ok 11 - prompt
+  ---
+  duration_ms: 0.263859
+  type: 'test'
+  ...
+# Subtest: duplicate hash
+ok 12 - duplicate hash
+  ---
+  duration_ms: 17.979819
+  type: 'test'
+  ...
+# Subtest: ambiguous card excluded
+ok 13 - ambiguous card excluded
+  ---
+  duration_ms: 0.286254
+  type: 'test'
+  ...
+# Subtest: TXT import and duplicate protection
+ok 14 - TXT import and duplicate protection
+  ---
+  duration_ms: 10.512355
+  type: 'test'
+  ...
+# Subtest: updated WhatsApp archive only new text
+ok 15 - updated WhatsApp archive only new text
+  ---
+  duration_ms: 3.969706
+  type: 'test'
+  ...
+# Subtest: ZIP handles multiple files and preserves unsupported originals
+ok 16 - ZIP handles multiple files and preserves unsupported originals
+  ---
+  duration_ms: 6.535493
+  type: 'test'
+  ...
+# Subtest: PDF not falsely extracted
+ok 17 - PDF not falsely extracted
+  ---
+  duration_ms: 2.159405
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 121.597203
