@@ -1,4 +1,4 @@
-# İNGİLİZCE v0.1.6 — Çok biçimli OCR (önizleme)
+# İNGİLİZCE v0.1.7 — Genişletilmiş OCR ayrıştırma (önizleme)
 
 Bağımsız Erkan/İngilizce projesi. Genel geliştirme onayı alındı. Bu sürüm tam V1.0 değildir. Duru/Öğretmenim ile dosya veya veritabanı paylaşmaz. Ücretli API yok.
 
@@ -41,3 +41,7 @@ Gerçek cihaz sonucu: 390 OCR metni, 1 önceden yapılandırılmış, 389 biçim
 
 ## 0.1.6 — 2026-12-05 — Çok biçimli OCR
 Kullanıcının 10 OCR örneğini temel alan çok kayıtlı ayrıştırıcı: numaralı İngilizce alternatif cümleler, TR etiketli gramer bölümleri, İngilizce tanım, kelime listesi, bağlamsal tanım, sınırlı deyim ipuçları, phrasal verb ve bağlam adayları. Bozuk diyalog aday yapılmaz. 12 ek yerleşik İngilizce tanım (orijinal dışı olarak etiketli). Kaynak başına birden çok aday; eski kayıtlar silinmez/arşivlenmez; aynı kaynak ve hedef için yapılandırılmış kayıt tekrar eklenmez. Onay kuyruğunda yapılandırılmış aday filtresi varsayılan, eski kayıtlar düğmeyle erişilebilir. Türkçe çeviri kapalı. 10 örneği temsil eden test metinlerinde 9 kaynak/12 aday ve 1 tanınmayan diyalog; örnek/çeviri kontrolleri ve JS sözdizimi başarılı. Tüm 390 gerçek metin ve telefon testi henüz yapılmadı. Otomatik anlam doğrulama yok, genel biçim kapsaması sınırlı. Duru/Öğretmenim değiştirilmedi.
+
+
+## 0.1.7 — Genişletilmiş OCR ayrıştırma
+Başlık, kelime ve ifade ipuçları, iki dilli karşılaştırmalar ve numaralı örnekler için ek kurallar. Yerel 390 OCR metniyle test: 169 kaynak tanındı, 199 aday üretildi, 221 kaynak tanınmadı. Bu rakamlar doğruluk veya onay oranı değildir. Adaylar manuel doğrulama gerektirir. Ham kaynaklar yayınlanmadı; eski kartlar korunur.
