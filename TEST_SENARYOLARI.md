@@ -1,0 +1,67 @@
+# Test senaryoları — 0.0.3
+Durum: **Planlandı / çalıştırılmadı.** Uygulama kodu yok. Gerçek kullanıcı verisi yerine sentetik fixture kullanılacak.
+
+| ID | Test | Beklenen |
+|---|---|---|
+| T01 | TR/EN WhatsApp tarih biçimi, multiline, sistem ve medya | İçerik korunur, sistem ayrılır, doğru konum |
+| T02 | Aynı ZIP iki kez, daha sonra ek mesajlı ZIP | Yalnız yeni içerik; önceki onay ve geçmiş aynı |
+| T03 | Aynı kelime farklı anlam ve iki kaynak | Anlamlar ayrı; kaynaklar bağlı; yanlış birleştirme yok |
+| T04 | 5 sayfalı karma PDF, 3 sayfa tarama | 5 sayfa raporu; OCR, başarısız sayfa açık |
+| T05 | DOCX tablo/görsel/dipnot, XLSX çok sayfa/hidden | Erişilebilir içerik tüm sayfalardan, destek dışı rapor |
+| T06 | Bozuk/şifreli belge, eski DOC, codec yok | Açık hata, orijinal korunur, sahte başarı yok |
+| T07 | ZIP bombası/HTML script/path traversal | Engelle; ağ/çalıştırma yok; diğer işler güvenli |
+| T08 | OCR belirsiz çeviri, çelişki, toplu onay/recheck | Kırmızı; açık doğrulama; onaylı revizyon değişmez |
+| T09 | Kategori/CEFR manuel, bilinmeyen seviye | Filtre doğru; alt kategori, id sabit |
+| T10 | Kaynak silme/editleme | Geçmiş tutarlı; soru snapshot korunur |
+| T11 | TTS US/UK yok, boundary yok, 5 hız, stop/pause/resume | Yalnız gerçek ses; doğru fallback; gizlilik |
+| T12 | Mic izin reddi, navigation, hata, recording opt-out | Track kapanır; gösterge doğru; kayıt saklanmaz |
+| T13 | Local STT yok, remote consent reddi | Uzak ağ çağrısı yok; manuel fallback |
+| T14 | Whisper model indirme, offline tekrar, düşük RAM | Ağda sadece model; graceful fail; cache/limit |
+| T15 | ASR hedef: eksik/fazla/değişen kelimeler | Doğru token hizalama, WER ve match; gerçek telaffuz etiketi yok |
+| T16 | Pronunciada Android/iOS/desktop, cold/warm | Model MB/RAM/latency ölçülür; crash yok veya açık fallback |
+| T17 | Fonem/vurgu US/UK, minimal çiftler, gürültü, Türkçe ana dil | İnsan etiketli bağımsız örneklerle hata/yanlış alarm/correlation; kabul kriteri PoC öncesi belirlenir; geçmezse puan yok |
+| T18 | Ölçülemeyen prosody/intonation | null ve ölçülmedi, 0 puan değil |
+| T19 | Kendi sesi A/B, tekil/toplu silme | Kayıt oynar, silme blobu temizler, metrik geçmişi tercihe göre |
+| T20 | Dinleme metni gizleme, yanlış, tekrar, hız | Cevap öncesi sızıntı yok; dinleme ayrı metrik |
+| T21 | Açık uçlu konuşma/çeviri/yazma | Belirsiz cevap manuel; sahte puan yok |
+| T22 | Sınav filtre, varyant, doğru cevap tekilliği | Onaylı kaynak, uygun seviye/kategori, güvenilir soru |
+| T23 | FSRS anlam doğru / dinleme yanlış | Ayrı kart ve tekrar tarihi; yanlış öncelik |
+| T24 | İstatistikler no-data / günlük-haftalık-aylık | null doğru, yüzde paydası ve süre doğru |
+| T25 | Yedek/restore, ses dahil/hariç, bozuk yedek | Sayım/hash tutarlı; rollback; gizlilik |
+| T26 | DB migration, PWA update, kota/persistence | Eski veri kaybolmaz; düşük kota uyarısı |
+| T27 | Ağ denetimi import/OCR/voice, ayrı origin | Kişisel payload dışarı çıkmaz izinsiz; Duru erişimi yok |
+| T28 | 360px mobil/tablet/desktop, klavye/ekran okuyucu | Taşma yok, dokunma hedefleri, renk dışı metin |
+| T29 | 1000+ mesaj, büyük arşiv, iptal/yeniden başlat | Arayüz kilitlenmez; kısmi durum güvenli |
+| T30 | Tam sürüm regresyonu | Eski modül testleri başarılı; sürüm ve belge uyumlu |
+| T31 | Live Conversation ana ekran ve Speaking bağlantısı, mobil TR/EN | Modüle erişim; görüntülü/sesli ayrımı; Nuance öncelikli |
+| T32 | Harici URL, zararlı protokol, yeni sekme, offline | HTTPS güvenliği; noopener/noreferrer; ağ yoksa açık uyarı |
+| T33 | Platform ücretsiz kota, deneme, değişiklik, ekle/düzenle/sil | Kullanım türü ve son kontrol açık; sınırsız ücretsiz iddiası yok |
+| T34 | Senaryo A1–C2, mesleki/özel konu, aksan, süre, hata politikası | Talimat doğru oluşur, kullanıcı düzenler/kopyalar; kişisel veri otomatik iletilmez |
+| T35 | Harici site açma ve kamera/mikrofon | Gizlilik uyarısı; yerel mikrofon kapalı; kişisel dosya veya kayıt dış servise gitmez |
+| T36 | Harici oturum geçmişi ve süre | Link tıklaması süre sayılmaz; manuel süre, düzenle/sil, dış pratik ayrı |
+| T37 | Özet aktarımı, tekrar yükleme, şüpheli çeviri | Orijinal korunur; mükerrer önlenir; onaysız aday öğrenmeye girmez |
+| T38 | Harici skor ve yerel fonem/STT metrikleri | Kaynak ve ölçüm türü ayrı; sahte telaffuz skoru yok |
+| T39 | Yeni depolar, yedek/restore, migration, Duru izolasyonu | Platformlar/geçmiş/presetler yedekte; mevcut veri kaybolmaz; Duru değişmez |
+| T40 | Platform gerçek görüşme erişimi, Android/iOS/desktop | Güncel link/kota/hesap koşulları kaydedilir; destek yoksa açık durum; ücretli API yok |
+
+| T41 | TR/EN yazılı veya sesli “I wouldn't tell” konu tarifi | Aday konular, kısa tanı ve onay; İngilizce STT modeli Türkçe diye kullanılmaz |
+| T42 | Belirsiz konu, kütüphanede ders yok | Belirsizlik gösterilir, yanlış kesin tanı/uydurma ders yok |
+| T43 | Yalnız sesli mod, yazma kapalı | Anlatım/sorular/geribildirim dinlenebilir, sesli cevap veya seçim; klavye zorunlu değil |
+| T44 | 20 dk plan, süre ve dağılım değiştirme | Hedef süre toplamı tutarlı; gerçek süre ayrı, listening/speaking öncelikli |
+| T45 | Hedef would have / should have doğal diyalog | Onaylı doğal bağlam, hedef yoğunluğu, farklı örnekler ve anlam kontrolü |
+| T46 | Dinleme öncesi gizli metin | Metin/çeviri cevap sonrası; hız, tekrar, konuşmacı sırası ve gerçek ses desteği |
+| T47 | Rol değiştirme ve hedef yapıyı kullandırma | Açık uçlu yönlendirici soru, ipucu, yeniden sesli cevap, doğru alternatife haksız hata yok |
+| T48 | STT hatası / serbest cevap belirsiz | Tanıma ve gramer ayrımı; tekrar/manuel değerlendirme, sahte skor yok |
+| T49 | Düşük başarı ve sonraki gün | Konu ve beceri bazlı ek çalışma, farklı bağlam, aralıklı tekrar |
+| T50 | Yüksek başarı / az örnek | Tek doğruya göre tam öğrenildi denmez; kanıt sayısı ve farklı bağlam dikkate alınır |
+| T51 | Avatar talimatı oluşturma | Hedef yapılar, bağlam, konuşma sırası, düzeltme, özet; kullanıcı düzenleyebilir |
+| T52 | Avatar konu desteği bilinmiyor, ücretsiz kota dolu | Uyarı; manuel sözlü talimat, başka ücretsiz seçenek/yerel diyalog; ücretli otomatik geçiş yok |
+| T53 | Dış oturum aç, özet aktar | Kaynak/kişisel ses otomatik gitmez; süre manuel, onaylı hata/kelime aktarımı, dış skor ayrı |
+| T54 | Koç planları ve konu denemeleri yedekle/restore | Yeni depolar ve revizyonlar korunur; eski veriler aynı, Duru bağımsız |
+| T55 | Tekil modüller ve koç birlikte, mobil/masaüstü | Regresyon, mikrofon izinleri, navigasyon, PWA, TTS/ASR gerçek destek yoksa alternatif |
+
+## 0.1.0 gerçek sonuçlar (2026-12-05)
+- `npm test`: 17/17 geçti. Konu eşleşmesi, bilinmeyen konu, metin mesafesi, ek sözcük, WhatsApp satır temizliği, onay, eksik iki dil, tekrar, onaysız soru yok, null ölçüm, talimat, hash, çok anlamlı soru, TXT çift aktarım, güncellenmiş WhatsApp, ZIP çoklu dosya ve okunamayan PDF işaretleme.
+- `node --check` tüm src JS ve service-worker: geçti.
+- Playwright mobil 390×844 Chromium testi denendi: ilk `http://localhost:8765` açılışında `net::ERR_BLOCKED_BY_ADMINISTRATOR`; mikrofon da politika ile kapalı. Bu nedenle UI, IndexedDB tarayıcı persistence, yedekleme, PWA, ses ve mobil entegrasyon testleri çalıştırılmış sayılmaz. `tests/browser_smoke.py` daha sonra yetkili gerçek ortamda çalıştırılabilir.
+- Önceden planlanan 55 senaryo bu sonuçlarla topluca geçmiş sayılmaz. Gerçek ses/fonem motorları, DOCX/XLSX tarayıcı, OCR/PDF, yük/performans, cihaz değişimi, dış avatar görüşmesi ve yayın kabulü bekliyor.

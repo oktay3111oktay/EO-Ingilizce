@@ -1,0 +1,18 @@
+# Yol haritası
+| Sürüm | Kapsam | Kabul kapısı |
+|---|---|---|
+| 0.0.1 | İlk tasarım ve araştırma | Önceki tasarım |
+| 0.0.2 | Live Conversation kapsamı, ekran taslağı ve güvenlik | Yeni modül kapsamı onaylandı; genel geliştirme onayı bekleniyor |
+| 0.0.3 | Eğitim Koçu, hedef odaklı Listening/Speaking, avatar senaryosu, sesli eğitim | Genel geliştirme onayı bekleniyor |
+| 0.1.0 | Ayrı origin planı; PWA iskeleti, DB, i18n, yedek/göç; TTS + Pronunciada/Whisper ayrı PoC | Mobil/masaüstü gerçek cihaz ölçümü, ağ/gizlilik, yedek doğrulama |
+| 0.2.0 | Kaynak kütüphanesi, WhatsApp TXT/ZIP, PDF, Office, görsel OCR, medya, onay | Tüm sayfalar, yeniden yükleme idempotansı, denetim ve kaynak izi |
+| 0.3.0 | Vocabulary, Grammar, Reading, Writing, Comprehension, sınav üretimi; Grammar Academy konu haritası, tanı ve onaylı ders şablonları | Doğru/tekil cevap, kullanıcı onayı, yanlış varyantlar |
+| 0.4.0 | Listening, Speaking, kayıt ve STT; Live Conversation platform yönetimi, bağlantı açma, senaryo, geçmiş ve onaylı özet aktarımı; hedef diyaloglar, rol değiştirme, sesli koç ve avatar talimatları | Gizli metin, doğru metin hizalama, kayıt silme, yerel/izinli ağ; harici link/kota/gizlilik, aktarım ve metrik ayrımı |
+| 0.5.0 | Akustik telaffuz (PoC geçerse), minimal çiftler, geçmiş | Fonem ve vurgu karşılaştırması, güvenilirlik; geçmezse ölçülmedi ve kayıtlı karşılaştırma |
+| 0.6.0 | FSRS beceri bazında, Business English, diyalog, gelişim; adaptif koç programı ve beceri bazında zayıf alan tekrarları | Ayrı skorlar, tarih, veri yedeği ve regresyon |
+| 1.0.0 | Kullanılabilir yayın, tüm desteklenen fonksiyonlar | Masaüstü/mobil, PWA, gizlilik, geri yükleme, regresyon ve kullanıcı kabulü |
+
+Her sürümde çalışan dosyaların tamamı, sürüm numarası, test sonucu, changelog ve geri dönüş planı. Doğrulanmayan özellik tamamlandı olarak işaretlenmez. Ücretli servis yok. Duru deposuna erişim/değişiklik yok.
+
+## Gerçekleşen V0.1.0 ve sıradaki kabul kapıları
+V0.1.0 önizleme kodu hazır, 17 Node testi başarılı. Tamamlandı anlamına gelmez. Önce ayrı GitHub deposu/Pages kurulumu, Android/masaüstü gerçek tarayıcı kabul testi ve mikrofon izin/gizlilik testi. Ardından PDF.js/Tesseract (yerel, tüm sayfalar), doğrulanmış XLSX/DOCX örnekleri, WhatsApp medya ilişkilendirme ve gerçek yedek testleri; yerel Whisper/Pronunciada fizibilitesi ve lisans kontrolü; FSRS, tam CEFR içeriği, performansa göre adaptif eğitim, ileri sınav türleri, tam dil çevirisi ve grafikler. Tam V1.0 ancak kabul kriterleri geçtikten sonra.

@@ -1,0 +1,20 @@
+# Değişiklik geçmişi
+## 0.0.3 — 2026-12-05
+- Kişisel Eğitim Koçu, zayıf konu tanısı, A1–C2 Grammar Academy hedefi, adaptif program, sesli eğitim ve hedef odaklı dinleme/konuşma tasarımı eklendi.
+- Hedef yapıyı doğal diyaloglarda kullandıran alıştırma, harici avatar konu talimatı, ayrı metrikler ve 15 kabul testi eklendi.
+- Tüm eski görseller korundu; yeni metinsel ekran taslağı eklendi. Kod, gerçek ses veya avatar testi yok; genel onay bekleniyor.
+
+## 0.0.2 — 2026-12-05
+- Kullanıcı talebiyle Live Conversation, Conversation Builder, Conversation History, Conversation Import ve Platform Management tasarıma dahil edildi.
+- 10 harici platform adayı, gizlilik, kullanım kotası, bağımsız metrikler, navigasyon, yeni ekran taslağı ve kabul testleri eklendi.
+- Kod, gerçek cihaz testi, yayın ve harici görüşme testi yok; genel geliştirme onayı bekleniyor.
+
+## 0.0.1 — 2026-12-05
+- Gereksinimlerin analiz ve tasarım kaydı; yerel öncelikli mimari, veri izolasyonu, onaylı kaynak hattı, ses motorları araştırması.
+- Statik ekran taslakları, roadmap, test senaryoları, proje hafızası.
+- Uygulama kodu, dağıtım, gerçek veri ve fonksiyonel test yok. Onay bekleniyor.
+
+## 0.1.0 — 2026-12-05
+- Genel onay sonrası ilk uygulama kodu: mobil uyumlu yerel kütüphane, koç, dinleme/konuşma, harici öğretmen talimatı, temel sınav ve istatistik.
+- TXT/ZIP/WhatsApp ayrıştırma, DOCX/XLSX metin ayrıştırma kodu, yerel IndexedDB, ses arayüzü, yedek, PWA kabuğu. Onaylı çiftlerden soru; çok anlamlı kartlar elenir.
+- 17 otomatik Node testi başarılı. Gerçek tarayıcı testi yönetici politikası nedeniyle engellendi. GitHub yayını bekliyor. PDF/OCR, gerçek fonem, Whisper, FSRS, tüm müfredat ve ileri özellikler henüz yok.

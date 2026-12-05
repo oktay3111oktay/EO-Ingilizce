@@ -1,2 +1,25 @@
-# EO-Ingilizce
-Kişisel İngilizce Öğrenme Uygulaması
+# İNGİLİZCE v0.1.0 — İlk uygulama sürümü (önizleme)
+
+Bağımsız Erkan/İngilizce projesi. Genel geliştirme onayı alındı. Bu sürüm tam V1.0 değildir. Duru/Öğretmenim ile dosya veya veritabanı paylaşmaz. Ücretli API yok.
+
+## Kurulum
+1. GitHub'da yeni `Erkan-Ingilizce` (veya `Erkan` altında bağımsız `İngilizce`) deposu oluşturun. Ücretsiz GitHub Pages için public repo kullanılabilir; yalnızca uygulama kodunu yükleyin, kişisel notları asla yüklemeyin.
+2. Yayın ZIP'ini açıp içindeki `index.html`, `style.css`, `src`, `vendor`, `manifest.webmanifest`, `service-worker.js` ve ikonları **klasör yapısı bozulmadan** repo köküne yükleyin. `.nojekyll` dahil. Ana depo ayrı olsun; Öğretmenim'e dokunmayın.
+3. Settings > Pages > Build and deployment > Deploy from a branch > main > /(root) > Save. GitHub'ın oluşturduğu gerçek HTTPS adresini kullanın.
+4. Android Chrome ile açın; menüden Ana ekrana ekle / Uygulamayı yükle (tarayıcı destekliyorsa). Güncellemeler için yedek alıp yeni sürümde sayfayı yenileyin.
+5. Bilgisayarda yerel test: Python 3 yüklüyse bu klasörde `python -m http.server 8000`, sonra http://localhost:8000. HTML dosyasına çift tıklamak ES modules ve PWA için yeterli değildir.
+
+## İlk çalışma
+Eğitim Koçu > "I wouldnt tell, would have told gibi cümleleri kuramıyorum" > Konuyu analiz et > eşleşen ders > Program oluştur. Ses ayarlarından cihazda bulunan İngilizce sesi seçin. Diyaloğu dinleyin, çoktan seçmeli anlama sorusunu cevaplayın, ardından sesli cevap veya kayıt deneyin. Konuşma tanıma cihazda desteklenmeli; dış servis varsayılan kapalıdır. Live Conversation > talimatı kopyala > harici öğretmen sitesini aç; talimatı kendiniz iletin. Özetini kaynak onay kuyruğuna aktarabilirsiniz.
+
+## Uygulanan kapsam
+- IndexedDB'de bağımsız yerel saklama; TXT/CSV/MD, WhatsApp TXT/ZIP; DOCX metin, XLSX hücre ayrıştırma kodu. Fotoğraf/PDF/ses orijinalleri saklanır; OCR/PDF metin çıkarımı yok.
+- Aday kayıt, manuel çift dil doğrulaması, tekil/toplu onay, düzenleme, silme, tekrar denetim, dosya/mesaj hash ile tekrar önleme; kategori oluşturma/yeniden adlandırma.
+- Kelime kütüphanesi ve manuel metadata; onaylı çiftlerden üç temel soru biçimi; beceri bazlı basit aralıklı tekrar; gerçek kayıtlar üzerinden istatistik.
+- 4 yerleşik konu, 8 diyalog; hedef kalıp tespiti, sesli anlatım, dinleme soruları, açık uçlu speaking, kayıt, minimal çiftler, harici öğretmen talimatı. Tanınmayan konular için yerleşik ders uydurulmaz.
+- TTS, tarayıcı STT ve MediaRecorder entegrasyon kodu; metin eşleşmesi gerçek telaffuz değildir. 10 dış platform bağlantısı ve manuel geçmiş. PWA manifest + çevrimdışı uygulama kabuğu, ZIP yedekleme/geri yükleme kodu. Bunların gerçek tarayıcı testi henüz tamamlanmadı.
+
+## Bilinen eksikler ve doğrulama
+17 Node otomatik testi geçti; JavaScript sözdizimi kontrolü geçti. Yerel web adresini engelleyen yönetici tarayıcı politikası nedeniyle gerçek tarayıcı arayüzü, PWA, mikrofon, TTS, STT, DOCX/XLSX DOM ayrıştırma ve ZIP yedek geri yükleme uçtan uca doğrulanmadı. GitHub bağlantısı yalnızca Öğretmenim deposunu gösterdi, yeni repo/Pages oluşturma aracı yok; yayın yapılmadı. Npm erişimi DNS hatası nedeniyle yok; JSZip yerel kurulumdan alındı. PDF.js/Tesseract, gerçek akustik motor, Whisper, FSRS, tam CEFR müfredatı, kapsamlı otomatik ders üretimi, program adaptasyonu, tam TR/EN çeviri, şifreli yedek, ileri sınav türleri sonraki kapsam. Program süreleri hedef; otomatik günlük plan veya akustik ölçüm yok. Cihazda ses bulunmazsa açık uyarı. Harici platform kotaları ve gerçek görüşme henüz doğrulanmadı.
+
+`npm test` (Node 22) bağımlılık kurulumu olmadan çalışır. `TEST_SENARYOLARI.md` güncel sonuç ve bekleyen testleri içerir.
