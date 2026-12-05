@@ -1,4 +1,4 @@
-# İNGİLİZCE v0.1.9 — Toplu içerik denetimi (önizleme)
+# İNGİLİZCE v0.2.0 — Görsel kaynak bütünlüğü ve toplu denetim (önizleme)
 
 Bağımsız Erkan/İngilizce projesi. Genel geliştirme onayı alındı. Bu sürüm tam V1.0 değildir. Duru/Öğretmenim ile dosya veya veritabanı paylaşmaz. Ücretli API yok.
 
@@ -56,3 +56,7 @@ Kullanıcı kitaplığındaki 390 OCR metni incelendi; 370 kaynak için hedef ke
 
 ## 0.1.9 — Toplu içerik denetimi
 Kaynak kütüphanesinde yeni Toplu içerik denetimi bölümü: bekleyen yapılandırılmış OCR ve OCR dışı kartlar için 100 kartlık veya tüm adayları içeren JSON dışa aktarımı. ChatGPT yanıtı yerelde önizlenir, kimlik ve SHA-256 içerik revizyonu karşılaştırılır; onaylı veya değişmiş kartlar korunur, geçersiz alanlar reddedilir. Değişiklikler eski/yeni ve kaynak/AI ayrımıyla gösterilir. Eksik anlam/tanım/iki dilli örnek, bağlamsal hedef veya yinelenen hedef yeşil toplu onaydan çıkarılır. Onay kullanıcı onayı gerektirir; sarı öneriler tekil uygulanabilir, kırmızı uygulanmaz. Orijinal kaynak, önceki alanlar ve öğrenme geçmişi korunur. CEFR tahmini, eş anlam ve dilbilimsel doğruluk kullanıcı doğrulaması gerektirir. Otomatik birleştirme yok. Sentetik işlev ve sözdizimi testleri başarılı; gerçek cihaz/JSON denetimi henüz test edilmedi. Kişisel notlar GitHub’a eklenmedi.
+
+
+## 0.2.0 — Görsel notlarının korunması
+Görsel kartlarında ve denetim önizlemesinde orijinal görsel ve tam ham OCR metnine erişim; yapılandırılmamış görselleri ZIP olarak yerel dışa aktarma; görsel ve diğer kaynakları ayrı denetim paketlerine alma; daha önce denetlenmiş bekleyen kayıtları yeniden dışa aktarma. Metin kaynaklarının kart bazındaki orijinallerinin tek kaynak altında yanlışlıkla boş bırakılması düzeltildi; eski JSON revizyon doğrulaması değişmedi. Yeşil ve sarı önerileri tek işlemde uygulama seçeneği kayıtları pending durumunda tutar. Kırmızı öneriler uygulanmaz. Sentetik testlerde kaynak metinleri, kaynak filtresi, onaysız uygulama ve yeniden dışa aktarma başarılı. Orijinal görüntülerin OCR doğruluğu, tüm örnekler ve canlı cihaz henüz doğrulanmadı. Kişisel dosya ve adaylar repoya eklenmedi.
