@@ -108,7 +108,7 @@ function explicitOCR(raw){
  const tr=s=>/[çğıöşüÇĞİÖŞÜ]/.test(s)||/\b(?:bir|veya|icin|olarak|anlamina|anlamında|ifadesi|kelimesi|edilir|etmek|olmak|ile|gibi|demek|yapmak|göre|kabul|bulmak|uymak|kullanilir|kullanılır|genellikle|duygusal|soyut|mevsiminin|gelmesiyle|da ya|ya da)\b/i.test(s);
  const ui=s=>/^(?:[=—–®©|*+]\s*)?(?:ChatGPT\b|İleti\b|Hata bildir|Bellek güncellendi|Bundan sonra|Got it!|Questions\b|Learn this lesson|Memory updated|Send a message)/i.test(s)||/^\d{1,2}:\d{2}\b/.test(s)||/^[po]\s*[©o]$/i.test(s);
  const allowed=s=>/^[A-Za-z][A-Za-z' -]{1,65}$/.test(s)&&s.split(' ').length<=7&&!tr(s)&&!/\s{2,}/.test(s)&&!s.split(' ').some(w=>w.length===1&&w!=='a'&&w!=='I');
- const stop=/^(?:I|you|he|she|it|they|we|them|this|that|the|and|or|a|an|something|someone|very|great|good|fine|happy|here|there|example|examples|example sentence|english|chatgpt|questions|remember|today|tomorrow|okay|common expressions|vocabulary|later|more|people|things|yes|no|another|fun|late|important|interesting)$/i;
+ const stop=/^(?:I|you|he|she|it|they|we|them|this|that|the|and|or|a|an|something|someone|very|great|good|fine|happy|here|there|example|examples|example sentence|english|chatgpt|questions|remember|today|tomorrow|okay|common expressions|vocabulary|later|more|people|things|yes|no|another|fun|late|important|interesting|explanation|anlam|not|ornek|meaning|definition|note|usage|summary)$/i;
  const isSentence=s=>/[.!?]["']?$/.test(s)&& (s.match(/[A-Za-z]{2,}/g)||[]).length>=3&&!tr(s);
  const readable=l=>!ui(l)&&!/\s{3,}/.test(l)&&/^[A-Za-z0-9"'(]/.test(l)&&((l.match(/[a-zA-Z]{2,}/g)||[]).join('').length>=Math.max(3,l.length*.48));
  const body=flat(lines.filter(readable).join(' '));
@@ -119,7 +119,7 @@ function explicitOCR(raw){
  const key=s=>flat(s).toLowerCase().replace(/^to /,'');
  function add(head,fields={}){
   const en=flat(head).replace(/^["'(]+|[)"':;,.!?]+$/g,'').replace(/^To (?=[a-z])/,'').trim();
-  if(!allowed(en)||stop.test(en)||/^(?:the|a|an|this|that|when|if|what|how|why|can|could|would|should|there|you|your|we|he|she|it|they|my|his|her)\s/i.test(en)||/\b(?:can you|you can|you say|it's|it is|they are|here are|ifadesi)\b/i.test(en))return;
+  if(!allowed(en)||stop.test(en)||/^(?:the|a|an|this|that|when|if|what|how|why|can|could|would|should|there|you|your|we|he|she|it|they|my|his|her)\s/i.test(en)||/\b(?:can you|you can|you say|it's|it is|they are|here are|ifadesi|para birimi|degeri|says|said|i didn't catch)\b/i.test(en)||/^hey\s+/i.test(en))return;
   const k=key(en),p={en:en.toLowerCase(),tr:'',syn:'',examples:sentenceList.filter(s=>s.length<=350&&hit(s,en)).slice(0,6).map(en=>({en,alternative:'',tr:''})),partial:true,warning:'OCR adayı: hedef ifade ve kaynak metin manuel doğrulama gerektiriyor. Eski kayıtlar korunur.',format:'explicit OCR cue',...fields};
   if(!results.has(k))results.set(k,p);else {const prior=results.get(k);if(p.tr&&!prior.tr)prior.tr=p.tr;if(p.definition&&!prior.definition){prior.definition=p.definition;prior.definitionSource=p.definitionSource;}if(p.examples.length>prior.examples.length)prior.examples=p.examples;}
  }
