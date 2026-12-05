@@ -1,4 +1,4 @@
-# İNGİLİZCE v0.1.0 — İlk uygulama sürümü (önizleme)
+# İNGİLİZCE v0.1.1 — Görsel OCR (önizleme)
 
 Bağımsız Erkan/İngilizce projesi. Genel geliştirme onayı alındı. Bu sürüm tam V1.0 değildir. Duru/Öğretmenim ile dosya veya veritabanı paylaşmaz. Ücretli API yok.
 
@@ -23,3 +23,6 @@ Eğitim Koçu > "I wouldnt tell, would have told gibi cümleleri kuramıyorum" >
 17 Node otomatik testi geçti; JavaScript sözdizimi kontrolü geçti. Yerel web adresini engelleyen yönetici tarayıcı politikası nedeniyle gerçek tarayıcı arayüzü, PWA, mikrofon, TTS, STT, DOCX/XLSX DOM ayrıştırma ve ZIP yedek geri yükleme uçtan uca doğrulanmadı. GitHub bağlantısı yalnızca Öğretmenim deposunu gösterdi, yeni repo/Pages oluşturma aracı yok; yayın yapılmadı. Npm erişimi DNS hatası nedeniyle yok; JSZip yerel kurulumdan alındı. PDF.js/Tesseract, gerçek akustik motor, Whisper, FSRS, tam CEFR müfredatı, kapsamlı otomatik ders üretimi, program adaptasyonu, tam TR/EN çeviri, şifreli yedek, ileri sınav türleri sonraki kapsam. Program süreleri hedef; otomatik günlük plan veya akustik ölçüm yok. Cihazda ses bulunmazsa açık uyarı. Harici platform kotaları ve gerçek görüşme henüz doğrulanmadı.
 
 `npm test` (Node 22) bağımlılık kurulumu olmadan çalışır. `TEST_SENARYOLARI.md` güncel sonuç ve bekleyen testleri içerir.
+
+## 0.1.1 — 2026-12-05 — Görsel OCR
+New Words WhatsApp notlarının ekran görüntülerinden okunması önceliklendirildi. PNG/JPG/WEBP/BMP, doğrudan veya ZIP içinden; İngilizce ve Türkçe Tesseract.js 6.0.1, core 6.0.0; opt-in, sandbox iframe + WebAssembly/worker. Kod ve model dosyaları jsDelivr'dan alınır; OCR yerel yürütülür, dış OCR servisine görüntü yükleme yapılmaz. Model önbelleği sandbox nedeniyle garanti edilmez; ilk ve gerekirse sonraki oturumlarda internet gerekir. Metin ve orijinal görsel saklanır; adaylar onay bekler. Okunamayan görsel kaybolmaz; yeniden yüklenebilir. OCR güvenirliği anlam doğruluğu değildir. PDF OCR/karma tablo eşleştirme/otomatik çeviri doğrulama yok. Mevcut veri şeması korunur. Yayın deposu: oktay3111oktay/EO-Ingilizce, Pages ana ekranı 0.1.0 telefonda açılmıştır. 0.1.1 gerçek OCR ve mobil cihaz testi henüz yapılmamıştır. Duru/Öğretmenim değiştirilmedi.

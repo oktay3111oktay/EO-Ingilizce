@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src blob:; connect-src https://cdn.jsdelivr.net; img-src blob: data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"></head><body><script src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js"></script><script>
+let worker=null,active=false;
+function send(type,extra={}){parent.postMessage({channel:'eo-ocr-v1',type,...extra},'*')}
+window.addEventListener('message',async e=>{
+ if(e.source!==parent||e.data?.channel!=='eo-ocr-v1'||e.data.type!=='recognize'||active)return;
+ active=true;
+ try{
+ if(!globalThis.Tesseract)throw Error('OCR motoru indirilemedi. İnternet bağlantısını kontrol edin.');
+ if(!worker){
+ worker=await Tesseract.createWorker('eng+tur',1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0',cacheMethod:'none',logger:m=>send('progress',{status:m.status,progress:m.progress}),errorHandler:err=>send('error',{message:String(err)})});
+ await worker.setParameters({tessedit_pageseg_mode:3,preserve_interword_spaces:'1'});
+ }
+ const r=await worker.recognize(e.data.image);
+ send('result',{text:r.data.text,confidence:r.data.confidence});
+ }catch(err){send('error',{message:String(err?.message||err)});if(worker){try{await worker.terminate()}catch{}worker=null}}
+ finally{active=false}
+});
+</script></body></html>
