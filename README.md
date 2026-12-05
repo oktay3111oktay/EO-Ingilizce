@@ -1,4 +1,4 @@
-# İNGİLİZCE v0.2.0 — Görsel kaynak bütünlüğü ve toplu denetim (önizleme)
+# İNGİLİZCE v0.2.1 — Görselden kurtarılan notlar (önizleme)
 
 Bağımsız Erkan/İngilizce projesi. Genel geliştirme onayı alındı. Bu sürüm tam V1.0 değildir. Duru/Öğretmenim ile dosya veya veritabanı paylaşmaz. Ücretli API yok.
 
@@ -60,3 +60,7 @@ Kaynak kütüphanesinde yeni Toplu içerik denetimi bölümü: bekleyen yapılan
 
 ## 0.2.0 — Görsel notlarının korunması
 Görsel kartlarında ve denetim önizlemesinde orijinal görsel ve tam ham OCR metnine erişim; yapılandırılmamış görselleri ZIP olarak yerel dışa aktarma; görsel ve diğer kaynakları ayrı denetim paketlerine alma; daha önce denetlenmiş bekleyen kayıtları yeniden dışa aktarma. Metin kaynaklarının kart bazındaki orijinallerinin tek kaynak altında yanlışlıkla boş bırakılması düzeltildi; eski JSON revizyon doğrulaması değişmedi. Yeşil ve sarı önerileri tek işlemde uygulama seçeneği kayıtları pending durumunda tutar. Kırmızı öneriler uygulanmaz. Sentetik testlerde kaynak metinleri, kaynak filtresi, onaysız uygulama ve yeniden dışa aktarma başarılı. Orijinal görüntülerin OCR doğruluğu, tüm örnekler ve canlı cihaz henüz doğrulanmadı. Kişisel dosya ve adaylar repoya eklenmedi.
+
+
+## 0.2.1 — Görselden kurtarılan notlar
+Yerel aday aktarımı artık ocr-visual-candidates-v2 biçimini de kabul eder. Kaynak adı ve SHA-256 ile mevcut görsele bağlanır, ham OCR ve eski kartlar değiştirilmez. Görselden elle okunan metin, kullanım notu, ek tanım, Türkçe anlam ve kökeni etiketli örnekler ayrı tutulur. Fotoğraftan çıkarılan hedefler manuel doğrulama gerektirir. Yeni kayıtlar pending durumunda; eski biçim desteklenmeye devam eder. Sentetik test: yeni biçim, tekrar aktarım, yanlış parmak izi, eski biçim başarılı. Gerçek cihaz testi yapılmadı. Kişisel kaynaklar ve aday dosyaları repoya yüklenmedi.
