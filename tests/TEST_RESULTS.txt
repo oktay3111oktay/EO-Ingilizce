@@ -126,3 +126,5 @@ ok 17 - PDF not falsely extracted
 0.1.5: 6 export/sample mantık kontrolü ve app sözdizimi kontrolü geçti. Tam paket ve telefon kabul testi yapılmadı.
 
 0.1.6: 10 biçim fixture, 5 ayrıntı koşulu ve 4 JS sözdizimi kontrolü geçti. Tam Node paketi ve gerçek cihaz testi bekliyor.
+
+0.1.7: 390 gerçek OCR metniyle kapsam testi: 370 kaynak, 464 aday, 363 örnek/tanım bulunan aday; bozuk diyalog negatif testi ve örnek cümle çifti regresyonu geçti. JS sözdizimi kontrolü geçti. Tam paket/mobil test yapılmadı.

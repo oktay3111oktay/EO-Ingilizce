@@ -49,3 +49,6 @@ Başlık, kelime ve ifade ipuçları, iki dilli karşılaştırmalar ve numaral�
 
 ## 0.1.8 — Yerel OCR aday aktarımı
 Kaynak kütüphanesinden kişisel aday JSON dosyası yüklenebilir. Kaynak adı ve OCR metninin SHA-256 özeti eşleşmelidir. Adaylar onay bekler, önceki kartlar değişmez, tekrar aktarım mükerrer aday oluşturmaz. Kaynak dosyası ve kişisel aday JSON'u depoya eklenmez. Sentetik testte eşleşme, farklı özet, eksik kaynak ve mükerrer aktarım kontrol edildi; cihazda ayrıca test edilmelidir.
+
+## 0.1.7 — 2026-12-05 — Tam arşiv üzerinde ölçüm
+Kullanıcı kitaplığındaki 390 OCR metni incelendi; 370 kaynak için hedef kelime/ifade ipuçları derlendi. Orijinal metin, görsel ve dosya adları repoya eklenmedi; yalnızca metin parmak izi ve eğitim hedefleri saklandı. Uygulama kendi yerel OCR metninden aday örnekleri çıkarır. Kaynak başına çoklu aday, mevcut yapılandırılmış hedeflerin tekrar eklenmemesi ve eski kayıtları koruma devam eder. Tam OCR metin arşivi üzerinde 370/390 kaynakta 464 aday; 363 adayda örnek veya kaynak tanımı, diğerlerinde eksik alan olabilir. Bu bir doğruluk veya onay oranı değildir; manuel inceleme gereklidir. Belirsiz OCR kaynağı atlanır. Sonuçtan onay kuyruğuna doğrudan geçiş eklendi. Gerçek telefon test edilmedi. Duru/Öğretmenim değiştirilmedi.
