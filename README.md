@@ -1,4 +1,4 @@
-# İNGİLİZCE v0.2.1 — Görselden kurtarılan notlar (önizleme)
+# İNGİLİZCE v0.2.2 — Orijinal görsel denetim paketleri
 
 Bağımsız Erkan/İngilizce projesi. Genel geliştirme onayı alındı. Bu sürüm tam V1.0 değildir. Duru/Öğretmenim ile dosya veya veritabanı paylaşmaz. Ücretli API yok.
 
@@ -64,3 +64,7 @@ Görsel kartlarında ve denetim önizlemesinde orijinal görsel ve tam ham OCR m
 
 ## 0.2.1 — Görselden kurtarılan notlar
 Yerel aday aktarımı artık ocr-visual-candidates-v2 biçimini de kabul eder. Kaynak adı ve SHA-256 ile mevcut görsele bağlanır, ham OCR ve eski kartlar değiştirilmez. Görselden elle okunan metin, kullanım notu, ek tanım, Türkçe anlam ve kökeni etiketli örnekler ayrı tutulur. Fotoğraftan çıkarılan hedefler manuel doğrulama gerektirir. Yeni kayıtlar pending durumunda; eski biçim desteklenmeye devam eder. Sentetik test: yeni biçim, tekrar aktarım, yanlış parmak izi, eski biçim başarılı. Gerçek cihaz testi yapılmadı. Kişisel kaynaklar ve aday dosyaları repoya yüklenmedi.
+
+
+## 0.2.2 — Orijinal görsel denetim paketleri
+Görselden kurtarılmış notu bulunmayan kaynaklar 25'er görsellik ZIP paketlerine ayrılır. Paket orijinal görselleri, OCR metnini, mevcut yapılandırılmış kartları ve revizyon kimliklerini içerir. Dışa aktarma kayıtları değiştirmez. Paket sayısı kaynak sayısına bağlıdır; görüntü doğruluğu veya içerik eksiksizliği otomatik onaylanmaz. 390/21 örnekli paketleme testi ve JS sözdizimi kontrolü başarılı; gerçek cihaz testi yapılmadı. Görseller GitHub'a yüklenmez.
