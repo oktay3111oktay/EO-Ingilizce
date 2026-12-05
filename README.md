@@ -1,4 +1,4 @@
-# İNGİLİZCE v0.1.7 — Genişletilmiş OCR ayrıştırma (önizleme)
+# İNGİLİZCE v0.1.8 — Yerel OCR aday aktarımı (önizleme)
 
 Bağımsız Erkan/İngilizce projesi. Genel geliştirme onayı alındı. Bu sürüm tam V1.0 değildir. Duru/Öğretmenim ile dosya veya veritabanı paylaşmaz. Ücretli API yok.
 
@@ -45,3 +45,7 @@ Kullanıcının 10 OCR örneğini temel alan çok kayıtlı ayrıştırıcı: nu
 
 ## 0.1.7 — Genişletilmiş OCR ayrıştırma
 Başlık, kelime ve ifade ipuçları, iki dilli karşılaştırmalar ve numaralı örnekler için ek kurallar. Yerel 390 OCR metniyle test: 169 kaynak tanındı, 199 aday üretildi, 221 kaynak tanınmadı. Bu rakamlar doğruluk veya onay oranı değildir. Adaylar manuel doğrulama gerektirir. Ham kaynaklar yayınlanmadı; eski kartlar korunur.
+
+
+## 0.1.8 — Yerel OCR aday aktarımı
+Kaynak kütüphanesinden kişisel aday JSON dosyası yüklenebilir. Kaynak adı ve OCR metninin SHA-256 özeti eşleşmelidir. Adaylar onay bekler, önceki kartlar değişmez, tekrar aktarım mükerrer aday oluşturmaz. Kaynak dosyası ve kişisel aday JSON'u depoya eklenmez. Sentetik testte eşleşme, farklı özet, eksik kaynak ve mükerrer aktarım kontrol edildi; cihazda ayrıca test edilmelidir.
