@@ -116,3 +116,5 @@ ok 17 - PDF not falsely extracted
 # duration_ms 121.597203
 
 0.1.1: 3 ek OCR entegrasyon mantığı testi yazıldı. Bu sürümde henüz koşturulduğu doğrulanmadı; gerçek OCR motoru/Android tarayıcı testi bekliyor.
+
+0.1.2: JS izolasyonunda entail fixture (5 çift, EN alternatifleri, TR boş) ve iki negatif örnek geçti. Node tam paket ve tarayıcı regresyonu çalıştırılmadı.
