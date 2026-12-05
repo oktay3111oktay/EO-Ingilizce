@@ -1,4 +1,4 @@
-# İNGİLİZCE v0.2.2 — Orijinal görsel denetim paketleri
+# İNGİLİZCE v0.2.3 — Görsel denetim sonuçlarının güvenli aktarımı
 
 Bağımsız Erkan/İngilizce projesi. Genel geliştirme onayı alındı. Bu sürüm tam V1.0 değildir. Duru/Öğretmenim ile dosya veya veritabanı paylaşmaz. Ücretli API yok.
 
@@ -68,3 +68,7 @@ Yerel aday aktarımı artık ocr-visual-candidates-v2 biçimini de kabul eder. K
 
 ## 0.2.2 — Orijinal görsel denetim paketleri
 Görselden kurtarılmış notu bulunmayan kaynaklar 25'er görsellik ZIP paketlerine ayrılır. Paket orijinal görselleri, OCR metnini, mevcut yapılandırılmış kartları ve revizyon kimliklerini içerir. Dışa aktarma kayıtları değiştirmez. Paket sayısı kaynak sayısına bağlıdır; görüntü doğruluğu veya içerik eksiksizliği otomatik onaylanmaz. 390/21 örnekli paketleme testi ve JS sözdizimi kontrolü başarılı; gerçek cihaz testi yapılmadı. Görseller GitHub'a yüklenmez.
+
+
+## 0.2.3 — Görsel denetim sonucu aktarımı
+Tam görsel denetim paketi JSON sonucu, kaynak parmak izi ve mevcut kart revizyonları eşleştiğinde yerel olarak uygulanır. Okunan kaynak notu ve Türkçe çeviri ayrı tutulur; kesik görüntüler işaretlenir. Mevcut kart kimliği, öğrenme geçmişi, önceki alanlar, ham OCR ve orijinal dosyalar korunur. Eksik hedef ifadeler yeni bekleyen kart olarak eklenebilir. Onaylı kart, güncellenmiş kart, taslak veya mükerrer sonuç korunur; otomatik onay yok. Sentetik testler ve sözdizimi kontrolü başarılı; telefon testi yapılmadı. Kişisel görseller ve sonuç dosyaları repoya eklenmedi. Paket seçimi kalan kaynaklara göre yeniden hesaplanır.
