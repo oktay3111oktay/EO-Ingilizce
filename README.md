@@ -1,4 +1,4 @@
-# İNGİLİZCE v0.1.8 — Yerel OCR aday aktarımı (önizleme)
+# İNGİLİZCE v0.1.9 — Toplu içerik denetimi (önizleme)
 
 Bağımsız Erkan/İngilizce projesi. Genel geliştirme onayı alındı. Bu sürüm tam V1.0 değildir. Duru/Öğretmenim ile dosya veya veritabanı paylaşmaz. Ücretli API yok.
 
@@ -52,3 +52,7 @@ Kaynak kütüphanesinden kişisel aday JSON dosyası yüklenebilir. Kaynak adı 
 
 ## 0.1.7 — 2026-12-05 — Tam arşiv üzerinde ölçüm
 Kullanıcı kitaplığındaki 390 OCR metni incelendi; 370 kaynak için hedef kelime/ifade ipuçları derlendi. Orijinal metin, görsel ve dosya adları repoya eklenmedi; yalnızca metin parmak izi ve eğitim hedefleri saklandı. Uygulama kendi yerel OCR metninden aday örnekleri çıkarır. Kaynak başına çoklu aday, mevcut yapılandırılmış hedeflerin tekrar eklenmemesi ve eski kayıtları koruma devam eder. Tam OCR metin arşivi üzerinde 370/390 kaynakta 464 aday; 363 adayda örnek veya kaynak tanımı, diğerlerinde eksik alan olabilir. Bu bir doğruluk veya onay oranı değildir; manuel inceleme gereklidir. Belirsiz OCR kaynağı atlanır. Sonuçtan onay kuyruğuna doğrudan geçiş eklendi. Gerçek telefon test edilmedi. Duru/Öğretmenim değiştirilmedi.
+
+
+## 0.1.9 — Toplu içerik denetimi
+Kaynak kütüphanesinde yeni Toplu içerik denetimi bölümü: bekleyen yapılandırılmış OCR ve OCR dışı kartlar için 100 kartlık veya tüm adayları içeren JSON dışa aktarımı. ChatGPT yanıtı yerelde önizlenir, kimlik ve SHA-256 içerik revizyonu karşılaştırılır; onaylı veya değişmiş kartlar korunur, geçersiz alanlar reddedilir. Değişiklikler eski/yeni ve kaynak/AI ayrımıyla gösterilir. Eksik anlam/tanım/iki dilli örnek, bağlamsal hedef veya yinelenen hedef yeşil toplu onaydan çıkarılır. Onay kullanıcı onayı gerektirir; sarı öneriler tekil uygulanabilir, kırmızı uygulanmaz. Orijinal kaynak, önceki alanlar ve öğrenme geçmişi korunur. CEFR tahmini, eş anlam ve dilbilimsel doğruluk kullanıcı doğrulaması gerektirir. Otomatik birleştirme yok. Sentetik işlev ve sözdizimi testleri başarılı; gerçek cihaz/JSON denetimi henüz test edilmedi. Kişisel notlar GitHub’a eklenmedi.
