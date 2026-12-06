@@ -123,3 +123,5 @@ button.danger{color:var(--bad)}
 .coach-request textarea{min-height:72px}.coach-request .pron-main-actions{margin:8px 0}.coach-request>button.primary{width:100%}.coach-match{margin-top:12px}.coach-request #coachPreview{margin-top:8px}#activeCoachProgram,#coachImport{scroll-margin-top:90px}.coach-request #coachExportPrompt{font-size:13px}
 
 .study-note-text{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.5;margin:8px 0}#modeNotes:empty{display:none}#modeNotes .card{margin-top:8px}
+
+.coach-program progress{width:100%;margin:6px 0}.coach-program h2{margin:8px 0}.coach-tab-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.coach-session-content{margin:8px 0}.coach-session-content h3{font-size:18px;margin:8px 0}.coach-session-content .english{line-height:1.5}.coach-program{scroll-margin-top:84px}.coach-program .comprehension-question{padding-top:8px}.coach-program .comp-feedback:empty{display:none}
