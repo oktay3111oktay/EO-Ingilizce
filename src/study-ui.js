@@ -33,3 +33,9 @@ export function answerMatches(question,answer,card,normalize){
 export function questionCount(value,fallback=10){
  const n=Number(value);return value==null||String(value).trim()===''||!Number.isFinite(n)?fallback:Math.max(1,Math.min(100,Math.trunc(n)));
 }
+
+export function sourceModeCards(cards,mode,scope,membersFor=()=>[]){
+ const groups={grammar:['Grammar','Conjunctions'],reading:['Reading'],writing:['Writing','Professional Email Writing'],speaking:['Speaking','Business Meetings','Job Interviews','Business Presentations','Negotiation'],listening:['Listening']};
+ const categories=groups[mode]||[];
+ return cards.filter(c=>c.status==='approved'&&studyCardMatches(c,scope,membersFor(c))&&[c,...membersFor(c)].some(x=>categories.includes(x.category)));
+}
