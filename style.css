@@ -107,3 +107,5 @@ button.danger{color:var(--bad)}
 .release-notice[hidden],#releaseApply[hidden]{display:none}
 #releaseApply{flex:none;font-size:13px;padding:7px 10px}
 @media(max-width:720px){.release-notice{margin:6px 12px 0}.release-brand{gap:4px}#releaseCheck{font-size:10px;padding:3px 4px}}
+
+.speaking-workspace{max-width:760px}.speaking-workspace h2{margin-top:12px}.speaking-workspace .pron-main-actions{margin:10px 0}.speaking-workspace #sceneFeedback:not(:empty){padding:12px 0;border-top:1px solid var(--line)}.speaking-workspace #sceneFeedback p{margin-bottom:8px}.speaking-workspace details>summary{font-size:14px}.speaking-workspace .english{margin-bottom:8px}
