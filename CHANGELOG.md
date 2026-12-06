@@ -1,4 +1,7 @@
 # Değişiklik geçmişi
+
+## 0.3.22 — 2026-12-07
+- Learning Coach: ayrı Türkçe ve İngilizce mikrofonları yerine tek mikrofon; cihaz üzerinde çok dilli Whisper Base (ONNX, q8, WASM), otomatik dil algılama, çeviri değil transkripsiyon. En fazla 15 saniye kayıt, durdur/iptal, düzenlenebilir metin. İlk indirme açık onayla, Wi-Fi önerilir. Ses kaydı saklanmaz, uzak ASR kullanılmaz. Telaffuz modunun İngilizce Whisper Tiny modeli korunur; mod değişiminde worker kapatılır. Karma dil doğruluğu ve Android performansı gerçek cihazda doğrulanmamıştır. Veritabanı şeması değişmedi.
 ## 0.0.3 — 2026-12-05
 - Kişisel Eğitim Koçu, zayıf konu tanısı, A1–C2 Grammar Academy hedefi, adaptif program, sesli eğitim ve hedef odaklı dinleme/konuşma tasarımı eklendi.
 - Hedef yapıyı doğal diyaloglarda kullandıran alıştırma, harici avatar konu talimatı, ayrı metrikler ve 15 kabul testi eklendi.
