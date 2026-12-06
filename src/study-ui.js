@@ -146,7 +146,7 @@ export function segmentImportText(blocks,allowed=[]){
  const result=[];
  for(const block of blocks){
   let current=null;
-  const flush=()=>{if(!current)return;if(current.lines.length)result.push({kind:'note',category:current.category,title:current.title,body:current.lines.join('\n'),original:current.original.join('\n'),reason:current.reason});else result.push({kind:'line',text:current.original.join('\n')});current=null};
+  const flush=()=>{if(!current)return;const lexical=['Vocabulary','Phrasal Verbs','Idioms'].includes(current.category),nonempty=current.lines.filter(x=>x.trim());if(nonempty.length&&lexical&&nonempty.every(x=>/^.{1,300}?(?:\s[-–—]\s|\s*[:=]\s*|\t).{1,600}$/u.test(x.trim()))){for(const line of nonempty)result.push({kind:'line',text:line.trim(),category:current.category,reason:current.reason})}else if(nonempty.length)result.push({kind:'note',category:current.category,title:current.title,body:current.lines.join('\n'),original:current.original.join('\n'),reason:current.reason});else result.push({kind:'line',text:current.original.join('\n')});current=null};
   for(const raw of String(block).split(/\r?\n/)){
    const line=raw.trim();if(!line){if(current)current.lines.push('');continue}
    const heading=classifyImportText(line,allowed);
