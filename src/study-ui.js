@@ -60,3 +60,30 @@ export function writingCloze(cards,examples,normalize){
  }
  return out;
 }
+
+export function coachPlan(cards,attempts,topics,minutes=20,now=Date.now()){
+ minutes=[10,15,20,30,45,60].includes(Number(minutes))?Number(minutes):20;
+ const approved=cards.filter(c=>c.status==='approved'),ids=new Set(approved.map(c=>c.id));
+ const recent=attempts.filter(a=>Number.isFinite(a.date)&&a.date>=now-30*86400000&&a.date<=now&&Number.isFinite(a.score)&&['meaning','spelling','listening','reading','grammar','writing'].includes(a.skill));
+ const latest=new Map();
+ for(const a of recent)if(ids.has(a.cardId)){const k=a.cardId+':'+a.skill;if(!latest.has(k)||latest.get(k).date<=a.date)latest.set(k,a)}
+ const wrong=new Set([...latest.values()].filter(a=>a.score<80).map(a=>a.cardId));
+ const due=approved.filter(c=>cardDue(c,now)),dueIds=new Set(due.map(c=>c.id));
+ const eligible=approved.filter(c=>wrong.has(c.id)||dueIds.has(c.id));
+ const ranked=eligible.sort((a,b)=>Number(wrong.has(b.id))-Number(wrong.has(a.id))||Number(dueIds.has(b.id))-Number(dueIds.has(a.id))||String(a.id).localeCompare(String(b.id)));
+ const topicScores=topics.map(t=>{
+  const a=recent.filter(x=>x.skill==='grammar'&&x.grammarTopic===t.key);
+  const first=a.filter(x=>x.attempt===1&&!x.reinforcement);
+  return {key:t.key,title:t.title,errors:first.filter(x=>x.score<80).length,attempts:first.length};
+ }).sort((a,b)=>b.errors-a.errors||a.attempts-b.attempts||a.key.localeCompare(b.key));
+ const skills=['meaning','spelling','listening','reading','grammar','writing'].map(skill=>{
+  const rows=recent.filter(a=>a.skill===skill&&!a.reinforcement);
+  return {skill,count:rows.length,score:rows.length?Math.round(rows.reduce((n,a)=>n+a.score,0)/rows.length):null};
+ });
+ const tasks=[];
+ if(ranked.length)tasks.push({id:'review',kind:'review',title:'Priority vocabulary review',minutes:Math.max(3,Math.round(minutes*.3)),cardIds:ranked.slice(0,Math.max(3,Math.round(minutes*.4))).map(c=>c.id)});
+ if(topicScores.length)tasks.push({id:'grammar',kind:'grammar',title:topicScores[0].title,topic:topicScores[0].key,minutes:Math.max(2,Math.round(minutes*.15))});
+ if(approved.length)tasks.push({id:'listening',kind:'listening',title:'Listening practice',minutes:Math.max(2,Math.round(minutes*.25)),cardIds:(ranked.length?ranked:approved).slice(0,Math.max(2,Math.round(minutes*.25))).map(c=>c.id)});
+ tasks.push({id:'speaking',kind:'speaking',title:'Speaking practice',minutes:Math.max(2,minutes-tasks.reduce((n,t)=>n+t.minutes,0))});
+ return {minutes,due:due.length,wrong:wrong.size,skills,tasks,topicScores};
+}
