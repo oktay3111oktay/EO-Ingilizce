@@ -111,3 +111,5 @@ button.danger{color:var(--bad)}
 .speaking-workspace{max-width:760px}.speaking-workspace h2{margin-top:12px}.speaking-workspace .pron-main-actions{margin:10px 0}.speaking-workspace #sceneFeedback:not(:empty){padding:12px 0;border-top:1px solid var(--line)}.speaking-workspace #sceneFeedback p{margin-bottom:8px}.speaking-workspace details>summary{font-size:14px}.speaking-workspace .english{margin-bottom:8px}
 
 #whisperStatus{font-size:12px;color:var(--muted);margin:6px 0 0}.pron-tools .row button{font-size:13px;padding:8px 9px}
+
+.comprehension-question{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.comprehension-question h3{font-size:16px;margin-bottom:9px}.comprehension-question .stack button{text-align:left}.comprehension-question .comp-wrong{border-color:var(--bad);color:var(--bad);opacity:.85}.comprehension-question .comp-right{border-color:var(--good);color:var(--good);opacity:1}.comp-feedback{margin-top:8px}.comp-feedback p{margin:5px 0}.source-mode-fold summary{font-size:14px}.source-mode-fold #sourceModeList{margin-top:8px}
