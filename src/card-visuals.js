@@ -27,3 +27,19 @@ export function visualCardSignature(c){return {id:c.id,en:String(c.en??''),tr:St
 export function cardVisualFor(state,c){const entry=state.cardVisuals?.[c.id];if(!entry||entry.headword!==String(c.en??''))return null;return validateCardVisual(entry.visual)}
 
 export function visualMarkup(visual,escape){const v=validateCardVisual(visual);if(!v)return '';if(v.encoding==='raster')return '<img loading="lazy" decoding="async" src="'+escape(v.data)+'" alt="'+escape(v.description)+'">';const shapes=v.shapes.map(s=>{const {type,...rest}=s;const attrs=Object.entries(rest).map(([k,val])=> (k==='strokeWidth'?'stroke-width':k)+'="'+escape(val)+'"').join(' ');return '<'+type+' '+attrs+'/>'}).join('');return '<svg role="img" aria-label="'+escape(v.description)+'" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">'+shapes+'</svg>'}
+
+export function needsPhoto(v){return !v||v.kind!=='photo'||v.encoding!=='raster'}
+export function photoUpgradeAllowed(previous,incoming){return !!incoming&&(!previous||(needsPhoto(previous)&&incoming.kind==='photo'&&incoming.encoding==='raster'))}
+export function commonsPhotoCandidate(page){
+ const i=page?.imageinfo?.[0],m=i?.extmetadata||{},v=k=>String(m[k]?.value||'');
+ if(!i||!['image/jpeg','image/png','image/webp'].includes(i.mime))return null;
+ const license=v('LicenseShortName'),author=v('Artist').replace(/<[^>]*>/g,'').trim();
+ if(!/^(?:CC BY(?:-SA)? [1-4]\.0|CC0|Public domain)$/i.test(license)||(!author&&/^CC BY/i.test(license)))return null;
+ const thumb=String(i.thumburl||''),source=String(i.descriptionurl||'');
+ if(!/^https:\/\/upload\.wikimedia\.org\/[^\s]+$/.test(thumb)||!/^https:\/\/commons\.wikimedia\.org\/[^\s]+$/.test(source))return null;
+ const title=String(page.title||'').replace(/^File:/,'');
+ if(!title||/\b(?:illustration|drawing|diagram|cartoon|icon|logo|painting|render|generated)\b/i.test(title))return null;
+ const credit=[author||'Public domain / CC0',license,source,v('LicenseUrl'),'Resized JPEG copy'].filter(Boolean).join(' · ');
+ if(credit.length>500)return null;
+ return {title,thumb,source,license,credit};
+}

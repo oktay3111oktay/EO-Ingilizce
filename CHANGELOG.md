@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.30 — 2026-12-07
+- Fotoğraf öncelikli kartlar: eksik görseller ve çizimler aynı filtrede, mevcut fotoğraflar toplu aktarımda korunur; çizimler geçerli fotoğrafla değiştirilebilir. Wikimedia Commons lisanslı görsel adayları; kullanıcı gerçek fotoğraf ve anlam uygunluğunu doğrular; kaynak/lisans saklanır. Arama ve indirme cihaz üzerinden, açık onayla. Mobil buton ve aday görsel düzeni. Mevcut cihaz verileri değişmedi; gerçek fotoğraf seçimi, tarayıcı ve canlı API testi bekliyor.
+
 ## 0.3.29 — 2026-12-07
 - Stabilizasyon: Grammar Academy konuşma bağlantısı doğru ekrana geçer; doğrudan konuşma seçenekleri karıştırılır. Sesli öğretmenin taslağı ve devam butonu yeniden çizimde korunur. İngilizce ve çok dilli Whisper worker kimliği ayrılır. Çevrimdışı cache ile iç import sürümleri eşitlenir. Yedek geri yüklemede eski oturum/filtre/quiz ve ses durumu temizlenir, yedek verisi değiştirilmez. Node test dosyası eklendi. Gerçek cihaz/mikrofon testi henüz yapılmadı.
 
