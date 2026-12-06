@@ -39,3 +39,24 @@ export function sourceModeCards(cards,mode,scope,membersFor=()=>[]){
  const categories=groups[mode]||[];
  return cards.filter(c=>c.status==='approved'&&studyCardMatches(c,scope,membersFor(c))&&[c,...membersFor(c)].some(x=>categories.includes(x.category)));
 }
+
+export function writingCloze(cards,examples,normalize){
+ const out=[],seen=new Set();
+ for(const c of cards){
+  if(c.status!=='approved')continue;
+  const terms=[c.en,...(c.consolidation?.headwords||[])].filter(t=>typeof t==='string'&&t.trim()&&t.trim().length<=100);
+  for(const x of examples(c)){
+   const sentence=String(x.en||'').trim();if(sentence.length<10||sentence.length>420)continue;
+   for(const term of terms){
+    const escaped=term.trim().replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&');
+    const re=new RegExp('(^|[^\\p{L}\\p{N}])('+escaped+')(?=$|[^\\p{L}\\p{N}])','iu');
+    const m=re.exec(sentence);if(!m)continue;
+    const start=m.index+m[1].length,end=start+m[2].length;
+    const prompt=sentence.slice(0,start)+'_____ '+sentence.slice(end).trimStart();
+    const key=normalize(prompt)+'|'+normalize(m[2]);if(seen.has(key))continue;
+    seen.add(key);out.push({cardId:c.id,prompt,answer:m[2],sentence,tr:String(x.tr||''),definition:String(c.definition||''),meaning:String(c.tr||'')});break;
+   }
+  }
+ }
+ return out;
+}
