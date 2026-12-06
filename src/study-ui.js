@@ -29,3 +29,7 @@ export function answerMatches(question,answer,card,normalize){
  const a=normalize(answer);if(!a)return false;if(a===normalize(question.answer))return true;
  return !!card&&['definition','spelling'].includes(question.mode)&&acceptedEnglishForms(card,normalize).includes(a);
 }
+
+export function questionCount(value,fallback=10){
+ const n=Number(value);return value==null||String(value).trim()===''||!Number.isFinite(n)?fallback:Math.max(1,Math.min(100,Math.trunc(n)));
+}
