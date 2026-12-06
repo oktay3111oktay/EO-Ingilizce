@@ -121,3 +121,45 @@ export function validateCoachLesson(data,normalize){
 export function coachLiteralPattern(targets,normalize){
  return '(?:^| )(?:'+targets.map(t=>normalize(t).replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&')).join('|')+')(?: |$)';
 }
+
+const importHeadings=[
+ ['Grammar',/^(?:grammar|gramer|dil bilgisi)(?=\s*[:–—-]|\s*$)/iu],
+ ['Conjunctions',/^(?:conjunctions?|bağlaçlar?)(?=\s*[:–—-]|\s*$)/iu],
+ ['Reading',/^(?:reading(?: comprehension| passage)?|okuma(?: metni)?)(?=\s*[:–—-]|\s*$)/iu],
+ ['Writing',/^(?:writing|yazma|essay)(?=\s*[:–—-]|\s*$)/iu],
+ ['Professional Email Writing',/^(?:email writing|e-mail writing|iş e-postası)(?=\s*[:–—-]|\s*$)/iu],
+ ['Listening',/^(?:listening(?: practice)?|dinleme)(?=\s*[:–—-]|\s*$)/iu],
+ ['Speaking',/^(?:speaking(?: practice)?|conversation|dialogue|dialog|diyalog|konuşma)(?=\s*[:–—-]|\s*$)/iu],
+ ['Pronunciation',/^(?:pronunciation|telaffuz)(?=\s*[:–—-]|\s*$)/iu],
+ ['Vocabulary',/^(?:vocabulary|kelimeler?|kelime bilgisi)(?=\s*[:–—-]|\s*$)/iu],
+ ['Phrasal Verbs',/^(?:phrasal verbs?)(?=\s*[:–—-]|\s*$)/iu],
+ ['Idioms',/^(?:idioms?|deyimler?)(?=\s*[:–—-]|\s*$)/iu]
+];
+export function classifyImportText(text,allowed=[]){
+ const line=String(text||'').trim().replace(/^#{1,6}\s+/,'').replace(/^\*+|\*+$/g,'').trim();
+ for(const [category,re] of importHeadings){
+  const m=re.exec(line);if(m&&allowed.includes(category))return {category,reason:'Explicit source heading',title:line.slice(m[0].length).replace(/^\s*[:–—-]\s*/,'').trim()||m[0]};
+ }
+ return null;
+}
+export function segmentImportText(blocks,allowed=[]){
+ const result=[];
+ for(const block of blocks){
+  let current=null;
+  const flush=()=>{if(!current)return;if(current.lines.length)result.push({kind:'note',category:current.category,title:current.title,body:current.lines.join('\n'),original:current.original.join('\n'),reason:current.reason});else result.push({kind:'line',text:current.original.join('\n')});current=null};
+  for(const raw of String(block).split(/\r?\n/)){
+   const line=raw.trim();if(!line){if(current)current.lines.push('');continue}
+   const heading=classifyImportText(line,allowed);
+   if(heading){flush();current={...heading,lines:[],original:[raw]};continue}
+   if(current){current.lines.push(raw);current.original.push(raw)}
+   else result.push({kind:'line',text:line});
+  }
+  if(current&&!current.lines.some(x=>x.trim()))current.lines=[];
+  flush();
+ }
+ return result;
+}
+export function sourceNoteMatches(note,source,mode,scope={}){
+ const group={grammar:['Grammar','Conjunctions'],reading:['Reading'],writing:['Writing','Professional Email Writing'],speaking:['Speaking','Business Meetings','Job Interviews','Business Presentations','Negotiation'],listening:['Listening'],pronunciation:['Pronunciation'],vocab:['Vocabulary','Phrasal Verbs','Idioms']};
+ return note?.status==='approved'&&(group[mode]||[]).includes(note.category)&&(!(scope.sources||[]).length||scope.sources.includes(source.id))&&(!(scope.categories||[]).length||scope.categories.includes(note.category));
+}
