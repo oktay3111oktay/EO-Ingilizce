@@ -113,3 +113,5 @@ button.danger{color:var(--bad)}
 #whisperStatus{font-size:12px;color:var(--muted);margin:6px 0 0}.pron-tools .row button{font-size:13px;padding:8px 9px}
 
 .comprehension-question{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.comprehension-question h3{font-size:16px;margin-bottom:9px}.comprehension-question .stack button{text-align:left}.comprehension-question .comp-wrong{border-color:var(--bad);color:var(--bad);opacity:.85}.comprehension-question .comp-right{border-color:var(--good);color:var(--good);opacity:1}.comp-feedback{margin-top:8px}.comp-feedback p{margin:5px 0}.source-mode-fold summary{font-size:14px}.source-mode-fold #sourceModeList{margin-top:8px}
+
+#writingTask .english{margin:12px 0;line-height:1.65}#writingTask .comp-feedback{margin-top:12px}#writingTask input{font-size:16px}#writingTask h2{margin:8px 0}
