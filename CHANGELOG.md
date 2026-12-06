@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.29 — 2026-12-07
+- Stabilizasyon: Grammar Academy konuşma bağlantısı doğru ekrana geçer; doğrudan konuşma seçenekleri karıştırılır. Sesli öğretmenin taslağı ve devam butonu yeniden çizimde korunur. İngilizce ve çok dilli Whisper worker kimliği ayrılır. Çevrimdışı cache ile iç import sürümleri eşitlenir. Yedek geri yüklemede eski oturum/filtre/quiz ve ses durumu temizlenir, yedek verisi değiştirilmez. Node test dosyası eklendi. Gerçek cihaz/mikrofon testi henüz yapılmadı.
+
 ## 0.3.26–0.3.28 — 2026-12-07
 - Grammar Academy: A1–C2 seviyelerinin her birine dört yeni ders (24 yeni konu, 72 iki dilli örnek ve 72 boşluk doldurma, 24 kısa diyalog ve dinleme/konuşma soruları). Seviyeye göre listeleme ve sesli öğretmen bağlantısı. CEFR eşleştirmesi pedagojik öneridir, tam müfredat değildir.
 - Pronunciation: yerel Whisper kaydından süre ve enerji tabanlı duraklama tahmini; minimal pair dinleme ayrımı ve transkript temelli sözcük tekrarı. Fonem, vurgu ve gerçek telaffuz doğruluğu puanlanmaz.

@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {lessons} from '../src/lessons.js';
+import {coachPlan,coachRefreshTasks,coachFollowup,confirmedSpeakingCheck,speechTiming,tutorDecision} from '../src/study-ui.js';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('release and offline dependency graph',()=>{
+ const sw=read('service-worker.js'),html=read('index.html'),core=read('src/core.js');
+ const v=html.match(/name="english-release" content="([^"]+)"/)[1];
+ assert.ok(sw.includes("RELEASE='"+v+"'")&&core.includes("VERSION='"+v+"'"));
+ for(const p of ['src/app.js','src/core.js','src/importers.js']){
+  for(const m of read(p).matchAll(/from ['"]\.\/([^'"]+)['"]/g))assert.ok(sw.includes('./src/'+m[1]),p+': '+m[1]);
+ }
+});
+test('academy lesson structure',()=>{
+ const a=lessons.filter(l=>l.id.startsWith('academy-'));
+ assert.equal(a.length,24);
+ for(const l of a){assert.equal(l.exercises.length,3);for(const q of l.exercises)assert.equal(q.prompt.replace('_____',q.answer),q.sentence);assert.ok(new RegExp(l.scenes[0].pattern,'i').test(l.scenes[0].sample));}
+});
+test('adaptive plan exact duration and completed tasks retained',()=>{
+ for(const minutes of [10,15,20,30,45,60]){
+  const p=coachPlan([{id:'a',status:'approved'}],[],[{key:'lesson:modal',title:'Modal'}],minutes);
+  assert.equal(p.tasks.reduce((s,t)=>s+t.minutes,0),minutes);
+  const done={...p.tasks[0],done:true,completedAt:1};
+  const r=coachRefreshTasks(p,[done]);assert.equal(r[0].completedAt,1);assert.equal(r.reduce((s,t)=>s+t.minutes,0),minutes);
+ }
+});
+test('modal followup and confirmed grammar',()=>{
+ assert.equal(coachFollowup('modal',0).length,4);assert.equal(coachFollowup('unknown',0),null);
+ const n=s=>s.toLowerCase();
+ assert.equal(confirmedSpeakingCheck('I would have went','modal','would have',n).issues[0].corrected,'would have gone');
+ assert.equal(confirmedSpeakingCheck('I would have gone','modal','would have',n).issues.length,0);
+});
+test('audio timing and tutor decision',()=>{
+ assert.equal(speechTiming(new Float32Array(16000)),null);
+ const a=new Float32Array(32000);a.fill(.05,0,8000);a.fill(.05,16000);
+ assert.equal(speechTiming(a).pauses,1);
+ assert.equal(tutorDecision(false,0,1),'retry');assert.equal(tutorDecision(false,0,2),'model');assert.equal(tutorDecision(true,0,1),'next');
+});
