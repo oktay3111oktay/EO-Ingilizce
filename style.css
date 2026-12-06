@@ -117,3 +117,5 @@ button.danger{color:var(--bad)}
 #writingTask .english{margin:12px 0;line-height:1.65}#writingTask .comp-feedback{margin-top:12px}#writingTask input{font-size:16px}#writingTask h2{margin:8px 0}
 
 .grammar-topic-row{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;gap:10px;margin:6px 0;padding:11px 12px}.grammar-topic-row strong,.grammar-topic-row small{display:block}.grammar-topic-row small{margin-top:3px;color:var(--muted)}.grammar-detail h2{margin-top:10px}.grammar-detail details>summary{font-size:15px}.grammar-detail details>p{margin-top:8px}.grammar-task:empty{display:none}.grammar-task .english{line-height:1.65;margin:12px 0}
+
+.coach-dashboard progress{width:100%;margin:8px 0}.coach-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.coach-summary span{padding:10px;border:1px solid var(--line);border-radius:10px}.coach-summary b,.coach-summary small{display:block}.coach-summary b{font-size:24px}.coach-task .row{margin:6px 0}.coach-task small{color:var(--muted)}
