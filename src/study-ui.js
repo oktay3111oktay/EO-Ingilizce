@@ -61,31 +61,59 @@ export function writingCloze(cards,examples,normalize){
  return out;
 }
 
+
+export function coachGrammarMistakes(attempts,topic,now=Date.now()){
+ const latest=new Map();
+ for(const a of attempts){
+  if(a.skill!=='grammar'||a.grammarTopic!==topic||a.recognitionUnconfirmed||!Number.isFinite(a.score)||!Number.isFinite(a.date)||a.date<now-30*86400000||a.date>now)continue;
+  const key=a.expectedSentence?'sentence:'+a.expectedSentence:a.rule?'rule:'+a.rule:null;
+  if(key&&(!latest.has(key)||latest.get(key).date<=a.date))latest.set(key,a);
+ }
+ return [...latest.values()].filter(a=>a.score<80);
+}
+export function coachAllocate(tasks,minutes){
+ if(!tasks.length||minutes<1)return [];
+ const chosen=tasks.slice(0,Math.min(minutes,tasks.length)),base=Math.min(2,Math.floor(minutes/chosen.length));
+ const rest=minutes-base*chosen.length,total=chosen.reduce((n,t)=>n+t.weight,0);
+ const shares=chosen.map((t,i)=>({i,exact:rest*t.weight/total}));
+ const counts=shares.map(s=>base+Math.floor(s.exact));
+ let left=minutes-counts.reduce((a,b)=>a+b,0);
+ for(const s of shares.slice().sort((a,b)=>(b.exact%1)-(a.exact%1)||a.i-b.i)){if(left<=0)break;counts[s.i]++;left--}
+ return chosen.map((t,i)=>({...t,minutes:counts[i]}));
+}
+export function coachRefreshTasks(plan,previous=[]){
+ const done=previous.filter(t=>t.done),used=done.reduce((n,t)=>n+Math.max(0,Number(t.minutes)||0),0);
+ if(used>plan.minutes)throw Error('Selected duration is shorter than the completed planned minutes.');
+ const available=plan.tasks.filter(t=>!done.some(d=>d.kind===t.kind));
+ const remaining=coachAllocate(available.map(t=>({...t,weight:t.weight||1})),plan.minutes-used);
+ return [...done,...remaining.map(t=>({...t,done:false}))];
+}
 export function coachPlan(cards,attempts,topics,minutes=20,now=Date.now()){
  minutes=[10,15,20,30,45,60].includes(Number(minutes))?Number(minutes):20;
- const approved=cards.filter(c=>c.status==='approved'),ids=new Set(approved.map(c=>c.id));
- const recent=attempts.filter(a=>Number.isFinite(a.date)&&a.date>=now-30*86400000&&a.date<=now&&Number.isFinite(a.score)&&['meaning','spelling','listening','reading','grammar','writing'].includes(a.skill));
+ const approved=cards.filter(c=>c.status==='approved'),ids=new Set(approved.map(c=>c.id)),topicIds=new Set(topics.map(t=>t.key));
+ const recent=attempts.filter(a=>Number.isFinite(a.date)&&a.date>=now-30*86400000&&a.date<=now&&Number.isFinite(a.score)&&!a.recognitionUnconfirmed&&['meaning','spelling','listening','reading','grammar','writing'].includes(a.skill)&&(!a.cardId||ids.has(a.cardId))&&(!a.grammarTopic||topicIds.has(a.grammarTopic)));
  const latest=new Map();
  for(const a of recent)if(ids.has(a.cardId)){const k=a.cardId+':'+a.skill;if(!latest.has(k)||latest.get(k).date<=a.date)latest.set(k,a)}
  const wrong=new Set([...latest.values()].filter(a=>a.score<80).map(a=>a.cardId));
  const due=approved.filter(c=>cardDue(c,now)),dueIds=new Set(due.map(c=>c.id));
- const eligible=approved.filter(c=>wrong.has(c.id)||dueIds.has(c.id));
- const ranked=eligible.sort((a,b)=>Number(wrong.has(b.id))-Number(wrong.has(a.id))||Number(dueIds.has(b.id))-Number(dueIds.has(a.id))||String(a.id).localeCompare(String(b.id)));
+ const ranked=approved.filter(c=>wrong.has(c.id)||dueIds.has(c.id)).sort((a,b)=>Number(wrong.has(b.id))-Number(wrong.has(a.id))||Number(dueIds.has(b.id))-Number(dueIds.has(a.id))||String(a.id).localeCompare(String(b.id)));
  const topicScores=topics.map(t=>{
-  const a=recent.filter(x=>x.skill==='grammar'&&x.grammarTopic===t.key);
-  const first=a.filter(x=>x.attempt===1&&!x.reinforcement);
-  return {key:t.key,title:t.title,errors:first.filter(x=>x.score<80).length,attempts:first.length};
- }).sort((a,b)=>b.errors-a.errors||a.attempts-b.attempts||a.key.localeCompare(b.key));
+  const first=recent.filter(x=>x.skill==='grammar'&&x.grammarTopic===t.key&&x.attempt===1&&!x.reinforcement);
+  const pending=coachGrammarMistakes(recent,t.key,now);
+  return {key:t.key,title:t.title,errors:pending.length,attempts:first.length,score:first.length?Math.round(first.reduce((n,a)=>n+a.score,0)/first.length):null};
+ }).sort((a,b)=>b.errors-a.errors||(a.score??75)-(b.score??75)||a.attempts-b.attempts||a.key.localeCompare(b.key));
  const skills=['meaning','spelling','listening','reading','grammar','writing'].map(skill=>{
   const rows=recent.filter(a=>a.skill===skill&&!a.reinforcement);
   return {skill,count:rows.length,score:rows.length?Math.round(rows.reduce((n,a)=>n+a.score,0)/rows.length):null};
  });
+ const weakest=skills.filter(s=>s.count>=3).sort((a,b)=>a.score-b.score)[0]||null;
+ const listening=skills.find(s=>s.skill==='listening'),listeningWeak=listening.count>=3&&listening.score<75;
  const tasks=[];
- if(ranked.length)tasks.push({id:'review',kind:'review',title:'Priority vocabulary review',minutes:Math.max(3,Math.round(minutes*.3)),cardIds:ranked.slice(0,Math.max(3,Math.round(minutes*.4))).map(c=>c.id)});
- if(topicScores.length)tasks.push({id:'grammar',kind:'grammar',title:topicScores[0].title,topic:topicScores[0].key,minutes:Math.max(2,Math.round(minutes*.15))});
- if(approved.length)tasks.push({id:'listening',kind:'listening',title:'Listening practice',minutes:Math.max(2,Math.round(minutes*.25)),cardIds:(ranked.length?ranked:approved).slice(0,Math.max(2,Math.round(minutes*.25))).map(c=>c.id)});
- tasks.push({id:'speaking',kind:'speaking',title:'Speaking practice',minutes:Math.max(2,minutes-tasks.reduce((n,t)=>n+t.minutes,0))});
- return {minutes,due:due.length,wrong:wrong.size,skills,tasks,topicScores};
+ if(ranked.length)tasks.push({id:'review',kind:'review',title:'Priority vocabulary review',weight:wrong.size?4:2,reason:wrong.size?wrong.size+' cards with recent unresolved mistakes':due.length+' cards due for review',cardIds:ranked.slice(0,Math.max(3,Math.round(minutes*.4))).map(c=>c.id)});
+ if(topicScores.length){const t=topicScores[0];tasks.push({id:'grammar',kind:'grammar',title:t.title,topic:t.key,weight:t.errors?5:2,reason:t.errors?t.errors+' unresolved grammar items':'Topic practice based on recent results',priorityMistakes:t.errors>0})}
+ if(approved.length)tasks.push({id:'listening',kind:'listening',title:'Listening practice',weight:listeningWeak?5:2,reason:listeningWeak?'Recent listening score '+listening.score+'%':'Regular listening practice',cardIds:(ranked.length?ranked:approved).slice(0,Math.max(2,Math.round(minutes*.25))).map(c=>c.id)});
+ tasks.push({id:'speaking',kind:'speaking',title:'Speaking practice',weight:2,reason:'Regular speaking practice; recognition scores are not grammar grades'});
+ return {minutes,due:due.length,wrong:wrong.size,skills,tasks:coachAllocate(tasks,minutes),topicScores,weakest};
 }
 
 export function validateCoachLesson(data,normalize){

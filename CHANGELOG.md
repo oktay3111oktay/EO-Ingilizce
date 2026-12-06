@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.25 — 2026-12-07
+- Adaptif günlük plan: son 30 günün ölçülmüş sonuçları, vadesi gelen kelimeler, son çözülmemiş gramer maddeleri ve dinleme performansına göre ağırlıklı süre dağıtımı. Yeni gün için otomatik önizleme, ilk görevde kayıt, tamamlanan görevleri koruyarak kalan planı uyarlama. Doğrulanmamış ses tanıma dışarıda; en zayıf ölçülen beceri için en az üç deneme. Gramer tekrarında çözülmemiş cümleler öncelikli. Kural tabanlıdır, CEFR ölçümü veya dinamik AI ders üretimi değildir. 7 izole mantık testi ve app/worker sözdizimi kontrolü başarılı. Gerçek telefon testi bekliyor.
+
 ## 0.3.24 — 2026-12-07
 - Speaking / Learning Coach: ham ses transkripti gramer puanı üretmez. Kullanıcı gerçek söylediği metni doğrular veya düzeltir. Sınırlı modal perfect + V3 kuralı, düzeltme, sesli örnek ve seçili fiiller için farklı pekiştirme sorusu. Tanınmayan hedef yapı gramer hatası sayılmaz; kapsamlı gramer, telaffuz ve anlam kontrolü değildir. Tekrar doğrulama ile çift kayıt engellenir; mevcut kayıtlar korunur. 7 izole JS kontrolü ve app/worker sözdizimi kontrolü. Gerçek Android ve mikrofon testi bekliyor.
 
