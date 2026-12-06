@@ -1,5 +1,46 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f1"><title>English | Personal learning</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=039"></head><body><header><a href="#home" class="brand">ENGLISH <small>0.3.9</small></a><span id="micStatus" role="status">● Mic off</span><button id="themeToggle" aria-label="Switch to dark theme">☾</button><button id="menuToggle" aria-label="Menu">☰</button></header><div class="shell"><nav id="nav" aria-label="Main menu"></nav><main id="main" tabindex="-1"><section class="card" id="startupStatus" role="status"><h2>Opening English…</h2><p>Your learning data is stored on this device. If the screen does not open, use the retry button. Do not clear site data.</p><button id="startupRetry" type="button">Retry opening</button></section></main></div><aside class="player"><span id="ttsStatus" role="status">Audio ready</span><button id="pause" aria-label="Pause or resume">⏯</button><button id="stop" aria-label="Stop">■</button><button id="repeat" aria-label="Repeat">↻</button><button id="selection" aria-label="Read selected text">🔊 Selected text</button></aside><div id="notice" role="status" aria-live="polite"></div><script src="vendor/jszip.min.js"></script><script type="module">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f1"><meta name="english-release" content="0.3.10"><title>English | Personal learning</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=040"></head><body><header><div class="brand release-brand"><a href="#home">ENGLISH</a> <button type="button" id="releaseCheck" title="Check for updates" aria-label="Check for application updates. Current version 0.3.10">0.3.10</button></div><span id="micStatus" role="status">● Mic off</span><button id="themeToggle" aria-label="Switch to dark theme">☾</button><button id="menuToggle" aria-label="Menu">☰</button></header><div id="releaseNotice" class="release-notice" hidden><span id="releaseText" role="status" aria-live="polite"></span><button id="releaseApply" type="button" class="primary" hidden>Update now</button></div><div class="shell"><nav id="nav" aria-label="Main menu"></nav><main id="main" tabindex="-1"><section class="card" id="startupStatus" role="status"><h2>Opening English…</h2><p>Your learning data is stored on this device. If the screen does not open, use the retry button. Do not clear site data.</p><button id="startupRetry" type="button">Retry opening</button></section></main></div><aside class="player"><span id="ttsStatus" role="status">Audio ready</span><button id="pause" aria-label="Pause or resume">⏯</button><button id="stop" aria-label="Stop">■</button><button id="repeat" aria-label="Repeat">↻</button><button id="selection" aria-label="Read selected text">🔊 Selected text</button></aside><div id="notice" role="status" aria-live="polite"></div><script src="vendor/jszip.min.js"></script><script type="module">
+
+const currentRelease=document.querySelector('meta[name="english-release"]').content;
+const releaseCheck=document.getElementById('releaseCheck'),releaseNotice=document.getElementById('releaseNotice'),releaseText=document.getElementById('releaseText'),releaseApply=document.getElementById('releaseApply');
+let availableRelease=null,checkingRelease=false;
+function newerRelease(a,b){
+ if(!/^\d+\.\d+\.\d+$/.test(a)||!/^\d+\.\d+\.\d+$/.test(b))return false;
+ const x=a.split('.').map(Number),y=b.split('.').map(Number);
+ for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i]}
+ return false;
+}
+function releaseMessage(text,canApply=false){
+ releaseText.textContent=text;releaseNotice.hidden=false;releaseApply.hidden=!canApply;
+}
+async function checkLiveRelease(manual=false){
+ if(checkingRelease)return;checkingRelease=true;
+ if(manual){releaseCheck.disabled=true;releaseMessage('Checking the live version…',!!availableRelease)}
+ try{
+  const url=new URL('./index.html',location.href);url.searchParams.set('release-check',String(Date.now()));
+  const response=await fetch(url,{cache:'no-store',credentials:'same-origin'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+  const version=doc.querySelector('meta[name="english-release"]')?.content||'';
+  if(!/^\d+\.\d+\.\d+$/.test(version))throw Error('Release metadata unavailable');
+  if(newerRelease(version,currentRelease)){
+   availableRelease=version;releaseMessage('Version '+version+' is live. Update when ready.',true);
+  }else if(availableRelease){releaseMessage('Version '+availableRelease+' was detected. Check again before updating.',true)}
+  else if(manual){releaseMessage('You have version '+currentRelease+'. No newer live version found.')}
+ }catch(error){if(manual)releaseMessage('Unable to check the live version. Your saved data is safe.',!!availableRelease)}
+ finally{checkingRelease=false;releaseCheck.disabled=false}
+}
+releaseCheck.onclick=()=>checkLiveRelease(true);
+releaseApply.onclick=()=>{
+ if(!availableRelease)return;
+ if(!confirm('Open the new version? Your saved learning data stays. An unfinished test or unsaved input may be interrupted.'))return;
+ const url=new URL(location.href);url.searchParams.set('release',availableRelease);url.searchParams.set('refresh',String(Date.now()));location.replace(url.href);
+};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkLiveRelease()});
+window.addEventListener('online',()=>checkLiveRelease());
+setInterval(()=>{if(document.visibilityState==='visible')checkLiveRelease()},60000);
+checkLiveRelease();
+
 const retry=document.getElementById('startupRetry');
 retry.onclick=()=>{const u=new URL(location.href);u.searchParams.set('reload',Date.now().toString());location.replace(u.href)};
-try{await import('./src/app.js?v=039')}catch(error){console.error('English startup',error);const main=document.getElementById('main');const section=document.createElement('section');section.className='card warn';const h=document.createElement('h2');h.textContent='Application could not start';const p=document.createElement('p');p.textContent='Your saved data has not been cleared. Retry opening or send a screenshot of this error.';const detail=document.createElement('small');detail.textContent=String(error?.message||error);section.append(h,p,retry,document.createElement('p'),detail);main.replaceChildren(section)}
+try{await import('./src/app.js?v=040')}catch(error){console.error('English startup',error);const main=document.getElementById('main');const section=document.createElement('section');section.className='card warn';const h=document.createElement('h2');h.textContent='Application could not start';const p=document.createElement('p');p.textContent='Your saved data has not been cleared. Retry opening or send a screenshot of this error.';const detail=document.createElement('small');detail.textContent=String(error?.message||error);section.append(h,p,retry,document.createElement('p'),detail);main.replaceChildren(section)}
 </script></body></html>
