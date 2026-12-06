@@ -8,7 +8,19 @@ export function selectVoice(all,locale,settings={}){
 }
 export function stopSpeech(){queueId++;globalThis.speechSynthesis?.cancel();cb('Ses durduruldu')}
 export function speak(text,settings={},lang='en-US'){return speakSeries([{text,lang}],settings)}
-export function speakSeries(items,settings={}){if(!globalThis.speechSynthesis){cb('Seslendirme desteklenmiyor.');return Promise.resolve(false)}stopSpeech();last=[items,settings];let token=queueId;return new Promise(resolve=>{let index=0;function next(){if(token!==queueId)return resolve(false);if(index>=items.length){cb('Ses hazır');return resolve(true)}let {text,lang='en-US'}=items[index++],locale=lang.startsWith('en')?(settings.accent||lang):lang;let v=selectVoice(voices(),locale,settings);if(!v){cb(locale+' için izinli ses bulunamadı. Ayarlara bakın.');return resolve(false)}utterance=new SpeechSynthesisUtterance(text);utterance.lang=String(v.lang).replace(/_/g,'-');utterance.voice=v;utterance.rate=Number(settings.rate||1);utterance.onstart=()=>cb('🔊 '+text);utterance.onboundary=e=>{if(e.name==='word')cb('🔊 '+text.slice(e.charIndex,e.charIndex+(e.charLength||18)))};utterance.onend=next;utterance.onerror=e=>{cb('Ses: '+e.error);resolve(false)};speechSynthesis.speak(utterance)}next()})}
+export function speakSeries(items,settings={}){
+ if(!globalThis.speechSynthesis){cb('Seslendirme desteklenmiyor.');return Promise.resolve(false)}
+ stopSpeech();last=[items,{...settings}];let token=queueId;const hidden=settings.hideSpokenText===true;
+ return new Promise(resolve=>{let index=0;const status=s=>{if(token===queueId)cb(s)};function next(){
+ if(token!==queueId)return resolve(false);if(index>=items.length){status('Ses hazır');return resolve(true)}
+ let {text,lang='en-US'}=items[index++],locale=lang.startsWith('en')?(settings.accent||lang):lang;
+ let v=selectVoice(voices(),locale,settings);if(!v){status(locale+' için izinli ses bulunamadı. Ayarlara bakın.');return resolve(false)}
+ utterance=new SpeechSynthesisUtterance(text);utterance.lang=String(v.lang).replace(/_/g,'-');utterance.voice=v;utterance.rate=Number(settings.rate||1);
+ utterance.onstart=()=>status(hidden?'🔊 Playing audio…':'🔊 '+text);
+ utterance.onboundary=e=>{if(e.name==='word'&&!hidden)status('🔊 '+text.slice(e.charIndex,e.charIndex+(e.charLength||18)))};
+ utterance.onend=next;utterance.onerror=e=>{status('Ses: '+e.error);resolve(false)};speechSynthesis.speak(utterance)
+ }next()})
+}
 export function pauseSpeech(){if(!globalThis.speechSynthesis)return;if(speechSynthesis.paused){speechSynthesis.resume();cb('Ses devam ediyor')}else{speechSynthesis.pause();cb('Ses duraklatıldı')}}
 export function repeatSpeech(){if(last.length)speakSeries(...last)}
 export function recognitionAvailable(){return !!(globalThis.SpeechRecognition||globalThis.webkitSpeechRecognition)}
