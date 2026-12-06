@@ -227,3 +227,15 @@ export function confirmedSpeakingCheck(text,lessonId,pattern,normalize){
  }
  return {found,issues};
 }
+
+export function speechTiming(audio,rate=16000){
+ if(!(audio instanceof Float32Array)||!Number.isFinite(rate)||rate<=0||audio.length<rate*.1)return null;
+ const frame=Math.max(1,Math.round(rate*.02)),energy=[];
+ for(let i=0;i<audio.length;i+=frame){let sum=0,n=Math.min(frame,audio.length-i);for(let j=0;j<n;j++)sum+=audio[i+j]**2;energy.push(Math.sqrt(sum/n))}
+ const peak=Math.max(...energy);if(peak<.002)return null;
+ const threshold=Math.max(.002,peak*.08),active=energy.map(v=>v>=threshold),first=active.indexOf(true),last=active.lastIndexOf(true);
+ if(first<0)return null;
+ let pauses=0,quiet=0;for(let i=first;i<=last;i++){if(!active[i])quiet++;else{if(quiet>=15)pauses++;quiet=0}}
+ return {duration:Math.round(audio.length/rate*10)/10,activeSeconds:Math.round(active.slice(first,last+1).filter(Boolean).length*.02*10)/10,pauses};
+}
+export function tutorDecision(found,issues,attempt){return issues>0||!found?(attempt<2?'retry':'model'):'next'}

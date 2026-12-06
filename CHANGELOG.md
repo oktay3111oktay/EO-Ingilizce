@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 0.3.26–0.3.28 — 2026-12-07
+- Grammar Academy: A1–C2 seviyelerinin her birine dört yeni ders (24 yeni konu, 72 iki dilli örnek ve 72 boşluk doldurma, 24 kısa diyalog ve dinleme/konuşma soruları). Seviyeye göre listeleme ve sesli öğretmen bağlantısı. CEFR eşleştirmesi pedagojik öneridir, tam müfredat değildir.
+- Pronunciation: yerel Whisper kaydından süre ve enerji tabanlı duraklama tahmini; minimal pair dinleme ayrımı ve transkript temelli sözcük tekrarı. Fonem, vurgu ve gerçek telaffuz doğruluğu puanlanmaz.
+- Live Conversation: dahili kural tabanlı sesli öğretmen, TTS, mikrofon veya yazı, doğrulama, sınırlı geri bildirim, tekrar ve takip sorusu. Tarayıcı ASR izinlerine tabidir; ücretli API yok. Serbest AI sohbeti veya canlı avatar değildir. Cihaz testi bekliyor.
+
 ## 0.3.25 — 2026-12-07
 - Adaptif günlük plan: son 30 günün ölçülmüş sonuçları, vadesi gelen kelimeler, son çözülmemiş gramer maddeleri ve dinleme performansına göre ağırlıklı süre dağıtımı. Yeni gün için otomatik önizleme, ilk görevde kayıt, tamamlanan görevleri koruyarak kalan planı uyarlama. Doğrulanmamış ses tanıma dışarıda; en zayıf ölçülen beceri için en az üç deneme. Gramer tekrarında çözülmemiş cümleler öncelikli. Kural tabanlıdır, CEFR ölçümü veya dinamik AI ders üretimi değildir. 7 izole mantık testi ve app/worker sözdizimi kontrolü başarılı. Gerçek telefon testi bekliyor.
 
