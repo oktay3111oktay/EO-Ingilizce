@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.24 — 2026-12-07
+- Speaking / Learning Coach: ham ses transkripti gramer puanı üretmez. Kullanıcı gerçek söylediği metni doğrular veya düzeltir. Sınırlı modal perfect + V3 kuralı, düzeltme, sesli örnek ve seçili fiiller için farklı pekiştirme sorusu. Tanınmayan hedef yapı gramer hatası sayılmaz; kapsamlı gramer, telaffuz ve anlam kontrolü değildir. Tekrar doğrulama ile çift kayıt engellenir; mevcut kayıtlar korunur. 7 izole JS kontrolü ve app/worker sözdizimi kontrolü. Gerçek Android ve mikrofon testi bekliyor.
+
 ## 0.3.23 — 2026-12-07
 - Learning Coach dinleme: Fisher–Yates karıştırma, aynı soru boyunca sabit seçenek sırası, çözüm ve diyalog kanıtı, yeniden deneme. Modal dersindeki 7 senaryoya 7 ayrı diyalog temelli pekiştirme sorusu; diğer konularda mevcut soru tekrar edilir. Son dinleme sonucu yanlış olan program günleri için tekrar önerisi. Pekiştirme girişimleri ayrı quizRound ile kaydedilir; eski öğrenme kayıtları korunur. Karma dil mikrofonu değişmedi. Dört saf JS kontrolü başarılı; gerçek telefon testi bekliyor.
 

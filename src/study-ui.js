@@ -178,3 +178,24 @@ export function coachReviewDays(attempts,programId,days){
  return [...latest].filter(([,a])=>a.score<80).map(([day])=>day).sort((a,b)=>a-b);
 }
 export function coachQuizOrder(random=Math.random){return shuffleStudy([1,2,3],random)}
+
+const modalParticipleCorrections={went:'gone',ate:'eaten',saw:'seen',took:'taken',gave:'given',wrote:'written',spoke:'spoken',broke:'broken',chose:'chosen',drove:'driven',forgot:'forgotten',knew:'known',did:'done',began:'begun',go:'gone',eat:'eaten',see:'seen',take:'taken',give:'given',write:'written',speak:'spoken',break:'broken',choose:'chosen',drive:'driven',forget:'forgotten',know:'known',do:'done',begin:'begun',be:'been',is:'been',was:'been',were:'been',tell:'told',say:'said',check:'checked',review:'reviewed',ask:'asked',warn:'warned',leave:'left',catch:'caught',buy:'bought',bring:'brought'};
+const modalReinforcement={gone:['If I had known about the traffic, I would have _____ earlier.','gone'],checked:['The figures were incorrect. We should have _____ them before publishing.','checked'],written:['The agreement was unclear. We should have _____ it down.','written'],seen:['If you had arrived earlier, you could have _____ the presentation.','seen'],taken:['If I had known about the delay, I would have _____ a taxi.','taken'],done:['We should have _____ more research before deciding.','done'],told:['I would have _____ you if I had known.','told'],been:['We could have _____ more careful.','been']};
+export function confirmedSpeakingCheck(text,lessonId,pattern,normalize){
+ const clean=normalize(text),found=new RegExp(pattern,'i').test(clean);
+ const issues=[];
+ if(lessonId==='modal'){
+  // Only a restricted, explicit modal-perfect + verb form rule. Not a full grammar parser.
+  const re=/\b((?:would|could|should|might|must)(?: not|n't)? have|(?:would|could|should|might|must)(?:n't)?'ve) ([a-z]+)\b/g;
+  for(const m of clean.matchAll(re)){
+   const replacement=Object.prototype.hasOwnProperty.call(modalParticipleCorrections,m[2])?modalParticipleCorrections[m[2]]:null;
+   if(!replacement)continue;
+   const tail=clean.slice(m.index+m[0].length);
+   // Avoid ambiguous reported fragments and nominal uses (e.g. "could have a go").
+   if(/^\s+(?:a|an|the)\s+(?:go|say)\b/.test(tail))continue;
+   const phrase=m[0],corrected=m[1]+' '+replacement;
+   if(!issues.some(x=>x.phrase===phrase))issues.push({phrase,corrected,rule:'modal-perfect-v3',practice:modalReinforcement[replacement]||null});
+  }
+ }
+ return {found,issues};
+}
