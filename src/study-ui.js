@@ -163,3 +163,18 @@ export function sourceNoteMatches(note,source,mode,scope={}){
  const group={grammar:['Grammar','Conjunctions'],reading:['Reading'],writing:['Writing','Professional Email Writing'],speaking:['Speaking','Business Meetings','Job Interviews','Business Presentations','Negotiation'],listening:['Listening'],pronunciation:['Pronunciation'],vocab:['Vocabulary','Phrasal Verbs','Idioms']};
  return note?.status==='approved'&&(group[mode]||[]).includes(note.category)&&(!(scope.sources||[]).length||scope.sources.includes(source.id))&&(!(scope.categories||[]).length||scope.categories.includes(note.category));
 }
+
+const modalFollowups=[["What should the team have checked earlier?","The supplier records.","The travel schedule.","The office furniture."],["What could they have caught if they had acted earlier?","The earlier train.","An earlier flight.","A later bus."],["What would Alex need before opening another store?","A feasibility study.","A new flight ticket.","A tax return."],["What would asking for evidence reduce?","The risk.","The price of the product.","The number of employees."],["What did the team rely on instead?","The supplier's statement.","The staff list.","The delivery routes."],["What did the team sign before reviewing the costs?","The lease.","An employment contract.","A delivery note."],["What could the team have used instead?","Another supplier.","Another invoice.","Another office."]];
+export function coachFollowup(lessonId,index){
+ return lessonId==='modal'&&Number.isInteger(index)&&modalFollowups[index]?modalFollowups[index].slice():null;
+}
+export function coachReviewDays(attempts,programId,days){
+ const latest=new Map();
+ for(const a of attempts){
+  if(a.programId!==programId||a.skill!=='listening'||!Number.isFinite(a.score)||!Number.isInteger(a.programDay)||a.programDay<1||a.programDay>days)continue;
+  const key=a.programDay;
+  if(!latest.has(key)||(latest.get(key).date||0)<=(a.date||0))latest.set(key,a);
+ }
+ return [...latest].filter(([,a])=>a.score<80).map(([day])=>day).sort((a,b)=>a-b);
+}
+export function coachQuizOrder(random=Math.random){return shuffleStudy([1,2,3],random)}

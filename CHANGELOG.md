@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.23 — 2026-12-07
+- Learning Coach dinleme: Fisher–Yates karıştırma, aynı soru boyunca sabit seçenek sırası, çözüm ve diyalog kanıtı, yeniden deneme. Modal dersindeki 7 senaryoya 7 ayrı diyalog temelli pekiştirme sorusu; diğer konularda mevcut soru tekrar edilir. Son dinleme sonucu yanlış olan program günleri için tekrar önerisi. Pekiştirme girişimleri ayrı quizRound ile kaydedilir; eski öğrenme kayıtları korunur. Karma dil mikrofonu değişmedi. Dört saf JS kontrolü başarılı; gerçek telefon testi bekliyor.
+
 ## 0.3.22 — 2026-12-07
 - Learning Coach: ayrı Türkçe ve İngilizce mikrofonları yerine tek mikrofon; cihaz üzerinde çok dilli Whisper Base (ONNX, q8, WASM), otomatik dil algılama, çeviri değil transkripsiyon. En fazla 15 saniye kayıt, durdur/iptal, düzenlenebilir metin. İlk indirme açık onayla, Wi-Fi önerilir. Ses kaydı saklanmaz, uzak ASR kullanılmaz. Telaffuz modunun İngilizce Whisper Tiny modeli korunur; mod değişiminde worker kapatılır. Karma dil doğruluğu ve Android performansı gerçek cihazda doğrulanmamıştır. Veritabanı şeması değişmedi.
 ## 0.0.3 — 2026-12-05
