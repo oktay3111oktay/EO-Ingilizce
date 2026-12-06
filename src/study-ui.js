@@ -87,3 +87,37 @@ export function coachPlan(cards,attempts,topics,minutes=20,now=Date.now()){
  tasks.push({id:'speaking',kind:'speaking',title:'Speaking practice',minutes:Math.max(2,minutes-tasks.reduce((n,t)=>n+t.minutes,0))});
  return {minutes,due:due.length,wrong:wrong.size,skills,tasks,topicScores};
 }
+
+export function validateCoachLesson(data,normalize){
+ const fail=t=>{throw Error('Lesson package: '+t)};
+ const str=(v,max,label)=>{if(typeof v!=='string'||!v.trim()||v.trim().length>max)fail(label);return v.trim()};
+ const arr=(v,min,max,label)=>{if(!Array.isArray(v)||v.length<min||v.length>max)fail(label);return v};
+ if(!data||data.schema!=='english-coach-lesson-v1')fail('Unsupported schema.');
+ const title=str(data.title,150,'title'),level=str(data.level,5,'level'),context=str(data.context,150,'context');
+ if(!['A1','A2','B1','B2','C1','C2'].includes(level))fail('CEFR level.');
+ const minutes=Number(data.minutes),days=Number(data.days);
+ if(![10,15,20,30,45,60].includes(minutes)||![1,3,7,14,30].includes(days))fail('Duration or days.');
+ const explanation=str(data.explanation,4000,'explanation');
+ const pair=(x,a,b)=>{arr(x,2,2,'pair');return [str(x[0],a,'first text'),str(x[1],b,'second text')]};
+ const examples=arr(data.examples,2,30,'examples').map(x=>pair(x,600,600));
+ const scenes=arr(data.scenes,1,30,'scenes').map(s=>{
+  if(!s||typeof s!=='object')fail('scene');
+  const lines=arr(s.lines,2,16,'dialogue lines').map(x=>pair(x,60,800));
+  const quiz=arr(s.quiz,4,4,'quiz').map(x=>str(x,400,'quiz text'));
+  if(new Set(quiz.slice(1).map(normalize)).size!==3)fail('Quiz choices must differ.');
+  const targets=arr(s.targets,1,8,'target phrases').map(x=>str(x,100,'target phrase'));
+  if(targets.some(x=>!normalize(x)))fail('Empty normalized target.');
+  const sample=str(s.sample,800,'sample answer');
+  if(!targets.some(t=>(' '+normalize(sample)+' ').includes(' '+normalize(t)+' ')))fail('Sample must contain a target phrase.');
+  return {title:str(s.title,150,'scene title'),lines,tr:str(s.tr,3000,'dialogue translation'),q:str(s.q,400,'speaking question'),hint:str(s.hint,250,'target hint'),targets,sample,quiz};
+ });
+ const exercises=arr(data.exercises,2,40,'exercises').map(x=>{
+  const prompt=str(x.prompt,600,'exercise prompt'),answer=str(x.answer,150,'answer'),tr=str(x.tr,600,'translation');
+  if(prompt.split('_____').length!==2||!normalize(answer))fail('One blank and a nonempty answer required.');
+  return {prompt,answer,tr,sentence:prompt.replace('_____',()=>answer)};
+ });
+ return {schema:data.schema,title,level,context,minutes,days,explanation,examples,scenes,exercises};
+}
+export function coachLiteralPattern(targets,normalize){
+ return '(?:^| )(?:'+targets.map(t=>normalize(t).replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&')).join('|')+')(?: |$)';
+}
