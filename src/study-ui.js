@@ -27,5 +27,5 @@ export function acceptedEnglishForms(card,normalize){
 }
 export function answerMatches(question,answer,card,normalize){
  const a=normalize(answer);if(!a)return false;if(a===normalize(question.answer))return true;
- return !!card&&['definition','spelling','listening-en'].includes(question.mode)&&acceptedEnglishForms(card,normalize).includes(a);
+ return !!card&&['definition','spelling'].includes(question.mode)&&acceptedEnglishForms(card,normalize).includes(a);
 }
