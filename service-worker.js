@@ -1,5 +1,5 @@
-const CACHE='erkan-ingilizce-shell-v0.3.41',FILES=['./','./index.html','./style.css?v=071','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./vendor/jszip.min.js','./src/core.js?v=071','./src/db.js?v=071','./src/importers.js?v=071','./src/speech.js?v=071','./src/lessons.js?v=071','./src/app.js?v=071','./src/ocr.js?v=071','./src/ocr-frame.html','./src/ocr-structure.js?v=071','./src/consolidation.js?v=071','./src/study-ui.js?v=071','./src/card-visuals.js?v=071','./src/whisper-worker.js?v=071&mode=en','./src/whisper-worker.js?v=071&mode=mixed'];
-const RELEASE='0.3.41';
+const CACHE='erkan-ingilizce-shell-v0.3.42',FILES=['./','./index.html','./style.css?v=072','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./vendor/jszip.min.js','./src/core.js?v=072','./src/db.js?v=072','./src/importers.js?v=072','./src/speech.js?v=072','./src/lessons.js?v=072','./src/app.js?v=072','./src/ocr.js?v=072','./src/ocr-frame.html','./src/ocr-structure.js?v=072','./src/consolidation.js?v=072','./src/study-ui.js?v=072','./src/card-visuals.js?v=072','./src/whisper-worker.js?v=072&mode=en','./src/whisper-worker.js?v=072&mode=mixed','./src/local-chat-worker.js?v=072'];
+const RELEASE='0.3.42';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  try{
@@ -8,7 +8,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   if(responses.some(r=>!r.ok))throw Error('Incomplete application shell');
   const html=await responses[FILES.indexOf('./index.html')].clone().text();
   if(!html.includes('name="english-release" content="'+RELEASE+'"'))throw Error('Release not yet consistent');
-  const core=await responses[FILES.indexOf('./src/core.js?v=071')].clone().text();
+  const core=await responses[FILES.indexOf('./src/core.js?v=072')].clone().text();
   if(!core.includes("VERSION='"+RELEASE+"'"))throw Error('Core release mismatch');
   await Promise.all(requests.map((req,i)=>cache.put(req,responses[i])));
   await self.skipWaiting();

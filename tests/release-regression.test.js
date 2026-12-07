@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {lessons,detect,programScenes} from '../src/lessons.js';
-import {coachPlan,coachRefreshTasks,coachFollowup,confirmedSpeakingCheck,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch} from '../src/study-ui.js';
+import {coachPlan,coachRefreshTasks,coachFollowup,confirmedSpeakingCheck,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages} from '../src/study-ui.js';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('release and offline dependency graph',()=>{
  const sw=read('service-worker.js'),html=read('index.html'),core=read('src/core.js');
@@ -49,3 +49,5 @@ test('local acoustic estimate and rule review',()=>{const audio=new Float32Array
 test('scenario pagination and level search',()=>{const rows=Array.from({length:10},(_,i)=>({id:String(i),title:i%2?'Audit':'Travel',level:'B2',scenes:[{title:'Example',q:'What happened?'}]}));assert.equal(scenarioPage(rows).rows.length,8);assert.equal(scenarioPage(rows,'B2','audit').total,5);assert.equal(scenarioPage(rows,'A1').total,0);assert.equal(scenarioPage(rows,'All','',10).page,1)});
 
 test('answer-dependent tutor branches',()=>{const sc={hint:'can',q:'What can you do?'};assert.equal(tutorBranch(sc,{found:false,issues:[]},1,false).next,'retry');assert.equal(tutorBranch(sc,{found:false,issues:[]},2,false).next,'model');assert.equal(tutorBranch(sc,{found:true,issues:[]},1,false).next,'followup');assert.equal(tutorBranch(sc,{found:true,issues:[]},1,true).next,'advance');assert.match(tutorBranch(sc,{found:true,issues:[{explanation:'Use the base verb',corrected:'can swim'}]},1,false).cue,/can swim/)});
+
+test('local chat context is bounded and requires an answer',()=>{const h=Array.from({length:20},(_,i)=>({role:i%2?'assistant':'user',content:'x'.repeat(2000)}));const m=localChatMessages('Retail','B2',h,'Hello');assert.equal(m.length,8);assert.ok(m[0].content.includes('Retail'));assert.ok(m.every(x=>x.content.length<=1200));assert.equal(m.at(-1).content,'Hello');assert.throws(()=>localChatMessages('Retail','B2',[],' '))});

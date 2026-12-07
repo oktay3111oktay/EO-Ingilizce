@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.42 — 2026-12-07
+- İsteğe bağlı deneysel Local AI Conversation: SmolLM2-360M-Instruct-ONNX q4, yerel WASM worker, açık model indirme onayı, süre/bağlam sınırı ve iptal, mikrofonla doğrulanmış metin veya yazılı cevap, seslendirme. Model ağırlıkları yaklaşık 386 MB, çalışma zamanı ek. Sohbet geçmişi kalıcı saklanmaz. Kural tabanlı öğretmen korunur. Gerçek model çıkarımı ve mobil bellek performansı doğrulanmadı; fonem skoru eklenmedi. Fotoğraflara dokunulmadı.
+
 ## 0.3.41 — 2026-12-07
 - A1–C2 altı yeni gramer dersi, 18 örnek, alıştırma ve konuşma senaryosu. Voice Tutor yanıt sonucuna göre hedefli ipucu, farklı takip sorusu veya örnek göstererek sonraki senaryoya geçiş sunar. Oturum sonunda tespit edilen kural hataları ve düzeltmeler listelenir. Serbest üretken AI sohbeti veya fonem puanı değildir. Fotoğraf ve kullanıcı verilerine dokunulmadı.
 

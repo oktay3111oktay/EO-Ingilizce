@@ -46,6 +46,7 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     click("grammar-reveal")
     expect(page.locator("#grammarTask")).to_contain_text("Reference answer shown")
     route("live", "#tutorLesson")
+    expect(page.locator("#localChatPanel")).to_contain_text("Local AI conversation")
     page.locator("#tutorLesson").select_option("academy-can")
     click("tutor-start")
     page.locator("#tutorAnswer").wait_for()

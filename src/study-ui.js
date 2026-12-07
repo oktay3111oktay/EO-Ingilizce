@@ -361,3 +361,11 @@ export function tutorBranch(scene,result,attempt,variant){
  if(issue||!result.found)return {next:'model',cue:'',needsModel:true};
  return {next:variant?'advance':'followup',cue:'',needsModel:false};
 }
+
+export function localChatMessages(topic,level,history,answer){
+ const clean=(v,n)=>String(v??'').trim().slice(0,n);
+ const target=clean(topic,100)||'Daily English',cefr=['A1','A2','B1','B2','C1','C2'].includes(level)?level:'B2';
+ const text=clean(answer,600);if(!text)throw Error('Enter an English answer.');
+ const turns=(Array.isArray(history)?history:[]).filter(m=>['user','assistant'].includes(m?.role)&&typeof m.content==='string').slice(-6).map(m=>({role:m.role,content:clean(m.content,600)}));
+ return [{role:'system',content:'You are a friendly English conversation practice partner at '+cefr+'. Topic: '+target+'. Reply in short, simple English. Ask one relevant follow-up question. Do not claim to assess acoustic pronunciation. This is practice, not a graded test.'},...turns,{role:'user',content:text}];
+}
