@@ -212,7 +212,7 @@ const modalReinforcement={gone:['If I had known about the traffic, I would have 
 export function confirmedSpeakingCheck(text,lessonId,pattern,normalize){
  const clean=normalize(text),found=new RegExp(pattern,'i').test(clean);
  const issues=[];
- if(lessonId==='modal'){
+ if(['modal','academy-third','academy-mixed'].includes(lessonId)){
   // Only a restricted, explicit modal-perfect + verb form rule. Not a full grammar parser.
   const re=/\b((?:would|could|should|might|must)(?: not|n't)? have|(?:would|could|should|might|must)(?:n't)?'ve) ([a-z]+)\b/g;
   for(const m of clean.matchAll(re)){
@@ -222,7 +222,20 @@ export function confirmedSpeakingCheck(text,lessonId,pattern,normalize){
    // Avoid ambiguous reported fragments and nominal uses (e.g. "could have a go").
    if(/^\s+(?:a|an|the)\s+(?:go|say)\b/.test(tail))continue;
    const phrase=m[0],corrected=m[1]+' '+replacement;
-   if(!issues.some(x=>x.phrase===phrase))issues.push({phrase,corrected,rule:'modal-perfect-v3',practice:modalReinforcement[replacement]||null});
+   if(!issues.some(x=>x.phrase===phrase))issues.push({phrase,corrected,rule:'modal-perfect-v3',explanation:'After modal + have, use the past participle (V3).',practice:modalReinforcement[replacement]||null});
+  }
+ }
+ const targeted=[
+  {ids:['basic','academy-be','academy-continuous'],rule:'be-agreement',re:/\b(i (?:is|are)|(?:he|she|it) (?:am|are)|(?:we|you|they) (?:am|is))\b/g,correct:m=>{const subject=m[0].split(' ')[0];return subject+' '+(subject==='i'?'am':['he','she','it'].includes(subject)?'is':'are')},explanation:'Match am, is or are to the subject.',practice:['They _____ ready to begin.','are']},
+  {ids:['academy-can'],rule:'modal-base',re:/\b(?:can|cannot|can't) to (?:go|swim|drive|read|write|speak|help|work|sit|play|run|come|leave)\b/g,correct:m=>m[0].replace(' to ',' '),explanation:'Use the base verb directly after can or cannot.',practice:['She can _____ English. (speak / to speak)','speak']},
+  {ids:['perfect','academy-present-perfect','academy-perfect-continuous'],rule:'have-agreement',re:/\b(?:he|she|it) have (?:been|gone|seen|done|finished|written|lost|sent|eaten|taken)\b|\b(?:i|we|you|they) has (?:been|gone|seen|done|finished|written|lost|sent|eaten|taken)\b/g,correct:m=>m[0].replace(/ have | has /,x=>x===' have '?' has ':' have '),explanation:'Use has with he, she, it; have with I, you, we, they.',practice:['She _____ already finished the report.','has']},
+  {ids:['academy-past','academy-present-perfect'],rule:'did-base',re:/\b(?:did|didn't|did not) (?:i |you |he |she |it |we |they )?(?:went|ate|saw|took|gave|wrote|spoke|drove|bought|caught)\b/g,correct:m=>m[0].replace(/\b(went|ate|saw|took|gave|wrote|spoke|drove|bought|caught)$/,(w)=>({went:'go',ate:'eat',saw:'see',took:'take',gave:'give',wrote:'write',spoke:'speak',drove:'drive',bought:'buy',caught:'catch'})[w]),explanation:'After did or did not, use the base verb.',practice:['Did you _____ to the meeting? (go / went)','go']}
+ ];
+ for(const r of targeted){
+  if(!r.ids.includes(lessonId))continue;
+  for(const m of clean.matchAll(r.re)){
+   const corrected=r.correct(m);
+   if(!issues.some(x=>x.phrase===m[0]))issues.push({phrase:m[0],corrected,rule:r.rule,explanation:r.explanation,practice:r.practice});
   }
  }
  return {found,issues};
@@ -245,4 +258,20 @@ export function coachSpeechSuggestion(text){
  const rules=[[/\b(?:vud|wud|wood)\s+(?:hev|have|hav)\b/gi,'would have'],[/\b(?:kud|kood)\s+(?:hev|have|hav)\b/gi,'could have'],[/(^|[\s,.;])(?:şud|şhud|shud)\s+(?:hev|have|hav)\b/gi,'$1should have']];
  let suggestion=raw;for(const [pattern,replacement] of rules)suggestion=suggestion.replace(pattern,replacement);
  return suggestion===raw?null:suggestion;
+}
+
+export function tutorFollowup(lessonId,scene,variant){
+ if(!variant)return scene.q;
+ if(lessonId==='modal'){
+  const h=String(scene.hint||'').toLowerCase();
+  if(h.includes('should have'))return 'Think of a mistake from last week. What should you have done instead?';
+  if(h.includes('could have'))return 'Think of a missed opportunity. What could you have done differently?';
+  if(h.includes('might have'))return 'Imagine a colleague missed a message. What might have happened?';
+  return 'Imagine you had known about a problem earlier. What would you have done differently?';
+ }
+ return 'Think of a different situation in your own life. Make a sentence using: '+scene.hint+'.';
+}
+export function tutorPendingLesson(attempts,lessons,now=Date.now()){
+ const ranked=lessons.map(l=>({id:l.id,pending:coachGrammarMistakes(attempts,'lesson:'+l.id,now).filter(a=>a.confirmedRuleIssue||a.rule).length})).filter(x=>x.pending>0).sort((a,b)=>b.pending-a.pending);
+ return ranked[0]?.id||null;
 }

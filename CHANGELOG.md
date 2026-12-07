@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.35 — 2026-12-07
+- Voice Tutor: yerel İngilizce Whisper seçeneği, onaylanmış metinden kural tabanlı dönüt, farklı takip soruları, yeni kural pekiştirme ve oturum özeti. Günlük plan konuşma görevi geçmiş kural hatalarına göre ders seçer ve bitirilen rehberli oturumla tamamlanır. Modal perfect, be uyumu, can + yalın fiil, have/has ve did + yalın fiil için sınırlı kontrol. Ham ASR metni gramer hatası sayılmaz. Gerçek fonem/telaffuz puanlaması, serbest AI sohbeti ve cihaz testi yok. Fotoğraf işlemleri değişmedi.
+
 ## 0.3.34 — 2026-12-07
 - Fotoğraf geliştirmesi donduruldu. Grammar Academy: altı yeni konu, 18 örnek/soru ve 18 kısa diyalog. Önceki 24 Academy dersine 48 farklı dinleme/konuşma örneği; yeni programlarda kullanılır, eski programların senaryo sırası korunur. Türkçe ve İngilizce konu anahtarları, karma ses transkriptinde seçilebilir sınırlı modal düzeltme önerisi (ham metin otomatik değişmez), küçük ekran çalışma kontrolleri. Hazır ders seviyesinin kendiliğinden değişmediği açıkça belirtilir. Gerçek cihaz ses doğruluğu ve mobil test bekliyor.
 
