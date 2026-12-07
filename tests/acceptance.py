@@ -25,6 +25,9 @@ with sync_playwright() as p:
             page.goto(BASE+"#"+name)
             expect(page.locator("main")).to_have_attribute("data-page",name)
             expect(page.locator("main")).to_have_attribute("aria-label",ROUTES[name])
+            expect(page.locator(".player")).to_have_count(0)
+            expect(page.locator("#pause, #stop, #repeat, #selection")).to_have_count(0)
+            assert page.evaluate("parseFloat(getComputedStyle(document.querySelector('main')).paddingBottom) < 80")
             if name == "home":
                 expect(page.locator("main h1")).to_have_text("Modes")
                 expect(page.locator(".mode-grid .mode-tile")).to_have_text(["Vocabulary","Grammar","Reading","Business English","Pronunciation","Listening","Speaking","Writing","Exams","Review","Progress","Live Conversation","Learning Coach"])
@@ -111,6 +114,8 @@ with sync_playwright() as p:
         page.locator('.be-dept[href="#department/audit"]').click()
         expect(page.locator(".be-word-head h2")).to_have_text("audit")
         expect(page.locator(".be-examples li")).to_have_count(3)
+        expect(page.locator(".be-word-head [data-act='say']")).to_have_count(1)
+        expect(page.locator(".player")).to_have_count(0)
         expect(page.locator(".be-progress")).to_contain_text("0 / 200 known")
         expect(page.locator(".be-extra")).to_be_disabled()
         click("be-rating")

@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.58 — 2026-12-07
+- Tüm sayfalardaki sabit alt ses kontrol bandı ve düğmeleri kaldırıldı. Alt boşluk ve menü yüksekliği geri kazanıldı; kelime seslendirmesi, ders içi ses işlevleri ve ekran okuyucu durum bildirimi korundu.
+
 ## 0.3.57 — 2026-12-07
 - Ana ekranın 13 çalışma modu geri getirildi. Vocabulary altında 22 departman ve Kumbara; Business English eski mesleki senaryo içeriğiyle geri geldi. Eski kaynak kartları korundu. Her departman için ayrı 200 temel kelime hedefi ve tekrar tekrar +50 ek kelime paketi (250, 300, 350...) açma altyapısı eklendi. İlk 200 öğrenilmeden veya yeni tam paket hazır değilse düğme kilitli. Mevcut 145 başlangıç kartı korunur, içerik genişletilmesi henüz yapılmadı.
 
