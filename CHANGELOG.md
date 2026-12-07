@@ -1,3 +1,6 @@
+## 0.3.76
+- Three glossy Review folders for Vocabulary, Grammar and Sentences. Independent snapshots of mastered cards and starred lessons, initial migration, search, playback, and Review-only deletion with persistent seen keys. Old review tools remain in the menu. ZIP backup includes snapshots. Updated acceptance tests for new headings.
+
 ## 0.3.75
 - Unframed star saves the whole Learning Coach lesson locally; searchable Saved Lessons with category filtering, rename and continuation. Added examples and follow-ups update the saved lesson; ZIP backup includes records. Remove textarea resize grip. Update legacy program test route.
 

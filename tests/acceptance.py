@@ -61,6 +61,11 @@ with sync_playwright() as p:
                 expect(page.locator(".be-archive-link")).to_be_visible()
                 expect(page.locator("main h1")).to_have_count(0)
                 expect(page.locator("main .back-link")).to_be_visible()
+            elif name in ("coach","review"):
+                expect(page.locator("main h1")).to_have_text(ROUTES[name])
+                expect(page.locator("main .back-link")).to_be_visible()
+                if name == "review":
+                    expect(page.locator(".review-folder")).to_have_count(3)
             else:
                 expect(page.locator("main h1")).to_have_count(0)
                 expect(page.locator("main .back-link")).to_be_visible()
@@ -179,6 +184,16 @@ with sync_playwright() as p:
         expect(page.locator(".be-word-head h2")).to_have_text("finding")
         page.reload()
         expect(page.locator(".be-word-head h2")).to_have_text("finding")
+        page.goto(BASE+"#archive")
+        expect(page.locator(".be-archive-word")).to_contain_text("audit")
+        route("review")
+        page.locator('[data-act="review-folder"][data-val="Vocabulary"]').click()
+        expect(page.locator(".review-copy")).to_have_count(1)
+        click("review-copy-delete")
+        expect(page.locator(".review-copy")).to_have_count(0)
+        page.reload()
+        page.locator('[data-act="review-folder"][data-val="Vocabulary"]').click()
+        expect(page.locator(".review-copy")).to_have_count(0)
         page.goto(BASE+"#archive")
         expect(page.locator(".be-archive-word")).to_contain_text("audit")
         click("be-restore")
