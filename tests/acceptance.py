@@ -123,6 +123,11 @@ with sync_playwright() as p:
         expect(page.locator(".translator-mic")).to_have_count(2)
         assert page.evaluate("Array.from(document.querySelectorAll('.translator-mic')).every(x=>x.getBoundingClientRect().bottom<=innerHeight)"), "Both microphones visible without scrolling"
         page.locator("#translate-tr").fill("Merhaba")
+        expect(page.locator("#translatorStatus")).to_contain_text("Choose Fast online")
+        page.route("https://api.mymemory.translated.net/get?**", lambda r: r.fulfill(json={"responseStatus":200,"responseData":{"translatedText":"Mock online translation"}},headers={"Access-Control-Allow-Origin":"*"}))
+        page.locator('[data-act="translator-engine"][data-val="online"]').click()
+        expect(page.locator("#translate-en")).to_have_value("Mock online translation",timeout=10000)
+        page.locator('[data-act="translator-engine"][data-val="local"]').click()
         expect(page.locator("#translate-en")).to_have_value("Mock English translation",timeout=10000)
         page.locator("#translate-tr").fill("Yeni metin")
         page.locator('[data-act="translator-clear"][data-val="tr"]').click()

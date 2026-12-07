@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.71 — 2026-12-07
+- Translator: model indirmeyen, açık izinli MyMemory çevrim içi modu ve ayrı Offline modu. İlk seçim yapılmadan model indirilmez veya metin gönderilmez. Çevrim içi çeviri 850 ms yazma duraklamasıyla otomatik başlar, eski istekler iptal edilir, 12 sn zaman aşımı ve oturum içi tekrar önbelleği vardır. Ücretsiz servis kotalıdır (5.000 karakter/gün anonim), gizli metinler için Offline seçeneği korunur. Gerçek cihazda servis hızı henüz doğrulanmadı.
+
 ## 0.3.70 — 2026-12-07
 - Translator başlığı kaldırıldı; mikrofonlar iki dilin başlık satırına taşındı, metin alanları kompaktlaştırıldı. Yazma sonrası gecikmeli onay penceresi kaldırıldı, cihaz içi model 300 ms duraklama sonrası otomatik başlatılır. Model yükleme durumu ve hata mesajları görünür; Android klavye composition/change olayları da işlenir. Model indirmeleri doğrulanmış ONNX depolarından; çeviri metni yerelde işlenir. Gerçek iki yönlü model testleri CI'a eklendi, mobil görünürlük ve eski yanıt iptali testleri genişletildi. Ana ekran SVG metin kaynaklı test hatası giderildi.
 
