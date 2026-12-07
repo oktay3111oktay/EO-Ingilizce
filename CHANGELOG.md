@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.56 — 2026-12-07
+- Business English için lacivert-altın ana ekran; bağımsız Vocabulary kutusu ve menüsü kaldırıldı. 22 eşit departman, Audit içinde Investigation, ayrı Risk & Compliance ve Legal. 145 başlangıç kartı (Audit 30, Risk & Compliance 15, kalan 20 departmanda 5'er). Üç örnek, Türkçe açılır anlam, İngilizce tanım, kelime sesi. 100/50/0 kayıtları ve geri alınabilir arşiv cihazda yedeklenir. 200 temel +50 ek hedefi henüz tamamlanmadı; frekans sırası doğrulanmadı. Lisanslı fotoğraf arama/onaylama eklendi; kart fotoğrafları henüz topluca doğrulanmadı. Eski öğrenci verileri korunur.
+
 ## 0.3.55 — 2026-12-07
 - Ana ekran, seçilen 4. tasarım doğrultusunda lacivert/mor ve rose-gold renklerle yeniden tasarlandı. 13 mod korunarak sıra Vocabulary, Grammar, Reading, Business English, Pronunciation ile başlar; Live Conversation ve Learning Coach en altta ayrı renklerde büyük kutulardır. Özgün yerel SVG ikonlar, kabartma gölgeler, açık/koyu tema ve erişilebilir odak stilleri kullanılır. Mobil ve masaüstü sıra testi eklendi.
 

@@ -3,7 +3,7 @@ No actual model download: a mock worker is used ONLY for UI-state tests."""
 import os
 from playwright.sync_api import sync_playwright, expect
 BASE=os.environ.get("APP_URL","http://127.0.0.1:8765/")
-ROUTES={"home":"Modes","coach":"Learning Coach","library":"Source Library","whatsapp":"WhatsApp import",
+ROUTES={"home":"Business English","coach":"Learning Coach","library":"Source Library","whatsapp":"WhatsApp import",
 "vocab":"Vocabulary","grammar":"Grammar","reading":"Reading / Comprehension","writing":"Writing",
 "listening":"Listening","speaking":"Speaking","pronunciation":"Pronunciation","live":"Live Conversation",
 "business":"Business English","exam":"Exams","review":"Review","stats":"Progress","settings":"Settings","backup":"Backup"}
@@ -25,13 +25,11 @@ with sync_playwright() as p:
             page.goto(BASE+"#"+name)
             expect(page.locator("main")).to_have_attribute("data-page",name)
             expect(page.locator("main")).to_have_attribute("aria-label",ROUTES[name])
-            if name == "home":
-                expect(page.locator("main h1")).to_have_text("Modes")
-                expect(page.locator(".mode-grid .mode-tile")).to_have_text(["Vocabulary","Grammar","Reading","Business English","Pronunciation","Listening","Speaking","Writing","Exams","Review","Progress","Live Conversation","Learning Coach"])
-                expect(page.locator(".mode-grid .mode-feature")).to_have_count(2)
-                expect(page.locator(".mode-grid .mode-tile svg")).to_have_count(13)
-                assert page.evaluate("""() => {const a=[...document.querySelectorAll('.mode-tile')];const r=a.map(e=>e.getBoundingClientRect());return r[0].top===r[1].top&&r[1].top===r[2].top&&r[3].top===r[4].top&&r[11].top===r[12].top&&r[11].top>r[10].bottom}""")
-                expect(page.locator("main .back-link")).to_have_count(0)
+            if name in ("home","business"):
+                expect(page.locator(".be-depts .be-dept")).to_have_count(22)
+                expect(page.locator("main h1")).to_have_text("Business English")
+                expect(page.locator("main").get_by_text("Vocabulary",exact=True)).to_have_count(0)
+                expect(page.locator(".be-archive-link")).to_be_visible()
             else:
                 expect(page.locator("main h1")).to_have_count(0)
                 expect(page.locator("main .back-link")).to_be_visible()
@@ -104,6 +102,20 @@ with sync_playwright() as p:
         click("local-chat-reset")
         expect(page.locator("#localChatLog")).to_be_empty()
         route("home")
+        page.locator('.be-dept[href="#department/audit"]').click()
+        expect(page.locator(".be-word-head h2")).to_have_text("audit")
+        expect(page.locator(".be-examples li")).to_have_count(3)
+        click("be-rating")
+        expect(page.locator(".be-word-head h2")).to_have_text("finding")
+        page.reload()
+        expect(page.locator(".be-word-head h2")).to_have_text("finding")
+        page.goto(BASE+"#archive")
+        expect(page.locator(".be-archive-word")).to_contain_text("audit")
+        click("be-restore")
+        expect(page.locator(".be-archive-word")).to_have_count(0)
+        page.goto(BASE+"#department/audit")
+        page.locator('[data-act="be-page"][data-val="-1"]').click()
+        expect(page.locator(".be-word-head h2")).to_have_text("audit")
         assert not errors,errors
         print("PASS",width,"all 18 non-photo routes, permissions, listening gate, simulated worker cancellation")
         ctx.close()
