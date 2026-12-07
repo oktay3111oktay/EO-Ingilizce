@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.61 — 2026-12-07
+- Engoo ekranı sadeleştirildi; resmi Materials düğmesi ve departman bazlı 26 seçilmiş makale başlığı, 22 departman filtresi, seviye filtresi ve başlık araması eklendi. Doğrudan adresi bulunamayan makaleler açıkça kaynak liste bağlantısı olarak işaretlenir. Özgün 3D departman ikonları kullanılır; makale metinleri kopyalanmaz, katalog otomatik güncellenmez.
+
 ## 0.3.60 — 2026-12-07
 - Business English çalışma kutusu ve menü kısayolu kaldırıldı; eski senaryo içeriği ve kayıtları korunur. Dokuz çalışma modu, özel Live Conversation ve Learning Coach kutuları, her departmana özgü 3D görünümlü metalik SVG ikonlar, Kumbara ve kartlarda lacivert-altın tasarım. Kelime fotoğrafları ve içerik sayısı değişmedi.
 

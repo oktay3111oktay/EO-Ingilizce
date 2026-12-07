@@ -38,6 +38,17 @@ with sync_playwright() as p:
                 expect(page.locator('#nav a[href="#engoo"]')).to_have_count(1)
             elif name == "engoo":
                 expect(page.locator(".engoo-panel a")).to_have_attribute("href","https://engoo.com/app/materials/en")
+                expect(page.locator(".engoo-article")).to_have_count(26)
+                expect(page.locator(".engoo-filters button")).to_have_count(23)
+                page.locator('[data-act="engoo-dept"][data-val="audit"]').click()
+                expect(page.locator(".engoo-article")).to_have_count(4)
+                page.locator("#engooLevel").select_option("9")
+                expect(page.locator(".engoo-article")).to_have_count(1)
+                page.locator("#engooSearch").fill("nonexistent article")
+                expect(page.locator(".engoo-article")).to_have_count(0)
+                page.locator("#engooSearch").fill("")
+                page.locator("#engooLevel").select_option("all")
+                page.locator('[data-act="engoo-dept"][data-val="all"]').click()
                 expect(page.locator("main h1")).to_have_count(0)
                 expect(page.locator("main .back-link")).to_be_visible()
             elif name == "vocab":
