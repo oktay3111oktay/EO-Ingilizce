@@ -70,6 +70,17 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     page.locator("#examMode").select_option("adaptive")
     click("exam-start")
     expect(page.locator("#questionArea")).to_contain_text("Challenge 1/3")
+    route("listening", "#scenarioLevel")
+    assert page.locator(".scenario-cards > article").count() <= 8
+    page.locator("#scenarioLevel").select_option("B2")
+    page.locator("#scenarioQuery").fill("internal audit")
+    click("scenario-filter")
+    expect(page.locator(".scenario-cards")).to_contain_text("Internal audit")
+    click("scenario-clear")
+    click("scenario-page", "1")
+    expect(page.locator(".scenario-pagination")).to_contain_text("Page 2")
+    route("speaking", "#scenarioLevel")
+    assert page.locator(".scenario-cards > article").count() <= 8
     route("backup", "#restoreFile")
     with page.expect_download() as d:
         click("backup-export")

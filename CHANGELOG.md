@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.39 — 2026-12-07
+- Reading, Listening ve Speaking hazır çalışma kütüphaneleri için CEFR/konu filtresi, 8 öğelik sayfalama, küçük ekranda tek sütun. Soru sıralamasında Fisher–Yates, yedekten geri yüklemede geçici okuma/dinleme/yazma oturumlarının sıfırlanması. Öğrenme geçmişi, kaynaklar ve fotoğraflar korunur.
+
 ## 0.3.38 — 2026-12-07
 - Yerel akustik perde tahmini (70–400 Hz), zaman çizgisi ve güvenilir veri yoksa sonuç üretmeme. Fonem, vurgu veya aksan puanı değildir. Dokuz yeni minimal pair; çakışan pair-answer işleyicisi düzeltildi ve ses çalınmadan puanlamaya izin verilmez (Pronunciation). Konuşmada kaydedilen kural hataları Grammar Review içinde yeni pekiştirme sorularına dönüştürülür; kelime hata hafızası ilgili soru biçimini açar. Fotoğraflar değişmedi.
 

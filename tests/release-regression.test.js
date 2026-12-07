@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {lessons,detect,programScenes} from '../src/lessons.js';
-import {coachPlan,coachRefreshTasks,coachFollowup,confirmedSpeakingCheck,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,pitchSummary,grammarRulePractice} from '../src/study-ui.js';
+import {coachPlan,coachRefreshTasks,coachFollowup,confirmedSpeakingCheck,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,pitchSummary,grammarRulePractice,scenarioPage} from '../src/study-ui.js';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('release and offline dependency graph',()=>{
  const sw=read('service-worker.js'),html=read('index.html'),core=read('src/core.js');
@@ -45,3 +45,5 @@ test('voice tutor targeted rules and follow-ups',()=>{const n=s=>s.toLowerCase()
 test('personal mistakes and adaptive difficulty',()=>{const now=Date.now(),cards=[{id:'a',en:'audit'}],a={cardId:'a',skill:'meaning',score:0,date:now-1};assert.equal(learningMistakes([a],cards,[],now)[0].pending,true);assert.equal(learningMistakes([a,{...a,score:100,date:now}],cards,[],now)[0].pending,false);assert.equal(learningMistakes([{...a,recognitionUnconfirmed:true}],cards,[],now).length,0);assert.equal(learningPeriods([a,{...a,score:100,reinforcement:true}],now)[1].score,0);assert.equal(adaptiveDifficulty(2,true),3);assert.equal(adaptiveDifficulty(1,false),1);assert.deepEqual(adaptiveQuestion(cards[0],2,cards,()=>({options:['a','b']})).options,[]);assert.equal(lessons.filter(l=>l.id.startsWith('business-')).length,4)});
 
 test('local acoustic estimate and rule review',()=>{const audio=new Float32Array(16000);for(let i=0;i<audio.length;i++)audio[i]=.1*Math.sin(2*Math.PI*200*i/16000);assert.ok(Math.abs(pitchSummary(audio).median-200)<12);assert.equal(pitchSummary(new Float32Array(16000)),null);assert.equal(grammarRulePractice('did-base','lesson:academy-past').answer,'send');assert.equal(grammarRulePractice('unknown','lesson:a'),null)});
+
+test('scenario pagination and level search',()=>{const rows=Array.from({length:10},(_,i)=>({id:String(i),title:i%2?'Audit':'Travel',level:'B2',scenes:[{title:'Example',q:'What happened?'}]}));assert.equal(scenarioPage(rows).rows.length,8);assert.equal(scenarioPage(rows,'B2','audit').total,5);assert.equal(scenarioPage(rows,'A1').total,0);assert.equal(scenarioPage(rows,'All','',10).page,1)});

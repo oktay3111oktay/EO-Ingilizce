@@ -341,3 +341,14 @@ export function grammarRulePractice(rule,topic){
  const p=bank[rule];if(!p)return null;
  return {topic,rule,prompt:p[0],answer:p[1],sentence:p[0].replace('_____',p[1]).replace(/ \([^)]*\)$/,'')};
 }
+
+export function scenarioPage(lessons,level='All',query='',page=0,size=8){
+ const fold=s=>String(s??'').toLowerCase().replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const terms=fold(query).trim().split(/\s+/).filter(Boolean);
+ const rows=lessons.flatMap(l=>(level==='All'||String(l.level).split(/[–-]/).includes(level))?(l.scenes||[]).map((sc,index)=>({lesson:l,scene:sc,index})):[]).filter(({lesson,scene})=>{
+  const hay=fold([lesson.title,lesson.level,scene.title,scene.q,scene.hint].join(' '));
+  return terms.every(t=>hay.includes(t));
+ });
+ const pages=Math.max(1,Math.ceil(rows.length/size)),current=Math.max(0,Math.min(pages-1,Math.floor(Number(page)||0)));
+ return {rows:rows.slice(current*size,(current+1)*size),total:rows.length,page:current,pages};
+}
