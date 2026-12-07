@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.50 — 2026-12-07
+- Vocabulary tek kart görünümüne geçirildi. İlk ekranda kelime, mevcut görsel, dinleme düğmesi ve ileri/geri; anlam, tanım, örnekler ve ayrıntılar açılır. Arama, filtre, kaynak notları ve görsel yönetimi kartın altında. Liste görünümü kaldırıldı; mevcut kart verisi ve fotoğraflar değişmedi.
+
 ## 0.3.49 — 2026-12-07
 - Karma dil için isteğe bağlı Whisper Small q8 modeli; standart Base varsayılan olarak korunur, büyük model indirme onayı gerekir. İki ortak test cümlesinde Base/Small karşılaştırması. WhatsApp ek arşiv aktarım kılavuzu ve onaylı kart/öğrenme geçmişi koruma regresyon testi. Fonem ve vurgu özelliklerinde işlev değişikliği yok; fotoğraf çalışması askıda.
 

@@ -1,5 +1,5 @@
-const CACHE='erkan-ingilizce-shell-v0.3.49',FILES=['./','./index.html','./style.css?v=079','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./vendor/jszip.min.js','./src/core.js?v=079','./src/db.js?v=079','./src/importers.js?v=079','./src/speech.js?v=079','./src/lessons.js?v=079','./src/app.js?v=079','./src/ocr.js?v=079','./src/ocr-frame.html','./src/ocr-structure.js?v=079','./src/consolidation.js?v=079','./src/study-ui.js?v=079','./src/card-visuals.js?v=079','./src/whisper-worker.js?v=079&mode=en','./src/whisper-worker.js?v=079&mode=mixed','./src/whisper-worker.js?v=079&mode=mixed-small','./src/local-chat-worker.js?v=079','./src/phoneme-worker.js?v=079','./src/phoneme-ctc.js?v=079','./src/audio-study.js?v=079'];
-const RELEASE='0.3.49';
+const CACHE='erkan-ingilizce-shell-v0.3.50',FILES=['./','./index.html','./style.css?v=080','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./vendor/jszip.min.js','./src/core.js?v=080','./src/db.js?v=080','./src/importers.js?v=080','./src/speech.js?v=080','./src/lessons.js?v=080','./src/app.js?v=080','./src/ocr.js?v=080','./src/ocr-frame.html','./src/ocr-structure.js?v=080','./src/consolidation.js?v=080','./src/study-ui.js?v=080','./src/card-visuals.js?v=080','./src/whisper-worker.js?v=080&mode=en','./src/whisper-worker.js?v=080&mode=mixed','./src/whisper-worker.js?v=080&mode=mixed-small','./src/local-chat-worker.js?v=080','./src/phoneme-worker.js?v=080','./src/phoneme-ctc.js?v=080','./src/audio-study.js?v=080'];
+const RELEASE='0.3.50';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  try{
@@ -8,7 +8,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   if(responses.some(r=>!r.ok))throw Error('Incomplete application shell');
   const html=await responses[FILES.indexOf('./index.html')].clone().text();
   if(!html.includes('name="english-release" content="'+RELEASE+'"'))throw Error('Release not yet consistent');
-  const core=await responses[FILES.indexOf('./src/core.js?v=079')].clone().text();
+  const core=await responses[FILES.indexOf('./src/core.js?v=080')].clone().text();
   if(!core.includes("VERSION='"+RELEASE+"'"))throw Error('Core release mismatch');
   await Promise.all(requests.map((req,i)=>cache.put(req,responses[i])));
   await self.skipWaiting();

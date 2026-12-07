@@ -144,3 +144,25 @@ button.danger{color:var(--bad)}
 #phonemePanel select{width:100%;min-width:0}#phonemeResult p{overflow-wrap:anywhere}#phonemePanel button,#stressPanel button{min-height:44px;white-space:normal}
 
 .phone-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.phone-compare .line{min-width:0;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}#stressWord{width:100%}
+
+/* Vocabulary: one card, with the rest of the controls folded below it. */
+#vlist{scroll-margin-top:80px;max-width:660px;margin:0 auto}
+.vocab-focus{padding:12px;min-width:0}
+.vocab-head{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 12px}
+.vocab-head h2.english{font-size:clamp(22px,5.8vw,32px);margin:0;line-height:1.2;text-align:center;overflow-wrap:anywhere;min-width:0}
+.vocab-head button{flex:none;min-height:44px;min-width:44px}
+.vocab-focus .card-visual{margin:0 0 10px}
+.vocab-focus .visual-enlarge{height:clamp(118px,24vh,210px);min-height:0;width:100%;padding:0}
+.vocab-focus .visual-enlarge img,.vocab-focus .visual-enlarge svg{width:100%;height:100%;max-height:100%;object-fit:contain}
+.vocab-focus .missing-visual{min-height:100px;max-height:150px;padding:8px}
+.vocab-focus .missing-visual svg{width:36px;height:36px}
+.vocab-pager{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:6px 0 10px}
+.vocab-pager button{min-height:44px;white-space:normal;padding:8px 5px}
+.vocab-pager span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.vocab-content>details{margin:4px 0;padding:7px 0}
+.vocab-content>details>summary{min-height:32px;cursor:pointer}
+.vocab-content p,.vocab-content pre{overflow-wrap:anywhere}
+.vocab-options{max-width:660px;margin:12px auto}
+.vocab-options .study-scope{margin:6px 0}
+#vlist input,#vlist select,#vlist textarea{max-width:100%;min-width:0}
+@media(max-width:480px){.vocab-focus{padding:10px}.vocab-pager button{font-size:13px}.vocab-focus .card-visual figcaption{font-size:10px;padding:4px 8px}}
