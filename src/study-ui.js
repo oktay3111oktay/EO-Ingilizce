@@ -369,3 +369,38 @@ export function localChatMessages(topic,level,history,answer){
  const turns=(Array.isArray(history)?history:[]).filter(m=>['user','assistant'].includes(m?.role)&&typeof m.content==='string').slice(-6).map(m=>({role:m.role,content:clean(m.content,600)}));
  return [{role:'system',content:'You are a friendly English conversation practice partner at '+cefr+'. Topic: '+target+'. Reply in short, simple English. Ask one relevant follow-up question. Do not claim to assess acoustic pronunciation. This is practice, not a graded test.'},...turns,{role:'user',content:text}];
 }
+
+export const phonemePracticeWords=[
+ {word:'ship',ipa:'ʃɪp',hint:'Short relaxed /ɪ/ as in sit.'},
+ {word:'sheep',ipa:'ʃiːp',hint:'Close front vowel /iː/ as in see.'},
+ {word:'bit',ipa:'bɪt',hint:'Short relaxed /ɪ/.'},
+ {word:'beat',ipa:'biːt',hint:'Close front vowel /iː/.'},
+ {word:'full',ipa:'fʊl',hint:'Relaxed /ʊ/ as in book.'},
+ {word:'fool',ipa:'fuːl',hint:'Close rounded vowel /uː/.'},
+ {word:'fan',ipa:'fæn',hint:'Voiceless /f/: air passes between lip and upper teeth.'},
+ {word:'van',ipa:'væn',hint:'Voiced /v/: feel vibration in your throat.'},
+ {word:'thin',ipa:'θɪn',hint:'Voiceless /θ/: tongue lightly between the teeth.'},
+ {word:'then',ipa:'ðɛn',hint:'Voiced /ð/: tongue lightly between the teeth.'},
+ {word:'sip',ipa:'sɪp',hint:'Voiceless /s/ at the start.'},
+ {word:'zip',ipa:'zɪp',hint:'Voiced /z/ at the start.'},
+ {word:'cap',ipa:'kæp',hint:'Final /p/ is voiceless.'},
+ {word:'cab',ipa:'kæb',hint:'Final /b/ is voiced.'},
+ {word:'light',ipa:'laɪt',hint:'For /l/, touch the ridge behind the upper teeth.'},
+ {word:'right',ipa:'ɹaɪt',hint:'For American /ɹ/, avoid touching the ridge with your tongue.'}
+];
+export const stressPracticeWords=[
+ {word:'important',parts:['im','por','tant'],stress:1,ipa:'ɪmˈpɔɹtənt'},
+ {word:'development',parts:['de','vel','op','ment'],stress:1,ipa:'dɪˈvɛləpmənt'},
+ {word:'management',parts:['man','age','ment'],stress:0,ipa:'ˈmænɪdʒmənt'},
+ {word:'decision',parts:['de','ci','sion'],stress:1,ipa:'dɪˈsɪʒən'},
+ {word:'opportunity',parts:['op','por','tu','ni','ty'],stress:2,ipa:'ˌɑpɚˈtunəti'},
+ {word:'responsible',parts:['re','spon','si','ble'],stress:1,ipa:'ɹɪˈspɑnsəbəl'},
+ {word:'analysis',parts:['a','nal','y','sis'],stress:1,ipa:'əˈnæləsɪs'},
+ {word:'recommend',parts:['rec','om','mend'],stress:2,ipa:'ˌɹɛkəˈmɛnd'},
+ {word:'evidence',parts:['ev','i','dence'],stress:0,ipa:'ˈɛvɪdəns'},
+ {word:'information',parts:['in','for','ma','tion'],stress:2,ipa:'ˌɪnfɚˈmeɪʃən'}
+];
+export function phonemeOutput(text){
+ const s=String(text??'').replace(/\[PAD\]|\[UNK\]|<\/?s>/g,'').replace(/\|/g,' ').replace(/\s+/g,' ').trim();
+ return s.slice(0,1000);
+}

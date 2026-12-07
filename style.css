@@ -140,3 +140,5 @@ button.danger{color:var(--bad)}
 .scenario-filter{scroll-margin-top:88px}.scenario-filter input,.scenario-filter select{width:100%;min-width:0}.scenario-pagination{justify-content:center;align-items:center;margin:12px 0}.scenario-cards>article{min-width:0;overflow-wrap:anywhere}.scenario-cards button,.scenario-filter button,.scenario-pagination button{min-height:44px;white-space:normal}@media(max-width:480px){.scenario-filter .grid{grid-template-columns:1fr}.scenario-cards{grid-template-columns:1fr}}
 
 #localChatLog p{white-space:pre-wrap;overflow-wrap:anywhere}#localChatPanel textarea,#localChatPanel input,#localChatPanel select{width:100%;min-width:0}#localChatPanel button{min-height:44px;white-space:normal}
+
+#phonemePanel select{width:100%;min-width:0}#phonemeResult p{overflow-wrap:anywhere}#phonemePanel button,#stressPanel button{min-height:44px;white-space:normal}

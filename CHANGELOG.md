@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.43 — 2026-12-07
+- Deneysel Phoneme Lab: Apache-2.0 Wav2Vec2 LJSpeech Gruut ONNX q4 (~90 MB), yerel ve hedeften bağımsız fonem çıktısı, 16 Amerikan İngilizcesi referans kelime, açık indirme onayı ve iptal. Güvenilirliği öğrenci sesinde henüz doğrulanmadığı için hata/aksan puanı yok. 10 kelimelik ana vurgu dinleme/bilgi çalışması. Yerel sohbet tekrar hazırlığında oturum içi indirme onayı korunur, çıktı rolü kontrol edilir. Model çıkarımı ve gerçek mikrofon testi bekliyor. Fotoğraflar değişmedi.
+
 ## 0.3.42 — 2026-12-07
 - İsteğe bağlı deneysel Local AI Conversation: SmolLM2-360M-Instruct-ONNX q4, yerel WASM worker, açık model indirme onayı, süre/bağlam sınırı ve iptal, mikrofonla doğrulanmış metin veya yazılı cevap, seslendirme. Model ağırlıkları yaklaşık 386 MB, çalışma zamanı ek. Sohbet geçmişi kalıcı saklanmaz. Kural tabanlı öğretmen korunur. Gerçek model çıkarımı ve mobil bellek performansı doğrulanmadı; fonem skoru eklenmedi. Fotoğraflara dokunulmadı.
 

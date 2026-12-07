@@ -102,6 +102,12 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     for name, selector in [("home",".mode-grid"),("coach","#problem"),("grammar",".grammar-topics"),("live","#tutorLesson"),("pronunciation","#target")]:
         route(name, selector)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), name+" horizontal overflow"
+    route("pronunciation", "#target")
+    page.locator("#phonemePanel summary").click()
+    expect(page.locator("#phonemeReference")).to_contain_text("ʃɪp")
+    page.locator("#phonemeWord").select_option("sheep")
+    expect(page.locator("#phonemeReference")).to_contain_text("ʃiːp")
+    expect(page.locator("#phonemeStatus")).to_contain_text("Model not loaded")
     route("home", ".mode-grid")
     page.evaluate("navigator.serviceWorker.ready")
     page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=30000)
