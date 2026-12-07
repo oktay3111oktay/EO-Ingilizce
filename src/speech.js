@@ -1,4 +1,4 @@
-let last=[],utterance=null,queueId=0,recognizer=null,recorder=null,stream=null,micOpening=false,micGeneration=0;let cb=()=>{};
+let last=[],utterance=null,queueId=0,recognizer=null,recorder=null,stream=null,micOpening=false,micGeneration=0,ttsFinish=null;let cb=()=>{};
 export function onSpeechStatus(fn){cb=fn}
 export const voices=()=>globalThis.speechSynthesis?.getVoices()||[];
 export const normalizeLocale=value=>String(value||'').trim().replace(/_/g,'-').toLowerCase();
@@ -6,25 +6,25 @@ export function selectVoice(all,locale,settings={}){
  const target=normalizeLocale(locale),allowed=all.filter(x=>{const lang=normalizeLocale(x.lang);return (lang===target||lang.startsWith(target+'-'))&&(x.localService===true||settings.remoteTTS===true)});
  return allowed.find(x=>x.voiceURI===settings.voice)||allowed.find(x=>x.localService===true)||allowed[0]||null;
 }
-export function stopSpeech(){queueId++;globalThis.speechSynthesis?.cancel();cb('Ses durduruldu')}
+export function stopSpeech(){queueId++;const finish=ttsFinish;ttsFinish=null;finish?.(false);globalThis.speechSynthesis?.cancel();cb('Ses durduruldu')}
 export function speak(text,settings={},lang='en-US'){return speakSeries([{text,lang}],settings)}
 export function speakSeries(items,settings={}){
  if(!globalThis.speechSynthesis){cb('Seslendirme desteklenmiyor.');return Promise.resolve(false)}
  stopSpeech();last=[items,{...settings}];let token=queueId;const hidden=settings.hideSpokenText===true;
- return new Promise(resolve=>{let index=0;const status=s=>{if(token===queueId)cb(s)};function next(){
- if(token!==queueId)return resolve(false);if(index>=items.length){status('Ses hazır');return resolve(true)}
+ return new Promise(resolve=>{let index=0,settled=false;const finish=value=>{if(settled)return;settled=true;if(ttsFinish===finish)ttsFinish=null;resolve(value)};ttsFinish=finish;const status=s=>{if(token===queueId)cb(s)};function next(){
+ if(settled||token!==queueId)return finish(false);if(index>=items.length){status('Ses hazır');return finish(true)}
  let {text,lang='en-US'}=items[index++],locale=lang.startsWith('en')?(settings.accent||lang):lang;
- let v=selectVoice(voices(),locale,settings);if(!v){status(locale+' için izinli ses bulunamadı. Ayarlara bakın.');return resolve(false)}
- utterance=new SpeechSynthesisUtterance(text);utterance.lang=String(v.lang).replace(/_/g,'-');utterance.voice=v;utterance.rate=Number(settings.rate||1);
+ let v=selectVoice(voices(),locale,settings);if(!v){status(locale+' için izinli ses bulunamadı. Ayarlara bakın.');return finish(false)}
+ try{utterance=new SpeechSynthesisUtterance(text);utterance.lang=String(v.lang).replace(/_/g,'-');utterance.voice=v;utterance.rate=Number(settings.rate||1);
  utterance.onstart=()=>status(hidden?'🔊 Playing audio…':'🔊 '+text);
  utterance.onboundary=e=>{if(e.name==='word'&&!hidden)status('🔊 '+text.slice(e.charIndex,e.charIndex+(e.charLength||18)))};
- utterance.onend=next;utterance.onerror=e=>{status('Ses: '+e.error);resolve(false)};speechSynthesis.speak(utterance)
+ utterance.onend=next;utterance.onerror=e=>{status('Ses: '+e.error);finish(false)};speechSynthesis.speak(utterance)}catch(e){status('Speech unavailable: '+e.message);finish(false)}
  }next()})
 }
 export function pauseSpeech(){if(!globalThis.speechSynthesis)return;if(speechSynthesis.paused){speechSynthesis.resume();cb('Ses devam ediyor')}else{speechSynthesis.pause();cb('Ses duraklatıldı')}}
 export function repeatSpeech(){if(last.length)speakSeries(...last)}
 export function recognitionAvailable(){return !!(globalThis.SpeechRecognition||globalThis.webkitSpeechRecognition)}
-export async function recognize(lang,allowRemote,onStatus){let C=globalThis.SpeechRecognition||globalThis.webkitSpeechRecognition;if(!C)throw Error('Bu tarayıcı konuşma tanımayı desteklemiyor.');if(recognizer||recorder||micOpening)throw Error('Önce mevcut mikrofon işlemini bitirin.');let local=false;if(typeof C.available==='function'){try{local=(await C.available({langs:[lang],processLocally:true}))==='available'}catch{}}if(!local&&!allowRemote)throw Error('Yerel dil paketi hazır değil. Harici tanımaya açık onay verin veya manuel giriş kullanın.');return new Promise((resolve,reject)=>{let r=new C();recognizer=r;r.lang=lang;r.interimResults=false;r.continuous=false;r.maxAlternatives=5;if(local&&'processLocally' in r)r.processLocally=true;let result=null,failed=false;const finish=()=>{recognizer=null;onStatus(false)};r.onstart=()=>onStatus(true);r.onresult=e=>{
+export async function recognize(lang,allowRemote,onStatus){let C=globalThis.SpeechRecognition||globalThis.webkitSpeechRecognition;if(!C)throw Error('Bu tarayıcı konuşma tanımayı desteklemiyor.');if(recognizer||recorder||micOpening)throw Error('Önce mevcut mikrofon işlemini bitirin.');const generation=++micGeneration;micOpening=true;let local=false;try{if(typeof C.available==='function'){try{local=(await C.available({langs:[lang],processLocally:true}))==='available'}catch{}}if(generation!==micGeneration)throw Error('Speech recognition cancelled.')}finally{micOpening=false}if(!local&&!allowRemote)throw Error('Yerel dil paketi hazır değil. Harici tanımaya açık onay verin veya manuel giriş kullanın.');return new Promise((resolve,reject)=>{let r=new C();recognizer=r;r.lang=lang;r.interimResults=false;r.continuous=false;r.maxAlternatives=5;if(local&&'processLocally' in r)r.processLocally=true;else if(local){local=false;if(!allowRemote){recognizer=null;reject(Error('Local speech recognition is not supported.'));return}}let result=null,failed=false;const finish=()=>{if(recognizer===r){recognizer=null;onStatus(false)}};r.onstart=()=>{if(recognizer===r)onStatus(true)};r.onresult=e=>{
  const segments=Array.from(e.results).filter(x=>x.isFinal!==false);
  if(!segments.length)return;
  let candidates=[{text:'',confidence:null}];

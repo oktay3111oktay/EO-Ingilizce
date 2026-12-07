@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.44 — 2026-12-07
+- Sürüm öncesi entegrasyon denetimi: iptal edilen TTS sözünün kapanması, mikrofon izin kontrolü çakışması ve iptali; yedek yapısının daha sıkı kontrolü, 100 MB metadata sınırı ve geri yüklemeden önce kayıt sayısı; sürüme özel cache-first dosya erişimi; Live Conversation ekranı yeniden çizildiğinde geçici sohbet girdisi ve görünüm korunur. Gerçek cihaz/model doğrulaması ve fotoğraf çalışması bekliyor.
+
 ## 0.3.43 — 2026-12-07
 - Deneysel Phoneme Lab: Apache-2.0 Wav2Vec2 LJSpeech Gruut ONNX q4 (~90 MB), yerel ve hedeften bağımsız fonem çıktısı, 16 Amerikan İngilizcesi referans kelime, açık indirme onayı ve iptal. Güvenilirliği öğrenci sesinde henüz doğrulanmadığı için hata/aksan puanı yok. 10 kelimelik ana vurgu dinleme/bilgi çalışması. Yerel sohbet tekrar hazırlığında oturum içi indirme onayı korunur, çıktı rolü kontrol edilir. Model çıkarımı ve gerçek mikrofon testi bekliyor. Fotoğraflar değişmedi.
 

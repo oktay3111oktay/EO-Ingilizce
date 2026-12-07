@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateBackupState,unpack} from '../src/db.js';
+import {speak,stopSpeech,recognize,stopMic} from '../src/speech.js';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);globalThis.JSZip=require('../vendor/jszip.min.cjs');
+const valid=()=>({sources:[],cards:[{id:'card1',en:'audit',tr:'denetim'}],attempts:[],recordings:[],programs:[],platforms:[],conversations:[],categories:['Vocabulary'],settings:{}});
+test('backup shape validation rejects malformed and duplicated records',()=>{assert.equal(validateBackupState(valid()).cards.length,1);assert.throws(()=>validateBackupState(null));assert.throws(()=>validateBackupState({...valid(),cards:[{id:'x',en:5}]}));assert.throws(()=>validateBackupState({...valid(),cards:[{id:'x',en:'a'},{id:'x',en:'b'}]}));assert.throws(()=>validateBackupState({...valid(),settings:[]}))});
+test('malformed zip fails before restore',async()=>{const z=new JSZip();z.file('state.json',JSON.stringify({format:'erkan-ingilizce-backup',schema:1,state:{...valid(),cards:[{id:'x',en:42}]}}));const bytes=await z.generateAsync({type:'uint8array'});await assert.rejects(unpack(new Blob([bytes])),/Invalid vocabulary card/)});
+test('stop resolves a pending speech promise even without browser cancel callback',async()=>{const old=globalThis.speechSynthesis,oldU=globalThis.SpeechSynthesisUtterance;globalThis.speechSynthesis={getVoices:()=>[{lang:'en-US',localService:true}],speak(){},cancel(){}};globalThis.SpeechSynthesisUtterance=class{};try{const pending=speak('hello',{accent:'en-US'});stopSpeech();assert.equal(await pending,false)}finally{globalThis.speechSynthesis=old;globalThis.SpeechSynthesisUtterance=oldU}});
+test('cancel before browser speech permission resolves',async()=>{const old=globalThis.SpeechRecognition;let resolve;globalThis.SpeechRecognition=class{static available(){return new Promise(r=>resolve=r)}};try{const pending=recognize('en-US',false,()=>{});stopMic();resolve('available');await assert.rejects(pending,/cancelled/)}finally{globalThis.SpeechRecognition=old}});

@@ -1,5 +1,5 @@
-const CACHE='erkan-ingilizce-shell-v0.3.43',FILES=['./','./index.html','./style.css?v=073','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./vendor/jszip.min.js','./src/core.js?v=073','./src/db.js?v=073','./src/importers.js?v=073','./src/speech.js?v=073','./src/lessons.js?v=073','./src/app.js?v=073','./src/ocr.js?v=073','./src/ocr-frame.html','./src/ocr-structure.js?v=073','./src/consolidation.js?v=073','./src/study-ui.js?v=073','./src/card-visuals.js?v=073','./src/whisper-worker.js?v=073&mode=en','./src/whisper-worker.js?v=073&mode=mixed','./src/local-chat-worker.js?v=073','./src/phoneme-worker.js?v=073'];
-const RELEASE='0.3.43';
+const CACHE='erkan-ingilizce-shell-v0.3.44',FILES=['./','./index.html','./style.css?v=074','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./vendor/jszip.min.js','./src/core.js?v=074','./src/db.js?v=074','./src/importers.js?v=074','./src/speech.js?v=074','./src/lessons.js?v=074','./src/app.js?v=074','./src/ocr.js?v=074','./src/ocr-frame.html','./src/ocr-structure.js?v=074','./src/consolidation.js?v=074','./src/study-ui.js?v=074','./src/card-visuals.js?v=074','./src/whisper-worker.js?v=074&mode=en','./src/whisper-worker.js?v=074&mode=mixed','./src/local-chat-worker.js?v=074','./src/phoneme-worker.js?v=074'];
+const RELEASE='0.3.44';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  try{
@@ -8,7 +8,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   if(responses.some(r=>!r.ok))throw Error('Incomplete application shell');
   const html=await responses[FILES.indexOf('./index.html')].clone().text();
   if(!html.includes('name="english-release" content="'+RELEASE+'"'))throw Error('Release not yet consistent');
-  const core=await responses[FILES.indexOf('./src/core.js?v=073')].clone().text();
+  const core=await responses[FILES.indexOf('./src/core.js?v=074')].clone().text();
   if(!core.includes("VERSION='"+RELEASE+"'"))throw Error('Core release mismatch');
   await Promise.all(requests.map((req,i)=>cache.put(req,responses[i])));
   await self.skipWaiting();
@@ -24,9 +24,11 @@ self.addEventListener('fetch',event=>{
  const url=new URL(req.url);
  if(url.searchParams.has('release-check')){event.respondWith(fetch(req,{cache:'no-store'}));return}
  event.respondWith((async()=>{
-  try{return await fetch(req,{cache:req.mode==='navigate'?'no-store':'no-cache'})}
+  const cache=await caches.open(CACHE);
+  // Versioned shell files are immutable within a release. Serve the matching cached version first.
+  if(FILES.some(path=>path.includes('?v=')&&new URL(path,self.registration.scope).href===req.url)){const saved=await cache.match(req);if(saved)return saved}
+  try{const response=await fetch(req,{cache:req.mode==='navigate'?'no-store':'no-cache'});if(response.ok)return response;const fallback=await cache.match(req)||(req.mode==='navigate'?await cache.match(new URL('./index.html',self.registration.scope)):null);return fallback||response}
   catch(error){
-   const cache=await caches.open(CACHE);
    return await cache.match(req)||(req.mode==='navigate'?await cache.match(new URL('./index.html',self.registration.scope)):null)||Response.error();
   }
  })());
