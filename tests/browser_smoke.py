@@ -21,8 +21,8 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
         if val is not None:
             s += '[data-val="'+val+'"]'
         page.locator(s).first.click()
-    route("home", ".be-depts")
-    expect(page.locator("h1")).to_have_text("Business English")
+    route("home", ".mode-grid")
+    expect(page.locator("h1")).to_have_text("Modes")
     route("coach", "#problem")
     page.locator("#problem").fill("Would have, could have ve should have")
     click("detect")
@@ -65,7 +65,9 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     click("approve")
     route("stats", ".progress-periods")
     expect(page.locator(".mistake-memory")).to_contain_text("Personal mistake memory")
-    route("business", ".be-depts")
+    route("business", ".card")
+    expect(page.locator("main")).to_contain_text("Risk management: mitigation")
+    route("vocab", ".be-depts")
     expect(page.locator(".be-depts")).to_contain_text("Risk & Compliance")
     route("exam", "#examMode")
     page.locator("#examMode").select_option("adaptive")
@@ -99,7 +101,7 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     expect(page.locator("#notice")).to_contain_text("Yedek geri yüklendi")
     route("coach", "#problem")
     expect(page.locator("main")).to_contain_text("My programs (1)")
-    for name, selector in [("home",".be-depts"),("coach","#problem"),("grammar",".grammar-topics"),("live","#tutorLesson"),("pronunciation","#target")]:
+    for name, selector in [("home",".mode-grid"),("coach","#problem"),("grammar",".grammar-topics"),("live","#tutorLesson"),("pronunciation","#target")]:
         route(name, selector)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), name+" horizontal overflow"
     route("pronunciation", "#target")
@@ -108,12 +110,12 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     page.locator("#phonemeWord").select_option("sheep")
     expect(page.locator("#phonemeReference")).to_contain_text("ʃiːp")
     expect(page.locator("#phonemeStatus")).to_contain_text("Model not loaded")
-    route("home", ".be-depts")
+    route("home", ".mode-grid")
     page.evaluate("navigator.serviceWorker.ready")
     page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=30000)
     ctx.set_offline(True)
     page.reload(wait_until="domcontentloaded")
-    page.locator(".be-depts").wait_for()
+    page.locator(".mode-grid").wait_for()
     assert not errors, errors
     print("PASS: mobile navigation, grammar, coach reinforcement, typed tutor, import, backup restore, offline shell; no real microphone tested.")
     b.close()

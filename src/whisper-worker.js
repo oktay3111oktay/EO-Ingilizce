@@ -1,4 +1,4 @@
-import {speechSegments} from './audio-study.js?v=086';
+import {speechSegments} from './audio-study.js?v=087';
 // Optional on-device speech-to-text. Never sends audio to a hosted inference API.
 const mode=new URL(self.location.href).searchParams.get('mode'),mixed=mode==='mixed'||mode==='mixed-small';
 let transcriber=null,loading=null,busy=false;

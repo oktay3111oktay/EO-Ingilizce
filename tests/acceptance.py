@@ -3,7 +3,7 @@ No actual model download: a mock worker is used ONLY for UI-state tests."""
 import os
 from playwright.sync_api import sync_playwright, expect
 BASE=os.environ.get("APP_URL","http://127.0.0.1:8765/")
-ROUTES={"home":"Business English","coach":"Learning Coach","library":"Source Library","whatsapp":"WhatsApp import",
+ROUTES={"home":"Modes","legacy-vocab":"Previous vocabulary","coach":"Learning Coach","library":"Source Library","whatsapp":"WhatsApp import",
 "vocab":"Vocabulary","grammar":"Grammar","reading":"Reading / Comprehension","writing":"Writing",
 "listening":"Listening","speaking":"Speaking","pronunciation":"Pronunciation","live":"Live Conversation",
 "business":"Business English","exam":"Exams","review":"Review","stats":"Progress","settings":"Settings","backup":"Backup"}
@@ -25,11 +25,15 @@ with sync_playwright() as p:
             page.goto(BASE+"#"+name)
             expect(page.locator("main")).to_have_attribute("data-page",name)
             expect(page.locator("main")).to_have_attribute("aria-label",ROUTES[name])
-            if name in ("home","business"):
+            if name == "home":
+                expect(page.locator("main h1")).to_have_text("Modes")
+                expect(page.locator(".mode-grid .mode-tile")).to_have_text(["Vocabulary","Grammar","Reading","Business English","Pronunciation","Listening","Speaking","Writing","Exams","Review","Progress","Live Conversation","Learning Coach"])
+                expect(page.locator(".be-depts")).to_have_count(0)
+            elif name == "vocab":
                 expect(page.locator(".be-depts .be-dept")).to_have_count(22)
-                expect(page.locator("main h1")).to_have_text("Business English")
-                expect(page.locator("main").get_by_text("Vocabulary",exact=True)).to_have_count(0)
                 expect(page.locator(".be-archive-link")).to_be_visible()
+                expect(page.locator("main h1")).to_have_count(0)
+                expect(page.locator("main .back-link")).to_be_visible()
             else:
                 expect(page.locator("main h1")).to_have_count(0)
                 expect(page.locator("main .back-link")).to_be_visible()
@@ -51,7 +55,7 @@ with sync_playwright() as p:
         click("approve")
         page.locator('[data-act="approve"]').first.wait_for()
         click("approve")
-        route("vocab")
+        route("legacy-vocab")
         expect(page.locator("#vlist > article")).to_have_count(1)
         expect(page.locator("#vocabPosition")).to_have_text("1 / 2")
         # Pager must occupy its own normal-flow row, never the global overlay menu.
@@ -102,9 +106,13 @@ with sync_playwright() as p:
         click("local-chat-reset")
         expect(page.locator("#localChatLog")).to_be_empty()
         route("home")
+        page.locator('.mode-tile[href="#vocab"]').click()
+        expect(page.locator(".be-dept-count").first).to_have_text("0 / 200 known · 30 ready")
         page.locator('.be-dept[href="#department/audit"]').click()
         expect(page.locator(".be-word-head h2")).to_have_text("audit")
         expect(page.locator(".be-examples li")).to_have_count(3)
+        expect(page.locator(".be-progress")).to_contain_text("0 / 200 known")
+        expect(page.locator(".be-extra")).to_be_disabled()
         click("be-rating")
         expect(page.locator(".be-word-head h2")).to_have_text("finding")
         page.reload()

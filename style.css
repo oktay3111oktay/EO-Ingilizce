@@ -177,7 +177,7 @@ button.danger{color:var(--bad)}
 .vocab-content .translation summary{cursor:pointer}
 .vocab-content button{min-height:36px}
 
-/* 0.3.56 — premium indigo / rose-gold learning dashboard, both themes. */
+/* 0.3.57 — premium indigo / rose-gold learning dashboard, both themes. */
 :root{--bg:#f1f0f8;--card:#fffaff;--ink:#292843;--muted:#655f79;--accent:#6c50a4;--line:#ded9eb;--surface:#eee9f7;--field:#fffaff;--hover:#e9e2f5;--header:rgba(248,246,255,.98);--audit-old:#eeedf3;--audit-new:#eae4f6;--shadow:0 5px 18px #3730520d}
 :root[data-theme="dark"]{--bg:#15172b;--card:#22263e;--ink:#f3effa;--muted:#b8b4cb;--accent:#c2a5ff;--line:#424460;--surface:#30334e;--field:#1b2035;--hover:#383550;--header:rgba(28,31,52,.98);--audit-old:#303347;--audit-new:#3b3155;--shadow:0 5px 18px #0a0b1a45}
 :root[data-theme="dark"] button.primary,:root[data-theme="dark"] .btn.primary{color:#211936}
@@ -218,7 +218,7 @@ body:has(main[data-page="home"]){background:var(--bg)}
 header .brand{font-size:clamp(12px,3.5vw,18px);letter-spacing:.045em}
 header #releaseCheck{font-size:10px;padding:4px 5px}
 @media(max-width:390px){header{gap:5px;padding-inline:9px}#micStatus{font-size:9px}#themeToggle,#menuToggle{min-width:30px;width:30px;height:34px}}
-main[data-page="home"],main[data-page="business"],main[data-page^="department/"],main[data-page="archive"]{max-width:920px;--be-gold:#f2d28a;--be-white:#f4f7fb;--be-deep:#0b1b2b;--be-edge:#35516a}
+main[data-page="home"],main[data-page="vocab"],main[data-page="business"],main[data-page^="department/"],main[data-page="archive"]{max-width:920px;--be-gold:#f2d28a;--be-white:#f4f7fb;--be-deep:#0b1b2b;--be-edge:#35516a}
 .be-hero{position:relative;isolation:isolate;min-height:152px;overflow:hidden;border-radius:18px;border:1px solid #55718b;background:#0d2537;display:flex;align-items:center;padding:20px;color:var(--be-white);box-shadow:0 6px 18px #101c3040}
 .be-hero img{position:absolute;right:0;top:0;width:66%;height:100%;object-fit:cover;z-index:-2}
 .be-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#091b2d 8%,#102639f5 36%,#10263955 78%,#10263915);z-index:-1}
@@ -306,3 +306,10 @@ main[data-page="home"] .be-hero h1::after{display:none}
 .be-empty{text-align:center;padding:28px 15px}
 @media(max-width:360px){.be-depts{gap:8px}.be-dept{min-height:115px}.be-dept-icon{width:40px;height:40px}}
 @media(min-width:740px){.be-depts{grid-template-columns:repeat(4,minmax(0,1fr))}.be-card,.be-progress,.be-pager,.be-dept-banner{max-width:680px;margin-left:auto;margin-right:auto}}
+
+/* Department-based vocabulary under restored Modes home. */
+.be-hero h2{font-size:clamp(24px,5.5vw,36px);margin:4px 0;color:white;letter-spacing:-.03em;line-height:1.08}
+.mode-grid .mode-tile{background:radial-gradient(ellipse at 22% 0%,#6d91ad66,transparent 62%),linear-gradient(145deg,#344f68,#152a3d 66%,#29465d);border-color:#63809a;box-shadow:inset 0 1px 1px #ffffff45,0 4px 0 #152638,0 8px 15px #10223645}
+.mode-grid .mode-tile:nth-child(3n+2){background:radial-gradient(ellipse at 20% 0%,#8b9cbd55,transparent 65%),linear-gradient(145deg,#42536e,#1b3044 68%,#344b60);border-color:#7389a3}
+.mode-grid .mode-tile.mode-live{background:linear-gradient(145deg,#9b6c41,#593c30);border-color:#f2c68a}
+.mode-grid .mode-tile.mode-coach{background:linear-gradient(145deg,#695395,#362a59);border-color:#c4a5e5}

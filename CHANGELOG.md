@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.57 — 2026-12-07
+- Ana ekranın 13 çalışma modu geri getirildi. Vocabulary altında 22 departman ve Kumbara; Business English eski mesleki senaryo içeriğiyle geri geldi. Eski kaynak kartları korundu. Her departman için ayrı 200 temel kelime hedefi ve tekrar tekrar +50 ek kelime paketi (250, 300, 350...) açma altyapısı eklendi. İlk 200 öğrenilmeden veya yeni tam paket hazır değilse düğme kilitli. Mevcut 145 başlangıç kartı korunur, içerik genişletilmesi henüz yapılmadı.
+
 ## 0.3.56 — 2026-12-07
 - Business English için lacivert-altın ana ekran; bağımsız Vocabulary kutusu ve menüsü kaldırıldı. 22 eşit departman, Audit içinde Investigation, ayrı Risk & Compliance ve Legal. 145 başlangıç kartı (Audit 30, Risk & Compliance 15, kalan 20 departmanda 5'er). Üç örnek, Türkçe açılır anlam, İngilizce tanım, kelime sesi. 100/50/0 kayıtları ve geri alınabilir arşiv cihazda yedeklenir. 200 temel +50 ek hedefi henüz tamamlanmadı; frekans sırası doğrulanmadı. Lisanslı fotoğraf arama/onaylama eklendi; kart fotoğrafları henüz topluca doğrulanmadı. Eski öğrenci verileri korunur.
 
