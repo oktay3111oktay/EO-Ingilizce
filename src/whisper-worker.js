@@ -1,3 +1,4 @@
+import {speechSegments} from './audio-study.js?v=077';
 // Optional on-device speech-to-text. Never sends audio to a hosted inference API.
 const mixed=new URL(self.location.href).searchParams.get('mode')==='mixed';
 let transcriber=null,loading=null,busy=false;
@@ -29,7 +30,15 @@ self.onmessage=async({data})=>{
   const result=await pipe(data.audio,{max_new_tokens:128,return_timestamps:false,...(mixed?{task:'transcribe'}:{})});
   const text=String(result?.text||'').trim();
   if(!text)throw Error('No speech recognized.');
-  self.postMessage({type:'result',id:data.id,text});
+  const alternatives=[];
+  if(mixed){
+   const add=(label,value)=>{const t=String(value||'').trim();if(t&&t.toLowerCase()!==text.toLowerCase()&&!alternatives.some(x=>x.text.toLowerCase()===t.toLowerCase()))alternatives.push({label,text:t})};
+   // Same model, alternative language conditioning. Never automatically replace the independent transcript.
+   try{const tr=await pipe(data.audio,{language:'turkish',task:'transcribe',max_new_tokens:96,return_timestamps:false});add('Turkish-conditioned',tr.text)}catch{}
+   const segments=speechSegments(data.audio);
+   if(segments.length){try{const parts=[];for(const segment of segments){const r=await pipe(segment,{task:'transcribe',max_new_tokens:48,return_timestamps:false});if(r.text?.trim())parts.push(r.text.trim())}add('Segmented automatic',parts.join(' '))}catch{}}
+  }
+  self.postMessage({type:'result',id:data.id,text,alternatives});
  }catch(error){self.postMessage({type:'error',id:data?.id,message:String(error?.message||error)})}
  finally{busy=false}
 };

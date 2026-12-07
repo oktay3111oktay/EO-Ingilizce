@@ -73,7 +73,9 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     if KIND=="english":
         print("English keyword check:",sum(w in result[1]["text"].lower() for w in ["would","have","gone","earlier"]),"/4")
     if KIND=="mixed":
-        print("Mixed synthetic phrase terms:",[w for w in ["would have","could have","fark"] if w in result[1]["text"].lower()])
+        variants=[{"label":"Automatic","text":result[1]["text"]}]+result[1].get("alternatives",[])
+        for v in variants:
+            print("Mixed quality",v["label"],[w for w in ["would have","could have","fark"] if w in v["text"].lower()])
     if KIND=="phoneme":
         print("Distinct synthetic minimal-pair outputs:",result[1]["text"]!=result[2]["text"])
     print("PASS: actual browser model inference returned text; no human pronunciation or real mobile performance claim.")

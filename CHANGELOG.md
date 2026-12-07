@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.47 — 2026-12-07
+- Karma dil için aynı kayıttan Türkçe koşullu ve duraklamalara göre bağımsız çözümleme alternatifleri; özgün metin kullanıcı onayı olmadan değiştirilmez. Fonem dizisi hizalama ve ham CTC kanıtı; akustik puan yok. Kelime vurgusu için enerji bölgeleri, süre ve perde tahmini; güvenilir bölge sayısı yoksa sonuç verilmez. Yerel AI kısa, seviyeye uygun takip sorusu ve sınırlı doğrulanmış gramer örneği; yanıt token sınırı azaltıldı. Doğruluk ve fiziksel cihaz performansı ölçülmeden kesin iyileşme iddiası yok.
+
 ## 0.3.46 — 2026-12-07
 - Fonem motorunda tokenizer.json bulunamadığı için oluşan yükleme hatası giderilmeye çalışıldı: AutoModelForCTC doğrudan akustik çıkarım, modelin vocab.json ve tokenizer_config.json dosyalarıyla CTC çözümleme, çok karakterli fonemlerin korunması, boş/sessiz ses ve geçersiz logit kontrolü. Testler gerçek modelde yeniden çalıştırılacak; klinik/öğrenci telaffuz puanı verilmez.
 

@@ -1,4 +1,4 @@
-import {buildPhonemeVocabulary,normalizePhonemeAudio,decodePhonemeLogits} from './phoneme-ctc.js?v=076';
+import {buildPhonemeVocabulary,normalizePhonemeAudio,decodePhonemeLogits} from './phoneme-ctc.js?v=077';
 const MODEL='onnx-community/wav2vec2-ljspeech-gruut-ONNX';
 const ROOT='https://huggingface.co/'+MODEL+'/resolve/main/';
 let engine=null,busy=false;
@@ -40,7 +40,7 @@ self.onmessage=async({data:d})=>{
    // Independent acoustic inference; no expected word or transcript is supplied.
    output=await model({input_values:input,attention_mask:mask});
    const decoded=decodePhonemeLogits(output.logits,vocabulary);
-   self.postMessage({type:'result',id:d.id,text:decoded.text.slice(0,1000),unknownCount:decoded.unknownCount});
+   self.postMessage({type:'result',id:d.id,text:decoded.text.slice(0,1000),unknownCount:decoded.unknownCount,tokens:decoded.tokens,evidence:decoded.evidence});
   }finally{input.dispose?.();mask.dispose?.();output?.logits?.dispose?.()}
  }catch(e){self.postMessage({type:'error',id:d?.id,message:String(e?.message||e)})}
  finally{busy=false}

@@ -32,7 +32,7 @@ export function decodePhonemeLogits(logits,vocabulary){
  const [_,frames,width]=dims;
  if(blank>=width)throw Error('CTC blank outside model vocabulary.');
  for(let i=0;i<width;i++)if(!labels.has(i))throw Error('Incomplete phoneme vocabulary for model output.');
- const tokens=[];let previous=-1,unknownCount=0;
+ const tokens=[],evidence=[];let previous=-1,unknownCount=0;
  for(let t=0;t<frames;t++){
   let best=-1,score=-Infinity;
   for(let k=0;k<width;k++){const s=data[t*width+k];if(Number.isFinite(s)&&s>score){score=s;best=k}}
@@ -40,12 +40,12 @@ export function decodePhonemeLogits(logits,vocabulary){
   if(best!==previous&&best!==blank){
    const token=labels.get(best);
    if(token===unknown)unknownCount++;
-   else if(!special.has(token))tokens.push(token===delimiter?'|':token);
+   else if(!special.has(token)){tokens.push(token===delimiter?'|':token);let denom=0;for(let k=0;k<width;k++)denom+=Math.exp(data[t*width+k]-score);evidence.push({token,frame:t,peakPosterior:Math.round(100/denom)})}
   }
   previous=best;
  }
  while(tokens[0]==='|')tokens.shift();
  while(tokens.at(-1)==='|')tokens.pop();
  if(!tokens.length||tokens.every(t=>t==='|'))throw Error('No usable phoneme sequence recognized.');
- return {text:tokens.join(' '),tokens,unknownCount};
+ return {text:tokens.join(' '),tokens,unknownCount,evidence:evidence.filter(x=>x.token!==delimiter)};
 }
