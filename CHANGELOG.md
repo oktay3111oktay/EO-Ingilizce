@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.46 — 2026-12-07
+- Fonem motorunda tokenizer.json bulunamadığı için oluşan yükleme hatası giderilmeye çalışıldı: AutoModelForCTC doğrudan akustik çıkarım, modelin vocab.json ve tokenizer_config.json dosyalarıyla CTC çözümleme, çok karakterli fonemlerin korunması, boş/sessiz ses ve geçersiz logit kontrolü. Testler gerçek modelde yeniden çalıştırılacak; klinik/öğrenci telaffuz puanı verilmez.
+
 ## 0.3.45 — 2026-12-07
 - V1.0 öncesi kabul aşaması: cihaz uygunluk ve depolama tanılama ekranı, sınavda ses başarıyla çalınmadan dinleme puanı verilmemesi, yerel sohbetin önceki açık model onayıyla otomatik yeniden hazırlığı ve ayrı konuşma iptali. Geçersiz model girişleri indirme öncesi reddedilir. Tüm fotoğraf dışı ekranlar için mobil/masaüstü kabul testi; gerçek ONNX çıkarımı için ayrı, kamuya açık yapay test sesli CI iş akışı. Fiziksel cihazda doğruluk ve performans henüz kanıtlanmadı.
 

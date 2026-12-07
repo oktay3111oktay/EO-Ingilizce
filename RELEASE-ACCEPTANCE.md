@@ -1,6 +1,6 @@
 # English V1.0 acceptance scope
 
-Candidate release: 0.3.45. Existing personal learning data remain in IndexedDB; no user data in test fixtures. Vocabulary photo work is excluded by request.
+Candidate release: 0.3.46. Previous actual-inference results: English Whisper, mixed Whisper and local chat passed; phoneme failed because tokenizer.json was absent. Candidate uses the same acoustic model through direct CTC decoding; retest required. Existing personal learning data remain in IndexedDB; no user data in test fixtures. Vocabulary photo work is excluded by request.
 
 ## Automated acceptance
 - Unit tests: content, adaptive review, grading, backup validation, cancellation, versioned offline shell.
