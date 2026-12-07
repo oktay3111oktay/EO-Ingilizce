@@ -1,10 +1,10 @@
-import {phonemeAlignment,referencePhones,syllableEvidence} from './audio-study.js?v=080';
-import {parseScreenshots} from './ocr-structure.js?v=080';
-import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsPhoto,photoUpgradeAllowed,commonsPhotoCandidate,photoSearchQueries,photoRelevance,openversePhotoCandidate,photoMeaningMatches,diversePhotoCandidates,reviewedPhotoTitles} from './card-visuals.js?v=080';
-import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=080';
-import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=080';
-import {createOCR} from './ocr.js?v=080';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=080';import{load,save,pack,unpack}from './db.js?v=080';import{importFiles}from './importers.js?v=080';import{voices,normalizeLocale,selectVoice,speak,speakSeries,pauseSpeech,repeatSpeech,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=080';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=080';
+import {phonemeAlignment,referencePhones,syllableEvidence} from './audio-study.js?v=081';
+import {parseScreenshots} from './ocr-structure.js?v=081';
+import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsPhoto,photoUpgradeAllowed,commonsPhotoCandidate,photoSearchQueries,photoRelevance,openversePhotoCandidate,photoMeaningMatches,diversePhotoCandidates,reviewedPhotoTitles} from './card-visuals.js?v=081';
+import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=081';
+import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=081';
+import {createOCR} from './ocr.js?v=081';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=081';import{load,save,pack,unpack}from './db.js?v=081';import{importFiles}from './importers.js?v=081';import{voices,normalizeLocale,selectVoice,speak,speakSeries,pauseSpeech,repeatSpeech,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=081';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=081';
 let lessons=[...builtInLessons];
 const $=s=>document.querySelector(s),main=$('#main');const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const attr=E;const B=(t,a,v='',cls='')=>`<button class="${cls}" data-act="${a}" data-val="${attr(v)}">${E(t)}</button>`;const T=(s,lang='en-US')=>B('🔊','say',JSON.stringify({s,lang}));const opts=(arr,sel='')=>arr.map(x=>`<option ${x===sel?'selected':''}>${E(x)}</option>`).join('');const date=x=>x?new Date(x).toLocaleString('tr-TR'):'—';let S,route='home',Q=null,exam=null,activeProgram=null,sceneIdx=0,transientAudio=null,noticeTimer,working=false,language='tr';let urls=[];const urlFor=blob=>{let u=URL.createObjectURL(blob);urls.push(u);return u};const say=(s,l)=>speak(s,S.settings,l);const sayHidden=(s,l)=>speak(s,{...S.settings,hideSpokenText:true},l);function notice(t){$('#notice').textContent=t;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#notice').textContent='',6500)}function micStatus(on){$('#micStatus').textContent=on?'🔴 Mic on':'● Mic off'}onSpeechStatus(s=>$('#ttsStatus').textContent=s);const persist=async()=>{await save(S)};function defaults(){return{schema:1,sources:[],cards:[],attempts:[],recordings:[],programs:[],conversations:[],platforms:seedPlatforms.map(([name,url,kind,quota])=>({id:id(),name,url,kind,quota})),categories:[...categories],settings:{accent:'en-US',rate:1,voice:'',remoteASR:false,remoteTTS:false,keepAudio:false,lang:'tr'},created:Date.now()}}function page(t,sub,body){const title=nav.find(x=>x[0]===route)?.[2]||t;main.innerHTML=`${route==='home'?'':'<a class="back-link" href="#home">← Back to modes</a>'}<h1>${E(title)}</h1>${sub?`<p class="muted page-intro">${E(sub)}</p>`:''}${body}`}
 
@@ -507,7 +507,7 @@ function vocab(){
   vocabIndex=Math.max(0,Math.min(vocabIndex,rows.length-1));
   if(!rows.length){area.innerHTML='<article class="card vocab-focus"><p>No matching cards.</p><p><a href="#library">Review or import vocabulary in Source Library</a></p></article>';return}
   const c=rows[vocabIndex],pending=c.status!=='approved';
-  const pager='<nav class="vocab-pager" aria-label="Vocabulary card navigation"><button data-act="vocab-page" data-val="-1" aria-label="Previous card" '+(vocabIndex===0?'disabled':'')+'>← Previous</button><span id="vocabPosition" aria-live="polite">'+(vocabIndex+1)+' / '+rows.length+'</span><button data-act="vocab-page" data-val="1" aria-label="Next card" '+(vocabIndex===rows.length-1?'disabled':'')+'>Next →</button></nav>';
+  const pager='<div class="vocab-pager" role="group" aria-label="Vocabulary card navigation"><button data-act="vocab-page" data-val="-1" aria-label="Previous card" '+(vocabIndex===0?'disabled':'')+'>← Previous</button><span id="vocabPosition" aria-live="polite">'+(vocabIndex+1)+' / '+rows.length+'</span><button data-act="vocab-page" data-val="1" aria-label="Next card" '+(vocabIndex===rows.length-1?'disabled':'')+'>Next →</button></div>';
   const more='<details class="line vocab-more"><summary>More card details</summary>'+(c.syn?'<p><b>Similar words:</b> '+E(c.syn)+' '+T(c.syn)+'</p>':'')+(c.ant?'<p><b>Opposites:</b> '+E(c.ant)+'</p>':'')+(c.ipa||c.syllables||c.stress?'<p>'+E([c.ipa,c.syllables,c.stress].filter(Boolean).join(' · '))+'</p>':'')+'<p><small>'+E(c.category)+' · '+E(c.level||'Level not set')+'</small></p><details class="line"><summary>Original source</summary>'+(fullSourceNote(c)||E(c.original))+'</details>'+(c.contentAudit?'<details><summary>Content audit</summary><p>'+E(c.contentAudit.reason)+'</p><pre>'+E(JSON.stringify(c.contentAudit.provenance,null,2))+'</pre><details><summary>Before audit</summary><pre>'+E(JSON.stringify(c.contentAudit.previous,null,2))+'</pre></details></details>':'')+(pending?'<a class="btn" href="#library">Source library / approval</a>':editHTML(c)+'<small>Correct / incorrect: '+Object.values(c.review||{}).reduce((sum,r)=>sum+(r.correct||0),0)+' / '+Object.values(c.review||{}).reduce((sum,r)=>sum+(r.wrong||0),0)+' · Next review: '+date(c.review?.meaning?.due)+'</small><div class="row">'+B('Practice meaning','quiz-card',c.id)+B('Listening exercise','listen-card',c.id)+B('Delete','delete-card',c.id,'danger')+'</div>')+'</details>';
   const examples=c.consolidation?'<details class="line"><summary>Examples by meaning</summary>'+consolidationDetails(c)+vocabularyExamples(c)+'</details>':vocabularyExamples(c);
   area.innerHTML='<article class="card vocab-focus" data-vocab-card="'+attr(c.id)+'"><div class="vocab-head"><h2 class="english">'+E(c.en)+'</h2>'+T(c.en)+'</div>'+(pending?'<small>Pending review</small>':'')+visualCover(c)+pager+'<div class="vocab-content">'+translation(c.tr)+'<details class="line"><summary>English definition</summary>'+definitionView(c)+'</details>'+examples+more+'</div></article>';
@@ -1051,7 +1051,7 @@ function requestWhisper(type,audio,mode='en'){
  if(whisperPending)throw Error('Whisper is busy.');
  if(whisperWorker&&whisperMode!==mode){whisperWorker.terminate();whisperWorker=null;whisperReady=false;}
  if(!whisperWorker){
-  whisperMode=mode;whisperWorker=new Worker('./src/whisper-worker.js?v=080&mode='+encodeURIComponent(mode),{type:'module'});
+  whisperMode=mode;whisperWorker=new Worker('./src/whisper-worker.js?v=081&mode='+encodeURIComponent(mode),{type:'module'});
   whisperWorker.onmessage=({data:d})=>{
    if(d.type==='progress'){whisperStatus('Downloading model: '+d.file+(d.percent===null?'':' · '+d.percent+'%'));return}
    const p=whisperPending;if(!p||d.id!==p.id)return;
@@ -1127,7 +1127,7 @@ function stopPhonemes(reason='Phoneme model stopped.'){
 function phonemeRequest(type,audio){
  if(phonemePending)throw Error('Phoneme model is busy.');
  if(!phonemeWorker){
-  phonemeWorker=new Worker('./src/phoneme-worker.js?v=080',{type:'module'});
+  phonemeWorker=new Worker('./src/phoneme-worker.js?v=081',{type:'module'});
   phonemeWorker.onmessage=({data:d})=>{
    const p=phonemePending;if(!p||p.id!==d.id)return;
    if(d.type==='progress'){phonemeStatus('Model download: '+d.file+' · '+(d.percent??'…')+'%');return}
@@ -1289,7 +1289,7 @@ function stopLocalChat(reason='Local AI stopped.'){
 function localChatRequest(type,messages){
  if(localChatPending)throw Error('Local AI is busy.');
  if(!localChatWorker){
-  localChatWorker=new Worker('./src/local-chat-worker.js?v=080',{type:'module'});
+  localChatWorker=new Worker('./src/local-chat-worker.js?v=081',{type:'module'});
   localChatWorker.onmessage=({data:d})=>{
    const p=localChatPending;if(!p||d.id!==p.id)return;
    if(d.type==='progress'){chatStatus('Model download: '+d.file+' · '+(d.percent??'…')+'%');return}

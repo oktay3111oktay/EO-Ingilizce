@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.51 — 2026-12-07
+- Vocabulary ileri/geri düğmelerinin ana menü CSS kuralları nedeniyle kartın üstüne açılması düzeltildi. Menü seçicileri #nav ile sınırlandı, kart düğmeleri normal belge akışına alındı. Mobil ve masaüstünde düğme satırının görseli ve içeriği kapatmadığını denetleyen geometrik regresyon testi eklendi.
+
 ## 0.3.50 — 2026-12-07
 - Vocabulary tek kart görünümüne geçirildi. İlk ekranda kelime, mevcut görsel, dinleme düğmesi ve ileri/geri; anlam, tanım, örnekler ve ayrıntılar açılır. Arama, filtre, kaynak notları ve görsel yönetimi kartın altında. Liste görünümü kaldırıldı; mevcut kart verisi ve fotoğraflar değişmedi.
 

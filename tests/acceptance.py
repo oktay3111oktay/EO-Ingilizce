@@ -45,6 +45,13 @@ with sync_playwright() as p:
         route("vocab")
         expect(page.locator("#vlist > article")).to_have_count(1)
         expect(page.locator("#vocabPosition")).to_have_text("1 / 2")
+        # Pager must occupy its own normal-flow row, never the global overlay menu.
+        assert page.evaluate("""() => {
+          const p=document.querySelector('.vocab-pager'), card=document.querySelector('.vocab-focus'), image=card.querySelector('.card-visual'), content=card.querySelector('.vocab-content');
+          const r=p.getBoundingClientRect(),c=card.getBoundingClientRect(),i=image.getBoundingClientRect(),d=content.getBoundingClientRect();
+          return getComputedStyle(p).position==='static' && r.height>0 && r.height<90 && r.top>=i.bottom-1 && r.bottom<=d.top+1 && r.left>=c.left && r.right<=c.right+1;
+        }"""), "Vocabulary pager overlays the card"
+        expect(page.locator("#nav")).not_to_have_class("open")
         expect(page.locator("#vocabOptions")).not_to_have_attribute("open","")
         expect(page.locator('[aria-label="Previous card"]')).to_be_disabled()
         first=page.locator("#vlist h2").inner_text()
