@@ -1,0 +1,30 @@
+// Reviewed explanations and bilingual examples; open-ended generation is optional.
+const modal=[
+{title:'Would have + V3',explanation:'Geçmişte bir koşul gerçekleşseydi ortaya çıkacak varsayımsal sonucu anlatır.',examples:[
+['I would have helped you if I had known.','Bilseydim sana yardım ederdim.'],['We would have accepted the offer if the price had been lower.','Fiyat daha düşük olsaydı teklifi kabul ederdik.'],['I would have called you if I had had time.','Vaktim olsaydı seni arardım.'],['She would have joined the meeting if she had been invited.','Davet edilseydi toplantıya katılırdı.'],['I would have bought it if it had been cheaper.','Daha ucuz olsaydı onu satın alırdım.'],['They would have supported our decision if we had explained it.','Açıklasaydık kararımızı desteklerlerdi.'],['If the supplier had called, we would have delayed the shipment.','Tedarikçi arasaydı sevkiyatı ertelerdik.'],['If I had seen the message, I would have replied.','Mesajı görseydim cevap verirdim.']]},
+{title:'Could have + V3',explanation:'Geçmişte mümkün olan bir eylemi, kullanılmamış bir fırsatı veya geçmişe ilişkin bir olasılığı ifade eder.',examples:[
+['I could have finished the project earlier.','Projeyi daha erken bitirebilirdim.'],['We could have avoided this mistake.','Bu hatayı önleyebilirdik.'],['You could have asked me for help.','Benden yardım isteyebilirdin.'],['She could have missed the train.','Treni kaçırmış olabilir.'],['We could have negotiated a better price.','Daha iyi bir fiyat için pazarlık yapabilirdik.'],['He could have forgotten the meeting.','Toplantıyı unutmuş olabilir.'],['We could have taken a taxi instead.','Onun yerine taksiye binebilirdik.'],['The parcel could have arrived yesterday.','Paket dün ulaşmış olabilir.']]},
+{title:'Should have + V3',explanation:'Geçmişte yapılması daha doğru olacak bir eylemi anlatır; genellikle pişmanlık, eleştiri veya yerine getirilmemiş beklenti ifade eder.',examples:[
+['I should have studied harder.','Daha çok çalışmalıydım.'],['You should have checked the report.','Raporu kontrol etmeliydin.'],['We should have informed the customer.','Müşteriyi bilgilendirmeliydik.'],['I should have left home earlier.','Evden daha erken çıkmalıydım.'],['They should have followed the instructions.','Talimatlara uymalıydılar.'],['You should have told me the truth.','Bana gerçeği söylemeliydin.'],['We should have kept a copy of the contract.','Sözleşmenin bir kopyasını saklamalıydık.'],['I should have booked the tickets in advance.','Biletleri önceden ayırtmalıydım.']]}];
+const perfect=[
+{title:'Present perfect',explanation:'Have/has + V3, geçmişteki bir olayın şimdiyle bağlantısını veya bugüne kadar devam eden bir durumu anlatır. Bitmiş belirli bir geçmiş zamanla normalde kullanılmaz.',examples:[['I have worked here for five years.','Beş yıldır burada çalışıyorum.'],['We have already completed the audit.','Denetimi zaten tamamladık.'],['Have you ever visited London?','Hiç Londra’yı ziyaret ettin mi?'],['She has lost her keys.','Anahtarlarını kaybetti.'],['They have not replied yet.','Henüz cevap vermediler.'],['He has lived here since 2020.','2020’den beri burada yaşıyor.']]},
+{title:'Past simple',explanation:'Bitmiş geçmiş zamandaki olayları veya durumları anlatır. Yesterday, last week ve in 2020 gibi ifadelerle kullanılır.',examples:[['I worked there in 2020.','2020 yılında orada çalıştım.'],['We completed the audit yesterday.','Denetimi dün tamamladık.'],['She visited London last year.','Geçen yıl Londra’yı ziyaret etti.'],['He lost his keys on Monday.','Pazartesi anahtarlarını kaybetti.'],['They replied two hours ago.','İki saat önce cevap verdiler.'],['I lived there for five years before moving.','Taşınmadan önce orada beş yıl yaşadım.']]}];
+const fold=s=>String(s??'').toLowerCase().normalize('NFKC').replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
+export function uniqueExamples(rows,existing=[]){
+ const seen=new Set(existing.map(x=>fold(x[0]))),out=[];
+ for(const x of rows||[]){if(!Array.isArray(x)||x.length!==2||x.some(v=>typeof v!=='string'||!v.trim()||v.length>500))continue;const key=fold(x[0]).replace(/[.!?]+$/,'');if([...seen].some(v=>v.replace(/[.!?]+$/,'')===key))continue;seen.add(fold(x[0]));out.push(x.map(v=>v.trim()))}return out
+}
+export function reviewedCoach(query,lessons=[],matches=[]){
+ const q=fold(query),m=modal.filter(x=>q.includes(x.title.split(' +')[0].toLowerCase()));
+ if(m.length&& !/\b(might have|must have|third conditional)\b/.test(q))return structuredClone(m);
+ if(q.includes('present perfect')&&q.includes('past simple'))return structuredClone(perfect);
+ const specific=matches.filter(l=>l.id.startsWith('academy-')||l.id.startsWith('custom-')||l.id==='prepositions'||l.id==='perfect');
+ const selected=specific.length?specific:matches.filter(l=>l.id!=='basic'&&l.id!=='modal');
+ return selected.slice(0,4).map(l=>({title:l.title,explanation:l.explanation,examples:uniqueExamples(l.examples||[])})).filter(x=>x.explanation&&x.examples.length>=2);
+}
+export function parseCoachSections(raw){
+ const t=String(raw??'').trim(),start=t.indexOf('['),end=t.lastIndexOf(']');if(start<0||end<=start)throw Error('No complete lesson received.');
+ const rows=JSON.parse(t.slice(start,end+1));if(!Array.isArray(rows)||!rows.length||rows.length>5)throw Error('Invalid lesson.');
+ return rows.map(x=>{if(typeof x.title!=='string'||!x.title.trim()||x.title.length>150||typeof x.explanation!=='string'||!x.explanation.trim()||x.explanation.length>2000)throw Error('Incomplete explanation.');const examples=uniqueExamples(x.examples);if(examples.length<2)throw Error('Incomplete examples.');return {title:x.title.trim(),explanation:x.explanation.trim(),examples:examples.slice(0,8)}})
+}
+export function parseCoachExamples(raw,existing){const t=String(raw??''),start=t.indexOf('['),end=t.lastIndexOf(']');if(start<0||end<=start)throw Error('No complete examples received.');const rows=JSON.parse(t.slice(start,end+1));if(!Array.isArray(rows))throw Error('Invalid examples.');const out=uniqueExamples(rows,existing);if(out.length<2)throw Error('Not enough new examples.');return out.slice(0,2)}

@@ -15,16 +15,16 @@ self.onmessage=async({data:d})=>{
  if(busy)return self.postMessage({type:'error',id:d?.id,message:'Local AI is busy.'});
  busy=true;
  try{
-  if(!['prepare','reply'].includes(d?.type))throw Error('Unsupported request.');
+  if(!['prepare','reply','coach'].includes(d?.type))throw Error('Unsupported request.');
   if(d.type==='prepare'){await prepare(d.id);self.postMessage({type:'ready',id:d.id,backend});return}
   const messages=d.messages;
-  if(!Array.isArray(messages)||messages.length<2||messages.length>9||messages[0]?.role!=='system'||messages.at(-1)?.role!=='user'||messages.some(m=>!['system','user','assistant'].includes(m.role)||typeof m.content!=='string'||m.content.length>1200))throw Error('Invalid conversation.');
+  if(!Array.isArray(messages)||messages.length<2||messages.length>9||messages[0]?.role!=='system'||messages.at(-1)?.role!=='user'||messages.some(m=>!['system','user','assistant'].includes(m.role)||typeof m.content!=='string'||m.content.length>(d.type==='coach'?3500:1200)))throw Error('Invalid conversation.');
   const pipe=await prepare(d.id);
-  const output=await pipe(messages,{max_new_tokens:64,do_sample:false,return_full_text:false,repetition_penalty:1.1});
+  const output=await pipe(messages,{max_new_tokens:d.type==='coach'?600:64,do_sample:false,return_full_text:false,repetition_penalty:1.1});
   const generated=output?.[0]?.generated_text;
   const text=typeof generated==='string'?generated:Array.isArray(generated)&&generated.at(-1)?.role==='assistant'?generated.at(-1)?.content:'';
   if(typeof text!=='string'||!text.trim())throw Error('No reply generated.');
-  self.postMessage({type:'result',id:d.id,text:text.trim().slice(0,1200)});
+  self.postMessage({type:'result',id:d.id,text:text.trim().slice(0,d.type==='coach'?10000:1200)});
  }catch(e){self.postMessage({type:'error',id:d?.id,message:String(e?.message||e)})}
  finally{busy=false}
 };

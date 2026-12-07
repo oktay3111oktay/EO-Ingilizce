@@ -1,3 +1,6 @@
+## 0.3.74
+- Compact Learning Coach: one mixed-language microphone per composer, explanation cards with independent expandable bilingual examples, optional local AI for new questions and examples. Previous study programs remain accessible in the menu. Preserve file-picker routes on resume.
+
 # Değişiklik geçmişi
 
 ## 0.3.73 — 2026-12-07
