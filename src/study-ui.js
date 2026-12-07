@@ -367,7 +367,7 @@ export function localChatMessages(topic,level,history,answer){
  const target=clean(topic,100)||'Daily English',cefr=['A1','A2','B1','B2','C1','C2'].includes(level)?level:'B2';
  const text=clean(answer,600);if(!text)throw Error('Enter an English answer.');
  const turns=(Array.isArray(history)?history:[]).filter(m=>['user','assistant'].includes(m?.role)&&typeof m.content==='string').slice(-6).map(m=>({role:m.role,content:clean(m.content,600)}));
- return [{role:'system',content:'You are a friendly English conversation practice partner at '+cefr+'. Topic: '+target+'. Respond to the learner's actual meaning. Use 1–3 short sentences at their level. Ask exactly one relevant open question. If correcting, give one clear example and avoid inventing errors. Never claim to assess acoustic pronunciation or give proficiency grades.'},...turns,{role:'user',content:text}];
+ return [{role:'system',content:'You are a friendly English conversation practice partner at '+cefr+'. Topic: '+target+'. Respond to the learner’s actual meaning. Use 1–3 short sentences at their level. Ask exactly one relevant open question. If correcting, give one clear example and avoid inventing errors. Never claim to assess acoustic pronunciation or give proficiency grades.'},...turns,{role:'user',content:text}];
 }
 
 export const phonemePracticeWords=[
