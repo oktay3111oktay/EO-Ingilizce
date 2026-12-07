@@ -239,3 +239,10 @@ export function speechTiming(audio,rate=16000){
  return {duration:Math.round(audio.length/rate*10)/10,activeSeconds:Math.round(active.slice(first,last+1).filter(Boolean).length*.02*10)/10,pauses};
 }
 export function tutorDecision(found,issues,attempt){return issues>0||!found?(attempt<2?'retry':'model'):'next'}
+
+export function coachSpeechSuggestion(text){
+ const raw=String(text||'');
+ const rules=[[/\b(?:vud|wud|wood)\s+(?:hev|have|hav)\b/gi,'would have'],[/\b(?:kud|kood)\s+(?:hev|have|hav)\b/gi,'could have'],[/(^|[\s,.;])(?:şud|şhud|shud)\s+(?:hev|have|hav)\b/gi,'$1should have']];
+ let suggestion=raw;for(const [pattern,replacement] of rules)suggestion=suggestion.replace(pattern,replacement);
+ return suggestion===raw?null:suggestion;
+}

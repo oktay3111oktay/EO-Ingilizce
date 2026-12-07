@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.34 — 2026-12-07
+- Fotoğraf geliştirmesi donduruldu. Grammar Academy: altı yeni konu, 18 örnek/soru ve 18 kısa diyalog. Önceki 24 Academy dersine 48 farklı dinleme/konuşma örneği; yeni programlarda kullanılır, eski programların senaryo sırası korunur. Türkçe ve İngilizce konu anahtarları, karma ses transkriptinde seçilebilir sınırlı modal düzeltme önerisi (ham metin otomatik değişmez), küçük ekran çalışma kontrolleri. Hazır ders seviyesinin kendiliğinden değişmediği açıkça belirtilir. Gerçek cihaz ses doğruluğu ve mobil test bekliyor.
+
 ## 0.3.33 — 2026-12-07
 - Alternatif fotoğraf sorgularında orijinal anlam kontrolü, hissedar ve paydaş için ayırt edici terimler, aynı başlık/önizleme eleme. İlk iki kelime için kaynak açıklaması incelenmiş dosya adları öncelikli sorgulanır; lisans canlı API ile kontrol edilir. Fotoğraf ilerleme göstergesi çizimleri tamamlanmış saymaz. Diğer kartlarda anlamsal uygunluk garantisi yok; gerçek indirme ve toplu değişim bekliyor.
 

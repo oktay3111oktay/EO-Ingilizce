@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {lessons} from '../src/lessons.js';
-import {coachPlan,coachRefreshTasks,coachFollowup,confirmedSpeakingCheck,speechTiming,tutorDecision} from '../src/study-ui.js';
+import {lessons,detect,programScenes} from '../src/lessons.js';
+import {coachPlan,coachRefreshTasks,coachFollowup,confirmedSpeakingCheck,speechTiming,tutorDecision,coachSpeechSuggestion} from '../src/study-ui.js';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('release and offline dependency graph',()=>{
  const sw=read('service-worker.js'),html=read('index.html'),core=read('src/core.js');
@@ -14,7 +14,7 @@ test('release and offline dependency graph',()=>{
 });
 test('academy lesson structure',()=>{
  const a=lessons.filter(l=>l.id.startsWith('academy-'));
- assert.equal(a.length,24);
+ assert.equal(a.length,30);
  for(const l of a){assert.equal(l.exercises.length,3);for(const q of l.exercises)assert.equal(q.prompt.replace('_____',q.answer),q.sentence);assert.ok(new RegExp(l.scenes[0].pattern,'i').test(l.scenes[0].sample));}
 });
 test('adaptive plan exact duration and completed tasks retained',()=>{
@@ -37,3 +37,5 @@ test('audio timing and tutor decision',()=>{
  assert.equal(speechTiming(a).pauses,1);
  assert.equal(tutorDecision(false,0,1),'retry');assert.equal(tutorDecision(false,0,2),'model');assert.equal(tutorDecision(true,0,1),'next');
 });
+
+test('expanded academy keeps old programs and suggests topics',()=>{const l=lessons.find(x=>x.id==='academy-be');assert.equal(programScenes({},l).length,1);assert.equal(programScenes({scenarioSet:'expanded'},l).length,3);assert.ok(detect('edilgen yapıyı öğrenmek istiyorum').some(x=>x.id==='academy-passive'));assert.ok(detect('present perfect tense').some(x=>x.id==='academy-present-perfect'));assert.equal(coachSpeechSuggestion('vud hev ve kud hev'), 'would have ve could have');assert.equal(coachSpeechSuggestion('I would have gone'),null)});
