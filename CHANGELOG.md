@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.65 — 2026-12-07
+- Live Conversation: kişisel AI Tutor, Türkçe/İngilizce konu ve ilgili kırmızı/sarı/yeşil kelimelerle tekrar. Seviye, departman, hedef süre, sınırlı doğrulanmış dilbilgisi kontrolleri ve özet. Yerel model deneysel; gerçek cihazda konuşma ve Türkçe anlama doğrulanmadı. Dış kaynaklar kompakt listeye alındı, 5 kaynak ve doğrulanan kota bilgileri eklendi. Önceki veriler korunur.
+
 ## 0.3.64 — 2026-12-07
 - Exams ana ekran ve navigasyon menüsünden geçici olarak gizlendi. Sınav içerikleri, rotası ve geçmiş kayıtları korunur. Altı görünür mod iki sütunlu düzende gösterilir; Live Conversation ve Learning Coach en altta kalır.
 
