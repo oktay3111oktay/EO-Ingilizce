@@ -36,7 +36,7 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
         const timer=setTimeout(()=>reject(Error('worker timeout')),300000);
         worker.onerror=e=>{clearTimeout(timer);reject(Error(e.message||'worker error'))};
         worker.onmessage=({data:d})=>{
-          if(d.type==='progress')return;
+          if(['progress','loading','working','status'].includes(d.type))return;
           if(d.id!==id)return;
           clearTimeout(timer);
           if(d.type==='error')reject(Error(d.message));else resolve(d);
@@ -51,7 +51,11 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
         return rows;
       }finally{worker.terminate()}
     }"""
-    if KIND=="chat":
+    if KIND in ("translate-tr","translate-en"):
+        url="./src/translator-worker.js"
+        lang=KIND[-2:]
+        payload=[{"lang":lang,"text":"Merhaba, nasılsınız?" if lang=="tr" else "Hello, how are you?"},{"lang":lang,"text":"Mağazadaki soruşturmayı tamamladık." if lang=="tr" else "We completed the investigation."}]
+    elif KIND=="chat":
         url="./src/local-chat-worker.js"
         payload=[{"type":"prepare"},{"type":"reply","messages":[{"role":"system","content":"You are an English tutor. Ask a short question about travel."},{"role":"user","content":"I like trains."}]}]
     elif KIND=="phoneme":
@@ -69,8 +73,12 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     started=time.monotonic()
     result=page.evaluate(script,{"url":url,"requests":payload})
     print("Elapsed including model load:",round(time.monotonic()-started,2),"seconds")
-    assert result[0]["type"]=="ready",result
-    assert all(r.get("type")=="result" and r.get("text","").strip() for r in result[1:]),result
+    if KIND.startswith("translate-"):
+        assert len(result)==2 and all(r.get("type")=="result" and r.get("text","").strip() for r in result),result
+        assert all(r["text"].strip().lower()!=q["text"].strip().lower() for r,q in zip(result,payload)),result
+    else:
+        assert result[0]["type"]=="ready",result
+        assert all(r.get("type")=="result" and r.get("text","").strip() for r in result[1:]),result
     assert not [(m,u) for m,u in requests if m not in ("GET","HEAD") and not u.startswith(BASE)],"unexpected external upload"
     print(json.dumps({"release":version,"model":KIND,"results":result,"external_uploads":0},ensure_ascii=False))
     if KIND=="english":
