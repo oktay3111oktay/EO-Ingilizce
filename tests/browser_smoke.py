@@ -81,6 +81,12 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     expect(page.locator(".scenario-pagination")).to_contain_text("Page 2")
     route("speaking", "#scenarioLevel")
     assert page.locator(".scenario-cards > article").count() <= 8
+    click("speaking-scene")
+    page.locator('[data-act="scene-type"]').wait_for()
+    click("scene-type")
+    page.locator("#sceneManual").fill("I would have gone earlier.")
+    click("scene-manual")
+    expect(page.locator("#sceneManualFeedback")).to_contain_text("Target phrase detected")
     route("backup", "#restoreFile")
     with page.expect_download() as d:
         click("backup-export")

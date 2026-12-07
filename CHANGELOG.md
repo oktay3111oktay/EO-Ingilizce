@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.40 — 2026-12-07
+- Coach, Voice Tutor, Speaking ve Pronunciation için ortak, yerel Whisper kayıt akışı; uzaktan tanıma yalnız mevcut izinle. Model hazırken ekran geçişinde gereksiz sonlandırma yapılmaz. Speaking yazılı cevap, iptal ve durum metni. Mikrofon izin isteğinde çakışma/cancel güvenliği. Model yükleme/on-device tanıma gerçek cihazda henüz doğrulanmadı; fonem puanı eklenmedi. Fotoğraf ve kişisel veriler değişmedi.
+
 ## 0.3.39 — 2026-12-07
 - Reading, Listening ve Speaking hazır çalışma kütüphaneleri için CEFR/konu filtresi, 8 öğelik sayfalama, küçük ekranda tek sütun. Soru sıralamasında Fisher–Yates, yedekten geri yüklemede geçici okuma/dinleme/yazma oturumlarının sıfırlanması. Öğrenme geçmişi, kaynaklar ve fotoğraflar korunur.
 
