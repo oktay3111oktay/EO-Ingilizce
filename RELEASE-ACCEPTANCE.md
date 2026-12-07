@@ -1,0 +1,17 @@
+# English V1.0 acceptance scope
+
+Candidate release: 0.3.45. Existing personal learning data remain in IndexedDB; no user data in test fixtures. Vocabulary photo work is excluded by request.
+
+## Automated acceptance
+- Unit tests: content, adaptive review, grading, backup validation, cancellation, versioned offline shell.
+- Browser smoke: import, approval, Coach, Grammar, typed Speaking/Voice Tutor, exams, backup/restore, offline startup.
+- Acceptance: all 18 non-photo routes at mobile and desktop widths, default privacy, listening audio gate, device feature checks, mock local chat worker cancellation and retry. Mock results are not model validation.
+- Experimental model workflow: actual browser inference with generated audio/text using the same workers as the application. Separate English, mixed-language, phoneme and local conversation jobs. Logs distinguish output availability, keyword checks and contrast. The models and runtime are downloaded from public repositories; no paid inference API.
+
+## Remaining physical-device acceptance
+- Android microphone permission, stop/cancel and natural Turkish-English code switching.
+- Real mobile model download, latency, memory, offline availability and battery behavior.
+- Learner speech recordings with known ground truth, dialect-aware phoneme mapping, comparison with trained human ratings; verify false positives before any acoustic grade.
+- Human evaluation of local AI teaching quality and incorrect responses.
+
+No acoustic pronunciation score or V1.0 final approval is claimed before these checks. Experimental models remain optional. Settings > Device readiness provides browser capability checks without accessing microphone or downloading models.

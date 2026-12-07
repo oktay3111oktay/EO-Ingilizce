@@ -1,0 +1,66 @@
+"""Isolated desktop and mobile route, permission, listening and worker cancellation tests.
+No actual model download: a mock worker is used ONLY for UI-state tests."""
+import os
+from playwright.sync_api import sync_playwright, expect
+BASE=os.environ.get("APP_URL","http://127.0.0.1:8765/")
+ROUTES={"home":"Modes","coach":"Learning Coach","library":"Source Library","whatsapp":"WhatsApp import",
+"vocab":"Vocabulary","grammar":"Grammar","reading":"Reading / Comprehension","writing":"Writing",
+"listening":"Listening","speaking":"Speaking","pronunciation":"Pronunciation","live":"Live Conversation",
+"business":"Business English","exam":"Exams","review":"Review","stats":"Progress","settings":"Settings","backup":"Backup"}
+with sync_playwright() as p:
+    browser=p.chromium.launch(args=["--no-sandbox"])
+    for width,height in [(390,844),(1440,900)]:
+        ctx=browser.new_context(viewport={"width":width,"height":height})
+        page=ctx.new_page()
+        errors=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        page.on("dialog",lambda d:d.accept())
+        page.add_init_script("""const OriginalWorker=window.Worker;
+        window.Worker=class {
+          constructor(url,opts){if(!String(url).includes('local-chat-worker.js'))return new OriginalWorker(url,opts);this.dead=false;this.timers=[];}
+          postMessage(d){const t=setTimeout(()=>{if(!this.dead)this.onmessage?.({data:{id:d.id,type:d.type==='prepare'?'ready':'result',text:'Mock reply for UI test only.'}})},d.type==='prepare'?30:1000);this.timers.push(t);}
+          terminate(){this.dead=true;this.timers.forEach(clearTimeout);}
+        };""")
+        def route(name):
+            page.goto(BASE+"#"+name)
+            expect(page.locator("main h1")).to_have_text(ROUTES[name])
+        def click(action):
+            page.locator('[data-act="'+action+'"]').first.click()
+        for name in ROUTES:
+            route(name)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),(width,name,"overflow")
+        route("settings")
+        expect(page.locator("#deviceDiagnostics")).to_contain_text("Device readiness")
+        expect(page.locator("#remoteASR")).not_to_be_checked()
+        expect(page.locator("#remoteTTS")).not_to_be_checked()
+        click("diagnostic-storage")
+        expect(page.locator("#deviceStorage")).not_to_be_empty()
+        route("library")
+        page.locator("#manual").fill("audit - denetim")
+        click("manual-import")
+        page.locator('[data-act="approve"]').first.wait_for()
+        click("approve")
+        route("exam")
+        page.locator("#examMode").select_option("listening-en")
+        click("exam-start")
+        expect(page.locator("#freeAnswer")).to_be_disabled()
+        expect(page.locator("#questionResult")).to_contain_text("Listen before answering")
+        route("live")
+        page.locator("#localChatPanel summary").click()
+        click("local-chat-prepare")
+        expect(page.locator("#localChatStatus")).to_contain_text("Ready")
+        page.locator("#localChatInput").fill("I enjoy English.")
+        click("local-chat-send")
+        expect(page.locator("#localChatStatus")).to_contain_text("Generating")
+        click("local-chat-stop")
+        expect(page.locator("#localChatStatus")).to_contain_text("stopped")
+        expect(page.locator("#localChatInput")).to_have_value("I enjoy English.")
+        click("local-chat-send")
+        expect(page.locator("#localChatLog")).to_contain_text("Mock reply for UI test only.")
+        click("local-chat-reset")
+        expect(page.locator("#localChatLog")).to_be_empty()
+        route("home")
+        assert not errors,errors
+        print("PASS",width,"all 18 non-photo routes, permissions, listening gate, simulated worker cancellation")
+        ctx.close()
+    browser.close()

@@ -1,5 +1,5 @@
-const CACHE='erkan-ingilizce-shell-v0.3.44',FILES=['./','./index.html','./style.css?v=074','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./vendor/jszip.min.js','./src/core.js?v=074','./src/db.js?v=074','./src/importers.js?v=074','./src/speech.js?v=074','./src/lessons.js?v=074','./src/app.js?v=074','./src/ocr.js?v=074','./src/ocr-frame.html','./src/ocr-structure.js?v=074','./src/consolidation.js?v=074','./src/study-ui.js?v=074','./src/card-visuals.js?v=074','./src/whisper-worker.js?v=074&mode=en','./src/whisper-worker.js?v=074&mode=mixed','./src/local-chat-worker.js?v=074','./src/phoneme-worker.js?v=074'];
-const RELEASE='0.3.44';
+const CACHE='erkan-ingilizce-shell-v0.3.45',FILES=['./','./index.html','./style.css?v=075','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./vendor/jszip.min.js','./src/core.js?v=075','./src/db.js?v=075','./src/importers.js?v=075','./src/speech.js?v=075','./src/lessons.js?v=075','./src/app.js?v=075','./src/ocr.js?v=075','./src/ocr-frame.html','./src/ocr-structure.js?v=075','./src/consolidation.js?v=075','./src/study-ui.js?v=075','./src/card-visuals.js?v=075','./src/whisper-worker.js?v=075&mode=en','./src/whisper-worker.js?v=075&mode=mixed','./src/local-chat-worker.js?v=075','./src/phoneme-worker.js?v=075'];
+const RELEASE='0.3.45';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  try{
@@ -8,7 +8,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   if(responses.some(r=>!r.ok))throw Error('Incomplete application shell');
   const html=await responses[FILES.indexOf('./index.html')].clone().text();
   if(!html.includes('name="english-release" content="'+RELEASE+'"'))throw Error('Release not yet consistent');
-  const core=await responses[FILES.indexOf('./src/core.js?v=074')].clone().text();
+  const core=await responses[FILES.indexOf('./src/core.js?v=075')].clone().text();
   if(!core.includes("VERSION='"+RELEASE+"'"))throw Error('Core release mismatch');
   await Promise.all(requests.map((req,i)=>cache.put(req,responses[i])));
   await self.skipWaiting();

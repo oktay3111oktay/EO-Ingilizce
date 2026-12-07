@@ -1,0 +1,33 @@
+name: Experimental model inference
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/*-worker.js'
+      - 'tests/model_inference.py'
+      - '.github/workflows/model-inference.yml'
+permissions:
+  contents: read
+jobs:
+  inference:
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [english, mixed, phoneme, chat]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng
+      - name: Real local worker inference (synthetic input)
+        env:
+          MODEL_KIND: ${{ matrix.model }}
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/english-http.log 2>&1 &
+          python tests/model_inference.py

@@ -22,9 +22,9 @@ self.onmessage=async({data})=>{
  busy=true;
  try{
   if(!['prepare','transcribe'].includes(data?.type))throw Error('Unsupported request.');
-  const pipe=await prepare();
-  if(data.type==='prepare'){self.postMessage({type:'ready',id:data.id});return}
+  if(data.type==='prepare'){await prepare();self.postMessage({type:'ready',id:data.id});return}
   if(!(data.audio instanceof Float32Array)||data.audio.length<1600||data.audio.length>16*16000)throw Error('Expected a short 16 kHz mono recording.');
+  const pipe=await prepare();
   // No target sentence or prompt is supplied: the recognition remains independent.
   const result=await pipe(data.audio,{max_new_tokens:128,return_timestamps:false,...(mixed?{task:'transcribe'}:{})});
   const text=String(result?.text||'').trim();
