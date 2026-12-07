@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.62 — 2026-12-07
+- Engoo departman düğmeleri tek açılır listeyle değiştirildi. 22 departman ve tümü seçeneği, seviye ve başlık araması korundu. Başlık, kaynak düğmesi ve filtre alanı sıkıştırıldı; makale listesi daha yukarı taşındı. Mobil görünürlük ve filtre testleri güncellendi.
+
 ## 0.3.61 — 2026-12-07
 - Engoo ekranı sadeleştirildi; resmi Materials düğmesi ve departman bazlı 26 seçilmiş makale başlığı, 22 departman filtresi, seviye filtresi ve başlık araması eklendi. Doğrudan adresi bulunamayan makaleler açıkça kaynak liste bağlantısı olarak işaretlenir. Özgün 3D departman ikonları kullanılır; makale metinleri kopyalanmaz, katalog otomatik güncellenmez.
 

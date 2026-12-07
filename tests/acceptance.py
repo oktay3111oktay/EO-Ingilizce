@@ -39,8 +39,10 @@ with sync_playwright() as p:
             elif name == "engoo":
                 expect(page.locator(".engoo-panel a")).to_have_attribute("href","https://engoo.com/app/materials/en")
                 expect(page.locator(".engoo-article")).to_have_count(26)
-                expect(page.locator(".engoo-filters button")).to_have_count(23)
-                page.locator('[data-act="engoo-dept"][data-val="audit"]').click()
+                expect(page.locator("#engooDepartment option")).to_have_count(23)
+                expect(page.locator(".engoo-filters")).to_have_count(0)
+                assert page.evaluate("document.querySelector('.engoo-article').getBoundingClientRect().bottom <= innerHeight"), "First Engoo article should be visible without scrolling"
+                page.locator("#engooDepartment").select_option("audit")
                 expect(page.locator(".engoo-article")).to_have_count(4)
                 page.locator("#engooLevel").select_option("9")
                 expect(page.locator(".engoo-article")).to_have_count(1)
@@ -48,7 +50,8 @@ with sync_playwright() as p:
                 expect(page.locator(".engoo-article")).to_have_count(0)
                 page.locator("#engooSearch").fill("")
                 page.locator("#engooLevel").select_option("all")
-                page.locator('[data-act="engoo-dept"][data-val="all"]').click()
+                page.locator("#engooDepartment").select_option("all")
+                expect(page.locator(".engoo-article")).to_have_count(26)
                 expect(page.locator("main h1")).to_have_count(0)
                 expect(page.locator("main .back-link")).to_be_visible()
             elif name == "vocab":
