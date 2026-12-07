@@ -1,12 +1,12 @@
-import {phonemeAlignment,referencePhones,syllableEvidence} from './audio-study.js?v=082';
-import {parseScreenshots} from './ocr-structure.js?v=082';
-import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsPhoto,photoUpgradeAllowed,commonsPhotoCandidate,photoSearchQueries,photoRelevance,openversePhotoCandidate,photoMeaningMatches,diversePhotoCandidates,reviewedPhotoTitles} from './card-visuals.js?v=082';
-import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=082';
-import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=082';
-import {createOCR} from './ocr.js?v=082';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=082';import{load,save,pack,unpack}from './db.js?v=082';import{importFiles}from './importers.js?v=082';import{voices,normalizeLocale,selectVoice,speak,speakSeries,pauseSpeech,repeatSpeech,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=082';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=082';
+import {phonemeAlignment,referencePhones,syllableEvidence} from './audio-study.js?v=083';
+import {parseScreenshots} from './ocr-structure.js?v=083';
+import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsPhoto,photoUpgradeAllowed,commonsPhotoCandidate,photoSearchQueries,photoRelevance,openversePhotoCandidate,photoMeaningMatches,diversePhotoCandidates,reviewedPhotoTitles} from './card-visuals.js?v=083';
+import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=083';
+import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=083';
+import {createOCR} from './ocr.js?v=083';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=083';import{load,save,pack,unpack}from './db.js?v=083';import{importFiles}from './importers.js?v=083';import{voices,normalizeLocale,selectVoice,speak,speakSeries,pauseSpeech,repeatSpeech,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=083';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=083';
 let lessons=[...builtInLessons];
-const $=s=>document.querySelector(s),main=$('#main');const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const attr=E;const B=(t,a,v='',cls='')=>`<button class="${cls}" data-act="${a}" data-val="${attr(v)}">${E(t)}</button>`;const T=(s,lang='en-US')=>B('🔊','say',JSON.stringify({s,lang}));const opts=(arr,sel='')=>arr.map(x=>`<option ${x===sel?'selected':''}>${E(x)}</option>`).join('');const date=x=>x?new Date(x).toLocaleString('tr-TR'):'—';let S,route='home',Q=null,exam=null,activeProgram=null,sceneIdx=0,transientAudio=null,noticeTimer,working=false,language='tr';let urls=[];const urlFor=blob=>{let u=URL.createObjectURL(blob);urls.push(u);return u};const say=(s,l)=>speak(s,S.settings,l);const sayHidden=(s,l)=>speak(s,{...S.settings,hideSpokenText:true},l);function notice(t){$('#notice').textContent=t;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#notice').textContent='',6500)}function micStatus(on){$('#micStatus').textContent=on?'🔴 Mic on':'● Mic off'}onSpeechStatus(s=>$('#ttsStatus').textContent=s);const persist=async()=>{await save(S)};function defaults(){return{schema:1,sources:[],cards:[],attempts:[],recordings:[],programs:[],conversations:[],platforms:seedPlatforms.map(([name,url,kind,quota])=>({id:id(),name,url,kind,quota})),categories:[...categories],settings:{accent:'en-US',rate:1,voice:'',remoteASR:false,remoteTTS:false,keepAudio:false,lang:'tr'},created:Date.now()}}function page(t,sub,body){const title=nav.find(x=>x[0]===route)?.[2]||t;main.innerHTML=`${route==='home'?'':'<a class="back-link" href="#home">← Back to modes</a>'}<h1>${E(title)}</h1>${sub?`<p class="muted page-intro">${E(sub)}</p>`:''}${body}`}
+const $=s=>document.querySelector(s),main=$('#main');const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const attr=E;const B=(t,a,v='',cls='')=>`<button class="${cls}" data-act="${a}" data-val="${attr(v)}">${E(t)}</button>`;const T=(s,lang='en-US')=>B('🔊','say',JSON.stringify({s,lang}));const opts=(arr,sel='')=>arr.map(x=>`<option ${x===sel?'selected':''}>${E(x)}</option>`).join('');const date=x=>x?new Date(x).toLocaleString('tr-TR'):'—';let S,route='home',Q=null,exam=null,activeProgram=null,sceneIdx=0,transientAudio=null,noticeTimer,working=false,language='tr';let urls=[];const urlFor=blob=>{let u=URL.createObjectURL(blob);urls.push(u);return u};const say=(s,l)=>speak(s,S.settings,l);const sayHidden=(s,l)=>speak(s,{...S.settings,hideSpokenText:true},l);function notice(t){$('#notice').textContent=t;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#notice').textContent='',6500)}function micStatus(on){$('#micStatus').textContent=on?'🔴 Mic on':'● Mic off'}onSpeechStatus(s=>$('#ttsStatus').textContent=s);const persist=async()=>{await save(S)};function defaults(){return{schema:1,sources:[],cards:[],attempts:[],recordings:[],programs:[],conversations:[],platforms:seedPlatforms.map(([name,url,kind,quota])=>({id:id(),name,url,kind,quota})),categories:[...categories],settings:{accent:'en-US',rate:1,voice:'',remoteASR:false,remoteTTS:false,keepAudio:false,lang:'tr'},created:Date.now()}}function page(t,sub,body,showTitle=true){const title=nav.find(x=>x[0]===route)?.[2]||t;main.innerHTML=`${route==='home'?'':'<a class="back-link" href="#home">← Back to modes</a>'}${showTitle?`<h1>${E(title)}</h1>`:''}${sub?`<p class="muted page-intro">${E(sub)}</p>`:''}${body}`}
 
 const studyScope={categories:[],sources:[]};let studyRefresh=null,vocabIndex=0,vocabPending=null,vocabQuery='';
 const studyModes=[['vocab','Vocabulary','book'],['pronunciation','Pronunciation','mic'],['listening','Listening','headphones'],['speaking','Speaking','chat'],['reading','Reading','read'],['writing','Writing','pen'],['grammar','Grammar','grammar'],['business','Business English','briefcase'],['live','Live Conversation','video'],['exam','Exams','check'],['review','Review','repeat'],['coach','Learning Coach','coach'],['stats','Progress','chart']];
@@ -496,7 +496,7 @@ async function imageReviewManifest(state,items){
 function unstructuredImageSources(state){const ids=new Set(state.cards.filter(c=>c.structured).map(c=>c.sourceId));return state.sources.filter(s=>s.kind==='image'&&!ids.has(s.id));}
 
 function vocab(){
- page('Vocabulary','','<div id="vlist"></div>');
+ page('Vocabulary','','<div id="vlist"></div>',false);
  // Only learning material appears here. Source management remains independent.
  function showExamples(examples){
   const rows=consolidationUniqueExamples(examples);
@@ -504,12 +504,12 @@ function vocab(){
   return '<section class="vocab-examples"><h3>Examples</h3>'+rows.map((x,i)=>{
    const corrected=String(x.alternative||'').startsWith('SOURCE-CORRECTION: ');
    const text=corrected?x.alternative.slice('SOURCE-CORRECTION: '.length):x.en;
-   return '<div class="vocab-example"><p><span class="vocab-example-num">'+(i+1)+'.</span> '+E(text)+' '+T(text)+'</p>'+(!corrected&&x.tr?translation(x.tr,'Show Turkish translation'):'')+(!corrected&&x.alternative?'<p class="muted">Alternative: '+E(x.alternative)+' '+T(x.alternative)+'</p>':'')+'</div>';
+   return '<div class="vocab-example"><p><span class="vocab-example-num">'+(i+1)+'.</span> '+E(text)+'</p>'+(!corrected&&x.tr?translation(x.tr,'Show Turkish translation'):'')+(!corrected&&x.alternative?'<p class="muted">Alternative: '+E(x.alternative)+'</p>':'')+'</div>';
   }).join('')+'</section>';
  }
  function showDefinition(c){
   const d=englishDefinition(c);
-  return '<section class="vocab-definition"><h3>English definition</h3>'+(d?'<p>'+E(d.text)+' '+T(d.text)+'</p>':'<p class="muted">No English definition yet.</p>')+'</section>';
+  return '<section class="vocab-definition">'+(d?'<p>'+E(d.text)+'</p>':'<p class="muted">No English definition yet.</p>')+'</section>';
  }
  function content(c){
   const members=c.consolidation?consolidationMembers(c):[];
@@ -528,7 +528,7 @@ function vocab(){
   if(!rows.length){area.innerHTML='<article class="card vocab-focus"><p>No approved vocabulary cards yet.</p><a href="#library">Import or approve cards in Source Library</a></article>';return}
   const c=rows[vocabIndex];
   const pager='<div class="vocab-pager" role="group" aria-label="Vocabulary card navigation"><button data-act="vocab-page" data-val="-1" aria-label="Previous card" '+(vocabIndex===0?'disabled':'')+'>← Previous</button><span id="vocabPosition" aria-live="polite">'+(vocabIndex+1)+' / '+rows.length+'</span><button data-act="vocab-page" data-val="1" aria-label="Next card" '+(vocabIndex===rows.length-1?'disabled':'')+'>Next →</button></div>';
-  area.innerHTML='<article class="card vocab-focus" data-vocab-card="'+attr(c.id)+'"><div class="vocab-head"><h2 class="english">'+E(c.en)+'</h2>'+T(c.en)+'</div>'+visualCover(c)+pager+'<div class="vocab-content">'+content(c)+(c.syn?'<section class="vocab-definition"><h3>Similar words</h3><p>'+E(c.syn)+' '+T(c.syn)+'</p></section>':'')+(c.ant?'<section class="vocab-definition"><h3>Opposites</h3><p>'+E(c.ant)+' '+T(c.ant)+'</p></section>':'')+'</div></article>';
+  area.innerHTML='<article class="card vocab-focus" data-vocab-card="'+attr(c.id)+'"><div class="vocab-head"><h2 class="english">'+E(c.en)+'</h2>'+T(c.en)+'</div>'+visualCover(c)+pager+'<div class="vocab-content">'+content(c)+(c.syn?'<section class="vocab-definition"><h3>Similar words</h3><p>'+E(c.syn)+'</p></section>':'')+(c.ant?'<section class="vocab-definition"><h3>Opposites</h3><p>'+E(c.ant)+'</p></section>':'')+'</div></article>';
  }
  studyRefresh=draw;draw();
 }
@@ -1066,7 +1066,7 @@ function requestWhisper(type,audio,mode='en'){
  if(whisperPending)throw Error('Whisper is busy.');
  if(whisperWorker&&whisperMode!==mode){whisperWorker.terminate();whisperWorker=null;whisperReady=false;}
  if(!whisperWorker){
-  whisperMode=mode;whisperWorker=new Worker('./src/whisper-worker.js?v=082&mode='+encodeURIComponent(mode),{type:'module'});
+  whisperMode=mode;whisperWorker=new Worker('./src/whisper-worker.js?v=083&mode='+encodeURIComponent(mode),{type:'module'});
   whisperWorker.onmessage=({data:d})=>{
    if(d.type==='progress'){whisperStatus('Downloading model: '+d.file+(d.percent===null?'':' · '+d.percent+'%'));return}
    const p=whisperPending;if(!p||d.id!==p.id)return;
@@ -1142,7 +1142,7 @@ function stopPhonemes(reason='Phoneme model stopped.'){
 function phonemeRequest(type,audio){
  if(phonemePending)throw Error('Phoneme model is busy.');
  if(!phonemeWorker){
-  phonemeWorker=new Worker('./src/phoneme-worker.js?v=082',{type:'module'});
+  phonemeWorker=new Worker('./src/phoneme-worker.js?v=083',{type:'module'});
   phonemeWorker.onmessage=({data:d})=>{
    const p=phonemePending;if(!p||p.id!==d.id)return;
    if(d.type==='progress'){phonemeStatus('Model download: '+d.file+' · '+(d.percent??'…')+'%');return}
@@ -1304,7 +1304,7 @@ function stopLocalChat(reason='Local AI stopped.'){
 function localChatRequest(type,messages){
  if(localChatPending)throw Error('Local AI is busy.');
  if(!localChatWorker){
-  localChatWorker=new Worker('./src/local-chat-worker.js?v=082',{type:'module'});
+  localChatWorker=new Worker('./src/local-chat-worker.js?v=083',{type:'module'});
   localChatWorker.onmessage=({data:d})=>{
    const p=localChatPending;if(!p||d.id!==p.id)return;
    if(d.type==='progress'){chatStatus('Model download: '+d.file+' · '+(d.percent??'…')+'%');return}

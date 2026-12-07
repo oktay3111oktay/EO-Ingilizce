@@ -23,7 +23,11 @@ with sync_playwright() as p:
         };""")
         def route(name):
             page.goto(BASE+"#"+name)
-            expect(page.locator("main h1")).to_have_text(ROUTES[name])
+            if name == "vocab":
+                expect(page.locator("#vlist")).to_be_visible()
+                expect(page.locator("main h1")).to_have_count(0)
+            else:
+                expect(page.locator("main h1")).to_have_text(ROUTES[name])
         def click(action):
             page.locator('[data-act="'+action+'"]').first.click()
         for name in ROUTES:
@@ -54,6 +58,9 @@ with sync_playwright() as p:
         expect(page.locator("#nav")).not_to_have_class("open")
         expect(page.locator("#vocabOptions")).to_have_count(0)
         expect(page.locator("#vlist .vocab-definition").first).to_be_visible()
+        expect(page.locator("#vlist").get_by_text("English definition", exact=True)).to_have_count(0)
+        expect(page.locator("#vlist .vocab-head [data-act='say']")).to_have_count(1)
+        expect(page.locator("#vlist .vocab-content [data-act='say']")).to_have_count(0)
         expect(page.locator("#vlist").get_by_text("Content audit", exact=True)).to_have_count(0)
         expect(page.locator("#vlist").get_by_text("Edit card", exact=True)).to_have_count(0)
         expect(page.locator('[aria-label="Previous card"]')).to_be_disabled()

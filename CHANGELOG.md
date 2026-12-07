@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.53 — 2026-12-07
+- Vocabulary ekranında üst başlık ve English definition etiketi kaldırıldı. Tanım ve örnek cümleler görünür; seslendirme düğmesi yalnızca kelime başlığında kalır. Benzer ve zıt kelimeler de ek seslendirme düğmesi olmadan gösterilir.
+
 ## 0.3.52 — 2026-12-07
 - Vocabulary çalışma ekranı sadeleştirildi: İngilizce tanımlar ve örnek cümleler sürekli görünür, Türkçe anlam ve örnek çevirileri kapalı/açılabilir. Content audit, Edit card, Search & filters, kaynak notları ve yönetim kontrolleri kart ekranından çıkarıldı. Onaylı kartlar, mevcut görseller ve kaynak/denetim verileri korunur. Birleştirilmiş kartlarda örnekler anlamlarına göre açık görünür.
 
