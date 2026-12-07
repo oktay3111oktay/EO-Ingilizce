@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.73 — 2026-12-07
+- Android ana ekranından açılış Modes sayfasına yönlendirilir. Manifest başlangıç adresi ve launch handler güncellendi; kurulu PWA ilk açılışta eski Translator fragmentini temizler. Android mevcut pencereyi geri getirirse 1,5 saniye üzeri arka plan dönüşlerinde, aktif kayıt/işlem yoksa Modes'a döner. Normal tarayıcı derin bağlantıları korunur; öğrenme verileri ve modeller silinmez. Kurulu görünüm simülasyon testleri eklendi, gerçek Android başlatıcısı doğrulanmadı.
+
 ## 0.3.72 — 2026-12-07
 - Ana ekran simgesi premium lacivert zemin ve altın EN konuşma balonu olarak yenilendi. 192/512 PNG, SVG ve maskable manifest desteği; uygulama kimliği ve öğrenme verileri değişmedi.
 

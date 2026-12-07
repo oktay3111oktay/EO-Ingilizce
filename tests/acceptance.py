@@ -189,4 +189,21 @@ with sync_playwright() as p:
         assert not errors,errors
         print("PASS",width,"all 18 non-photo routes, permissions, listening gate, simulated worker cancellation")
         ctx.close()
+    # Installed app cold launch must disregard an old shortcut's translator fragment.
+    ctx=browser.new_context(viewport={"width":390,"height":844})
+    page=ctx.new_page()
+    page.add_init_script("""const nativeMatch=window.matchMedia.bind(window);window.matchMedia=q=>q==='(display-mode: standalone)'?{matches:true,media:q,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}:nativeMatch(q);""")
+    page.goto(BASE+"#translator")
+    expect(page.locator("main")).to_have_attribute("data-page","home")
+    page.locator('.mode-tile[href="#translator"]').click()
+    expect(page.locator("main")).to_have_attribute("data-page","translator")
+    page.reload()
+    expect(page.locator("main")).to_have_attribute("data-page","home")
+    ctx.close()
+    # A launcher URL also opens home in a regular browser.
+    ctx=browser.new_context()
+    page=ctx.new_page()
+    page.goto(BASE+"?launch=home#translator")
+    expect(page.locator("main")).to_have_attribute("data-page","home")
+    ctx.close()
     browser.close()
