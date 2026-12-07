@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.68 — 2026-12-07
+- AI konuşması varsayılan ve hazır soru modu ayrı seçim. Model yavaş veya başarısızsa sessizce hazır sorulara geçilmez. AI ve Whisper otomatik oturum boyunca bellekte tutulur; uygun tarayıcı konuşma tanıma kullanılır (uzak tanıma yalnız mevcut açık izinle). WebGPU desteklenirse denenir, CPU yedeği vardır. AI cevabı gerçek soruyu yanıtlamaya odaklanır; tekrar ve yavaş konuşma komutları doğrudan işlenir. Düzeltmeler ayrı panel ve transkriptte gösterilir; AI önerileri doğrulanmış kurallardan ayrılır. Cihazdaki hız ve serbest yanıt kalitesi henüz doğrulanmadı.
+
 ## 0.3.67 — 2026-12-07
 - Sesli Tutor başlangıcında model çıkarımı beklenmez: Alex anında yerel selamlama ve konuya uygun açılış sorusu okur. AI yanıt üretimi ilk yanıttan sonra başlar; yükleme/çıkarım süresi sınırlandı, geç kalırsa açıkça belirtilen hazır konu sorularına geçilir. Ses testi ve ayar bağlantısı eklendi, izinli başka İngilizce aksana geri dönüş ve ses zaman aşımı eklendi. Durum etiketleri güncellendi. Cihazdaki ses gecikmesi henüz doğrulanmadı.
 

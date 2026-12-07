@@ -399,3 +399,5 @@ main[data-page="engoo"] .back-link{margin-bottom:8px}
 .personal-tutor [hidden]{display:none!important}
 .tutor-transcript{font-size:12px;margin:8px 0}
 @media(prefers-reduced-motion:reduce){.av-eyes,.tutor-avatar-stage[data-phase=speaking] .av-mouth{animation:none}.tutor-avatar-stage[data-phase=speaking] .av-mouth{transform:scaleY(1.5)}}
+
+.tutor-live-feedback{margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:12px}.tutor-live-feedback h3{margin:0 0 7px;font-size:15px}.tutor-live-feedback p{font-size:13px;margin:4px 0}.tutor-correction{border-top:1px solid var(--line);padding:6px 0}.tutor-correction .wrong{color:#ef989d}.tutor-correction .correct{color:#80d9aa}.tutor-correction small{font-size:11px;color:var(--muted)}#localTutorVoiceTest{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}#localTutorVoiceTest .btn,#localTutorVoiceTest button{font-size:12px;padding:7px 9px}

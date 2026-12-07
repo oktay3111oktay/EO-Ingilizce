@@ -1,10 +1,14 @@
 const MODEL='onnx-community/SmolLM2-360M-Instruct-ONNX';
-let generator=null,busy=false;
+let generator=null,busy=false,backend='wasm';
 async function prepare(id){
  if(generator)return generator;
  const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');
  env.allowLocalModels=false;env.useBrowserCache=true;env.backends.onnx.wasm.numThreads=1;env.backends.onnx.wasm.proxy=false;
- generator=await pipeline('text-generation',MODEL,{device:'wasm',dtype:'q4',progress_callback:p=>{if(p.status==='progress')self.postMessage({type:'progress',id,file:String(p.file||''),percent:Number.isFinite(p.progress)?Math.round(p.progress):null})}});
+ const progress_callback=p=>{if(p.status==='progress')self.postMessage({type:'progress',id,file:String(p.file||''),percent:Number.isFinite(p.progress)?Math.round(p.progress):null})};
+ if(globalThis.navigator?.gpu){
+  try{const adapter=await navigator.gpu.requestAdapter();if(adapter){self.postMessage({type:'status',id,message:'Starting GPU acceleration…'});generator=await pipeline('text-generation',MODEL,{device:'webgpu',dtype:'q4',progress_callback});backend='webgpu'}}catch(e){self.postMessage({type:'status',id,message:'GPU unavailable · using CPU'})}
+ }
+ if(!generator){backend='wasm';generator=await pipeline('text-generation',MODEL,{device:'wasm',dtype:'q4',progress_callback})}
  return generator;
 }
 self.onmessage=async({data:d})=>{
@@ -12,11 +16,11 @@ self.onmessage=async({data:d})=>{
  busy=true;
  try{
   if(!['prepare','reply'].includes(d?.type))throw Error('Unsupported request.');
-  if(d.type==='prepare'){await prepare(d.id);self.postMessage({type:'ready',id:d.id});return}
+  if(d.type==='prepare'){await prepare(d.id);self.postMessage({type:'ready',id:d.id,backend});return}
   const messages=d.messages;
   if(!Array.isArray(messages)||messages.length<2||messages.length>9||messages[0]?.role!=='system'||messages.at(-1)?.role!=='user'||messages.some(m=>!['system','user','assistant'].includes(m.role)||typeof m.content!=='string'||m.content.length>1200))throw Error('Invalid conversation.');
   const pipe=await prepare(d.id);
-  const output=await pipe(messages,{max_new_tokens:48,do_sample:false,return_full_text:false,repetition_penalty:1.1});
+  const output=await pipe(messages,{max_new_tokens:64,do_sample:false,return_full_text:false,repetition_penalty:1.1});
   const generated=output?.[0]?.generated_text;
   const text=typeof generated==='string'?generated:Array.isArray(generated)&&generated.at(-1)?.role==='assistant'?generated.at(-1)?.content:'';
   if(typeof text!=='string'||!text.trim())throw Error('No reply generated.');
