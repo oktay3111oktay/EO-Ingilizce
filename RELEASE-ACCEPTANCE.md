@@ -15,3 +15,5 @@ Candidate release: 0.3.48 (0.3.47 syntax fix). Version 0.3.46 all four real infe
 - Human evaluation of local AI teaching quality and incorrect responses.
 
 No acoustic pronunciation score or V1.0 final approval is claimed before these checks. Experimental models remain optional. Settings > Device readiness provides browser capability checks without accessing microphone or downloading models.
+
+Scope change, release 0.3.49: pronunciation playback is sufficient for current use. Further phoneme and stress accuracy development is deferred. Mixed Small is optional and experimental. WhatsApp import is independent of speech features.

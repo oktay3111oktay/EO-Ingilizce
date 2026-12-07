@@ -1,6 +1,6 @@
 """Real browser worker model inference; only synthetic test phrases, never user recordings.
 Transport, runtime and outputs are tested, not learner pronunciation accuracy."""
-import os, json, math, wave, struct, subprocess, re
+import os, json, math, wave, struct, subprocess, re, time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright
@@ -57,25 +57,36 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     elif KIND=="phoneme":
         url="./src/phoneme-worker.js"
         payload=[{"type":"prepare"},{"type":"recognize","audio":speech("ship","en-us",tmp,"ship")},{"type":"recognize","audio":speech("sheep","en-us",tmp,"sheep")}]
-    elif KIND=="mixed":
-        url="./src/whisper-worker.js?mode=mixed"
+    elif KIND in ("mixed","mixed-small"):
+        url="./src/whisper-worker.js?mode="+KIND
         audio=speech("Would have","en-us",tmp,"en1")+[0.0]*1600+speech("arasındaki farkı öğrenmek istiyorum","tr",tmp,"tr")+[0.0]*1600+speech("could have","en-us",tmp,"en2")
-        payload=[{"type":"prepare"},{"type":"transcribe","audio":audio[:15*16000]}]
+        audio2=speech("Should have","en-us",tmp,"en3")+[0.0]*1600+speech("ne anlama geliyor","tr",tmp,"tr2")
+        payload=[{"type":"prepare"},{"type":"transcribe","audio":audio[:15*16000]},{"type":"transcribe","audio":audio2[:15*16000]}]
     else:
         assert KIND=="english"
         url="./src/whisper-worker.js?mode=en"
         payload=[{"type":"prepare"},{"type":"transcribe","audio":speech("I would have gone earlier.","en-us",tmp,"en")}]
+    started=time.monotonic()
     result=page.evaluate(script,{"url":url,"requests":payload})
+    print("Elapsed including model load:",round(time.monotonic()-started,2),"seconds")
     assert result[0]["type"]=="ready",result
     assert all(r.get("type")=="result" and r.get("text","").strip() for r in result[1:]),result
     assert not [(m,u) for m,u in requests if m not in ("GET","HEAD") and not u.startswith(BASE)],"unexpected external upload"
     print(json.dumps({"release":version,"model":KIND,"results":result,"external_uploads":0},ensure_ascii=False))
     if KIND=="english":
         print("English keyword check:",sum(w in result[1]["text"].lower() for w in ["would","have","gone","earlier"]),"/4")
-    if KIND=="mixed":
-        variants=[{"label":"Automatic","text":result[1]["text"]}]+result[1].get("alternatives",[])
-        for v in variants:
-            print("Mixed quality",v["label"],[w for w in ["would have","could have","fark"] if w in v["text"].lower()])
+    if KIND in ("mixed","mixed-small"):
+        targets=[["would have","could have","fark"],["should have","anlam","geliyor"]]
+        total=0
+        for row,terms in zip(result[1:],targets):
+            variants=[{"label":"Automatic","text":row["text"]}]+row.get("alternatives",[])
+            counts=[]
+            for v in variants:
+                found=[w for w in terms if w in v["text"].lower()]
+                counts.append(len(found))
+                print("Mixed quality",v["label"],found)
+            total+=max(counts)
+        print("MIXED_BEST_VARIANT_TERMS",total,"/6 (synthetic; human selection needed)")
     if KIND=="phoneme":
         print("Distinct synthetic minimal-pair outputs:",result[1]["text"]!=result[2]["text"])
     print("PASS: actual browser model inference returned text; no human pronunciation or real mobile performance claim.")

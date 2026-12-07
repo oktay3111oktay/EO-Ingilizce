@@ -1,6 +1,6 @@
-import {speechSegments} from './audio-study.js?v=078';
+import {speechSegments} from './audio-study.js?v=079';
 // Optional on-device speech-to-text. Never sends audio to a hosted inference API.
-const mixed=new URL(self.location.href).searchParams.get('mode')==='mixed';
+const mode=new URL(self.location.href).searchParams.get('mode'),mixed=mode==='mixed'||mode==='mixed-small';
 let transcriber=null,loading=null,busy=false;
 async function prepare(){
  if(transcriber)return transcriber;
@@ -10,7 +10,7 @@ async function prepare(){
   // GitHub Pages does not guarantee cross-origin isolation; use a single WASM thread.
   env.backends.onnx.wasm.numThreads=1;
   env.backends.onnx.wasm.proxy=false;
-  transcriber=await pipeline('automatic-speech-recognition',(mixed?'onnx-community/whisper-base':'Xenova/whisper-tiny.en'),{
+  transcriber=await pipeline('automatic-speech-recognition',(mode==='mixed-small'?'onnx-community/whisper-small':mixed?'onnx-community/whisper-base':'Xenova/whisper-tiny.en'),{
    device:'wasm',dtype:'q8',
    progress_callback:p=>{if(p.status==='progress')self.postMessage({type:'progress',file:String(p.file||''),percent:Number.isFinite(p.progress)?Math.round(p.progress):null});}
   });

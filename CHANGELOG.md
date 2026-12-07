@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.49 — 2026-12-07
+- Karma dil için isteğe bağlı Whisper Small q8 modeli; standart Base varsayılan olarak korunur, büyük model indirme onayı gerekir. İki ortak test cümlesinde Base/Small karşılaştırması. WhatsApp ek arşiv aktarım kılavuzu ve onaylı kart/öğrenme geçmişi koruma regresyon testi. Fonem ve vurgu özelliklerinde işlev değişikliği yok; fotoğraf çalışması askıda.
+
 ## 0.3.48 — 2026-12-07
 - 0.3.47 yerel sohbet talimatındaki JavaScript dize sözdizimi hatası giderildi. Kalite ve model testleri yeniden başlatılır.
 
