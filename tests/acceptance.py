@@ -30,11 +30,11 @@ with sync_playwright() as p:
             assert page.evaluate("parseFloat(getComputedStyle(document.querySelector('main')).paddingBottom) < 80")
             if name == "home":
                 expect(page.locator("main h1")).to_have_text("Modes")
-                expect(page.locator(".mode-grid .mode-tile")).to_have_text(["Vocabulary","Engoo","Exams","Review","Progress","Live Conversation","Learning Coach"])
+                expect(page.locator(".mode-grid .mode-tile")).to_have_text(["Vocabulary","Engoo","Review","Progress","Live Conversation","Learning Coach"])
                 expect(page.locator(".be-depts")).to_have_count(0)
-                expect(page.locator(".mode-grid .premium-icon")).to_have_count(7)
+                expect(page.locator(".mode-grid .premium-icon")).to_have_count(6)
                 expect(page.locator(".mode-grid .mode-feature")).to_have_count(2)
-                expect(page.locator('#nav a[href="#reading"], #nav a[href="#writing"], #nav a[href="#listening"], #nav a[href="#pronunciation"], #nav a[href="#business"], #nav a[href="#grammar"], #nav a[href="#speaking"]')).to_have_count(0)
+                expect(page.locator('#nav a[href="#reading"], #nav a[href="#writing"], #nav a[href="#listening"], #nav a[href="#pronunciation"], #nav a[href="#business"], #nav a[href="#grammar"], #nav a[href="#speaking"], #nav a[href="#exam"]')).to_have_count(0)
                 expect(page.locator('#nav a[href="#engoo"]')).to_have_count(1)
             elif name == "engoo":
                 expect(page.locator(".engoo-panel a")).to_have_attribute("href","https://engoo.com/app/materials/en")

@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.64 — 2026-12-07
+- Exams ana ekran ve navigasyon menüsünden geçici olarak gizlendi. Sınav içerikleri, rotası ve geçmiş kayıtları korunur. Altı görünür mod iki sütunlu düzende gösterilir; Live Conversation ve Learning Coach en altta kalır.
+
 ## 0.3.63 — 2026-12-07
 - Speaking ve Grammar ana ekran ve navigasyondan geçici olarak gizlendi. Ders içerikleri, rotaları ve öğrenme verileri korunur. Ana ekranda 7 çalışma modu; ilk sırada Vocabulary, Engoo ve Exams, ikinci sırada Review ve Progress, en altta Live Conversation ve Learning Coach.
 

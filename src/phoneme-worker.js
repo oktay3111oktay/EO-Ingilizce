@@ -1,4 +1,4 @@
-import {buildPhonemeVocabulary,normalizePhonemeAudio,decodePhonemeLogits} from './phoneme-ctc.js?v=093';
+import {buildPhonemeVocabulary,normalizePhonemeAudio,decodePhonemeLogits} from './phoneme-ctc.js?v=094';
 const MODEL='onnx-community/wav2vec2-ljspeech-gruut-ONNX';
 const ROOT='https://huggingface.co/'+MODEL+'/resolve/main/';
 let engine=null,busy=false;
