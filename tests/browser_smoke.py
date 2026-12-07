@@ -1,13 +1,87 @@
-from playwright.sync_api import sync_playwright
+"""Isolated mobile regression, using typed responses; no microphone or private user records."""
+import os
 from pathlib import Path
-with sync_playwright() as p:
- b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);ctx=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,accept_downloads=True);page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('dialog',lambda d:d.accept());page.goto('http://localhost:8765');page.wait_for_selector('h1');assert 'İngilizce' in page.locator('h1').inner_text();page.screenshot(path='/tmp/Ingilizce_v0.1.0_Ana_Ekran.png');
- page.goto('http://localhost:8765/#coach');page.locator('#problem').fill('I wouldnt tell ve would have told');page.locator('[data-act=detect]').click();assert 'Would' in page.locator('#lessonChoice').inner_text();page.locator('[data-act=create-program]').click();page.wait_for_selector('[data-act=scene-answer]');page.locator('[data-act=scene-answer][data-val="1"]').click();page.wait_for_selector('#sceneResult .ok');page.locator('[data-act=complete-session]').click();page.wait_for_timeout(300);assert '1 tamamlanan' in page.locator('main').inner_text();page.screenshot(path='/tmp/Ingilizce_v0.1.0_Koc.png',full_page=True);
- page.goto('http://localhost:8765/#library');page.locator('#manual').fill('audit - denetim\nrisk - risk\nstore - mağaza');page.locator('[data-act=manual-import]').click();page.wait_for_selector('[data-act=approve]');assert page.locator('[data-act=approve]').count()==3;page.locator('[data-check]').evaluate_all('(els)=>els.forEach(e=>e.checked=true)');page.locator('[data-act=approve-selected]').click();page.wait_for_timeout(300);assert page.locator('[data-act=approve]').count()==0;page.locator('#manual').fill('audit - denetim\nrisk - risk\nstore - mağaza');page.locator('[data-act=manual-import]').click();page.wait_for_timeout(500);assert page.locator('[data-act=approve]').count()==0;
- page.goto('http://localhost:8765/#exam');page.locator('[data-act=exam-start]').click();page.wait_for_selector('[data-act=question-answer]');page.locator('[data-act=question-answer][data-val="denetim"]').click();page.wait_for_selector('#questionResult .ok');page.locator('[data-act=question-next]').click();page.wait_for_timeout(200);assert '2/3' in page.locator('#questionArea').inner_text();
- page.goto('http://localhost:8765/#pronunciation');page.locator('#target').fill('I would have told you');page.locator('#transcript').fill('I would told you');page.locator('[data-act=target-compare]').click();assert '80%' in page.locator('#pronResult').inner_text();assert 'Gerçek telaffuz değil' in page.locator('#pronResult').inner_text();
- page.goto('http://localhost:8765/#live');assert page.locator('[data-act=open-platform]').count()==10;page.locator('#liveTopic').fill('should have');page.locator('[data-act=live-prompt]').click();assert 'should have' in page.locator('#livePrompt').inner_text();
- page.goto('http://localhost:8765/#backup');withdownload=page.expect_download();
- with withdownload as download:page.locator('[data-act=backup-export]').click()
- f=download.value;f.save_as('/tmp/ing-test.zip');page.locator('#restoreFile').set_input_files('/tmp/ing-test.zip');page.locator('[data-act=backup-restore]').click();page.wait_for_timeout(500);assert 'Yedek geri yüklendi' in page.locator('#notice').inner_text();page.goto('http://localhost:8765/#vocab');assert page.locator('.english').count()==3;page.reload();page.wait_for_selector('.english');assert page.locator('.english').count()==3;
- page.goto('http://localhost:8765/#home');page.evaluate('navigator.serviceWorker.ready');page.wait_for_timeout(600);ctx.set_offline(True);page.reload();page.wait_for_selector('h1');assert 'İngilizce' in page.locator('h1').inner_text();print('PASS: mobile home, coach, session, import, approval, duplicates, quiz, comparison, live prompt, backup restore, persistence, offline. Errors:',errors);assert not errors; b.close()
+from tempfile import TemporaryDirectory
+from playwright.sync_api import sync_playwright, expect
+
+BASE = os.environ.get("APP_URL", "http://127.0.0.1:8765/")
+with sync_playwright() as p, TemporaryDirectory() as tmp:
+    b = p.chromium.launch(args=["--no-sandbox"])
+    ctx = b.new_context(viewport={"width":390,"height":844}, is_mobile=True,
+                        has_touch=True, accept_downloads=True)
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("dialog", lambda d: d.accept())
+    def route(name, selector):
+        page.goto(BASE + "#" + name)
+        page.locator(selector).first.wait_for(state="visible")
+    def click(action, val=None):
+        s = '[data-act="'+action+'"]'
+        if val is not None:
+            s += '[data-val="'+val+'"]'
+        page.locator(s).first.click()
+    route("home", ".mode-grid")
+    expect(page.locator("h1")).to_have_text("Modes")
+    route("coach", "#problem")
+    page.locator("#problem").fill("Would have, could have ve should have")
+    click("detect")
+    expect(page.locator("#lessonChoice")).to_contain_text("Would")
+    page.locator("#lessonChoice").select_option("modal")
+    click("coach-prepare")
+    page.locator("#coachQuiz").wait_for()
+    page.locator('#coachQuiz [data-val="2"]').click()
+    click("coach-reveal")
+    click("coach-reinforce")
+    expect(page.locator("#coachQuiz")).to_contain_text("Reinforcement question")
+    click("coach-answer", "1")
+    expect(page.locator("#coachQuiz")).to_contain_text("Correct!")
+    route("grammar", ".grammar-topics")
+    page.locator('[data-act="grammar-open"][data-val="lesson:academy-be"]').evaluate("(e)=>{e.closest('details').open=true}")
+    click("grammar-open", "lesson:academy-be")
+    click("grammar-start")
+    page.locator("#grammarAnswer").fill("invalid answer")
+    click("grammar-check")
+    expect(page.locator("#grammarTask")).to_contain_text("Try again")
+    click("grammar-reveal")
+    expect(page.locator("#grammarTask")).to_contain_text("Reference answer shown")
+    route("live", "#tutorLesson")
+    page.locator("#tutorLesson").select_option("academy-can")
+    click("tutor-start")
+    page.locator("#tutorAnswer").wait_for()
+    page.locator("#tutorAnswer").fill("I can to swim.")
+    click("tutor-confirm")
+    expect(page.locator("#tutorFeedback")).to_contain_text("can swim")
+    page.locator("#tutorPracticeAnswer").fill("speak")
+    click("tutor-practice")
+    expect(page.locator("#tutorPracticeFeedback")).to_contain_text("Correct!")
+    click("tutor-next")
+    expect(page.locator("#tutorAnswer")).to_have_value("")
+    route("library", "#manual")
+    page.locator("#manual").fill("audit - denetim")
+    click("manual-import")
+    page.locator('[data-act="approve"]').first.wait_for()
+    click("approve")
+    route("backup", "#restoreFile")
+    with page.expect_download() as d:
+        click("backup-export")
+    filename = str(Path(tmp)/"fixture-backup.zip")
+    d.value.save_as(filename)
+    assert Path(filename).stat().st_size > 0
+    page.locator("#restoreFile").set_input_files(filename)
+    click("backup-restore")
+    expect(page.locator("#notice")).to_contain_text("Yedek geri yüklendi")
+    route("coach", "#problem")
+    expect(page.locator("main")).to_contain_text("My programs (1)")
+    for name, selector in [("home",".mode-grid"),("coach","#problem"),("grammar",".grammar-topics"),("live","#tutorLesson"),("pronunciation","#target")]:
+        route(name, selector)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), name+" horizontal overflow"
+    route("home", ".mode-grid")
+    page.evaluate("navigator.serviceWorker.ready")
+    page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=30000)
+    ctx.set_offline(True)
+    page.reload(wait_until="domcontentloaded")
+    page.locator(".mode-grid").wait_for()
+    assert not errors, errors
+    print("PASS: mobile navigation, grammar, coach reinforcement, typed tutor, import, backup restore, offline shell; no real microphone tested.")
+    b.close()

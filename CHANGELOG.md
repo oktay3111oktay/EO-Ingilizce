@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.36 — 2026-12-07
+- Doğrudan Speaking dinleme sorusunun tekrar tıklanarak yapay puan üretmesi engellendi. Günlük plan aktif programın ders kimliğini doğru kullanır. Güncel mobil smoke testi (geçici tarayıcı profili, yazılı cevap, yedek, offline), GitHub Actions kalite iş akışı. Gerçek mikrofon/fonem testi değildir. Fotoğraf sistemi değişmedi.
+
 ## 0.3.35 — 2026-12-07
 - Voice Tutor: yerel İngilizce Whisper seçeneği, onaylanmış metinden kural tabanlı dönüt, farklı takip soruları, yeni kural pekiştirme ve oturum özeti. Günlük plan konuşma görevi geçmiş kural hatalarına göre ders seçer ve bitirilen rehberli oturumla tamamlanır. Modal perfect, be uyumu, can + yalın fiil, have/has ve did + yalın fiil için sınırlı kontrol. Ham ASR metni gramer hatası sayılmaz. Gerçek fonem/telaffuz puanlaması, serbest AI sohbeti ve cihaz testi yok. Fotoğraf işlemleri değişmedi.
 
