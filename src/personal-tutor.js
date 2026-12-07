@@ -26,3 +26,20 @@ export function tutorMessages(topic,level,dep,history,answer,words,mode='each',o
  return [{role:'system',content:system.slice(0,1200)},...turns,{role:'user',content:opening?'Start the conversation with a relevant question in English.':clean(answer,600)}];
 }
 export function tutorCue(reply,words){const text=String(reply??'').trim(),f=' '+fold(text)+' ',missing=words.filter(w=>!f.includes(' '+fold(w.en)+' '));return missing.length?text+'\n\nTry using '+missing.map(w=>w.en).join(' / ')+' in your answer where relevant.':text;}
+
+// Instant spoken introduction and explicitly labelled guided fallback.
+// No inference is needed for these questions; do not claim they are AI-generated.
+const guidedTopics=[
+ [/hirsiz|shoplift|theft|stolen|steal|calin|shrinkage|sorustur|investigat/,['What happened at the store?','What evidence did you collect?','Who did you interview during the investigation?','How did you verify the inventory records?','What controls would you recommend to prevent another incident?','What did you report to management?']],
+ [/denetim|audit|hile|fraud/,['What was the purpose of your last audit?','Which controls did you test?','What did you discover?','How did you verify your findings?','What recommendations did you make?']],
+ [/past tense|past simple|simple past|gecmis zaman/,['What did you do yesterday?','What happened next?','Who did you meet last week?','What did you learn from that experience?','How did you solve a problem recently?']],
+ [/tedarik|supplier|procurement|satin alma/,['How do you select suppliers?','What problems did you have with deliveries?','How did you resolve the issue?','How do you evaluate supplier performance?']],
+ [/musteri|customer|complaint|sikayet/,['How do you handle customer complaints?','Tell me about a difficult customer situation.','What did you do to resolve it?','How could customer service be improved?']],
+ [/finans|finance|butce|budget|muhasebe/,['How do you prepare a budget?','What financial risks do you monitor?','How did you explain the last variance?','What changes would you recommend?']],
+ [/ise alim|recruit|human resources|personel/,['How do you select candidates?','What skills are important for the role?','Tell me about a difficult interview.','How do you evaluate performance?']]
+];
+export function guidedTutorQuestion(topic,turn=0){
+ const text=fold(topic),list=guidedTopics.find(x=>x[0].test(text))?.[1]||['Could you tell me a little about your chosen topic?','Can you describe a specific example?','What happened next?','What was the most important challenge?','What would you do differently?','What did you learn from that experience?'];
+ return list[((Math.floor(Number(turn)||0)%list.length)+list.length)%list.length];
+}
+export function tutorIntroduction(topic){return 'Hello! My name is Alex. I am your English conversation tutor. Let us get started. '+guidedTutorQuestion(topic,0);}

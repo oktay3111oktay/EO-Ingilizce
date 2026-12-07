@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.67 — 2026-12-07
+- Sesli Tutor başlangıcında model çıkarımı beklenmez: Alex anında yerel selamlama ve konuya uygun açılış sorusu okur. AI yanıt üretimi ilk yanıttan sonra başlar; yükleme/çıkarım süresi sınırlandı, geç kalırsa açıkça belirtilen hazır konu sorularına geçilir. Ses testi ve ayar bağlantısı eklendi, izinli başka İngilizce aksana geri dönüş ve ses zaman aşımı eklendi. Durum etiketleri güncellendi. Cihazdaki ses gecikmesi henüz doğrulanmadı.
+
 ## 0.3.66 — 2026-12-07
 - Personal AI Tutor: ücretsiz yerel SVG avatar, konuşurken yaklaşık dudak hareketi, Türkçe/İngilizce sesli konu girişi, süre sayacı ve otomatik sırayla konuşma. Ses bitimi enerji tabanlı sessizlik algılamasıyla tanınır; model yanıtından sonra mikrofon kendiliğinden açılır. Süre dolduğunda, uygulama gizlendiğinde veya kullanıcı bitirdiğinde mikrofon ve modeller durdurulur. Manuel yazma isteğe bağlı kapalı bölümde kalır. Cihazda gerçek mikrofon ve doğal konuşma gecikmesi henüz doğrulanmadı. Önceki gizli ders testinin görünürlük hatası düzeltildi.
 

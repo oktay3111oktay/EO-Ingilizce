@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {tutorIntroduction,guidedTutorQuestion} from '../src/personal-tutor.js';
+test('immediate opening is topic based and introduces teacher',()=>{assert.match(tutorIntroduction('Mağazada hırsızlık'),/My name is Alex/);assert.match(tutorIntroduction('Mağazada hırsızlık'),/store/);assert.match(guidedTutorQuestion('Mağazada hırsızlık',1),/evidence/);assert.match(tutorIntroduction('Past tense'),/yesterday/);});

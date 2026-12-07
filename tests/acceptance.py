@@ -122,6 +122,7 @@ with sync_playwright() as p:
         expect(page.locator("#localChatPanel")).to_contain_text("Personal AI Tutor")
         expect(page.locator(".conversation-platform")).to_have_count(15)
         expect(page.locator("#localTutorAvatar svg")).to_be_visible()
+        expect(page.locator('[data-act="personal-tutor-test-voice"]')).to_be_visible()
         expect(page.locator("#localTutorClock")).to_have_text("15:00")
         page.locator("#localTutorMinutes").select_option("5")
         expect(page.locator("#localTutorClock")).to_have_text("05:00")
