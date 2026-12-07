@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {lessons,detect,programScenes} from '../src/lessons.js';
-import {coachPlan,coachRefreshTasks,coachFollowup,confirmedSpeakingCheck,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,pitchSummary,grammarRulePractice,scenarioPage} from '../src/study-ui.js';
+import {coachPlan,coachRefreshTasks,coachFollowup,confirmedSpeakingCheck,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch} from '../src/study-ui.js';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('release and offline dependency graph',()=>{
  const sw=read('service-worker.js'),html=read('index.html'),core=read('src/core.js');
@@ -14,7 +14,7 @@ test('release and offline dependency graph',()=>{
 });
 test('academy lesson structure',()=>{
  const a=lessons.filter(l=>l.id.startsWith('academy-'));
- assert.equal(a.length,30);
+ assert.equal(a.length,36);
  for(const l of a){assert.equal(l.exercises.length,3);for(const q of l.exercises)assert.equal(q.prompt.replace('_____',q.answer),q.sentence);assert.ok(new RegExp(l.scenes[0].pattern,'i').test(l.scenes[0].sample));}
 });
 test('adaptive plan exact duration and completed tasks retained',()=>{
@@ -47,3 +47,5 @@ test('personal mistakes and adaptive difficulty',()=>{const now=Date.now(),cards
 test('local acoustic estimate and rule review',()=>{const audio=new Float32Array(16000);for(let i=0;i<audio.length;i++)audio[i]=.1*Math.sin(2*Math.PI*200*i/16000);assert.ok(Math.abs(pitchSummary(audio).median-200)<12);assert.equal(pitchSummary(new Float32Array(16000)),null);assert.equal(grammarRulePractice('did-base','lesson:academy-past').answer,'send');assert.equal(grammarRulePractice('unknown','lesson:a'),null)});
 
 test('scenario pagination and level search',()=>{const rows=Array.from({length:10},(_,i)=>({id:String(i),title:i%2?'Audit':'Travel',level:'B2',scenes:[{title:'Example',q:'What happened?'}]}));assert.equal(scenarioPage(rows).rows.length,8);assert.equal(scenarioPage(rows,'B2','audit').total,5);assert.equal(scenarioPage(rows,'A1').total,0);assert.equal(scenarioPage(rows,'All','',10).page,1)});
+
+test('answer-dependent tutor branches',()=>{const sc={hint:'can',q:'What can you do?'};assert.equal(tutorBranch(sc,{found:false,issues:[]},1,false).next,'retry');assert.equal(tutorBranch(sc,{found:false,issues:[]},2,false).next,'model');assert.equal(tutorBranch(sc,{found:true,issues:[]},1,false).next,'followup');assert.equal(tutorBranch(sc,{found:true,issues:[]},1,true).next,'advance');assert.match(tutorBranch(sc,{found:true,issues:[{explanation:'Use the base verb',corrected:'can swim'}]},1,false).cue,/can swim/)});

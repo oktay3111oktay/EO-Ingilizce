@@ -262,6 +262,7 @@ export function coachSpeechSuggestion(text){
 
 export function tutorFollowup(lessonId,scene,variant){
  if(!variant)return scene.q;
+ if(scene.followup)return scene.followup;
  if(lessonId==='modal'){
   const h=String(scene.hint||'').toLowerCase();
   if(h.includes('should have'))return 'Think of a mistake from last week. What should you have done instead?';
@@ -351,4 +352,12 @@ export function scenarioPage(lessons,level='All',query='',page=0,size=8){
  });
  const pages=Math.max(1,Math.ceil(rows.length/size)),current=Math.max(0,Math.min(pages-1,Math.floor(Number(page)||0)));
  return {rows:rows.slice(current*size,(current+1)*size),total:rows.length,page:current,pages};
+}
+
+export function tutorBranch(scene,result,attempt,variant){
+ const issue=result.issues?.[0];
+ if(issue&&attempt<2)return {next:'retry',cue:'Try again. '+issue.explanation+' Use: '+issue.corrected+'.',needsModel:false};
+ if(!result.found&&attempt<2)return {next:'retry',cue:'Answer in a complete sentence using: '+scene.hint+'.',needsModel:false};
+ if(issue||!result.found)return {next:'model',cue:'',needsModel:true};
+ return {next:variant?'advance':'followup',cue:'',needsModel:false};
 }

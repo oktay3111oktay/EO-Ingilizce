@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.41 — 2026-12-07
+- A1–C2 altı yeni gramer dersi, 18 örnek, alıştırma ve konuşma senaryosu. Voice Tutor yanıt sonucuna göre hedefli ipucu, farklı takip sorusu veya örnek göstererek sonraki senaryoya geçiş sunar. Oturum sonunda tespit edilen kural hataları ve düzeltmeler listelenir. Serbest üretken AI sohbeti veya fonem puanı değildir. Fotoğraf ve kullanıcı verilerine dokunulmadı.
+
 ## 0.3.40 — 2026-12-07
 - Coach, Voice Tutor, Speaking ve Pronunciation için ortak, yerel Whisper kayıt akışı; uzaktan tanıma yalnız mevcut izinle. Model hazırken ekran geçişinde gereksiz sonlandırma yapılmaz. Speaking yazılı cevap, iptal ve durum metni. Mikrofon izin isteğinde çakışma/cancel güvenliği. Model yükleme/on-device tanıma gerçek cihazda henüz doğrulanmadı; fonem puanı eklenmedi. Fotoğraf ve kişisel veriler değişmedi.
 
