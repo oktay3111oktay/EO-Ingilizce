@@ -1,5 +1,5 @@
-import {shuffleStudy} from './study-ui.js?v=106';
-export const VERSION='0.3.76';
+import {shuffleStudy} from './study-ui.js?v=107';
+export const VERSION='0.3.77';
 export const categories=['Vocabulary','Grammar','Conjunctions','Phrasal Verbs','Idioms','Reading','Writing','Listening','Speaking','Pronunciation','Business English','Retail English','Daily English','Retail','Shopping Mall Management','Internal Audit','Internal Control','Risk Management','Fraud Investigation','Corporate Governance','Finance','Technology','Artificial Intelligence','Consulting','Management','Business Meetings','Job Interviews','Professional Email Writing','Business Presentations','Negotiation'];
 export const skills=['meaning','spelling','listening','speaking','grammar','reading','writing','recognition','pronunciation','target'];
 export const id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);

@@ -172,7 +172,7 @@ with sync_playwright() as p:
         expect(page.locator("#localChatLog")).to_be_empty()
         route("home")
         page.locator('.mode-tile[href="#vocab"]').click()
-        expect(page.locator(".be-dept-count").first).to_have_text("0 / 200 known · 30 ready")
+        expect(page.locator(".be-dept-count").first).to_have_text("0 / 200 known · 200 ready")
         page.locator('.be-dept[href="#department/audit"]').click()
         expect(page.locator(".be-word-head h2")).to_have_text("audit")
         expect(page.locator(".be-examples li")).to_have_count(3)

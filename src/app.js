@@ -1,17 +1,17 @@
-import {reviewFolders,syncReviewCopies,removeReviewCopy,findReviewCopies} from './review-copies.js?v=106';
-import {reviewArt} from './review-art.js?v=106';
-import {lessonCategories,lessonTitle,savedSnapshot,searchLessons} from './coach-archive.js?v=106';
-import {reviewedCoach,parseCoachSections,parseCoachExamples} from './coach-quick.js?v=106';
-import {onlineTranslation} from './online-translation.js?v=106';
-import {tutorVocabulary,tutorMessages,tutorCue,tutorIntroduction,guidedTutorQuestion,tutorCommand,parseTutorReply,transcriptTutorIssues} from './personal-tutor.js?v=106';
-import {departments,newBusinessState,availableWords,businessStats,activeWords,canUnlockExtra,setRating,restoreWord,unlockExtra,departmentTarget,extraBatchSize,coreTarget} from './business-catalog.js?v=106';
-import {phonemeAlignment,referencePhones,syllableEvidence} from './audio-study.js?v=106';
-import {parseScreenshots} from './ocr-structure.js?v=106';
-import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsPhoto,photoUpgradeAllowed,commonsPhotoCandidate,photoSearchQueries,photoRelevance,openversePhotoCandidate,photoMeaningMatches,diversePhotoCandidates,reviewedPhotoTitles} from './card-visuals.js?v=106';
-import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=106';
-import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=106';
-import {createOCR} from './ocr.js?v=106';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=106';import{load,save,pack,unpack}from './db.js?v=106';import{importFiles}from './importers.js?v=106';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=106';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=106';
+import {reviewFolders,syncReviewCopies,removeReviewCopy,findReviewCopies} from './review-copies.js?v=107';
+import {reviewArt} from './review-art.js?v=107';
+import {lessonCategories,lessonTitle,savedSnapshot,searchLessons} from './coach-archive.js?v=107';
+import {reviewedCoach,parseCoachSections,parseCoachExamples} from './coach-quick.js?v=107';
+import {onlineTranslation} from './online-translation.js?v=107';
+import {tutorVocabulary,tutorMessages,tutorCue,tutorIntroduction,guidedTutorQuestion,tutorCommand,parseTutorReply,transcriptTutorIssues} from './personal-tutor.js?v=107';
+import {departments,newBusinessState,availableWords,businessStats,activeWords,canUnlockExtra,setRating,restoreWord,unlockExtra,departmentTarget,extraBatchSize,coreTarget} from './business-catalog.js?v=107';
+import {phonemeAlignment,referencePhones,syllableEvidence} from './audio-study.js?v=107';
+import {parseScreenshots} from './ocr-structure.js?v=107';
+import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsPhoto,photoUpgradeAllowed,commonsPhotoCandidate,photoSearchQueries,photoRelevance,openversePhotoCandidate,photoMeaningMatches,diversePhotoCandidates,reviewedPhotoTitles} from './card-visuals.js?v=107';
+import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=107';
+import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=107';
+import {createOCR} from './ocr.js?v=107';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=107';import{load,save,pack,unpack}from './db.js?v=107';import{importFiles}from './importers.js?v=107';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=107';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=107';
 let lessons=[...builtInLessons];
 // A launcher startup opens Modes; ordinary web deep links remain usable.
 const installedDisplay=()=>Boolean(navigator.standalone||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(mode=>matchMedia('(display-mode: '+mode+')').matches));
@@ -282,7 +282,7 @@ function runTranslation(){
  if(route!=='translator'||translationPending||!translationNext)return;
  const job=translationNext;translationNext=null;translationPending=job;
  if(!translationWorker){
-  try{translationWorker=new Worker('./src/translator-worker.js?v=106',{type:'module'})}catch(e){translationPending=null;translatorStatus('Translation unavailable: '+e.message);return}
+  try{translationWorker=new Worker('./src/translator-worker.js?v=107',{type:'module'})}catch(e){translationPending=null;translatorStatus('Translation unavailable: '+e.message);return}
   translationWorker.onmessage=({data:d})=>{
    const p=translationPending;if(!p||p.id!==d.id)return;
    const current=route==='translator'&&p.id===translationSerial;
@@ -1272,7 +1272,7 @@ function requestWhisper(type,audio,mode='en'){
  if(whisperPending)throw Error('Whisper is busy.');
  if(whisperWorker&&whisperMode!==mode){whisperWorker.terminate();whisperWorker=null;whisperReady=false;}
  if(!whisperWorker){
-  whisperMode=mode;whisperWorker=new Worker('./src/whisper-worker.js?v=106&mode='+encodeURIComponent(mode),{type:'module'});
+  whisperMode=mode;whisperWorker=new Worker('./src/whisper-worker.js?v=107&mode='+encodeURIComponent(mode),{type:'module'});
   whisperWorker.onmessage=({data:d})=>{
    if(d.type==='progress'){whisperStatus('Downloading model: '+d.file+(d.percent===null?'':' · '+d.percent+'%'));return}
    const p=whisperPending;if(!p||d.id!==p.id)return;
@@ -1348,7 +1348,7 @@ function stopPhonemes(reason='Phoneme model stopped.'){
 function phonemeRequest(type,audio){
  if(phonemePending)throw Error('Phoneme model is busy.');
  if(!phonemeWorker){
-  phonemeWorker=new Worker('./src/phoneme-worker.js?v=106',{type:'module'});
+  phonemeWorker=new Worker('./src/phoneme-worker.js?v=107',{type:'module'});
   phonemeWorker.onmessage=({data:d})=>{
    const p=phonemePending;if(!p||p.id!==d.id)return;
    if(d.type==='progress'){phonemeStatus('Model download: '+d.file+' · '+(d.percent??'…')+'%');return}
@@ -1510,7 +1510,7 @@ function stopLocalChat(reason='Local AI stopped.'){
 function localChatRequest(type,messages){
  if(localChatPending)throw Error('Local AI is busy.');
  if(!localChatWorker){
-  localChatWorker=new Worker('./src/local-chat-worker.js?v=106',{type:'module'});
+  localChatWorker=new Worker('./src/local-chat-worker.js?v=107',{type:'module'});
   localChatWorker.onmessage=({data:d})=>{
    const p=localChatPending;if(!p||d.id!==p.id)return;
    if(d.type==='progress'){chatStatus('Model download: '+d.file+' · '+(d.percent??'…')+'%');return}if(d.type==='status'){chatStatus(d.message);return}
@@ -1655,7 +1655,7 @@ const extraConversationSources=[["Talkpal","https://talkpal.ai/get-started/en/",
 function conversationPlatforms(){const saved=Array.isArray(S.platforms)?S.platforms:[],names=new Set(saved.map(x=>x.name.toLowerCase()));return [...saved,...extraConversationSources.map(([name,url,kind,quota,source],i)=>({id:'recommended-'+i,name,url,kind,quota,source})).filter(x=>!names.has(x.name.toLowerCase()))].map(p=>p.name==='Gliglish'?{...p,quota:'10 min/day',source:'https://gliglish.com/help'}:p.name==='Talkfirst'?{...p,quota:'35 min/week',source:'https://talkfirst.io/english/'}:p)}
 function live(){let p=S.programs.find(p=>p.id===activeProgram);page('Live Conversation','',localChatHTML()+'<section class="card conversation-platforms"><h2>Other Conversation Platforms</h2>'+conversationPlatforms().map(x=>'<article class="conversation-platform"><span class="platform-icon">'+studyIcon(x.kind==='Video'?'video':'mic')+'</span><div class="platform-copy"><strong>'+E(x.name)+'</strong><small>'+E(x.kind)+(x.source?' · <a href="'+attr(x.source)+'" target="_blank" rel="noopener noreferrer">'+E(x.quota)+'</a>':'')+'</small></div>'+B('Open ↗','open-platform',x.id,'primary platform-open')+'</article>').join('')+'</section><details class="card guided-tutor-fold" '+(tutorSession?'open':'')+'><summary>Guided grammar lessons (offline rules)</summary>'+tutorHTML()+'</details>'+`<details class="card platform-settings"><summary>Add / edit platform</summary><input id="platformId" type="hidden"><label>Ad<input id="platformName"></label><label>HTTPS bağlantı<input id="platformUrl" type="url"></label><label>Tür<select id="platformKind">${opts(['Video','Audio'])}</select></label><label>Ücretsiz kullanım açıklaması<input id="platformQuota"></label>${B('Kaydet','save-platform')}</details><details class="card platform-history"><summary>Conversation history</summary><label>Platform<select id="historyPlatform">${opts(S.platforms.map(x=>x.name))}</select></label><label>Konu<input id="historyTopic" value="${attr(p?.title||'')}"></label><label>Gerçek konuşma süresi (dk)<input id="historyMinutes" type="number" min="0" value="10"></label><label>Notlar / öğretmen özeti<textarea id="historyNotes"></textarea></label>${B('Oturumu kaydet','save-conversation')}${B('Özeti onay kuyruğuna aktar','import-conversation')}<div>${S.conversations.map(c=>`<div class="line"><b>${E(c.topic)}</b> · ${E(c.platform)} · ${c.minutes} dk <small>${date(c.date)}</small><p>${E(c.notes)}</p>${B('Sil','delete-conversation',c.id,'danger')}</div>`).join('')}</div></details>`);paintTutorWords();tutorClock()}
 
-const businessCandidates=new Map(),businessSearching=new Set();
+const businessCandidates=new Map(),businessSearching=new Set(),businessAutoAttempted=new Set(),businessAutoResults=new Set();let businessAutoBusy=false;
 let archiveDept='all',archiveWord=null;
 const bd=id=>departments.find(d=>d.id===id);
 const bw=id=>departments.flatMap(d=>d.words).find(w=>w.id===id);
@@ -1678,7 +1678,7 @@ function businessPhotoMarkup(w,state){
 }
 function beCard(w,state,archived=false){
  const d=bd(w.department),r=state.ratings[w.id];
- return '<article class="be-card" data-be-word="'+attr(w.id)+'"><div class="be-word-meta"><span>'+E(d.name)+'</span><span>#'+w.rank+'</span></div><div class="be-word-head"><h2>'+E(w.en)+'</h2>'+T(w.en)+'</div>'+businessPhotoMarkup(w,state)+'<details class="be-translation"><summary>Show Turkish meaning</summary><p>'+E(w.tr)+'</p></details><p class="be-definition">'+E(w.definition)+'</p><section class="be-examples"><h3>Examples</h3><ol>'+w.examples.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol></section>'+(archived?B('Restore to active cards','be-restore',w.id,'be-restore'):'<div class="be-rating" aria-label="How well do you know this word?">'+[100,50,0].map(n=>'<button type="button" data-act="be-rating" data-val="'+attr(w.id+':'+n)+'" class="be-rate be-rate-'+n+'" aria-pressed="'+(r===n)+'"><b>'+({100:'✓',50:'~',0:'×'}[n])+' '+n+'%</b><small>'+({100:'Know it',50:'Familiar',0:'New to me'}[n])+'</small></button>').join('')+'</div>')+'</article>';
+ return '<article class="be-card" data-be-word="'+attr(w.id)+'"><div class="be-word-meta"><span>'+E(d.name)+'</span><span>'+(w.kind==='expression'?'Expression · ':'Term · ')+'#'+w.rank+'</span></div><div class="be-word-head"><h2>'+E(w.en)+'</h2>'+T(w.en)+'</div>'+businessPhotoMarkup(w,state)+'<details class="be-translation"><summary>Show Turkish meaning</summary><p>'+E(w.tr)+'</p></details><p class="be-definition">'+E(w.definition)+'</p><section class="be-examples"><h3>Examples</h3><ol>'+w.examples.map(s=>'<li>'+E(s)+'</li>').join('')+'</ol></section>'+(archived?B('Restore to active cards','be-restore',w.id,'be-restore'):'<div class="be-rating" aria-label="How well do you know this word?">'+[100,50,0].map(n=>'<button type="button" data-act="be-rating" data-val="'+attr(w.id+':'+n)+'" class="be-rate be-rate-'+n+'" aria-pressed="'+(r===n)+'"><b>'+({100:'✓',50:'~',0:'×'}[n])+' '+n+'%</b><small>'+({100:'Know it',50:'Familiar',0:'New to me'}[n])+'</small></button>').join('')+'</div>')+'</article>';
 }
 function businessDepartment(id){
  const d=bd(id);
@@ -1690,25 +1690,33 @@ function businessDepartment(id){
  const nextTarget=target+extraBatchSize,range=(target+1)+'–'+nextTarget,coreKnown=d.words.slice(0,coreTarget).filter(w=>state.ratings[w.id]===100).length;
  const extra=canUnlockExtra(d,state)?B('+ 50 Extra Words','be-extra',d.id,'be-extra')+'<small class="be-extra-note">'+range+' available</small>':'<button class="be-extra" disabled>+ 50 Extra Words</button><small class="be-extra-note">'+(coreKnown<coreTarget?'Master this department’s first 200 words ('+coreKnown+'/200).':'Next pack '+range+' is not yet prepared.')+'</small>';
  main.innerHTML='<div class="be-topline"><a href="#vocab">← Departments</a><a href="#archive">Archive</a></div><section class="be-dept-banner"><span>'+businessIcon(d)+'</span><div><h2>'+E(d.name)+'</h2><small>'+(d.id==='audit'?'Internal Audit · Fraud · Investigation':'FMCG &amp; Retail')+'</small></div></section><section class="be-progress"><div><strong>'+p.known+' / '+target+' known</strong><small>'+p.familiar+' familiar · '+p.new+' new · '+p.unseen+' unseen</small></div><progress max="'+target+'" value="'+p.known+'"></progress><div class="be-progress-foot"><small>'+p.total+' / '+target+' cards prepared</small>'+extra+'</div></section>'+(w?beCard(w,state)+'<div class="be-pager"><button data-act="be-page" data-val="-1" aria-label="Previous card" '+(i===0?'disabled':'')+'>← Previous</button><span>'+(i+1)+' / '+rows.length+' active</span><button data-act="be-page" data-val="1" aria-label="Next card" '+(i===rows.length-1?'disabled':'')+'>Next →</button></div>':'<section class="be-card be-empty"><h2>All prepared cards mastered!</h2><p>Review or restore a word from the archive.</p><a class="btn" href="#archive">Open archive</a></section>');
- if(w)paintBusinessPhotos(w);
+ if(w){paintBusinessPhotos(w);maybeAutoBusinessPhoto(w,state)}
 }
 function businessArchive(){
  const state=bs(),all=departments.flatMap(d=>availableWords(d,state)).filter(w=>state.ratings[w.id]===100),list=all.filter(w=>archiveDept==='all'||w.department===archiveDept),selected=list.find(w=>w.id===archiveWord);
  main.dataset.page=route;main.setAttribute('aria-label','Archive');
  main.innerHTML='<div class="be-topline"><a href="#vocab">← Departments</a></div><section class="be-dept-banner"><span>'+studyIcon('archive')+'</span><div><h2>Archive (Kumbara)</h2><small>'+all.length+' mastered words</small></div></section><label>Department<select id="beArchiveDept"><option value="all">All departments</option>'+departments.map(d=>'<option value="'+d.id+'" '+(archiveDept===d.id?'selected':'')+'>'+E(d.name)+'</option>').join('')+'</select></label>'+(selected?'<button class="be-small" data-act="be-archive-close">← All archived words</button>'+beCard(selected,state,true):'<div class="be-archive-list">'+(list.length?list.map(w=>'<div class="be-archive-row"><button class="be-archive-word" data-act="be-archive-open" data-val="'+attr(w.id)+'"><strong>'+E(w.en)+'</strong><small>'+E(bd(w.department).name)+'</small></button><button data-act="be-restore" data-val="'+attr(w.id)+'">Restore</button></div>').join(''):'<p>No mastered words yet. Choose 100% on a card to store it here.</p>')+'</div>');
- if(selected)paintBusinessPhotos(selected);
+ if(selected){paintBusinessPhotos(selected);maybeAutoBusinessPhoto(selected,state)}
 }
 function currentBusinessWord(){const id=main.querySelector('[data-be-word]')?.dataset.beWord;return id&&bw(id)}
 function paintBusinessPhotos(w){
  const host=$('#bePhotoCandidates');if(!host||currentBusinessWord()?.id!==w.id)return;
  const candidates=businessCandidates.get(w.id);
  if(!candidates)return;
+ const auto=businessAutoResults.has(w.id),slot=$('#bePhoto .be-photo-slot');
+ if(slot)slot.hidden=!!(auto&&candidates.length);
+ if(auto&&candidates.length){const v=candidates[0];host.innerHTML='<figure class="be-auto-photo"><img loading="lazy" referrerpolicy="no-referrer" src="'+attr(v.thumb)+'" alt="'+attr(v.title)+'"><figcaption>Suggested photo · '+E(v.title)+' · <a href="'+attr(v.source)+'" target="_blank" rel="noopener noreferrer">'+E(v.license)+'</a><br>'+E(v.credit)+'</figcaption><button data-act="be-photo-save" data-val="'+attr(w.id+':0')+'">Keep this photo</button></figure>';return}
  host.innerHTML=candidates.length?'<div class="be-photo-results">'+candidates.map((v,i)=>'<figure><img loading="lazy" referrerpolicy="no-referrer" src="'+attr(v.thumb)+'" alt="'+attr(v.title)+'"><figcaption><a href="'+attr(v.source)+'" target="_blank" rel="noopener noreferrer">'+E(v.title)+'</a> · '+E(v.license)+'</figcaption><button data-act="be-photo-save" data-val="'+attr(w.id+':'+i)+'">Use this photo</button></figure>').join('')+'</div>':'<small>No matching licensed photo found. Try again later.</small>';
 }
-async function searchBusinessPhoto(wordId){
+function maybeAutoBusinessPhoto(w,state){
+ if(validateCardVisual(state.photos?.[w.id])||businessAutoAttempted.has(w.id)||businessSearching.has(w.id)||businessAutoBusy)return;
+ businessAutoAttempted.add(w.id);businessAutoBusy=true;
+ searchBusinessPhoto(w.id,true).catch(()=>{}).finally(()=>{businessAutoBusy=false;const current=currentBusinessWord();if(current&&current.id!==w.id)maybeAutoBusinessPhoto(current,bs())});
+}
+async function searchBusinessPhoto(wordId,automatic=false){
  const w=bw(wordId);if(!w||businessSearching.has(wordId))return;
- if(!confirm('Search public image libraries using only this catalogue phrase: '+w.photoQuery+'?'))return;
- businessSearching.add(wordId);businessCandidates.delete(wordId);render();
+ if(!automatic&&!confirm('Search public image libraries using only this catalogue phrase: '+w.photoQuery+'?'))return;
+ businessSearching.add(wordId);businessCandidates.delete(wordId);if(automatic){businessAutoResults.add(wordId);const slot=$('#bePhoto .be-photo-slot span:last-child');if(slot)slot.textContent='Searching for a licensed photo…'}else{businessAutoResults.delete(wordId);render()}
  const candidates=[];
  try{
   const q=w.photoQuery,u=new URL('https://api.openverse.org/v1/images/');
@@ -1722,7 +1730,7 @@ async function searchBusinessPhoto(wordId){
   const r=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
   if(r.ok){const j=await r.json();for(const p of j.query?.pages||[]){const v=commonsPhotoCandidate(p);if(v&&!/\b(?:chart|map|poster|screenshot|infographic|schematic)\b/i.test(v.title)){const score=photoRelevance(w.photoQuery,v.title);if(score)candidates.push({...v,score})}}}
  }catch{}
- businessSearching.delete(wordId);businessCandidates.set(wordId,diversePhotoCandidates(candidates,4));if(currentBusinessWord()?.id===wordId)render();
+ businessSearching.delete(wordId);businessCandidates.set(wordId,diversePhotoCandidates(candidates,4));if(currentBusinessWord()?.id===wordId){if(automatic){const slot=$('#bePhoto .be-photo-slot span:last-child');if(slot)slot.textContent='No matching licensed photo found yet';paintBusinessPhotos(w)}else render()}
 }
 async function saveBusinessPhoto(value){
  const [id,n]=value.split(':'),w=bw(id),v=businessCandidates.get(id)?.[Number(n)];

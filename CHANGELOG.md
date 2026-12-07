@@ -1,3 +1,6 @@
+## 0.3.77
+- All 22 departments have 200 core cards and a 50-card expansion. Includes specialist headwords, shared business terms and explicitly labelled professional verb–noun expressions. Existing starter ranks and IDs preserved. New examples follow contextual templates. Automatic licensed photo suggestions when opening cards; existing approved photos retained. Photo matches are not individually verified or guaranteed.
+
 ## 0.3.76
 - Three glossy Review folders for Vocabulary, Grammar and Sentences. Independent snapshots of mastered cards and starred lessons, initial migration, search, playback, and Review-only deletion with persistent seen keys. Old review tools remain in the menu. ZIP backup includes snapshots. Updated acceptance tests for new headings.
 
