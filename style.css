@@ -166,3 +166,13 @@ button.danger{color:var(--bad)}
 .vocab-options .study-scope{margin:6px 0}
 #vlist input,#vlist select,#vlist textarea{max-width:100%;min-width:0}
 @media(max-width:480px){.vocab-focus{padding:10px}.vocab-pager button{font-size:13px}.vocab-focus .card-visual figcaption{font-size:10px;padding:4px 8px}}
+
+/* Open learning content, with only Turkish translations folded. */
+.vocab-definition,.vocab-examples,.vocab-sense{border-top:1px solid var(--line);margin:10px 0 0;padding:10px 0 0}
+.vocab-content h3{font-size:15px;margin:0 0 5px;color:var(--muted);font-weight:650}
+.vocab-content p{margin:5px 0;line-height:1.55}
+.vocab-example{padding:7px 0}.vocab-example+.vocab-example{border-top:1px solid var(--line)}
+.vocab-example-num{color:var(--muted);font-size:13px}
+.vocab-content .translation{padding:7px 0}
+.vocab-content .translation summary{cursor:pointer}
+.vocab-content button{min-height:36px}

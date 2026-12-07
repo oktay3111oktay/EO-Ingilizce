@@ -52,7 +52,10 @@ with sync_playwright() as p:
           return getComputedStyle(p).position==='static' && r.height>0 && r.height<90 && r.top>=i.bottom-1 && r.bottom<=d.top+1 && r.left>=c.left && r.right<=c.right+1;
         }"""), "Vocabulary pager overlays the card"
         expect(page.locator("#nav")).not_to_have_class("open")
-        expect(page.locator("#vocabOptions")).not_to_have_attribute("open","")
+        expect(page.locator("#vocabOptions")).to_have_count(0)
+        expect(page.locator("#vlist .vocab-definition").first).to_be_visible()
+        expect(page.locator("#vlist").get_by_text("Content audit", exact=True)).to_have_count(0)
+        expect(page.locator("#vlist").get_by_text("Edit card", exact=True)).to_have_count(0)
         expect(page.locator('[aria-label="Previous card"]')).to_be_disabled()
         first=page.locator("#vlist h2").inner_text()
         page.locator('[aria-label="Next card"]').click()
@@ -64,7 +67,9 @@ with sync_playwright() as p:
         expect(page.locator("#vlist .translation")).not_to_have_attribute("open","")
         page.locator("#vlist .translation summary").first.click()
         expect(page.locator("#vlist .translation").first).to_have_attribute("open","")
-        assert page.evaluate("document.querySelector('#vlist').getBoundingClientRect().top < document.querySelector('#vocabOptions').getBoundingClientRect().top")
+        expect(page.locator("#vlist .translation").first).to_have_attribute("open","")
+        expect(page.locator("#modeNotes")).to_have_count(0)
+        expect(page.locator("#vsearch")).to_have_count(0)
         route("exam")
         page.locator("#examMode").select_option("listening-en")
         click("exam-start")

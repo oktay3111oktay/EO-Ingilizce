@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.52 — 2026-12-07
+- Vocabulary çalışma ekranı sadeleştirildi: İngilizce tanımlar ve örnek cümleler sürekli görünür, Türkçe anlam ve örnek çevirileri kapalı/açılabilir. Content audit, Edit card, Search & filters, kaynak notları ve yönetim kontrolleri kart ekranından çıkarıldı. Onaylı kartlar, mevcut görseller ve kaynak/denetim verileri korunur. Birleştirilmiş kartlarda örnekler anlamlarına göre açık görünür.
+
 ## 0.3.51 — 2026-12-07
 - Vocabulary ileri/geri düğmelerinin ana menü CSS kuralları nedeniyle kartın üstüne açılması düzeltildi. Menü seçicileri #nav ile sınırlandı, kart düğmeleri normal belge akışına alındı. Mobil ve masaüstünde düğme satırının görseli ve içeriği kapatmadığını denetleyen geometrik regresyon testi eklendi.
 

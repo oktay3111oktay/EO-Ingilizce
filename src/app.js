@@ -1,10 +1,10 @@
-import {phonemeAlignment,referencePhones,syllableEvidence} from './audio-study.js?v=081';
-import {parseScreenshots} from './ocr-structure.js?v=081';
-import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsPhoto,photoUpgradeAllowed,commonsPhotoCandidate,photoSearchQueries,photoRelevance,openversePhotoCandidate,photoMeaningMatches,diversePhotoCandidates,reviewedPhotoTitles} from './card-visuals.js?v=081';
-import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=081';
-import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=081';
-import {createOCR} from './ocr.js?v=081';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=081';import{load,save,pack,unpack}from './db.js?v=081';import{importFiles}from './importers.js?v=081';import{voices,normalizeLocale,selectVoice,speak,speakSeries,pauseSpeech,repeatSpeech,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=081';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=081';
+import {phonemeAlignment,referencePhones,syllableEvidence} from './audio-study.js?v=082';
+import {parseScreenshots} from './ocr-structure.js?v=082';
+import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsPhoto,photoUpgradeAllowed,commonsPhotoCandidate,photoSearchQueries,photoRelevance,openversePhotoCandidate,photoMeaningMatches,diversePhotoCandidates,reviewedPhotoTitles} from './card-visuals.js?v=082';
+import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=082';
+import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=082';
+import {createOCR} from './ocr.js?v=082';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=082';import{load,save,pack,unpack}from './db.js?v=082';import{importFiles}from './importers.js?v=082';import{voices,normalizeLocale,selectVoice,speak,speakSeries,pauseSpeech,repeatSpeech,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=082';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=082';
 let lessons=[...builtInLessons];
 const $=s=>document.querySelector(s),main=$('#main');const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const attr=E;const B=(t,a,v='',cls='')=>`<button class="${cls}" data-act="${a}" data-val="${attr(v)}">${E(t)}</button>`;const T=(s,lang='en-US')=>B('🔊','say',JSON.stringify({s,lang}));const opts=(arr,sel='')=>arr.map(x=>`<option ${x===sel?'selected':''}>${E(x)}</option>`).join('');const date=x=>x?new Date(x).toLocaleString('tr-TR'):'—';let S,route='home',Q=null,exam=null,activeProgram=null,sceneIdx=0,transientAudio=null,noticeTimer,working=false,language='tr';let urls=[];const urlFor=blob=>{let u=URL.createObjectURL(blob);urls.push(u);return u};const say=(s,l)=>speak(s,S.settings,l);const sayHidden=(s,l)=>speak(s,{...S.settings,hideSpokenText:true},l);function notice(t){$('#notice').textContent=t;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#notice').textContent='',6500)}function micStatus(on){$('#micStatus').textContent=on?'🔴 Mic on':'● Mic off'}onSpeechStatus(s=>$('#ttsStatus').textContent=s);const persist=async()=>{await save(S)};function defaults(){return{schema:1,sources:[],cards:[],attempts:[],recordings:[],programs:[],conversations:[],platforms:seedPlatforms.map(([name,url,kind,quota])=>({id:id(),name,url,kind,quota})),categories:[...categories],settings:{accent:'en-US',rate:1,voice:'',remoteASR:false,remoteTTS:false,keepAudio:false,lang:'tr'},created:Date.now()}}function page(t,sub,body){const title=nav.find(x=>x[0]===route)?.[2]||t;main.innerHTML=`${route==='home'?'':'<a class="back-link" href="#home">← Back to modes</a>'}<h1>${E(title)}</h1>${sub?`<p class="muted page-intro">${E(sub)}</p>`:''}${body}`}
 
@@ -496,26 +496,41 @@ async function imageReviewManifest(state,items){
 function unstructuredImageSources(state){const ids=new Set(state.cards.filter(c=>c.structured).map(c=>c.sourceId));return state.sources.filter(s=>s.kind==='image'&&!ids.has(s.id));}
 
 function vocab(){
- if(vocabPending===null)vocabPending=!approved().length;
- page('Vocabulary','','<div id="vlist"></div><details class="card vocab-options" id="vocabOptions"><summary>Search & filters</summary><label>Search<input id="vsearch" type="search" placeholder="Word, meaning, category" value="'+attr(vocabQuery)+'"></label><label><input id="vocabPending" type="checkbox" '+(vocabPending?'checked':'')+'> Preview pending learning cards (not included in tests)</label>'+scopePanel()+'<a class="btn" href="#visuals">Card Visuals</a> <a class="btn" href="#library">Source Library</a></details>');
- const editHTML=c=>`<details><summary>Edit card</summary>${[['en','English'],['definition','English definition (ek tanım)'],['tr','Türkçe'],['pos','Kelime türü'],['example','Örnek cümle'],['exampleTr','Örnek çevirisi'],['syn','Eş anlam'],['ant','Zıt anlam'],['ipa','IPA'],['syllables','Hece'],['stress','Vurgu']].map(([k,t])=>`<label>${t}<input data-field="${k}" data-id="${c.id}" value="${attr(c[k]||'')}"></label>`).join('')}<label>Kategori<select data-field="category" data-id="${c.id}">${opts(S.categories,c.category)}</select></label><label>CEFR<select data-field="level" data-id="${c.id}">${opts(['','A1','A2','B1','B2','C1','C2'],c.level)}</select></label><label>Manuel durum<select data-field="learning" data-id="${c.id}">${opts(['Bilmiyorum','Öğreniyorum','Kısmen biliyorum','Biliyorum','Tamamen öğrendim'],c.learning||'Bilmiyorum')}</select></label>${B('Save','edit-card',c.id)}<p><small>Orijinal: ${E(c.original)} · Ek alanlar kullanıcı tarafından girilir.</small></p></details>`;
+ page('Vocabulary','','<div id="vlist"></div>');
+ // Only learning material appears here. Source management remains independent.
+ function showExamples(examples){
+  const rows=consolidationUniqueExamples(examples);
+  if(!rows.length)return '';
+  return '<section class="vocab-examples"><h3>Examples</h3>'+rows.map((x,i)=>{
+   const corrected=String(x.alternative||'').startsWith('SOURCE-CORRECTION: ');
+   const text=corrected?x.alternative.slice('SOURCE-CORRECTION: '.length):x.en;
+   return '<div class="vocab-example"><p><span class="vocab-example-num">'+(i+1)+'.</span> '+E(text)+' '+T(text)+'</p>'+(!corrected&&x.tr?translation(x.tr,'Show Turkish translation'):'')+(!corrected&&x.alternative?'<p class="muted">Alternative: '+E(x.alternative)+' '+T(x.alternative)+'</p>':'')+'</div>';
+  }).join('')+'</section>';
+ }
+ function showDefinition(c){
+  const d=englishDefinition(c);
+  return '<section class="vocab-definition"><h3>English definition</h3>'+(d?'<p>'+E(d.text)+' '+T(d.text)+'</p>':'<p class="muted">No English definition yet.</p>')+'</section>';
+ }
+ function content(c){
+  const members=c.consolidation?consolidationMembers(c):[];
+  if(!members.length)return translation(c.tr)+showDefinition(c)+showExamples(consolidationExamples(c));
+  const senses=new Map();
+  for(const m of members){const key=JSON.stringify([m.tr,m.definition,m.pos]);const group=senses.get(key)||[];group.push(m);senses.set(key,group)}
+  const known=new Set(members.flatMap(consolidationExamples).map(consolidationExampleKey));
+  const extra=consolidationExamples(c).filter(x=>!known.has(consolidationExampleKey(x)));
+  return [...senses.values()].map((g,i)=>'<section class="vocab-sense">'+(senses.size>1?'<h3>Meaning '+(i+1)+'</h3>':'')+translation(g[0].tr)+showDefinition(g[0])+showExamples(g.flatMap(consolidationExamples))+'</section>').join('')+showExamples(extra);
+ }
  function draw(){
   const area=$('#vlist');if(!area)return;
-  const q=norm(vocabQuery),excluded=vocabPending?new Set(qualityCleanupCandidates(S).map(r=>r.id)):null;
-  const base=vocabPending?S.cards.filter(c=>auditEligible(c)&&c.en&&c.tr&&c.definition&&!excluded.has(c.id)):approved();
-  const rows=scoped(base).filter(c=>!q||norm([c.en,c.tr,c.category].join(' ')).includes(q));
+  // Approved cards only; no hidden source/category/search filters.
+  const rows=approved();
   vocabIndex=Math.max(0,Math.min(vocabIndex,rows.length-1));
-  if(!rows.length){area.innerHTML='<article class="card vocab-focus"><p>No matching cards.</p><p><a href="#library">Review or import vocabulary in Source Library</a></p></article>';return}
-  const c=rows[vocabIndex],pending=c.status!=='approved';
+  if(!rows.length){area.innerHTML='<article class="card vocab-focus"><p>No approved vocabulary cards yet.</p><a href="#library">Import or approve cards in Source Library</a></article>';return}
+  const c=rows[vocabIndex];
   const pager='<div class="vocab-pager" role="group" aria-label="Vocabulary card navigation"><button data-act="vocab-page" data-val="-1" aria-label="Previous card" '+(vocabIndex===0?'disabled':'')+'>← Previous</button><span id="vocabPosition" aria-live="polite">'+(vocabIndex+1)+' / '+rows.length+'</span><button data-act="vocab-page" data-val="1" aria-label="Next card" '+(vocabIndex===rows.length-1?'disabled':'')+'>Next →</button></div>';
-  const more='<details class="line vocab-more"><summary>More card details</summary>'+(c.syn?'<p><b>Similar words:</b> '+E(c.syn)+' '+T(c.syn)+'</p>':'')+(c.ant?'<p><b>Opposites:</b> '+E(c.ant)+'</p>':'')+(c.ipa||c.syllables||c.stress?'<p>'+E([c.ipa,c.syllables,c.stress].filter(Boolean).join(' · '))+'</p>':'')+'<p><small>'+E(c.category)+' · '+E(c.level||'Level not set')+'</small></p><details class="line"><summary>Original source</summary>'+(fullSourceNote(c)||E(c.original))+'</details>'+(c.contentAudit?'<details><summary>Content audit</summary><p>'+E(c.contentAudit.reason)+'</p><pre>'+E(JSON.stringify(c.contentAudit.provenance,null,2))+'</pre><details><summary>Before audit</summary><pre>'+E(JSON.stringify(c.contentAudit.previous,null,2))+'</pre></details></details>':'')+(pending?'<a class="btn" href="#library">Source library / approval</a>':editHTML(c)+'<small>Correct / incorrect: '+Object.values(c.review||{}).reduce((sum,r)=>sum+(r.correct||0),0)+' / '+Object.values(c.review||{}).reduce((sum,r)=>sum+(r.wrong||0),0)+' · Next review: '+date(c.review?.meaning?.due)+'</small><div class="row">'+B('Practice meaning','quiz-card',c.id)+B('Listening exercise','listen-card',c.id)+B('Delete','delete-card',c.id,'danger')+'</div>')+'</details>';
-  const examples=c.consolidation?'<details class="line"><summary>Examples by meaning</summary>'+consolidationDetails(c)+vocabularyExamples(c)+'</details>':vocabularyExamples(c);
-  area.innerHTML='<article class="card vocab-focus" data-vocab-card="'+attr(c.id)+'"><div class="vocab-head"><h2 class="english">'+E(c.en)+'</h2>'+T(c.en)+'</div>'+(pending?'<small>Pending review</small>':'')+visualCover(c)+pager+'<div class="vocab-content">'+translation(c.tr)+'<details class="line"><summary>English definition</summary>'+definitionView(c)+'</details>'+examples+more+'</div></article>';
+  area.innerHTML='<article class="card vocab-focus" data-vocab-card="'+attr(c.id)+'"><div class="vocab-head"><h2 class="english">'+E(c.en)+'</h2>'+T(c.en)+'</div>'+visualCover(c)+pager+'<div class="vocab-content">'+content(c)+(c.syn?'<section class="vocab-definition"><h3>Similar words</h3><p>'+E(c.syn)+' '+T(c.syn)+'</p></section>':'')+(c.ant?'<section class="vocab-definition"><h3>Opposites</h3><p>'+E(c.ant)+' '+T(c.ant)+'</p></section>':'')+'</div></article>';
  }
- studyRefresh=draw;
- $('#vsearch').oninput=e=>{vocabQuery=e.target.value;vocabIndex=0;draw()};
- $('#vocabPending').onchange=e=>{vocabPending=e.target.checked;vocabIndex=0;draw()};
- draw();
+ studyRefresh=draw;draw();
 }
 
 let coachLaunch=null;
@@ -737,7 +752,7 @@ function renderModeNotes(mode){
  return '<details class="card source-mode-fold"><summary>Approved lesson notes · '+rows.length+'</summary>'+rows.map(({source,note})=>'<article class="line"><h3>'+E(note.title)+'</h3><small>'+E(note.category)+' · '+E(source.name)+'</small><details><summary>Read original lesson</summary><pre class="study-note-text">'+E(note.body)+'</pre></details>'+B('Prepare targeted practice','note-coach',note.id)+'<small> Source notes are not automatically verified or converted into questions.</small></article>').join('')+'</details>';
 }
 function attachModeNotes(){
- if(!['grammar','reading','writing','listening','speaking','pronunciation','vocab'].includes(route)||(route==='speaking'&&speakingSession)||(route==='grammar'&&grammarTopic))return;
+ if(!['grammar','reading','writing','listening','speaking','pronunciation'].includes(route)||(route==='speaking'&&speakingSession)||(route==='grammar'&&grammarTopic))return;
  const h=main.querySelector('h1');if(!h)return;
  const old=studyRefresh;const panel=document.createElement('div');panel.id='modeNotes';panel.innerHTML=renderModeNotes(route);if(route==='vocab')main.append(panel);else h.insertAdjacentElement('afterend',panel);
  studyRefresh=()=>{old?.();const el=$('#modeNotes');if(el)el.innerHTML=renderModeNotes(route)};
@@ -1051,7 +1066,7 @@ function requestWhisper(type,audio,mode='en'){
  if(whisperPending)throw Error('Whisper is busy.');
  if(whisperWorker&&whisperMode!==mode){whisperWorker.terminate();whisperWorker=null;whisperReady=false;}
  if(!whisperWorker){
-  whisperMode=mode;whisperWorker=new Worker('./src/whisper-worker.js?v=081&mode='+encodeURIComponent(mode),{type:'module'});
+  whisperMode=mode;whisperWorker=new Worker('./src/whisper-worker.js?v=082&mode='+encodeURIComponent(mode),{type:'module'});
   whisperWorker.onmessage=({data:d})=>{
    if(d.type==='progress'){whisperStatus('Downloading model: '+d.file+(d.percent===null?'':' · '+d.percent+'%'));return}
    const p=whisperPending;if(!p||d.id!==p.id)return;
@@ -1127,7 +1142,7 @@ function stopPhonemes(reason='Phoneme model stopped.'){
 function phonemeRequest(type,audio){
  if(phonemePending)throw Error('Phoneme model is busy.');
  if(!phonemeWorker){
-  phonemeWorker=new Worker('./src/phoneme-worker.js?v=081',{type:'module'});
+  phonemeWorker=new Worker('./src/phoneme-worker.js?v=082',{type:'module'});
   phonemeWorker.onmessage=({data:d})=>{
    const p=phonemePending;if(!p||p.id!==d.id)return;
    if(d.type==='progress'){phonemeStatus('Model download: '+d.file+' · '+(d.percent??'…')+'%');return}
@@ -1289,7 +1304,7 @@ function stopLocalChat(reason='Local AI stopped.'){
 function localChatRequest(type,messages){
  if(localChatPending)throw Error('Local AI is busy.');
  if(!localChatWorker){
-  localChatWorker=new Worker('./src/local-chat-worker.js?v=081',{type:'module'});
+  localChatWorker=new Worker('./src/local-chat-worker.js?v=082',{type:'module'});
   localChatWorker.onmessage=({data:d})=>{
    const p=localChatPending;if(!p||d.id!==p.id)return;
    if(d.type==='progress'){chatStatus('Model download: '+d.file+' · '+(d.percent??'…')+'%');return}
