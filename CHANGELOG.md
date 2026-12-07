@@ -1,17 +1,5 @@
 # Değişiklik geçmişi
 
-## 0.3.73 — 2026-12-07
-- Android ana ekranından açılış Modes sayfasına yönlendirilir. Manifest başlangıç adresi ve launch handler güncellendi; kurulu PWA ilk açılışta eski Translator fragmentini temizler. Android mevcut pencereyi geri getirirse 1,5 saniye üzeri arka plan dönüşlerinde, aktif kayıt/işlem yoksa Modes'a döner. Normal tarayıcı derin bağlantıları korunur; öğrenme verileri ve modeller silinmez. Kurulu görünüm simülasyon testleri eklendi, gerçek Android başlatıcısı doğrulanmadı.
-
-## 0.3.72 — 2026-12-07
-- Ana ekran simgesi premium lacivert zemin ve altın EN konuşma balonu olarak yenilendi. 192/512 PNG, SVG ve maskable manifest desteği; uygulama kimliği ve öğrenme verileri değişmedi.
-
-## 0.3.71 — 2026-12-07
-- Translator: model indirmeyen, açık izinli MyMemory çevrim içi modu ve ayrı Offline modu. İlk seçim yapılmadan model indirilmez veya metin gönderilmez. Çevrim içi çeviri 850 ms yazma duraklamasıyla otomatik başlar, eski istekler iptal edilir, 12 sn zaman aşımı ve oturum içi tekrar önbelleği vardır. Ücretsiz servis kotalıdır (5.000 karakter/gün anonim), gizli metinler için Offline seçeneği korunur. Gerçek cihazda servis hızı henüz doğrulanmadı.
-
-## 0.3.70 — 2026-12-07
-- Translator başlığı kaldırıldı; mikrofonlar iki dilin başlık satırına taşındı, metin alanları kompaktlaştırıldı. Yazma sonrası gecikmeli onay penceresi kaldırıldı, cihaz içi model 300 ms duraklama sonrası otomatik başlatılır. Model yükleme durumu ve hata mesajları görünür; Android klavye composition/change olayları da işlenir. Model indirmeleri doğrulanmış ONNX depolarından; çeviri metni yerelde işlenir. Gerçek iki yönlü model testleri CI'a eklendi, mobil görünürlük ve eski yanıt iptali testleri genişletildi. Ana ekran SVG metin kaynaklı test hatası giderildi.
-
 ## 0.3.69 — 2026-12-07
 - Translator, ana ekranda Progress yerine eklendi; Progress menüde korunur. Türkçe üstte, İngilizce altta, iki yönde 450 ms yazma duraklaması sonrası otomatik yerel Marian çevirisi. İki mikrofon, ayrı kopyalama ve ortak silme; eski yanıtlar yeni giriş üzerine yazılmaz. Model ilk kullanımda indirilir; ses ve gerçek model performansı cihazda doğrulanmadı. Arayüz testleri sahte worker ile iki yönü ve silmeyi sınar.
 
