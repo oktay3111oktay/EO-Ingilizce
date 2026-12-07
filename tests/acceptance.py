@@ -4,7 +4,7 @@ import os
 from playwright.sync_api import sync_playwright, expect
 BASE=os.environ.get("APP_URL","http://127.0.0.1:8765/")
 ROUTES={"home":"Modes","legacy-vocab":"Previous vocabulary","coach":"Learning Coach","library":"Source Library","whatsapp":"WhatsApp import",
-"vocab":"Vocabulary","grammar":"Grammar","reading":"Reading / Comprehension","writing":"Writing",
+"vocab":"Vocabulary","engoo":"Engoo","grammar":"Grammar","reading":"Reading / Comprehension","writing":"Writing",
 "listening":"Listening","speaking":"Speaking","pronunciation":"Pronunciation","live":"Live Conversation",
 "business":"Business English","exam":"Exams","review":"Review","stats":"Progress","settings":"Settings","backup":"Backup"}
 with sync_playwright() as p:
@@ -30,8 +30,14 @@ with sync_playwright() as p:
             assert page.evaluate("parseFloat(getComputedStyle(document.querySelector('main')).paddingBottom) < 80")
             if name == "home":
                 expect(page.locator("main h1")).to_have_text("Modes")
-                expect(page.locator(".mode-grid .mode-tile")).to_have_text(["Vocabulary","Grammar","Reading","Business English","Pronunciation","Listening","Speaking","Writing","Exams","Review","Progress","Live Conversation","Learning Coach"])
+                expect(page.locator(".mode-grid .mode-tile")).to_have_text(["Vocabulary","Grammar","Business English","Speaking","Engoo","Exams","Review","Progress","Live Conversation","Learning Coach"])
                 expect(page.locator(".be-depts")).to_have_count(0)
+                expect(page.locator('#nav a[href="#reading"], #nav a[href="#writing"], #nav a[href="#listening"], #nav a[href="#pronunciation"]')).to_have_count(0)
+                expect(page.locator('#nav a[href="#engoo"]')).to_have_count(1)
+            elif name == "engoo":
+                expect(page.locator(".engoo-panel a")).to_have_attribute("href","https://engoo.com/app/materials/en")
+                expect(page.locator("main h1")).to_have_count(0)
+                expect(page.locator("main .back-link")).to_be_visible()
             elif name == "vocab":
                 expect(page.locator(".be-depts .be-dept")).to_have_count(22)
                 expect(page.locator(".be-archive-link")).to_be_visible()

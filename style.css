@@ -177,7 +177,7 @@ button.danger{color:var(--bad)}
 .vocab-content .translation summary{cursor:pointer}
 .vocab-content button{min-height:36px}
 
-/* 0.3.58 — premium indigo / rose-gold learning dashboard, both themes. */
+/* 0.3.59 — premium indigo / rose-gold learning dashboard, both themes. */
 :root{--bg:#f1f0f8;--card:#fffaff;--ink:#292843;--muted:#655f79;--accent:#6c50a4;--line:#ded9eb;--surface:#eee9f7;--field:#fffaff;--hover:#e9e2f5;--header:rgba(248,246,255,.98);--audit-old:#eeedf3;--audit-new:#eae4f6;--shadow:0 5px 18px #3730520d}
 :root[data-theme="dark"]{--bg:#15172b;--card:#22263e;--ink:#f3effa;--muted:#b8b4cb;--accent:#c2a5ff;--line:#424460;--surface:#30334e;--field:#1b2035;--hover:#383550;--header:rgba(28,31,52,.98);--audit-old:#303347;--audit-new:#3b3155;--shadow:0 5px 18px #0a0b1a45}
 :root[data-theme="dark"] button.primary,:root[data-theme="dark"] .btn.primary{color:#211936}
@@ -319,3 +319,5 @@ main[data-page="home"] .be-hero h1::after{display:none}
 main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 #nav.open{bottom:0;max-height:calc(100vh - 62px);max-height:calc(100dvh - 62px);padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 #notice{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+
+.engoo-panel{max-width:680px;margin:12px auto;padding:22px;text-align:center;border-color:#b99c5e}.engoo-panel .engoo-art{display:block;width:76px;height:76px;margin:0 auto 12px}.engoo-art svg{width:100%;height:100%}.engoo-panel .muted{margin:14px 0 0;font-size:12px}

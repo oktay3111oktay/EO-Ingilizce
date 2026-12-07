@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.59 — 2026-12-07
+- Pronunciation, Writing, Reading ve Listening ana ekran ve navigasyon menüsünden kaldırıldı; ilgili eski kayıtlar ve ders içi bağlantılar korunur. Engoo ayrı bir çalışma kutusu olarak eklendi ve resmi ders materyallerine bağlandı. Live Conversation ve Learning Coach en altta korunur.
+
 ## 0.3.58 — 2026-12-07
 - Tüm sayfalardaki sabit alt ses kontrol bandı ve düğmeleri kaldırıldı. Alt boşluk ve menü yüksekliği geri kazanıldı; kelime seslendirmesi, ders içi ses işlevleri ve ekran okuyucu durum bildirimi korundu.
 
