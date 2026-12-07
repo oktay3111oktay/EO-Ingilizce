@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.66 — 2026-12-07
+- Personal AI Tutor: ücretsiz yerel SVG avatar, konuşurken yaklaşık dudak hareketi, Türkçe/İngilizce sesli konu girişi, süre sayacı ve otomatik sırayla konuşma. Ses bitimi enerji tabanlı sessizlik algılamasıyla tanınır; model yanıtından sonra mikrofon kendiliğinden açılır. Süre dolduğunda, uygulama gizlendiğinde veya kullanıcı bitirdiğinde mikrofon ve modeller durdurulur. Manuel yazma isteğe bağlı kapalı bölümde kalır. Cihazda gerçek mikrofon ve doğal konuşma gecikmesi henüz doğrulanmadı. Önceki gizli ders testinin görünürlük hatası düzeltildi.
+
 ## 0.3.65 — 2026-12-07
 - Live Conversation: kişisel AI Tutor, Türkçe/İngilizce konu ve ilgili kırmızı/sarı/yeşil kelimelerle tekrar. Seviye, departman, hedef süre, sınırlı doğrulanmış dilbilgisi kontrolleri ve özet. Yerel model deneysel; gerçek cihazda konuşma ve Türkçe anlama doğrulanmadı. Dış kaynaklar kompakt listeye alındı, 5 kaynak ve doğrulanan kota bilgileri eklendi. Önceki veriler korunur.
 

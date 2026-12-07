@@ -378,3 +378,24 @@ main[data-page="engoo"] .back-link{margin-bottom:8px}
 .personal-tutor{border-color:#c3a568;padding:13px;margin:8px 0 14px}.personal-tutor-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}.personal-tutor-head>span{width:57px;height:57px;flex:none}.personal-tutor-head svg{width:100%;height:100%}.personal-tutor-head h2{margin:0;font-size:20px;color:var(--accent)}.personal-tutor-head small{font-size:12px;color:var(--muted)}
 .personal-tutor label{display:block;margin:7px 0;font-size:12px}.personal-tutor input,.personal-tutor select,.personal-tutor textarea{margin-top:3px;font-size:14px;padding:8px;width:100%;min-width:0}.personal-tutor-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tutor-start-main{width:100%;margin:9px 0;min-height:42px}.tutor-help,.guided-tutor-fold,.platform-settings,.platform-history{font-size:12px}.tutor-help p{font-size:12px}.tutor-word-area{padding:8px;background:var(--surface);border-radius:9px}.tutor-word-area>small{font-size:10px}.tutor-word{display:inline-block;padding:3px 7px;border-radius:8px;margin:4px 3px 0 0;font-size:11px;font-weight:650}.tutor-word-0{background:#a33240;color:white}.tutor-word-50{background:#d9aa49;color:#211607}.tutor-word-100{background:#246c4d;color:white}.tutor-answer-controls{gap:5px}.tutor-answer-controls button{font-size:12px;padding:7px 9px}#localChatStatus{font-size:12px;color:var(--muted)}#localChatLog .line p{white-space:pre-wrap;font-size:14px}
 .conversation-platforms{padding:12px}.conversation-platforms h2{font-size:17px;margin:0 0 7px}.conversation-platform{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:7px 0}.platform-icon{width:36px;height:36px;flex:none}.platform-icon svg{width:100%;height:100%}.platform-copy{flex:1;min-width:0}.platform-copy strong{display:block;font-size:14px;overflow-wrap:anywhere}.platform-copy small{font-size:11px;color:var(--muted);display:block}.platform-copy a{color:var(--accent)}.platform-open{flex:none;font-size:12px;padding:7px 10px}
+
+/* Free local animated avatar; approximate lip motion, not phoneme-level sync. */
+.tutor-avatar-stage{position:relative;margin:6px 0 12px;border-radius:15px;overflow:hidden;border:1px solid #8d7754;background:radial-gradient(ellipse at 50% 25%,#344e65,#11263a 68%,#0a1b2a);box-shadow:inset 0 1px 1px #d7c69a36}
+.tutor-avatar-stage svg{display:block;width:100%;height:182px;max-height:25vh;min-height:125px;margin:auto}
+.avatar-caption{display:flex;align-items:center;gap:7px;padding:9px 12px;background:#10263b;color:#f5eee1;font-size:12px}
+.avatar-caption strong{font-variant-numeric:tabular-nums;font-size:18px;color:#f4d492;margin-left:auto}
+.avatar-state-dot{width:9px;height:9px;background:#8797ac;border-radius:50%;flex:none}
+.tutor-avatar-stage[data-phase=speaking] .avatar-state-dot{background:#e4bb6c;box-shadow:0 0 9px #e4bb6c}
+.tutor-avatar-stage[data-phase=listening] .avatar-state-dot{background:#62d7a4;box-shadow:0 0 9px #62d7a4}
+.tutor-avatar-stage[data-phase=thinking] .avatar-state-dot{background:#86aee5}
+.av-mouth{transform-box:fill-box;transform-origin:center}
+.tutor-avatar-stage[data-phase=speaking] .av-mouth{animation:tutorLip .32s ease-in-out infinite alternate}
+@keyframes tutorLip{0%{transform:scaleY(.45)}35%{transform:scaleY(1.5)}70%{transform:scaleY(.8)}100%{transform:scaleY(1.9)}}
+.av-eyes{transform-box:fill-box;transform-origin:center;animation:tutorBlink 6s infinite}
+@keyframes tutorBlink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.1)}}
+.tutor-topic-mic{font-size:12px;padding:7px 10px}
+.tutor-end-main{width:100%;margin:5px 0}
+.personal-tutor[data-session=active] #localTutorSetup,.personal-tutor[data-session=active] .tutor-help{display:none}
+.personal-tutor [hidden]{display:none!important}
+.tutor-transcript{font-size:12px;margin:8px 0}
+@media(prefers-reduced-motion:reduce){.av-eyes,.tutor-avatar-stage[data-phase=speaking] .av-mouth{animation:none}.tutor-avatar-stage[data-phase=speaking] .av-mouth{transform:scaleY(1.5)}}

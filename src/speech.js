@@ -40,5 +40,30 @@ export async function recognize(lang,allowRemote,onStatus){let C=globalThis.Spee
  }
  if(candidates.length)result={text:candidates[0].text,alternatives:candidates};
 };r.onerror=e=>{failed=true;finish();reject(Error('Konuşma tanıma: '+e.error))};r.onend=()=>{finish();if(!failed)result?resolve({...result,engine:local?'browser-local':'browser-remote'}):reject(Error('Konuşma algılanmadı.'))};try{r.start()}catch(e){finish();reject(e)}})}
-export async function record(onStatus){if(!navigator.mediaDevices?.getUserMedia||!globalThis.MediaRecorder)throw Error('Ses kaydı HTTPS veya localhost ve desteklenen tarayıcı gerektirir.');if(recognizer||recorder||micOpening)throw Error('Mikrofon zaten kullanımda.');const generation=++micGeneration;micOpening=true;let opened;try{opened=await navigator.mediaDevices.getUserMedia({audio:true});if(generation!==micGeneration){opened.getTracks().forEach(t=>t.stop());throw Error('Recording cancelled.')}stream=opened}finally{micOpening=false}try{let r=new MediaRecorder(stream),parts=[],started=Date.now();recorder=r;return new Promise((resolve,reject)=>{const cleanup=()=>{stream?.getTracks().forEach(t=>t.stop());stream=null;recorder=null;onStatus(false)};r.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};r.onstop=()=>{let blob=new Blob(parts,{type:r.mimeType});cleanup();resolve({blob,seconds:Math.round((Date.now()-started)/1000)})};r.onerror=e=>{cleanup();reject(Error('Kayıt başarısız'))};r.start();onStatus(true)})}catch(e){stream?.getTracks().forEach(t=>t.stop());stream=null;recorder=null;throw e}}
+// Energy-based endpoint detection for automatic tutor turns only.
+export function voiceActivityStep(state,rms,now){
+ const st={...state},floor=Number(st.noise)||.003,threshold=Math.max(.012,Math.min(.07,floor*3.5));
+ if(rms>threshold){st.frames=(st.frames||0)+1;if(st.frames>=3){st.heard=true;st.lastVoice=now}}
+ else{st.frames=0;if(!st.heard)st.noise=.94*floor+.06*Math.min(rms,.025)}
+ return {...st,stop:!!st.heard&&now-st.lastVoice>=1400||!st.heard&&now-st.start>=8000};
+}
+export async function record(onStatus,options={}){
+ if(!navigator.mediaDevices?.getUserMedia||!globalThis.MediaRecorder)throw Error('Ses kaydı HTTPS veya localhost ve desteklenen tarayıcı gerektirir.');
+ if(recognizer||recorder||micOpening)throw Error('Mikrofon zaten kullanımda.');
+ const generation=++micGeneration;micOpening=true;let opened;
+ try{opened=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(generation!==micGeneration){opened.getTracks().forEach(t=>t.stop());throw Error('Recording cancelled.')}stream=opened}finally{micOpening=false}
+ try{const r=new MediaRecorder(stream),parts=[],started=Date.now();recorder=r;
+ return new Promise((resolve,reject)=>{
+  let ac=null,monitor=null,source=null,vad=null,cleaned=false;
+  const cleanup=()=>{if(cleaned)return;cleaned=true;clearInterval(monitor);try{source?.disconnect()}catch{}if(ac)ac.close().catch(()=>{});stream?.getTracks().forEach(t=>t.stop());stream=null;recorder=null;onStatus(false)};
+  r.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+  r.onstop=()=>{const blob=new Blob(parts,{type:r.mimeType}),speechDetected=vad&&ac?.state==='running'?!!vad.heard:null;cleanup();resolve({blob,seconds:Math.round((Date.now()-started)/1000),speechDetected})};
+  r.onerror=()=>{cleanup();reject(Error('Kayıt başarısız'))};
+  try{r.start();onStatus(true);if(options.autoStop){
+   const C=globalThis.AudioContext||globalThis.webkitAudioContext;
+   if(C){try{ac=new C();source=ac.createMediaStreamSource(opened);const an=ac.createAnalyser();an.fftSize=1024;source.connect(an);const buf=new Float32Array(an.fftSize);ac.resume().catch(()=>{});vad={start:Date.now(),noise:.003,frames:0,heard:false,lastVoice:0};
+   monitor=setInterval(()=>{if(r.state!=='recording'||ac.state!=='running')return;an.getFloatTimeDomainData(buf);let e=0;for(const x of buf)e+=x*x;vad=voiceActivityStep(vad,Math.sqrt(e/buf.length),Date.now());if(vad.stop&&r.state==='recording')r.stop()},50)}catch{vad=null}}
+  }}catch(e){cleanup();reject(e)}
+ })}catch(e){stream?.getTracks().forEach(t=>t.stop());stream=null;recorder=null;throw e}
+}
 export function stopMic(){micGeneration++;if(recognizer)recognizer.stop();if(recorder&&recorder.state!=='inactive')recorder.stop()}

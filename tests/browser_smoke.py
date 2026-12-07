@@ -45,7 +45,7 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     expect(page.locator("#grammarTask")).to_contain_text("Try again")
     click("grammar-reveal")
     expect(page.locator("#grammarTask")).to_contain_text("Reference answer shown")
-    route("live", "#tutorLesson")
+    route("live", "#localChatPanel")
     expect(page.locator("#localChatPanel")).to_contain_text("Personal AI Tutor")
     page.locator(".guided-tutor-fold summary").click()
     page.locator("#tutorLesson").select_option("academy-can")
@@ -102,7 +102,7 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     expect(page.locator("#notice")).to_contain_text("Yedek geri yüklendi")
     route("coach", "#problem")
     expect(page.locator("main")).to_contain_text("My programs (1)")
-    for name, selector in [("home",".mode-grid"),("coach","#problem"),("grammar",".grammar-topics"),("live","#tutorLesson"),("pronunciation","#target")]:
+    for name, selector in [("home",".mode-grid"),("coach","#problem"),("grammar",".grammar-topics"),("live","#localChatPanel"),("pronunciation","#target")]:
         route(name, selector)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), name+" horizontal overflow"
     route("pronunciation", "#target")
