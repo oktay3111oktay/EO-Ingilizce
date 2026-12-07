@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.33 — 2026-12-07
+- Alternatif fotoğraf sorgularında orijinal anlam kontrolü, hissedar ve paydaş için ayırt edici terimler, aynı başlık/önizleme eleme. İlk iki kelime için kaynak açıklaması incelenmiş dosya adları öncelikli sorgulanır; lisans canlı API ile kontrol edilir. Fotoğraf ilerleme göstergesi çizimleri tamamlanmış saymaz. Diğer kartlarda anlamsal uygunluk garantisi yok; gerçek indirme ve toplu değişim bekliyor.
+
 ## 0.3.32 — 2026-12-07
 - Openverse photograph kategorisi ve açık lisans filtresi; Commons ikinci kaynak. Başlık/etiket eşleşmesi, alakasız sonuçların elenmesi, iki sorunlu iş İngilizcesi sorgusu için alternatif ifadeler. Çizimler ancak onaylı fotoğrafla değiştirilir. Kaynakların erişilebilirliği ve gerçek fotoğraf uygunluğu cihazda doğrulanmalıdır; arama motoru anlamsal doğruluğu garanti etmez. Mevcut plan ve çalışma geçmişi korunur.
 

@@ -50,7 +50,7 @@ export function photoSearchQueries(query){
  const q=String(query||'').trim();
  if(!q)return [];
  const custom={
-  'shareholders annual general meeting':['shareholder meeting','annual general meeting','company annual meeting'],
+  'shareholders annual general meeting':['shareholders meeting','annual shareholders meeting','stockholders meeting'],
   'community stakeholders public consultation':['community consultation meeting','public consultation meeting','stakeholder meeting']
  };
  return [...new Set([...(custom[q.toLowerCase()]||[q]),q])].slice(0,3);
@@ -74,5 +74,28 @@ export function openversePhotoCandidate(row,query){
  const license=(row.license==='pdm'?'Public domain':row.license==='cc0'?'CC0':'CC '+row.license.toUpperCase())+' '+String(row.license_version||'');
  const credit=[creator||'Public domain / CC0',license.trim(),source,licenseURL,'Resized JPEG copy'].join(' · ');
  if(credit.length>500)return null;
- return {title,thumb,source,license:license.trim(),credit,score,provider:'Openverse'};
+ return {title,thumb,source,license:license.trim(),credit,score,tags,provider:'Openverse'};
+}
+
+export function photoMeaningMatches(headword,originalQuery,candidate){
+ const head=String(headword||'').trim().toLowerCase(),title=String(candidate?.title||''),tags=Array.isArray(candidate?.tags)?candidate.tags:[],words=new Set(photoTerms([title,...tags].join(' ')));
+ if(head==='shareholder'||head==='shareholders')return (words.has('shareholder')||words.has('stockholder'))&&(words.has('meeting')||words.has('vote')||words.has('voting')||words.has('assembly'));
+ if(head==='stakeholder'||head==='stakeholders')return words.has('stakeholder')||(words.has('consultation')&&(words.has('public')||words.has('community')));
+ return photoRelevance(originalQuery,title,tags)>0;
+}
+export function diversePhotoCandidates(rows,limit=8){
+ const titles=new Set(),urls=new Set(),result=[];
+ for(const v of [...rows].sort((a,b)=>b.score-a.score)){
+  const key=String(v.title||'').toLowerCase().replace(/\.(jpg|jpeg|png|webp)$/i,'').replace(/\s+/g,' ').trim();
+  if(!key||titles.has(key)||urls.has(v.thumb))continue;
+  titles.add(key);urls.add(v.thumb);result.push(v);
+  if(result.length>=limit)break;
+ }
+ return result;
+}
+export function reviewedPhotoTitles(headword,query){
+ const word=String(headword||'').trim().toLowerCase(),q=String(query||'').trim().toLowerCase();
+ if(word==='shareholder'&&q==='shareholders annual general meeting')return ['File:Alice and Jim Walton attend shareholders meeting (full).jpg','File:Berkshire Hathaway 2007 Shareholders Meeting.jpg'];
+ if(word==='stakeholder'&&q==='community stakeholders public consultation')return ['File:Picture of stakeholders attending an RCE meeting.JPG'];
+ return [];
 }

@@ -1,5 +1,5 @@
-const CACHE='erkan-ingilizce-shell-v0.3.32',FILES=['./','./index.html','./style.css?v=062','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./vendor/jszip.min.js','./src/core.js?v=062','./src/db.js?v=062','./src/importers.js?v=062','./src/speech.js?v=062','./src/lessons.js?v=062','./src/app.js?v=062','./src/ocr.js?v=062','./src/ocr-frame.html','./src/ocr-structure.js?v=062','./src/consolidation.js?v=062','./src/study-ui.js?v=062','./src/card-visuals.js?v=062','./src/whisper-worker.js?v=062&mode=en','./src/whisper-worker.js?v=062&mode=mixed'];
-const RELEASE='0.3.32';
+const CACHE='erkan-ingilizce-shell-v0.3.33',FILES=['./','./index.html','./style.css?v=063','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./vendor/jszip.min.js','./src/core.js?v=063','./src/db.js?v=063','./src/importers.js?v=063','./src/speech.js?v=063','./src/lessons.js?v=063','./src/app.js?v=063','./src/ocr.js?v=063','./src/ocr-frame.html','./src/ocr-structure.js?v=063','./src/consolidation.js?v=063','./src/study-ui.js?v=063','./src/card-visuals.js?v=063','./src/whisper-worker.js?v=063&mode=en','./src/whisper-worker.js?v=063&mode=mixed'];
+const RELEASE='0.3.33';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  try{
@@ -8,7 +8,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   if(responses.some(r=>!r.ok))throw Error('Incomplete application shell');
   const html=await responses[FILES.indexOf('./index.html')].clone().text();
   if(!html.includes('name="english-release" content="'+RELEASE+'"'))throw Error('Release not yet consistent');
-  const core=await responses[FILES.indexOf('./src/core.js?v=062')].clone().text();
+  const core=await responses[FILES.indexOf('./src/core.js?v=063')].clone().text();
   if(!core.includes("VERSION='"+RELEASE+"'"))throw Error('Core release mismatch');
   await Promise.all(requests.map((req,i)=>cache.put(req,responses[i])));
   await self.skipWaiting();
