@@ -6,7 +6,7 @@ BASE=os.environ.get("APP_URL","http://127.0.0.1:8765/")
 ROUTES={"home":"Modes","legacy-vocab":"Previous vocabulary","coach":"Learning Coach","library":"Source Library","whatsapp":"WhatsApp import",
 "vocab":"Vocabulary","engoo":"Engoo","grammar":"Grammar","reading":"Reading / Comprehension","writing":"Writing",
 "listening":"Listening","speaking":"Speaking","pronunciation":"Pronunciation","live":"Live Conversation",
-"business":"Business English","exam":"Exams","review":"Review","stats":"Progress","settings":"Settings","backup":"Backup"}
+"business":"Business English","exam":"Exams","review":"Review","stats":"Progress","translator":"Translator","settings":"Settings","backup":"Backup"}
 with sync_playwright() as p:
     browser=p.chromium.launch(args=["--no-sandbox"])
     for width,height in [(390,844),(1440,900)]:
@@ -17,8 +17,8 @@ with sync_playwright() as p:
         page.on("dialog",lambda d:d.accept())
         page.add_init_script("""const OriginalWorker=window.Worker;
         window.Worker=class {
-          constructor(url,opts){if(!String(url).includes('local-chat-worker.js'))return new OriginalWorker(url,opts);this.dead=false;this.timers=[];}
-          postMessage(d){const t=setTimeout(()=>{if(!this.dead)this.onmessage?.({data:{id:d.id,type:d.type==='prepare'?'ready':'result',text:'Mock reply for UI test only.'}})},d.type==='prepare'?30:1000);this.timers.push(t);}
+          constructor(url,opts){if(!String(url).includes('local-chat-worker.js')&&!String(url).includes('translator-worker.js'))return new OriginalWorker(url,opts);this.translation=String(url).includes('translator-worker.js');this.dead=false;this.timers=[];}
+          postMessage(d){const t=setTimeout(()=>{if(!this.dead)this.onmessage?.({data:{id:d.id,type:d.type==='prepare'?'ready':'result',text:this.translation?(d.lang==='tr'?'Mock English translation':'Mock Turkish translation'):'Mock reply for UI test only.'}})},d.type==='prepare'?30:1000);this.timers.push(t);}
           terminate(){this.dead=true;this.timers.forEach(clearTimeout);}
         };""")
         def route(name):
@@ -30,7 +30,7 @@ with sync_playwright() as p:
             assert page.evaluate("parseFloat(getComputedStyle(document.querySelector('main')).paddingBottom) < 80")
             if name == "home":
                 expect(page.locator("main h1")).to_have_text("Modes")
-                expect(page.locator(".mode-grid .mode-tile")).to_have_text(["Vocabulary","Engoo","Review","Progress","Live Conversation","Learning Coach"])
+                expect(page.locator(".mode-grid .mode-tile")).to_have_text(["Vocabulary","Engoo","Review","Translator","Live Conversation","Learning Coach"])
                 expect(page.locator(".be-depts")).to_have_count(0)
                 expect(page.locator(".mode-grid .premium-icon")).to_have_count(6)
                 expect(page.locator(".mode-grid .mode-feature")).to_have_count(2)
@@ -118,6 +118,14 @@ with sync_playwright() as p:
         click("exam-start")
         expect(page.locator("#freeAnswer")).to_be_disabled()
         expect(page.locator("#questionResult")).to_contain_text("Listen before answering")
+        route("translator")
+        page.locator("#translate-tr").fill("Merhaba")
+        expect(page.locator("#translate-en")).to_have_value("Mock English translation",timeout=10000)
+        page.locator("#translate-en").fill("Hello")
+        expect(page.locator("#translate-tr")).to_have_value("Mock Turkish translation",timeout=10000)
+        page.locator('[data-act="translator-clear"][data-val="en"]').click()
+        expect(page.locator("#translate-tr")).to_have_value("")
+        expect(page.locator("#translate-en")).to_have_value("")
         route("live")
         expect(page.locator("#localChatPanel")).to_contain_text("Personal AI Tutor")
         expect(page.locator(".conversation-platform")).to_have_count(15)

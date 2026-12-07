@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.69 — 2026-12-07
+- Translator, ana ekranda Progress yerine eklendi; Progress menüde korunur. Türkçe üstte, İngilizce altta, iki yönde 450 ms yazma duraklaması sonrası otomatik yerel Marian çevirisi. İki mikrofon, ayrı kopyalama ve ortak silme; eski yanıtlar yeni giriş üzerine yazılmaz. Model ilk kullanımda indirilir; ses ve gerçek model performansı cihazda doğrulanmadı. Arayüz testleri sahte worker ile iki yönü ve silmeyi sınar.
+
 ## 0.3.68 — 2026-12-07
 - AI konuşması varsayılan ve hazır soru modu ayrı seçim. Model yavaş veya başarısızsa sessizce hazır sorulara geçilmez. AI ve Whisper otomatik oturum boyunca bellekte tutulur; uygun tarayıcı konuşma tanıma kullanılır (uzak tanıma yalnız mevcut açık izinle). WebGPU desteklenirse denenir, CPU yedeği vardır. AI cevabı gerçek soruyu yanıtlamaya odaklanır; tekrar ve yavaş konuşma komutları doğrudan işlenir. Düzeltmeler ayrı panel ve transkriptte gösterilir; AI önerileri doğrulanmış kurallardan ayrılır. Cihazdaki hız ve serbest yanıt kalitesi henüz doğrulanmadı.
 
