@@ -275,3 +275,38 @@ export function tutorPendingLesson(attempts,lessons,now=Date.now()){
  const ranked=lessons.map(l=>({id:l.id,pending:coachGrammarMistakes(attempts,'lesson:'+l.id,now).filter(a=>a.confirmedRuleIssue||a.rule).length})).filter(x=>x.pending>0).sort((a,b)=>b.pending-a.pending);
  return ranked[0]?.id||null;
 }
+
+export function learningMistakes(attempts,cards,topics,now=Date.now(),days=30){
+ const ids=new Map(cards.map(c=>[c.id,c.en])),titles=new Map(topics.map(t=>[t.key,t.title])),groups=new Map();
+ const rows=attempts.filter(a=>!a.recognitionUnconfirmed&&Number.isFinite(a.score)&&Number.isFinite(a.date)&&a.date<=now&&a.date>=now-days*86400000).sort((a,b)=>a.date-b.date);
+ for(const a of rows){
+  let key,title,kind,ref;
+  if(a.skill==='grammar'&&titles.has(a.grammarTopic)&&(a.expectedSentence||a.rule)){
+   kind='grammar';ref=a.grammarTopic;title=titles.get(ref);key=JSON.stringify([kind,ref,a.expectedSentence||a.rule]);
+  }else if(ids.has(a.cardId)&&['meaning','spelling','listening','reading','writing'].includes(a.skill)){
+   kind='vocabulary';ref=a.cardId;title=ids.get(ref);key=JSON.stringify([kind,ref,a.skill]);
+  }else continue;
+  const g=groups.get(key)||{kind,ref,title,skill:a.skill,rule:a.rule||'',wrong:0,correct:0};
+  if(a.score<80)g.wrong++;else g.correct++;
+  g.pending=a.score<80;g.last=a.date;g.expected=a.expectedSentence||a.expected||a.rule||'';g.actual=a.actual||a.answer||'';groups.set(key,g);
+ }
+ return [...groups.values()].filter(g=>g.wrong).sort((a,b)=>Number(b.pending)-Number(a.pending)||b.wrong-a.wrong||b.last-a.last);
+}
+export function learningPeriods(attempts,now=Date.now()){
+ const allowed=['meaning','spelling','listening','reading','grammar','writing'];
+ const rows=attempts.filter(a=>allowed.includes(a.skill)&&!a.recognitionUnconfirmed&&!a.reinforcement&&Number.isFinite(a.score)&&Number.isFinite(a.date)&&a.date<=now);
+ return [1,7,30].map(days=>{
+  const cutoff=days===1?new Date(new Date(now).setHours(0,0,0,0)).getTime():now-days*86400000;
+  const r=rows.filter(a=>a.date>=cutoff);
+  return {days,count:r.length,score:r.length?Math.round(r.reduce((s,a)=>s+a.score,0)/r.length):null,activeDays:new Set(r.map(a=>new Date(a.date).toDateString())).size};
+ });
+}
+export function adaptiveDifficulty(level,correct){
+ const n=Math.max(1,Math.min(3,Number(level)||1));
+ return Math.max(1,Math.min(3,n+(correct?1:-1)));
+}
+export function adaptiveQuestion(card,level,pool,make){
+ const modes=level===1?['definition','meaning','listening-en']:level===2?['definition','spelling','listening-en']:['listening-en','definition','spelling'];
+ for(const mode of modes){const q=make(card,mode,pool);if(q){if(level>=2)q.options=[];return {...q,difficulty:level,requestedDifficulty:level}}}
+ return null;
+}

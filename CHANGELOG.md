@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.37 — 2026-12-07
+- Kişisel hata hafızası ve son 30 gün çözülen/çözülmeyen maddeler, günlük/7/30 günlük ilerleme, adaptif sınav (seçenekli/yardımsız cevap/dikte), dört mesleki İngilizce dersi ve 12 senaryo. CEFR zorluğu ölçülmez; soru biçimi değişir. Fotoğraflar ve mevcut kayıtlar korunur.
+
 ## 0.3.36 — 2026-12-07
 - Doğrudan Speaking dinleme sorusunun tekrar tıklanarak yapay puan üretmesi engellendi. Günlük plan aktif programın ders kimliğini doğru kullanır. Güncel mobil smoke testi (geçici tarayıcı profili, yazılı cevap, yedek, offline), GitHub Actions kalite iş akışı. Gerçek mikrofon/fonem testi değildir. Fotoğraf sistemi değişmedi.
 
