@@ -134,3 +134,5 @@ button.danger{color:var(--bad)}
 #tutorFeedback .line{padding:12px 0}#tutorFeedback button{min-height:44px;margin-top:6px}#tutorAnswer,#tutorPracticeAnswer{max-width:100%;min-width:0}#tutorFeedback p{overflow-wrap:anywhere}@media(max-width:480px){#tutorFeedback button{width:100%}#tutorFeedback input{width:100%}}
 
 .mistake-memory .line p{overflow-wrap:anywhere}.progress-periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.progress-periods .kpi{font-size:24px}.mistake-memory .row button{min-height:44px}@media(max-width:480px){.progress-periods{grid-template-columns:1fr}.progress-periods .line{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px}.progress-periods small{grid-column:1/-1}}
+
+#pronResult .chart{width:100%;max-width:560px;color:var(--text)}

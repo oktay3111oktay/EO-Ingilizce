@@ -310,3 +310,34 @@ export function adaptiveQuestion(card,level,pool,make){
  for(const mode of modes){const q=make(card,mode,pool);if(q){if(level>=2)q.options=[];return {...q,difficulty:level,requestedDifficulty:level}}}
  return null;
 }
+
+export function pitchSummary(audio,rate=16000){
+ if(!(audio instanceof Float32Array)||!Number.isFinite(rate)||rate<8000||audio.length<rate*.2)return null;
+ const step=Math.max(1,Math.round(rate/4000)),sr=rate/step,window=Math.floor(sr*.045),hop=Math.floor(rate*.08),lo=Math.floor(sr/400),hi=Math.ceil(sr/70),points=[];
+ for(let start=0;start+window*step<=audio.length;start+=hop){
+  const x=new Float32Array(window);let mean=0,power=0;
+  for(let i=0;i<window;i++){let total=0;for(let j=0;j<step;j++)total+=audio[start+i*step+j];x[i]=total/step;mean+=x[i]}
+  mean/=window;for(let i=0;i<window;i++){x[i]-=mean;power+=x[i]*x[i]}
+  if(Math.sqrt(power/window)<.004)continue;
+  const corr=[];for(let lag=lo;lag<=hi;lag++){let xy=0,xx=0,yy=0;for(let i=0;i<window-lag;i++){const u=x[i],v=x[i+lag];xy+=u*v;xx+=u*u;yy+=v*v}corr[lag]=xy/Math.sqrt(xx*yy||1)}
+  const peaks=[];for(let k=lo+1;k<hi;k++)if(corr[k]>=corr[k-1]&&corr[k]>=corr[k+1]&&corr[k]>=.75)peaks.push(k);
+  if(!peaks.length)continue;
+  const best=Math.max(...peaks.map(k=>corr[k])),lag=peaks.find(k=>corr[k]>=best*.92),hz=sr/lag;
+  if(Number.isFinite(hz)&&hz>=70&&hz<=400)points.push({time:Math.round((start/rate+.0225)*100)/100,hz:Math.round(hz)});
+ }
+ if(points.length<4)return null;
+ const sorted=points.map(x=>x.hz).sort((a,b)=>a-b);
+ const q=p=>sorted[Math.round((sorted.length-1)*p)];
+ return {points,median:q(.5),low:q(.1),high:q(.9),duration:audio.length/rate};
+}
+export function grammarRulePractice(rule,topic){
+ const bank={
+  'modal-perfect-v3':["We should have _____ the report yesterday. (finish / finished)","finished"],
+  'be-agreement':["My colleagues _____ ready for the meeting. (is / are)","are"],
+  'modal-base':["I can _____ the problem. (solve / to solve)","solve"],
+  'have-agreement':["He _____ already completed the task. (have / has)","has"],
+  'did-base':["Did she _____ the email? (send / sent)","send"]
+ };
+ const p=bank[rule];if(!p)return null;
+ return {topic,rule,prompt:p[0],answer:p[1],sentence:p[0].replace('_____',p[1]).replace(/ \([^)]*\)$/,'')};
+}

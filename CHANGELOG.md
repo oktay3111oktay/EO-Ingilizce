@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.38 — 2026-12-07
+- Yerel akustik perde tahmini (70–400 Hz), zaman çizgisi ve güvenilir veri yoksa sonuç üretmeme. Fonem, vurgu veya aksan puanı değildir. Dokuz yeni minimal pair; çakışan pair-answer işleyicisi düzeltildi ve ses çalınmadan puanlamaya izin verilmez (Pronunciation). Konuşmada kaydedilen kural hataları Grammar Review içinde yeni pekiştirme sorularına dönüştürülür; kelime hata hafızası ilgili soru biçimini açar. Fotoğraflar değişmedi.
+
 ## 0.3.37 — 2026-12-07
 - Kişisel hata hafızası ve son 30 gün çözülen/çözülmeyen maddeler, günlük/7/30 günlük ilerleme, adaptif sınav (seçenekli/yardımsız cevap/dikte), dört mesleki İngilizce dersi ve 12 senaryo. CEFR zorluğu ölçülmez; soru biçimi değişir. Fotoğraflar ve mevcut kayıtlar korunur.
 
