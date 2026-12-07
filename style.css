@@ -177,7 +177,7 @@ button.danger{color:var(--bad)}
 .vocab-content .translation summary{cursor:pointer}
 .vocab-content button{min-height:36px}
 
-/* 0.3.59 — premium indigo / rose-gold learning dashboard, both themes. */
+/* 0.3.60 — premium indigo / rose-gold learning dashboard, both themes. */
 :root{--bg:#f1f0f8;--card:#fffaff;--ink:#292843;--muted:#655f79;--accent:#6c50a4;--line:#ded9eb;--surface:#eee9f7;--field:#fffaff;--hover:#e9e2f5;--header:rgba(248,246,255,.98);--audit-old:#eeedf3;--audit-new:#eae4f6;--shadow:0 5px 18px #3730520d}
 :root[data-theme="dark"]{--bg:#15172b;--card:#22263e;--ink:#f3effa;--muted:#b8b4cb;--accent:#c2a5ff;--line:#424460;--surface:#30334e;--field:#1b2035;--hover:#383550;--header:rgba(28,31,52,.98);--audit-old:#303347;--audit-new:#3b3155;--shadow:0 5px 18px #0a0b1a45}
 :root[data-theme="dark"] button.primary,:root[data-theme="dark"] .btn.primary{color:#211936}
@@ -321,3 +321,23 @@ main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 #notice{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 
 .engoo-panel{max-width:680px;margin:12px auto;padding:22px;text-align:center;border-color:#b99c5e}.engoo-panel .engoo-art{display:block;width:76px;height:76px;margin:0 auto 12px}.engoo-art svg{width:100%;height:100%}.engoo-panel .muted{margin:14px 0 0;font-size:12px}
+
+/* Premium metallic learning dashboard — locally rendered vector artwork. */
+.mode-grid{gap:13px}
+.mode-grid .mode-tile,.be-dept{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,#577d9e65,transparent 66%),linear-gradient(155deg,#304c64 0%,#1c334a 42%,#102437 70%,#213a51 100%);border:1px solid #67859c;border-radius:18px;box-shadow:inset 0 1px 1px #d6e6f059,inset 0 -4px 6px #040d1d4f,0 4px 0 #0b1c2d,0 9px 16px #08152545;color:#f7f9fc}
+.mode-grid .mode-tile:nth-child(3n+2){background:radial-gradient(ellipse at 50% -10%,#577d9e65,transparent 66%),linear-gradient(155deg,#304c64,#1c334a 42%,#102437 70%,#213a51);border-color:#67859c}
+.mode-grid .mode-tile::before,.be-dept::before{content:"";position:absolute;inset:1px;border-radius:inherit;background:linear-gradient(145deg,#e9f3ff13,transparent 44%);z-index:-1;pointer-events:none}
+.mode-grid .mode-icon{width:80px;height:80px;filter:drop-shadow(0 4px 3px #030a1499)}
+.mode-grid .mode-tile strong,.be-dept strong{letter-spacing:-.015em;text-shadow:0 1px 3px #020b19;font-weight:750}
+.mode-grid .mode-feature{min-height:162px}
+.mode-grid .mode-tile.mode-live{background:radial-gradient(ellipse at 15% 0%,#f5ce8460,transparent 62%),linear-gradient(145deg,#865c34,#47301f 68%,#785133);border-color:#e9c386;box-shadow:inset 0 1px 2px #ffe3b360,0 4px 0 #412a1d,0 9px 15px #15100d55}
+.mode-grid .mode-tile.mode-coach{background:radial-gradient(ellipse at 15% 0%,#a8c8f16b,transparent 62%),linear-gradient(145deg,#3a6085,#1c3456 68%,#345379);border-color:#92b6e0;box-shadow:inset 0 1px 2px #c2deff60,0 4px 0 #162942,0 9px 15px #0b192b55}
+.be-dept{min-height:145px;gap:6px}
+.be-dept.be-priority{background:radial-gradient(ellipse at 50% 0%,#dcba7850,transparent 67%),linear-gradient(145deg,#315064,#132c40 70%,#273e50);border-color:#d1b16e;box-shadow:inset 0 1px 2px #e8cd8f66,0 4px 0 #102638,0 8px 16px #08152545}
+.be-dept-icon{width:68px;height:68px}
+.be-dept-count{font-size:10px}
+.be-archive-link,.be-dept-banner{background:radial-gradient(ellipse at 10% 0%,#6a8ca967,transparent 60%),linear-gradient(145deg,#29465e,#12283b 70%,#1c3349);box-shadow:inset 0 1px 2px #e6d09a45,0 4px 0 #0d2031,0 8px 14px #08152533}
+.be-archive-icon,.be-dept-banner>span{width:60px;height:60px}
+.be-extra:not(:disabled){background:linear-gradient(145deg,#f5db9e,#c8994b 55%,#ac7934);box-shadow:inset 0 1px 2px #fff8cf,0 3px 0 #78501c}
+@media(max-width:720px){.mode-grid{gap:11px}.mode-grid .mode-icon{width:65px;height:65px}.mode-grid .mode-tile{min-height:112px}.mode-grid .mode-feature{min-height:139px}.be-dept-icon{width:58px;height:58px}.be-dept{min-height:130px}}
+@media(max-width:340px){.mode-grid .mode-tile:not(.mode-feature){grid-column:span 3}.be-dept-icon{width:45px;height:45px}.be-dept{min-height:117px}}

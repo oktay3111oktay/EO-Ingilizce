@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.60 — 2026-12-07
+- Business English çalışma kutusu ve menü kısayolu kaldırıldı; eski senaryo içeriği ve kayıtları korunur. Dokuz çalışma modu, özel Live Conversation ve Learning Coach kutuları, her departmana özgü 3D görünümlü metalik SVG ikonlar, Kumbara ve kartlarda lacivert-altın tasarım. Kelime fotoğrafları ve içerik sayısı değişmedi.
+
 ## 0.3.59 — 2026-12-07
 - Pronunciation, Writing, Reading ve Listening ana ekran ve navigasyon menüsünden kaldırıldı; ilgili eski kayıtlar ve ders içi bağlantılar korunur. Engoo ayrı bir çalışma kutusu olarak eklendi ve resmi ders materyallerine bağlandı. Live Conversation ve Learning Coach en altta korunur.
 

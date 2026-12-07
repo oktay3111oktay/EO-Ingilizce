@@ -30,9 +30,11 @@ with sync_playwright() as p:
             assert page.evaluate("parseFloat(getComputedStyle(document.querySelector('main')).paddingBottom) < 80")
             if name == "home":
                 expect(page.locator("main h1")).to_have_text("Modes")
-                expect(page.locator(".mode-grid .mode-tile")).to_have_text(["Vocabulary","Grammar","Business English","Speaking","Engoo","Exams","Review","Progress","Live Conversation","Learning Coach"])
+                expect(page.locator(".mode-grid .mode-tile")).to_have_text(["Vocabulary","Grammar","Speaking","Engoo","Exams","Review","Progress","Live Conversation","Learning Coach"])
                 expect(page.locator(".be-depts")).to_have_count(0)
-                expect(page.locator('#nav a[href="#reading"], #nav a[href="#writing"], #nav a[href="#listening"], #nav a[href="#pronunciation"]')).to_have_count(0)
+                expect(page.locator(".mode-grid .premium-icon")).to_have_count(9)
+                expect(page.locator(".mode-grid .mode-feature")).to_have_count(2)
+                expect(page.locator('#nav a[href="#reading"], #nav a[href="#writing"], #nav a[href="#listening"], #nav a[href="#pronunciation"], #nav a[href="#business"]')).to_have_count(0)
                 expect(page.locator('#nav a[href="#engoo"]')).to_have_count(1)
             elif name == "engoo":
                 expect(page.locator(".engoo-panel a")).to_have_attribute("href","https://engoo.com/app/materials/en")
@@ -40,6 +42,8 @@ with sync_playwright() as p:
                 expect(page.locator("main .back-link")).to_be_visible()
             elif name == "vocab":
                 expect(page.locator(".be-depts .be-dept")).to_have_count(22)
+                expect(page.locator(".be-dept .premium-icon")).to_have_count(22)
+                assert page.evaluate("""() => {const ids=[...document.querySelectorAll(\'.premium-icon [id]\')].map(x=>x.id);return new Set(ids).size===ids.length}""")
                 expect(page.locator(".be-archive-link")).to_be_visible()
                 expect(page.locator("main h1")).to_have_count(0)
                 expect(page.locator("main .back-link")).to_be_visible()
