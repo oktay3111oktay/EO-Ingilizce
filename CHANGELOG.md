@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.72 — 2026-12-07
+- Ana ekran simgesi premium lacivert zemin ve altın EN konuşma balonu olarak yenilendi. 192/512 PNG, SVG ve maskable manifest desteği; uygulama kimliği ve öğrenme verileri değişmedi.
+
 ## 0.3.71 — 2026-12-07
 - Translator: model indirmeyen, açık izinli MyMemory çevrim içi modu ve ayrı Offline modu. İlk seçim yapılmadan model indirilmez veya metin gönderilmez. Çevrim içi çeviri 850 ms yazma duraklamasıyla otomatik başlar, eski istekler iptal edilir, 12 sn zaman aşımı ve oturum içi tekrar önbelleği vardır. Ücretsiz servis kotalıdır (5.000 karakter/gün anonim), gizli metinler için Offline seçeneği korunur. Gerçek cihazda servis hızı henüz doğrulanmadı.
 
