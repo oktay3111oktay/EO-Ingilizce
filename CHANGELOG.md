@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.70 — 2026-12-07
+- Translator başlığı kaldırıldı; mikrofonlar iki dilin başlık satırına taşındı, metin alanları kompaktlaştırıldı. Yazma sonrası gecikmeli onay penceresi kaldırıldı, cihaz içi model 300 ms duraklama sonrası otomatik başlatılır. Model yükleme durumu ve hata mesajları görünür; Android klavye composition/change olayları da işlenir. Model indirmeleri doğrulanmış ONNX depolarından; çeviri metni yerelde işlenir. Gerçek iki yönlü model testleri CI'a eklendi, mobil görünürlük ve eski yanıt iptali testleri genişletildi. Ana ekran SVG metin kaynaklı test hatası giderildi.
+
 ## 0.3.69 — 2026-12-07
 - Translator, ana ekranda Progress yerine eklendi; Progress menüde korunur. Türkçe üstte, İngilizce altta, iki yönde 450 ms yazma duraklaması sonrası otomatik yerel Marian çevirisi. İki mikrofon, ayrı kopyalama ve ortak silme; eski yanıtlar yeni giriş üzerine yazılmaz. Model ilk kullanımda indirilir; ses ve gerçek model performansı cihazda doğrulanmadı. Arayüz testleri sahte worker ile iki yönü ve silmeyi sınar.
 
