@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.31 — 2026-12-07
+- Fotoğraf arama planını kart kimliği ve revizyon doğrulamasıyla cihazda yükleme; sayfa başına toplu lisanslı fotoğraf araması, seçili fotoğrafları tek onayla kaydetme. Gerçek fotoğraf ve kelime anlamı eşleşmesini kullanıcı doğrular. Mevcut fotoğraflar, kartlar ve geçmiş korunur. Kaynak erişimi veya indirme başarısız olursa çizimler korunur. Kullanıcıya ait arama planı depoya eklenmedi. Canlı tarayıcı/API testi bekliyor.
+
 ## 0.3.30 — 2026-12-07
 - Fotoğraf öncelikli kartlar: eksik görseller ve çizimler aynı filtrede, mevcut fotoğraflar toplu aktarımda korunur; çizimler geçerli fotoğrafla değiştirilebilir. Wikimedia Commons lisanslı görsel adayları; kullanıcı gerçek fotoğraf ve anlam uygunluğunu doğrular; kaynak/lisans saklanır. Arama ve indirme cihaz üzerinden, açık onayla. Mobil buton ve aday görsel düzeni. Mevcut cihaz verileri değişmedi; gerçek fotoğraf seçimi, tarayıcı ve canlı API testi bekliyor.
 
