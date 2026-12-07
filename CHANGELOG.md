@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.55 — 2026-12-07
+- Ana ekran, seçilen 4. tasarım doğrultusunda lacivert/mor ve rose-gold renklerle yeniden tasarlandı. 13 mod korunarak sıra Vocabulary, Grammar, Reading, Business English, Pronunciation ile başlar; Live Conversation ve Learning Coach en altta ayrı renklerde büyük kutulardır. Özgün yerel SVG ikonlar, kabartma gölgeler, açık/koyu tema ve erişilebilir odak stilleri kullanılır. Mobil ve masaüstü sıra testi eklendi.
+
 ## 0.3.54 — 2026-12-07
 - İç ekranlardaki tekrar eden sayfa başlıkları kaldırıldı. Ana ekranın Modes başlığı ve mod kutularının isimleri, geri dönüş bağlantısı, ders/konu başlıkları ve erişilebilir sayfa adı korundu. Mobil ve masaüstü rota testleri güncellendi.
 

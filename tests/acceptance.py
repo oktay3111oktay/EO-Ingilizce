@@ -27,6 +27,10 @@ with sync_playwright() as p:
             expect(page.locator("main")).to_have_attribute("aria-label",ROUTES[name])
             if name == "home":
                 expect(page.locator("main h1")).to_have_text("Modes")
+                expect(page.locator(".mode-grid .mode-tile")).to_have_text(["Vocabulary","Grammar","Reading","Business English","Pronunciation","Listening","Speaking","Writing","Exams","Review","Progress","Live Conversation","Learning Coach"])
+                expect(page.locator(".mode-grid .mode-feature")).to_have_count(2)
+                expect(page.locator(".mode-grid .mode-tile svg")).to_have_count(13)
+                assert page.evaluate("""() => {const a=[...document.querySelectorAll('.mode-tile')];const r=a.map(e=>e.getBoundingClientRect());return r[0].top===r[1].top&&r[1].top===r[2].top&&r[3].top===r[4].top&&r[11].top===r[12].top&&r[11].top>r[10].bottom}""")
                 expect(page.locator("main .back-link")).to_have_count(0)
             else:
                 expect(page.locator("main h1")).to_have_count(0)
