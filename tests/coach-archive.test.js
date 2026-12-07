@@ -1,0 +1,4 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {savedSnapshot,searchLessons,validateSavedLessons} from '../src/coach-archive.js';
+test('saved lesson snapshot, search content, keep metadata, validate',()=>{const sections=[{title:'Would have + V3',explanation:'Geçmiş koşul',examples:[['One','Bir'],['Two','İki']],shown:2}];const r=savedSnapshot({id:'x',question:'would have',sections,now:10});assert.equal(r.category,'Grammar');assert.equal(searchLessons([r],'gecmis').length,1);assert.equal(searchLessons([r],'iki').length,1);assert.equal(searchLessons([r],'nothing').length,0);assert.equal(validateSavedLessons([r])[0].id,'x');sections[0].examples.push(['Three','Üç']);assert.equal(r.sections[0].examples.length,2);const next=savedSnapshot({id:'x',question:'follow-up',sections,previous:r,now:20});assert.equal(next.created,10);assert.equal(next.sections[0].examples.length,3);assert.throws(()=>validateSavedLessons([r,r]))});

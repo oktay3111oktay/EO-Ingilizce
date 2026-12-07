@@ -1,5 +1,5 @@
-const CACHE='erkan-ingilizce-shell-v0.3.74',FILES=['./','./index.html','./style.css?v=104','./manifest.webmanifest','./icon.svg','./icon.svg?v=104','./icon-premium-192.png','./icon-premium-512.png','./vendor/jszip.min.js','./src/coach-quick.js?v=104','./src/core.js?v=104','./src/db.js?v=104','./src/importers.js?v=104','./src/speech.js?v=104','./src/lessons.js?v=104','./src/app.js?v=104','./src/translator-worker.js?v=104','./src/online-translation.js?v=104','./src/personal-tutor.js?v=104','./src/business-catalog.js?v=104','./src/ocr.js?v=104','./src/ocr-frame.html','./src/ocr-structure.js?v=104','./src/consolidation.js?v=104','./src/study-ui.js?v=104','./src/card-visuals.js?v=104','./src/whisper-worker.js?v=104&mode=en','./src/whisper-worker.js?v=104&mode=mixed','./src/whisper-worker.js?v=104&mode=mixed-small','./src/local-chat-worker.js?v=104','./src/phoneme-worker.js?v=104','./src/phoneme-ctc.js?v=104','./src/audio-study.js?v=104'];
-const RELEASE='0.3.74';
+const CACHE='erkan-ingilizce-shell-v0.3.75',FILES=['./','./index.html','./style.css?v=105','./manifest.webmanifest','./icon.svg','./icon.svg?v=105','./icon-premium-192.png','./icon-premium-512.png','./vendor/jszip.min.js','./src/coach-archive.js?v=105','./src/coach-quick.js?v=105','./src/core.js?v=105','./src/db.js?v=105','./src/importers.js?v=105','./src/speech.js?v=105','./src/lessons.js?v=105','./src/app.js?v=105','./src/translator-worker.js?v=105','./src/online-translation.js?v=105','./src/personal-tutor.js?v=105','./src/business-catalog.js?v=105','./src/ocr.js?v=105','./src/ocr-frame.html','./src/ocr-structure.js?v=105','./src/consolidation.js?v=105','./src/study-ui.js?v=105','./src/card-visuals.js?v=105','./src/whisper-worker.js?v=105&mode=en','./src/whisper-worker.js?v=105&mode=mixed','./src/whisper-worker.js?v=105&mode=mixed-small','./src/local-chat-worker.js?v=105','./src/phoneme-worker.js?v=105','./src/phoneme-ctc.js?v=105','./src/audio-study.js?v=105'];
+const RELEASE='0.3.75';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  try{
@@ -8,7 +8,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   if(responses.some(r=>!r.ok))throw Error('Incomplete application shell');
   const html=await responses[FILES.indexOf('./index.html')].clone().text();
   if(!html.includes('name="english-release" content="'+RELEASE+'"'))throw Error('Release not yet consistent');
-  const core=await responses[FILES.indexOf('./src/core.js?v=104')].clone().text();
+  const core=await responses[FILES.indexOf('./src/core.js?v=105')].clone().text();
   if(!core.includes("VERSION='"+RELEASE+"'"))throw Error('Core release mismatch');
   await Promise.all(requests.map((req,i)=>cache.put(req,responses[i])));
   await self.skipWaiting();
