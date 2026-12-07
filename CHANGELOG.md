@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.54 — 2026-12-07
+- İç ekranlardaki tekrar eden sayfa başlıkları kaldırıldı. Ana ekranın Modes başlığı ve mod kutularının isimleri, geri dönüş bağlantısı, ders/konu başlıkları ve erişilebilir sayfa adı korundu. Mobil ve masaüstü rota testleri güncellendi.
+
 ## 0.3.53 — 2026-12-07
 - Vocabulary ekranında üst başlık ve English definition etiketi kaldırıldı. Tanım ve örnek cümleler görünür; seslendirme düğmesi yalnızca kelime başlığında kalır. Benzer ve zıt kelimeler de ek seslendirme düğmesi olmadan gösterilir.
 

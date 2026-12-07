@@ -23,11 +23,14 @@ with sync_playwright() as p:
         };""")
         def route(name):
             page.goto(BASE+"#"+name)
-            if name == "vocab":
-                expect(page.locator("#vlist")).to_be_visible()
-                expect(page.locator("main h1")).to_have_count(0)
+            expect(page.locator("main")).to_have_attribute("data-page",name)
+            expect(page.locator("main")).to_have_attribute("aria-label",ROUTES[name])
+            if name == "home":
+                expect(page.locator("main h1")).to_have_text("Modes")
+                expect(page.locator("main .back-link")).to_have_count(0)
             else:
-                expect(page.locator("main h1")).to_have_text(ROUTES[name])
+                expect(page.locator("main h1")).to_have_count(0)
+                expect(page.locator("main .back-link")).to_be_visible()
         def click(action):
             page.locator('[data-act="'+action+'"]').first.click()
         for name in ROUTES:
