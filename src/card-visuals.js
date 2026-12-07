@@ -43,3 +43,36 @@ export function commonsPhotoCandidate(page){
  if(credit.length>500)return null;
  return {title,thumb,source,license,credit};
 }
+
+const photoStopWords=new Set('a an the to of in on at for with and or by from as is are was were person people photo photos photograph photographs image images real life showing'.split(' '));
+function photoTerms(s){return [...new Set(String(s||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(t=>t.length>2&&!photoStopWords.has(t)).map(t=>t.replace(/(?:ies)$/,'y').replace(/s$/,'')))]}
+export function photoSearchQueries(query){
+ const q=String(query||'').trim();
+ if(!q)return [];
+ const custom={
+  'shareholders annual general meeting':['shareholder meeting','annual general meeting','company annual meeting'],
+  'community stakeholders public consultation':['community consultation meeting','public consultation meeting','stakeholder meeting']
+ };
+ return [...new Set([...(custom[q.toLowerCase()]||[q]),q])].slice(0,3);
+}
+export function photoRelevance(query,title,tags=[]){
+ const keys=photoTerms(query),name=photoTerms(title),all=new Set([...name,...photoTerms(tags.join(' '))]);
+ if(!keys.length)return 0;
+ const hit=keys.filter(t=>all.has(t)).length,heading=keys.filter(t=>name.includes(t)).length;
+ if(hit<Math.min(keys.length,Math.max(2,Math.ceil(keys.length*.55))))return 0;
+ if(!heading&&hit!==keys.length)return 0;
+ return hit/keys.length+heading/keys.length;
+}
+const notPhoto=/\b(?:illustration|drawing|diagram|cartoon|icon|logo|painting|render|generated|infographic|chart|map|schematic|sketch|poster|screenshot|vector|schema|schéma)\b/i;
+export function openversePhotoCandidate(row,query){
+ if(row?.category!=='photograph'||row.mature!==false||!['by','by-sa','cc0','pdm'].includes(row.license))return null;
+ const title=String(row.title||'').trim(),creator=String(row.creator||'').trim(),source=String(row.foreign_landing_url||''),licenseURL=String(row.license_url||'');
+ const thumb=String(row.thumbnail||'');
+ if(!title||notPhoto.test(title)||!/^https:\/\/api\.openverse\.org\/v1\/images\/[a-f0-9-]+\/thumb\/?(?:\?.*)?$/i.test(thumb)||!/^https:\/\/[^\s]+$/.test(source)||!/^https:\/\/creativecommons\.org\//.test(licenseURL)||(/^by/.test(row.license)&&!creator))return null;
+ const tags=(Array.isArray(row.tags)?row.tags:[]).map(t=>String(t?.name||''));
+ const score=photoRelevance(query,title,tags);if(!score)return null;
+ const license=(row.license==='pdm'?'Public domain':row.license==='cc0'?'CC0':'CC '+row.license.toUpperCase())+' '+String(row.license_version||'');
+ const credit=[creator||'Public domain / CC0',license.trim(),source,licenseURL,'Resized JPEG copy'].join(' · ');
+ if(credit.length>500)return null;
+ return {title,thumb,source,license:license.trim(),credit,score,provider:'Openverse'};
+}

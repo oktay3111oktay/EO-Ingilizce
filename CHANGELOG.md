@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.32 — 2026-12-07
+- Openverse photograph kategorisi ve açık lisans filtresi; Commons ikinci kaynak. Başlık/etiket eşleşmesi, alakasız sonuçların elenmesi, iki sorunlu iş İngilizcesi sorgusu için alternatif ifadeler. Çizimler ancak onaylı fotoğrafla değiştirilir. Kaynakların erişilebilirliği ve gerçek fotoğraf uygunluğu cihazda doğrulanmalıdır; arama motoru anlamsal doğruluğu garanti etmez. Mevcut plan ve çalışma geçmişi korunur.
+
 ## 0.3.31 — 2026-12-07
 - Fotoğraf arama planını kart kimliği ve revizyon doğrulamasıyla cihazda yükleme; sayfa başına toplu lisanslı fotoğraf araması, seçili fotoğrafları tek onayla kaydetme. Gerçek fotoğraf ve kelime anlamı eşleşmesini kullanıcı doğrular. Mevcut fotoğraflar, kartlar ve geçmiş korunur. Kaynak erişimi veya indirme başarısız olursa çizimler korunur. Kullanıcıya ait arama planı depoya eklenmedi. Canlı tarayıcı/API testi bekliyor.
 
