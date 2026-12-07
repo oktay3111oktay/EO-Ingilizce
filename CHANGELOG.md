@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 0.3.63 — 2026-12-07
+- Speaking ve Grammar ana ekran ve navigasyondan geçici olarak gizlendi. Ders içerikleri, rotaları ve öğrenme verileri korunur. Ana ekranda 7 çalışma modu; ilk sırada Vocabulary, Engoo ve Exams, ikinci sırada Review ve Progress, en altta Live Conversation ve Learning Coach.
+
 ## 0.3.62 — 2026-12-07
 - Engoo departman düğmeleri tek açılır listeyle değiştirildi. 22 departman ve tümü seçeneği, seviye ve başlık araması korundu. Başlık, kaynak düğmesi ve filtre alanı sıkıştırıldı; makale listesi daha yukarı taşındı. Mobil görünürlük ve filtre testleri güncellendi.
 
