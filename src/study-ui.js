@@ -253,11 +253,41 @@ export function speechTiming(audio,rate=16000){
 }
 export function tutorDecision(found,issues,attempt){return issues>0||!found?(attempt<2?'retry':'model'):'next'}
 
+// Conservative phonetic aliases for Turkish-language English-learning questions.
+// Only suggest changes; keep the independent transcript and require user confirmation.
 export function coachSpeechSuggestion(text){
  const raw=String(text||'');
- const rules=[[/\b(?:vud|wud|wood)\s+(?:hev|have|hav)\b/gi,'would have'],[/\b(?:kud|kood)\s+(?:hev|have|hav)\b/gi,'could have'],[/(^|[\s,.;])(?:şud|şhud|shud)\s+(?:hev|have|hav)\b/gi,'$1should have']];
- let suggestion=raw;for(const [pattern,replacement] of rules)suggestion=suggestion.replace(pattern,replacement);
- return suggestion===raw?null:suggestion;
+ const turkishContext=/(?:arasındaki|arasindaki|farkı|farki|anlamıyorum|anlamiyorum|ne demek|nasıl|nasil|kullanılıyor|kullanilir|örnek|ornek|cümle|cumle|gramer|açıkla|acikla|nedir)/iu.test(raw);
+ if(!turkishContext)return null;
+ const entries=[
+ ['would have','(?:vud|wud|wood|vuld|vult|vuldh|vudt|vud|would)'],
+ ['could have','(?:kud|kood|kuld|kult|could)'],
+ ['should have','(?:şud|şhud|shud|şuld|şult|shuld|shult|should)'],
+ ['might have','(?:mayt|mait|mayd|might)'],
+ ['must have','(?:mast|mıst|must)'],
+ ['would be','(?:vud|wud|wood|vuld|vult|would)'],
+ ['could be','(?:kud|kood|kuld|kult|could)'],
+ ['should be','(?:şud|şhud|shud|şuld|şult|shuld|shult|should)'],
+ ];
+ let suggestion=raw;
+ for(const [term,stem] of entries){const tail=term.endsWith(' have')?'(?:hev|have|hav|ev|ef|av|of)':'(?:bi|bee|be)';const pattern=new RegExp('(^|[^\\p{L}\\p{N}])'+stem+'[\\s-]*'+tail+'(?=$|[^\\p{L}\\p{N}])','giu');suggestion=suggestion.replace(pattern,(all,boundary)=>boundary+term)}
+ const phrases=[
+ ['present perfect','(?:prez[ei]nt|pres[ei]nt|prezent)[\\s-]+(?:p[öoe]rf[ei]kt|p[öoe]rfekt|perfect)'],
+ ['past simple','(?:past|pest)[\\s-]+(?:simp[ıil]l?|simpel|simple)'],
+ ['simple past','(?:simp[ıil]l?|simpel|simple)[\\s-]+(?:past|pest)'],
+ ['past perfect','(?:past|pest)[\\s-]+(?:p[öoe]rf[ei]kt|perfect)'],
+ ['present continuous','(?:prez[ei]nt|pres[ei]nt)[\\s-]+(?:kontinyus|kontin[yı]us|continuous)'],
+ ['phrasal verb','(?:freyz[ıa]l|frez[ıa]l|phrasal)[\\s-]+(?:v[öe]rb|verb)'],
+ ['internal audit','(?:int[ıeö]rnal|internal)[\\s-]+(?:odit|audit)'],
+ ['internal control','(?:int[ıeö]rnal|internal)[\\s-]+(?:kontrol|control)'],
+ ['risk management','(?:risk)[\\s-]+(?:men[ıi]cment|menecment|menecm[ıe]nt|management)'],
+ ['cash flow','(?:keş|kaş|cash)[\\s-]+(?:flo|flov|flow)'],
+ ['business English','(?:bizn[ıi]s|biznes|business)[\\s-]+(?:ingliş|inglış|english)']
+ ];
+ for(const [term,alias] of phrases){const pattern=new RegExp('(^|[^\\p{L}\\p{N}])'+alias+'(?=$|[^\\p{L}\\p{N}])','giu');suggestion=suggestion.replace(pattern,(all,boundary)=>boundary+term)}
+ // Only repair this common Turkish recognition error in the exact comparison context.
+ if(suggestion!==raw)suggestion=suggestion.replace(/(arasındaki|arasindaki)\s+parka(?=\s+anlam[ıi]yorum)/giu,'$1 farkı');
+ return suggestion!==raw?suggestion:null;
 }
 
 export function tutorFollowup(lessonId,scene,variant){
