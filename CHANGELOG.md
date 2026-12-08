@@ -1,3 +1,6 @@
+## 0.3.84
+- Prefer fast Turkish browser speech recognition on first launch where supported, with explicit consent before audio can be sent externally. Recognized text remains editable. Flag known phonetic aliases in a red review preview; tapping selects the corresponding original words. OK/Enter submits the reviewed question. Other speech modes remain available, and alternative results are collapsed in fast modes. Manual lesson generation remains unchanged. Unknown recognition errors may not be flagged; actual phone performance needs verification.
+
 ## 0.3.83
 - Add explicitly opt-in browser speech recognition in Turkish or English. Offline fast mode uses a single Turkish-conditioned inference; detailed mode retains multiple hypotheses. Show total elapsed recording/recognition time. Browser multilingual accuracy and real device speed remain unverified. Lesson generation is unchanged.
 
