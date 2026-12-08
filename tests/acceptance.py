@@ -280,6 +280,6 @@ with sync_playwright() as p:
     page.locator("#problem").press("Enter")
     expect(page.locator(".quick-topic h2")).to_have_text(["Could have + V3","Should have + V3"])
     assert page.evaluate("window.__speechLanguage")=="tr-TR"
-    expect(page.locator(".quick-send")).to_have_attribute("aria-label","Send")
+    expect(page.locator('[data-act="quick-send"][data-val="main"]')).to_have_attribute("aria-label","Send")
     ctx.close()
     browser.close()
