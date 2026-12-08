@@ -1,3 +1,7 @@
+## 0.3.88
+- Learning Coach retains original speech, highlights suspect phrases for manual editing and removes alternative transcription lists. Nine isolated review tests passed.
+- Vocabulary: remove repeated photo-search and replacement confirmation dialogs for explicit user actions; fix missing replacement-results container when a photo is already saved. Hide attribution below saved photos while retaining credits in the enlarged view. Add cancellable, user-initiated missing-photo search across the catalogue with saved-photo counts. Automatically found candidates are not independently verified, and network, licensing and storage limits may leave cards without a photo. Existing photos and learning records are preserved.
+
 ## 0.3.87
 - Keep separately recorded questions on separate lines and review each question independently, including accumulated text without punctuation. Expand recognition-error suggestions for the reported six suspect spans. Preserve user approval and fast speech mode. Eight isolated regression tests passed; full app and phone tests still required.
 
