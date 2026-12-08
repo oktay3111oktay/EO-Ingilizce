@@ -257,7 +257,7 @@ export function tutorDecision(found,issues,attempt){return issues>0||!found?(att
 // Only suggest changes; keep the independent transcript and require user confirmation.
 export function coachSpeechSuggestion(text){
  const raw=String(text||'');
- const turkishContext=/(?:arasındaki|arasindaki|farkı|farki|anlamıyorum|anlamiyorum|ne demek|nasıl|nasil|kullanılıyor|kullanilir|örnek|ornek|cümle|cumle|gramer|açıkla|acikla|nedir)/iu.test(raw);
+ const turkishContext=/(?:arasındaki|arasindaki|farkı|farki|anlamıyorum|anlamiyorum|ne demek|nasıl|nasil|kullanılıyor|kullanılır|kullanilir|hangi durumlarda|örnek|ornek|cümle|cumle|gramer|açıkla|acikla|nedir)/iu.test(raw);
  if(!turkishContext){
   let legacy=raw;const rules=[[/\b(?:vud|wud|wood)\s+(?:hev|have|hav)\b/gi,'would have'],[/\b(?:kud|kood)\s+(?:hev|have|hav)\b/gi,'could have'],[/(^|[\s,.;])(?:şud|şhud|shud)\s+(?:hev|have|hav)\b/gi,'$1should have']];
   for(const [pattern,replacement] of rules)legacy=legacy.replace(pattern,replacement);
@@ -303,7 +303,7 @@ function coachDistance(a,b){let prev=Array.from({length:b.length+1},(_,i)=>i);fo
 function coachNearTerm(text,terms){const a=coachWordKey(text),p=coachSoundKey(text);if(a.length<5||a.length>44||p.length<3)return null;let best=null,second=0;for(const term of terms){const b=coachWordKey(term);if(b===a)return null;if(Math.abs(a.length-b.length)>Math.max(4,Math.ceil(a.length*.4)))continue;const q=coachSoundKey(term);if(q.length<3||Math.abs(p.length-q.length)>3)continue;const spelling=1-coachDistance(a,b)/Math.max(a.length,b.length),sound=1-coachDistance(p,q)/Math.max(p.length,q.length),score=.45*spelling+.55*sound;if(score>(best?.score??0)){second=best?.score??0;best={term,score}}else second=Math.max(second,score)}return best&&best.score>=.70&&best.score-second>=.055?best.term:null}
 export function coachSpeechReviewSpans(text,dictionary=[]){
  const raw=String(text||''),words=[...raw.matchAll(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu)],spans=[];
- const context=/(?:arasındaki|arasindaki|farkı|farkını|farki|anlamıyorum|anlamiyorum|ne demek|nasıl|nasil|kullanılıyor|kullanilir|örnek|ornek|cümle|cumle|gramer|açıkla|acikla|nedir)/iu.test(raw);
+ const context=/(?:arasındaki|arasindaki|farkı|farkını|farki|anlamıyorum|anlamiyorum|ne demek|nasıl|nasil|kullanılıyor|kullanılır|kullanilir|hangi durumlarda|örnek|ornek|cümle|cumle|gramer|açıkla|acikla|nedir)/iu.test(raw);
  if(!context)return spans;
  for(let i=0;i<words.length;i++){
   for(let size=Math.min(3,words.length-i);size>=1;size--){
@@ -319,7 +319,7 @@ export function coachSpeechReviewSpans(text,dictionary=[]){
   }
  }
  // Analyze complete topic slots in Turkish comparison/list questions, not arbitrary Turkish prose.
- const cue=raw.match(/\s+(?:arasındaki|arasindaki|hangi durumlarda|hangi durumlarda|ne demek|nedir|nasıl kullanılır|nasil kullanilir)(?=\s|[?.!,]|$)/iu);
+ const cue=raw.match(/\s+(?:arasındaki|arasindaki|hangi durumlarda|ne demek|nedir|nasıl kullanılır|nasil kullanilir)(?=\s|[?.!,]|$)/iu);
  if(cue&&cue.index>0){
   const head=raw.slice(0,cue.index),terms=[...new Set([...coachCoreTerms,...dictionary.filter(x=>typeof x==='string'&&x.length<=70).map(x=>x.trim())])],known=new Set(terms.map(coachWordKey));
   const slots=[...head.matchAll(/[^,;]+?(?=\s+(?:ve|ile)\s+|[,;]|$)/giu)].map(m=>{const chunk=m[0].replace(/^\s*(?:ve|ile)\s+/iu,'').trim();const start=m.index+m[0].indexOf(chunk);return {start,end:start+chunk.length,original:chunk}}).filter(x=>x.original&&x.original.length<=70);
