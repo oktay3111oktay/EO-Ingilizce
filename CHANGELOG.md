@@ -1,3 +1,6 @@
+## 0.3.79
+- Remember the translation engine only after explicit online consent. Explain first-use downloads and network failures; reset failed translation workers. Improve quiet dictation, empty/undecodable recording diagnostics and cancellation. Android verification remains necessary.
+
 ## 0.3.78
 - Translator defaults to private local translation and retries failed requests. Dictation retains quiet recordings for PCM validation, supports longer pauses, shows download progress and worker errors, and uses one mixed-language inference pass. Added synthetic microphone UI regression; real Android microphone still requires device verification.
 
