@@ -142,7 +142,7 @@ export function businessPhotoSearchScenes(w){
 
 export function businessPhotoChoiceCount(width,height){return width<=600||height<650?2:4}
 export function businessPhotoQueryRound(w,round){
- const all=businessPhotoSearchScenes(w),base=String(w.photoQuery||'').trim(),terms=photoTerms(base);
+ const all=businessPhotoSearchScenes(w),base=String(w.photoQuery||'').trim(),terms=base.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(t=>t.length>2&&!photoStopWords.has(t));
  const broader=terms.length>2?[terms.slice(0,2).join(' '),terms.slice(-2).join(' ')]:[];
  const queries=[...new Set([...all,...broader,base].filter(Boolean))];
  const start=(round*3)%queries.length;
