@@ -1,3 +1,6 @@
+## 0.3.87
+- Keep separately recorded questions on separate lines and review each question independently, including accumulated text without punctuation. Expand recognition-error suggestions for the reported six suspect spans. Preserve user approval and fast speech mode. Eight isolated regression tests passed; full app and phone tests still required.
+
 ## 0.3.86
 - Add context-aware term review for Turkish comparison and usage questions, phonetic/spelling similarity against grammar and business vocabulary, plus regression tests for the four reported phone samples. Keep raw text and explicit OK approval. Fast speech engine unchanged. Unknown or ambiguous errors may still be missed; suggestions can be incorrect.
 
