@@ -279,6 +279,24 @@ with sync_playwright() as p:
     expect(page.locator(".be-photo-choice")).to_have_count(0)
     page.reload()
     expect(page.locator(".be-photo-image img")).to_have_attribute("alt",chosen)
+    pexels_rows=[{"alt":"Pexels audit sample "+str(n),"src":{"medium":"https://images.pexels.com/photos/"+str(n)+"/sample.jpeg"},"url":"https://www.pexels.com/photo/sample-"+str(n)+"/","photographer":"Test photographer","photographer_url":"https://www.pexels.com/@test/"} for n in range(20,24)]
+    def pexels_route(r):
+        headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization","Access-Control-Allow-Methods":"GET, OPTIONS"}
+        if r.request.method=="OPTIONS":
+            return r.fulfill(status=204,headers=headers)
+        assert r.request.headers.get("authorization")=="test-only-key"
+        return r.fulfill(json={"photos":pexels_rows},headers=headers)
+    page.route("https://api.pexels.com/v1/search?*",pexels_route)
+    page.route("https://images.pexels.com/photos/*/sample.jpeg",lambda r:r.fulfill(body=photo_png(int(r.request.url.split("/")[-2])),content_type="image/png",headers={"Access-Control-Allow-Origin":"*"}))
+    page.locator('[data-act="be-pexels-open"]').click()
+    expect(page.locator("#bePexelsKey")).to_be_focused()
+    page.locator("#bePexelsKey").fill("test-only-key")
+    page.locator('[data-act="be-pexels-search"]').click()
+    expect(page.locator(".be-photo-choice")).to_have_count(2,timeout=60000)
+    selected=page.locator(".be-photo-choice img").first.get_attribute("alt")
+    page.locator(".be-photo-choice").first.click()
+    expect(page.locator(".be-photo-image img")).to_have_attribute("alt",selected)
+    expect(page.locator(".be-pexels-credit")).to_contain_text("Pexels")
     assert not dialogs,dialogs
     ctx.close()
     # Synthetic microphone stream exercises actual recording and PCM conversion; inference is mocked.
