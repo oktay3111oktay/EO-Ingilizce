@@ -1,17 +1,17 @@
-import {reviewFolders,syncReviewCopies,removeReviewCopy,findReviewCopies} from './review-copies.js?v=112';
-import {reviewArt} from './review-art.js?v=112';
-import {lessonCategories,lessonTitle,savedSnapshot,searchLessons} from './coach-archive.js?v=112';
-import {reviewedCoach,parseCoachSections,parseCoachExamples} from './coach-quick.js?v=112';
-import {onlineTranslation} from './online-translation.js?v=112';
-import {tutorVocabulary,tutorMessages,tutorCue,tutorIntroduction,guidedTutorQuestion,tutorCommand,parseTutorReply,transcriptTutorIssues} from './personal-tutor.js?v=112';
-import {departments,newBusinessState,availableWords,businessStats,activeWords,canUnlockExtra,setRating,restoreWord,unlockExtra,departmentTarget,extraBatchSize,coreTarget} from './business-catalog.js?v=112';
-import {phonemeAlignment,referencePhones,syllableEvidence} from './audio-study.js?v=112';
-import {parseScreenshots} from './ocr-structure.js?v=112';
-import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsPhoto,photoUpgradeAllowed,commonsPhotoCandidate,photoSearchQueries,photoRelevance,openversePhotoCandidate,photoMeaningMatches,diversePhotoCandidates,reviewedPhotoTitles} from './card-visuals.js?v=112';
-import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=112';
-import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=112';
-import {createOCR} from './ocr.js?v=112';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=112';import{load,save,pack,unpack}from './db.js?v=112';import{importFiles}from './importers.js?v=112';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=112';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=112';
+import {reviewFolders,syncReviewCopies,removeReviewCopy,findReviewCopies} from './review-copies.js?v=113';
+import {reviewArt} from './review-art.js?v=113';
+import {lessonCategories,lessonTitle,savedSnapshot,searchLessons} from './coach-archive.js?v=113';
+import {reviewedCoach,parseCoachSections,parseCoachExamples} from './coach-quick.js?v=113';
+import {onlineTranslation} from './online-translation.js?v=113';
+import {tutorVocabulary,tutorMessages,tutorCue,tutorIntroduction,guidedTutorQuestion,tutorCommand,parseTutorReply,transcriptTutorIssues} from './personal-tutor.js?v=113';
+import {departments,newBusinessState,availableWords,businessStats,activeWords,canUnlockExtra,setRating,restoreWord,unlockExtra,departmentTarget,extraBatchSize,coreTarget} from './business-catalog.js?v=113';
+import {phonemeAlignment,referencePhones,syllableEvidence} from './audio-study.js?v=113';
+import {parseScreenshots} from './ocr-structure.js?v=113';
+import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsPhoto,photoUpgradeAllowed,commonsPhotoCandidate,photoSearchQueries,photoRelevance,openversePhotoCandidate,photoMeaningMatches,diversePhotoCandidates,reviewedPhotoTitles} from './card-visuals.js?v=113';
+import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=113';
+import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=113';
+import {createOCR} from './ocr.js?v=113';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=113';import{load,save,pack,unpack}from './db.js?v=113';import{importFiles}from './importers.js?v=113';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=113';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=113';
 let lessons=[...builtInLessons];
 // A launcher startup opens Modes; ordinary web deep links remain usable.
 const installedDisplay=()=>Boolean(navigator.standalone||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(mode=>matchMedia('(display-mode: '+mode+')').matches));
@@ -284,7 +284,7 @@ function runTranslation(){
  if(route!=='translator'||translationPending||!translationNext)return;
  const job=translationNext;translationNext=null;translationPending=job;
  if(!translationWorker){
-  try{translationWorker=new Worker('./src/translator-worker.js?v=112',{type:'module'})}catch(e){translationPending=null;translatorStatus('Translation unavailable: '+e.message);return}
+  try{translationWorker=new Worker('./src/translator-worker.js?v=113',{type:'module'})}catch(e){translationPending=null;translatorStatus('Translation unavailable: '+e.message);return}
   translationWorker.onmessage=({data:d})=>{
    const p=translationPending;if(!p||p.id!==d.id)return;
    const current=route==='translator'&&p.id===translationSerial;
@@ -725,7 +725,7 @@ async function localSpeech(mode,current,status=whisperStatus,auto=false){
  if(localChatPending)throw Error('Stop local AI generation first.');if(localChatWorker&&!autoTutorActive)stopLocalChat('Local AI released for speech.');
  if(whisperRecording||whisperPending)throw Error('Speech recognition is busy.');
  if(!allowLocalModel(mode)){status('Local speech model not enabled. Tap microphone to retry.');return null}
- const coachDictation=auto==='coach-dictation';
+ const coachDictation=auto==='coach-dictation'||auto==='coach-fast';const fastCoach=auto==='coach-fast';
  const dictation=auto==='dictation'||coachDictation;
  whisperRecording=true;whisperCancelled=false;stopSpeech();let timer;
  const valid=()=>!whisperCancelled&&current();
@@ -736,7 +736,7 @@ async function localSpeech(mode,current,status=whisperStatus,auto=false){
   if(auto&&!dictation&&captured.speechDetected===false){status('No speech detected. Try again.');return null}
   status('Recognizing locally…');
   const audio=await whisperPCM(captured.blob,{dictation});if(!valid())return null;
-  const result=await requestWhisper('transcribe',audio,mode,{status,fast:dictation&&!coachDictation,coach:coachDictation});if(!valid())return null;
+  const result=await requestWhisper('transcribe',audio,mode,{status,fast:dictation&&(!coachDictation||fastCoach),coach:coachDictation});if(!valid())return null;
   whisperReady=true;status('Transcript ready. Review before checking.');
   return {text:result.text,engine:'whisper-local',alternatives:Array.isArray(result.alternatives)?result.alternatives:[]};
  }catch(e){if(valid()){status('Local recognition unavailable. Retry or type your answer. '+e.message);throw e}return null}
@@ -804,15 +804,15 @@ function legacyCoach(){let p=S.programs.find(p=>p.id===activeProgram);
 
 
 let quickSections=[],quickQuestion='',quickFollow='',quickBusy=false,quickVoice=false,quickVoiceTarget='',quickSerial=0,quickGenerated=false,quickSavedId=null,quickArchiveQuery='',quickArchiveCategory='All',quickArchiveSort='recent';
-const quickSpeechChoices=new Map();let quickVoiceEpoch=0,quickSpeechModel='mixed';try{if(localStorage.getItem('english-coach-speech-model')==='mixed-small')quickSpeechModel='mixed-small'}catch{}
+const quickSpeechChoices=new Map();let quickVoiceEpoch=0,quickSpeechModel='mixed',quickBrowserConsent=false;try{const saved=localStorage.getItem('english-coach-speech-model');quickBrowserConsent=localStorage.getItem('english-coach-browser-consent')==='yes';if(['mixed','mixed-small','phone-tr','phone-en'].includes(saved)&&(!saved.startsWith('phone-')||quickBrowserConsent))quickSpeechModel=saved}catch{}
 const legacyCoachRoute=()=>location.hash==='#coach-programs';
 const savedCoachRoute=()=>location.hash==='#coach-saved';
 function quickIcon(name){return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(name==='mic'?'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/>':name==='stop'?'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>':name==='speaker'?'<path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>':'<path d="M12 20V4m-7 7 7-7 7 7"/>')+'</svg>'}
 function quickComposer(key,value){
  const follow=key==='follow',label=follow?'Ask a follow-up question':'What do you want to improve?';
- return '<section class="card quick-composer"><textarea id="'+(follow?'coachQuickFollow':'problem')+'" rows="3" aria-label="'+label+'" placeholder="'+label+' (Türkçe / English)">'+E(value)+'</textarea><div class="quick-actions"><button class="quick-round quick-mic" data-act="quick-voice" data-val="'+key+'" aria-label="Speak Turkish and English">'+quickIcon('mic')+'</button><button class="primary quick-round quick-send" data-act="quick-send" data-val="'+key+'" aria-label="Send">'+quickIcon('send')+'</button></div><p class="quick-status" id="quickStatus-'+key+'" role="status" aria-live="polite" hidden></p><div id="quickSpeechChoices-'+key+'"></div><details class="quick-speech-options"><summary>Speech accuracy</summary><div class="row">'+B('Standard','quick-model','mixed',quickSpeechModel==='mixed'?'primary':'')+B('Higher accuracy','quick-model','mixed-small',quickSpeechModel==='mixed-small'?'primary':'')+'</div><small>Higher accuracy uses a larger local model. First use requires a download; recognition may be slower.</small></details></section>'
+ return '<section class="card quick-composer"><textarea id="'+(follow?'coachQuickFollow':'problem')+'" rows="3" aria-label="'+label+'" placeholder="'+label+' (Türkçe / English)">'+E(value)+'</textarea><div class="quick-actions"><button class="quick-round quick-mic" data-act="quick-voice" data-val="'+key+'" aria-label="Speak Turkish and English">'+quickIcon('mic')+'</button><button class="primary quick-round quick-send" data-act="quick-send" data-val="'+key+'" aria-label="Send">'+quickIcon('send')+'</button></div><p class="quick-status" id="quickStatus-'+key+'" role="status" aria-live="polite" hidden></p><div id="quickSpeechChoices-'+key+'"></div><details class="quick-speech-options"><summary>Speech accuracy</summary><div class="row">'+B('Fast phone · TR','quick-model','phone-tr',quickSpeechModel==='phone-tr'?'primary':'')+B('Fast phone · EN','quick-model','phone-en',quickSpeechModel==='phone-en'?'primary':'')+B('Offline fast','quick-model','mixed',quickSpeechModel==='mixed'?'primary':'')+B('Offline detailed','quick-model','mixed-small',quickSpeechModel==='mixed-small'?'primary':'')+'</div><small>Fast phone uses browser speech recognition, which may send audio to its provider after consent. TR and EN are separate recognition languages; mixed-language accuracy varies. Offline fast uses one inference pass; Offline detailed compares multiple hypotheses.</small></details></section>'
 }
-function quickModel(mode){if(quickVoice||quickBusy||!['mixed','mixed-small'].includes(mode))return;quickSpeechModel=mode;try{localStorage.setItem('english-coach-speech-model',mode)}catch{}main.querySelectorAll('[data-act="quick-model"]').forEach(b=>b.classList.toggle('primary',b.dataset.val===mode));}
+function quickModel(mode){if(quickVoice||quickBusy||!['mixed','mixed-small','phone-tr','phone-en'].includes(mode))return;if(mode.startsWith('phone-')){if(!recognitionAvailable()){notice('Phone speech recognition is not supported here. Use the keyboard microphone or an offline mode.');return}if(!quickBrowserConsent){if(!confirm('Use browser speech recognition? Audio may be sent to the browser speech service. This is optional; offline modes stay on your device. Continue?'))return;quickBrowserConsent=true;try{localStorage.setItem('english-coach-browser-consent','yes')}catch{}}}quickSpeechModel=mode;try{localStorage.setItem('english-coach-speech-model',mode)}catch{}main.querySelectorAll('[data-act="quick-model"]').forEach(b=>b.classList.toggle('primary',b.dataset.val===mode));}
 function quickChooseSpeech(value){const [key,index]=value.split(':');const el=$(key==='follow'?'#coachQuickFollow':'#problem'),entry=quickSpeechChoices.get(key);if(!el||!entry||el.value!==entry.original)return;const text=entry.items[Number(index)]?.text;if(!text)return;el.value=text;if(key==='main')coachDraft=text;else quickFollow=text;quickSpeechChoices.delete(key);$('#quickSpeechChoices-'+key)?.replaceChildren();quickStatus(key,'Transcript selected. Review before sending.');}
 function quickStatus(key,msg){const el=$('#quickStatus-'+key);if(el){el.textContent=msg;el.hidden=!msg}}
 function quickCards(){
@@ -899,8 +899,15 @@ async function quickSpeak(key){
  quickVoice=true;quickVoiceTarget=key;btn.innerHTML=quickIcon('stop');btn.setAttribute('aria-label','Stop recording');
  const epoch=++quickVoiceEpoch;quickSpeechChoices.delete(key);$('#quickSpeechChoices-'+key)?.replaceChildren();
  const current=()=>route==='coach'&&!legacyCoachRoute()&&epoch===quickVoiceEpoch&&el===$(key==='follow'?'#coachQuickFollow':'#problem');
- try{const result=await localSpeech(quickSpeechModel,current,t=>{if(current())quickStatus(key,t.startsWith('Listening')?'Listening… tap to stop.':t.startsWith('Transcript ready')?'':t);if(current()&&/Downloading|Recognizing locally|Checking/.test(t))btn.setAttribute('aria-label','Cancel recognition')},'coach-dictation');
- if(result?.text&&current()){const prefix=el.value.trim(),combine=t=>(prefix+' '+t).trim();el.value=combine(result.text);if(key==='main')coachDraft=el.value;else quickFollow=el.value;const heard=[{label:'Original speech',text:result.text},...(result.alternatives||[])];const suggestions=heard.map(x=>coachSpeechSuggestion(x.text)).filter(Boolean).map(text=>({label:'Suggested English terms · check before using',text:combine(text)}));const items=[...suggestions,...(result.alternatives||[]).map(x=>({label:x.label,text:combine(x.text)}))].filter((x,i,all)=>x.text!==el.value&&all.findIndex(y=>y.text===x.text)===i);const box=$('#quickSpeechChoices-'+key);if(items.length&&box){quickSpeechChoices.set(key,{original:el.value,items});box.innerHTML='<details class="line" open><summary>Alternative transcriptions</summary>'+items.map((x,i)=>'<div class="line"><small>'+E(x.label)+'</small><p>'+E(x.text)+'</p>'+B('Use this text','quick-speech-choice',key+':'+i)+'</div>').join('')+'</details>';quickStatus(key,'Check the mixed-language transcription before sending.')}else quickStatus(key,'')}
+ try{const began=performance.now();let listeningEnded=null;const status=t=>{if(current()){quickStatus(key,t.startsWith('Listening')?'Listening… tap to stop.':t.startsWith('Transcript ready')?'':t);if(/Downloading|Recognizing locally|Checking/.test(t)){listeningEnded??=performance.now();btn.setAttribute('aria-label','Cancel recognition')}}};let result;
+ if(quickSpeechModel.startsWith('phone-')){
+  if(!quickBrowserConsent)throw Error('Select Fast phone and approve browser speech recognition first.');
+  if(whisperRecording||whisperPending)throw Error('Speech recognition is busy.');
+  stopSpeech();status('Opening microphone…');result=await recognize(quickSpeechModel==='phone-tr'?'tr-TR':'en-US',true,on=>{micStatus(on);if(on)status('Listening…');else listeningEnded=performance.now()});
+  if(result?.alternatives)result.alternatives=result.alternatives.map((x,i)=>({label:'Phone alternative '+(i+1),text:x.text}));
+ }else result=await localSpeech(quickSpeechModel,current,status,quickSpeechModel==='mixed'?'coach-fast':'coach-dictation');
+ const elapsed=((performance.now()-began)/1000).toFixed(1);
+ if(result?.text&&current()){const prefix=el.value.trim(),combine=t=>(prefix+' '+t).trim();el.value=combine(result.text);if(key==='main')coachDraft=el.value;else quickFollow=el.value;const heard=[{label:'Original speech',text:result.text},...(result.alternatives||[])];const suggestions=heard.map(x=>coachSpeechSuggestion(x.text)).filter(Boolean).map(text=>({label:'Suggested English terms · check before using',text:combine(text)}));const items=[...suggestions,...(result.alternatives||[]).map(x=>({label:x.label,text:combine(x.text)}))].filter((x,i,all)=>x.text!==el.value&&all.findIndex(y=>y.text===x.text)===i);const box=$('#quickSpeechChoices-'+key);if(items.length&&box){quickSpeechChoices.set(key,{original:el.value,items});box.innerHTML='<details class="line" open><summary>Alternative transcriptions</summary>'+items.map((x,i)=>'<div class="line"><small>'+E(x.label)+'</small><p>'+E(x.text)+'</p>'+B('Use this text','quick-speech-choice',key+':'+i)+'</div>').join('')+'</details>';quickStatus(key,'Total: '+elapsed+' s · Check the mixed-language transcription before sending.')}else quickStatus(key,'Total: '+elapsed+' s · Review before sending.')}
  }catch(e){if(current())quickStatus(key,e.message)}
  finally{quickVoice=false;quickVoiceTarget='';if(btn.isConnected){btn.innerHTML=quickIcon('mic');btn.setAttribute('aria-label','Speak Turkish and English')}}
 }
@@ -1290,7 +1297,7 @@ function requestWhisper(type,audio,mode='en',options={}){
  if(whisperPending)throw Error('Whisper is busy.');
  if(whisperWorker&&whisperMode!==mode){whisperWorker.terminate();whisperWorker=null;whisperReady=false;}
  if(!whisperWorker){
-  whisperMode=mode;whisperWorker=new Worker('./src/whisper-worker.js?v=112&mode='+encodeURIComponent(mode),{type:'module'});
+  whisperMode=mode;whisperWorker=new Worker('./src/whisper-worker.js?v=113&mode='+encodeURIComponent(mode),{type:'module'});
   whisperWorker.onmessage=({data:d})=>{
    if(d.type==='progress'){const msg='Downloading speech model: '+String(d.file||'').split('/').at(-1)+(d.percent==null?'':' · '+d.percent+'%');whisperStatus(msg);whisperPending?.status?.(msg);return}if(d.type==='working'){whisperPending?.status?.(d.stage||'Recognizing locally…');return}
    const p=whisperPending;if(!p||d.id!==p.id)return;
@@ -1369,7 +1376,7 @@ function stopPhonemes(reason='Phoneme model stopped.'){
 function phonemeRequest(type,audio){
  if(phonemePending)throw Error('Phoneme model is busy.');
  if(!phonemeWorker){
-  phonemeWorker=new Worker('./src/phoneme-worker.js?v=112',{type:'module'});
+  phonemeWorker=new Worker('./src/phoneme-worker.js?v=113',{type:'module'});
   phonemeWorker.onmessage=({data:d})=>{
    const p=phonemePending;if(!p||p.id!==d.id)return;
    if(d.type==='progress'){phonemeStatus('Model download: '+d.file+' · '+(d.percent??'…')+'%');return}
@@ -1531,7 +1538,7 @@ function stopLocalChat(reason='Local AI stopped.'){
 function localChatRequest(type,messages){
  if(localChatPending)throw Error('Local AI is busy.');
  if(!localChatWorker){
-  localChatWorker=new Worker('./src/local-chat-worker.js?v=112',{type:'module'});
+  localChatWorker=new Worker('./src/local-chat-worker.js?v=113',{type:'module'});
   localChatWorker.onmessage=({data:d})=>{
    const p=localChatPending;if(!p||d.id!==p.id)return;
    if(d.type==='progress'){chatStatus('Model download: '+d.file+' · '+(d.percent??'…')+'%');return}if(d.type==='status'){chatStatus(d.message);return}
