@@ -258,7 +258,11 @@ export function tutorDecision(found,issues,attempt){return issues>0||!found?(att
 export function coachSpeechSuggestion(text){
  const raw=String(text||'');
  const turkishContext=/(?:arasındaki|arasindaki|farkı|farki|anlamıyorum|anlamiyorum|ne demek|nasıl|nasil|kullanılıyor|kullanilir|örnek|ornek|cümle|cumle|gramer|açıkla|acikla|nedir)/iu.test(raw);
- if(!turkishContext)return null;
+ if(!turkishContext){
+  let legacy=raw;const rules=[[/\b(?:vud|wud|wood)\s+(?:hev|have|hav)\b/gi,'would have'],[/\b(?:kud|kood)\s+(?:hev|have|hav)\b/gi,'could have'],[/(^|[\s,.;])(?:şud|şhud|shud)\s+(?:hev|have|hav)\b/gi,'$1should have']];
+  for(const [pattern,replacement] of rules)legacy=legacy.replace(pattern,replacement);
+  return legacy===raw?null:legacy;
+ }
  const entries=[
  ['would have','(?:vud|wud|wood|vuld|vult|vuldh|vudt|vud|would)'],
  ['could have','(?:kud|kood|kuld|kult|could)'],
@@ -270,7 +274,7 @@ export function coachSpeechSuggestion(text){
  ['should be','(?:şud|şhud|shud|şuld|şult|shuld|shult|should)'],
  ];
  let suggestion=raw;
- for(const [term,stem] of entries){const tail=term.endsWith(' have')?'(?:hev|have|hav|ev|ef|av|of)':'(?:bi|bee|be)';const pattern=new RegExp('(^|[^\\p{L}\\p{N}])'+stem+'[\\s-]*'+tail+'(?=$|[^\\p{L}\\p{N}])','giu');suggestion=suggestion.replace(pattern,(all,boundary)=>boundary+term)}
+ for(const [term,stem] of entries){const tail=term.endsWith(' have')?'(?:hev|have|hav|ev|ef|av|of)':'(?:bi|bee|be)';const pattern=new RegExp('(^|[^\\p{L}\\p{N}])'+stem+'[\\s-]*'+tail+'(?=$|[^\\p{L}\\p{N}])','giu');suggestion=suggestion.replace(pattern,(all,boundary)=>all.slice(boundary.length).toLowerCase()===term.toLowerCase()?all:boundary+term)}
  const phrases=[
  ['present perfect','(?:prez[ei]nt|pres[ei]nt|prezent)[\\s-]+(?:p[öoe]rf[ei]kt|p[öoe]rfekt|perfect)'],
  ['past simple','(?:past|pest)[\\s-]+(?:simp[ıil]l?|simpel|simple)'],
@@ -284,7 +288,7 @@ export function coachSpeechSuggestion(text){
  ['cash flow','(?:keş|kaş|cash)[\\s-]+(?:flo|flov|flow)'],
  ['business English','(?:bizn[ıi]s|biznes|business)[\\s-]+(?:ingliş|inglış|english)']
  ];
- for(const [term,alias] of phrases){const pattern=new RegExp('(^|[^\\p{L}\\p{N}])'+alias+'(?=$|[^\\p{L}\\p{N}])','giu');suggestion=suggestion.replace(pattern,(all,boundary)=>boundary+term)}
+ for(const [term,alias] of phrases){const pattern=new RegExp('(^|[^\\p{L}\\p{N}])'+alias+'(?=$|[^\\p{L}\\p{N}])','giu');suggestion=suggestion.replace(pattern,(all,boundary)=>all.slice(boundary.length).toLowerCase()===term.toLowerCase()?all:boundary+term)}
  // Only repair this common Turkish recognition error in the exact comparison context.
  if(suggestion!==raw)suggestion=suggestion.replace(/(arasındaki|arasindaki)\s+parka(?=\s+anlam[ıi]yorum)/giu,'$1 farkı');
  return suggestion!==raw?suggestion:null;
