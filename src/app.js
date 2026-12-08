@@ -1,17 +1,17 @@
-import {reviewFolders,syncReviewCopies,removeReviewCopy,findReviewCopies} from './review-copies.js?v=108';
-import {reviewArt} from './review-art.js?v=108';
-import {lessonCategories,lessonTitle,savedSnapshot,searchLessons} from './coach-archive.js?v=108';
-import {reviewedCoach,parseCoachSections,parseCoachExamples} from './coach-quick.js?v=108';
-import {onlineTranslation} from './online-translation.js?v=108';
-import {tutorVocabulary,tutorMessages,tutorCue,tutorIntroduction,guidedTutorQuestion,tutorCommand,parseTutorReply,transcriptTutorIssues} from './personal-tutor.js?v=108';
-import {departments,newBusinessState,availableWords,businessStats,activeWords,canUnlockExtra,setRating,restoreWord,unlockExtra,departmentTarget,extraBatchSize,coreTarget} from './business-catalog.js?v=108';
-import {phonemeAlignment,referencePhones,syllableEvidence} from './audio-study.js?v=108';
-import {parseScreenshots} from './ocr-structure.js?v=108';
-import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsPhoto,photoUpgradeAllowed,commonsPhotoCandidate,photoSearchQueries,photoRelevance,openversePhotoCandidate,photoMeaningMatches,diversePhotoCandidates,reviewedPhotoTitles} from './card-visuals.js?v=108';
-import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=108';
-import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=108';
-import {createOCR} from './ocr.js?v=108';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=109';import{load,save,pack,unpack}from './db.js?v=108';import{importFiles}from './importers.js?v=108';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=108';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=108';
+import {reviewFolders,syncReviewCopies,removeReviewCopy,findReviewCopies} from './review-copies.js?v=109';
+import {reviewArt} from './review-art.js?v=109';
+import {lessonCategories,lessonTitle,savedSnapshot,searchLessons} from './coach-archive.js?v=109';
+import {reviewedCoach,parseCoachSections,parseCoachExamples} from './coach-quick.js?v=109';
+import {onlineTranslation} from './online-translation.js?v=109';
+import {tutorVocabulary,tutorMessages,tutorCue,tutorIntroduction,guidedTutorQuestion,tutorCommand,parseTutorReply,transcriptTutorIssues} from './personal-tutor.js?v=109';
+import {departments,newBusinessState,availableWords,businessStats,activeWords,canUnlockExtra,setRating,restoreWord,unlockExtra,departmentTarget,extraBatchSize,coreTarget} from './business-catalog.js?v=109';
+import {phonemeAlignment,referencePhones,syllableEvidence} from './audio-study.js?v=109';
+import {parseScreenshots} from './ocr-structure.js?v=109';
+import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsPhoto,photoUpgradeAllowed,commonsPhotoCandidate,photoSearchQueries,photoRelevance,openversePhotoCandidate,photoMeaningMatches,diversePhotoCandidates,reviewedPhotoTitles} from './card-visuals.js?v=109';
+import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=109';
+import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=109';
+import {createOCR} from './ocr.js?v=109';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=109';import{load,save,pack,unpack}from './db.js?v=109';import{importFiles}from './importers.js?v=109';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=109';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=109';
 let lessons=[...builtInLessons];
 // A launcher startup opens Modes; ordinary web deep links remain usable.
 const installedDisplay=()=>Boolean(navigator.standalone||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(mode=>matchMedia('(display-mode: '+mode+')').matches));
@@ -284,7 +284,7 @@ function runTranslation(){
  if(route!=='translator'||translationPending||!translationNext)return;
  const job=translationNext;translationNext=null;translationPending=job;
  if(!translationWorker){
-  try{translationWorker=new Worker('./src/translator-worker.js?v=108',{type:'module'})}catch(e){translationPending=null;translatorStatus('Translation unavailable: '+e.message);return}
+  try{translationWorker=new Worker('./src/translator-worker.js?v=109',{type:'module'})}catch(e){translationPending=null;translatorStatus('Translation unavailable: '+e.message);return}
   translationWorker.onmessage=({data:d})=>{
    const p=translationPending;if(!p||p.id!==d.id)return;
    const current=route==='translator'&&p.id===translationSerial;
@@ -1276,7 +1276,7 @@ function requestWhisper(type,audio,mode='en',options={}){
  if(whisperPending)throw Error('Whisper is busy.');
  if(whisperWorker&&whisperMode!==mode){whisperWorker.terminate();whisperWorker=null;whisperReady=false;}
  if(!whisperWorker){
-  whisperMode=mode;whisperWorker=new Worker('./src/whisper-worker.js?v=108&mode='+encodeURIComponent(mode),{type:'module'});
+  whisperMode=mode;whisperWorker=new Worker('./src/whisper-worker.js?v=109&mode='+encodeURIComponent(mode),{type:'module'});
   whisperWorker.onmessage=({data:d})=>{
    if(d.type==='progress'){const msg='Downloading speech model: '+String(d.file||'').split('/').at(-1)+(d.percent==null?'':' · '+d.percent+'%');whisperStatus(msg);whisperPending?.status?.(msg);return}if(d.type==='working'){whisperPending?.status?.('Recognizing locally…');return}
    const p=whisperPending;if(!p||d.id!==p.id)return;
@@ -1355,7 +1355,7 @@ function stopPhonemes(reason='Phoneme model stopped.'){
 function phonemeRequest(type,audio){
  if(phonemePending)throw Error('Phoneme model is busy.');
  if(!phonemeWorker){
-  phonemeWorker=new Worker('./src/phoneme-worker.js?v=108',{type:'module'});
+  phonemeWorker=new Worker('./src/phoneme-worker.js?v=109',{type:'module'});
   phonemeWorker.onmessage=({data:d})=>{
    const p=phonemePending;if(!p||p.id!==d.id)return;
    if(d.type==='progress'){phonemeStatus('Model download: '+d.file+' · '+(d.percent??'…')+'%');return}
@@ -1517,7 +1517,7 @@ function stopLocalChat(reason='Local AI stopped.'){
 function localChatRequest(type,messages){
  if(localChatPending)throw Error('Local AI is busy.');
  if(!localChatWorker){
-  localChatWorker=new Worker('./src/local-chat-worker.js?v=108',{type:'module'});
+  localChatWorker=new Worker('./src/local-chat-worker.js?v=109',{type:'module'});
   localChatWorker.onmessage=({data:d})=>{
    const p=localChatPending;if(!p||d.id!==p.id)return;
    if(d.type==='progress'){chatStatus('Model download: '+d.file+' · '+(d.percent??'…')+'%');return}if(d.type==='status'){chatStatus(d.message);return}
