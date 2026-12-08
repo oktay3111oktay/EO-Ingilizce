@@ -1,3 +1,6 @@
+## 0.3.92
+- Target two photo choices on phones and four on larger screens. Expand and rotate short scene queries across multiple search rounds before returning a partial batch. Actual availability remains dependent on public image providers. Adaptive count and query rotation checks passed; full phone and browser tests are pending.
+
 ## 0.3.91
 - Vocabulary photo selection now shows up to four different, directly selectable photos in a responsive 2×2 grid. Find another photo rejects the displayed batch and searches fresh results; selected photos are saved locally. Filter duplicate sources, similar titles and perceptual thumbnail hashes, and diversify scene queries for selected abstract terms. Show an honest count if fewer than four distinct results are available. Isolated diversity and syntax checks passed; full browser and provider tests are not yet verified.
 
