@@ -890,7 +890,7 @@ async function quickSpeak(key){
  quickVoice=true;quickVoiceTarget=key;btn.innerHTML=quickIcon('stop');btn.setAttribute('aria-label','Stop recording');
  const epoch=++quickVoiceEpoch;quickSpeechChoices.delete(key);$('#quickSpeechChoices-'+key)?.replaceChildren();
  const current=()=>route==='coach'&&!legacyCoachRoute()&&epoch===quickVoiceEpoch&&el===$(key==='follow'?'#coachQuickFollow':'#problem');
- try{const result=await localSpeech(quickSpeechModel,current,t=>{if(current())quickStatus(key,t.startsWith('Listening')?'Listening… tap to stop.':t.startsWith('Transcript ready')?'':t);if(current()&&/Downloading|Recognizing locally/.test(t))btn.setAttribute('aria-label','Cancel recognition')},'coach-dictation');
+ try{const result=await localSpeech(quickSpeechModel,current,t=>{if(current())quickStatus(key,t.startsWith('Listening')?'Listening… tap to stop.':t.startsWith('Transcript ready')?'':t);if(current()&&/Downloading|Recognizing locally|Checking/.test(t))btn.setAttribute('aria-label','Cancel recognition')},'coach-dictation');
  if(result?.text&&current()){const prefix=el.value.trim(),combine=t=>(prefix+' '+t).trim();el.value=combine(result.text);if(key==='main')coachDraft=el.value;else quickFollow=el.value;const items=(result.alternatives||[]).map(x=>({label:x.label,text:combine(x.text)})).filter((x,i,all)=>x.text!==el.value&&all.findIndex(y=>y.text===x.text)===i);const box=$('#quickSpeechChoices-'+key);if(items.length&&box){quickSpeechChoices.set(key,{original:el.value,items});box.innerHTML='<details class="line" open><summary>Alternative transcriptions</summary>'+items.map((x,i)=>'<div class="line"><small>'+E(x.label)+'</small><p>'+E(x.text)+'</p>'+B('Use this text','quick-speech-choice',key+':'+i)+'</div>').join('')+'</details>';quickStatus(key,'Check the mixed-language transcription before sending.')}else quickStatus(key,'')}
  }catch(e){if(current())quickStatus(key,e.message)}
  finally{quickVoice=false;quickVoiceTarget='';if(btn.isConnected){btn.innerHTML=quickIcon('mic');btn.setAttribute('aria-label','Speak Turkish and English')}}
@@ -1283,7 +1283,7 @@ function requestWhisper(type,audio,mode='en',options={}){
  if(!whisperWorker){
   whisperMode=mode;whisperWorker=new Worker('./src/whisper-worker.js?v=110&mode='+encodeURIComponent(mode),{type:'module'});
   whisperWorker.onmessage=({data:d})=>{
-   if(d.type==='progress'){const msg='Downloading speech model: '+String(d.file||'').split('/').at(-1)+(d.percent==null?'':' · '+d.percent+'%');whisperStatus(msg);whisperPending?.status?.(msg);return}if(d.type==='working'){whisperPending?.status?.('Recognizing locally…');return}
+   if(d.type==='progress'){const msg='Downloading speech model: '+String(d.file||'').split('/').at(-1)+(d.percent==null?'':' · '+d.percent+'%');whisperStatus(msg);whisperPending?.status?.(msg);return}if(d.type==='working'){whisperPending?.status?.(d.stage||'Recognizing locally…');return}
    const p=whisperPending;if(!p||d.id!==p.id)return;
    whisperPending=null;clearTimeout(p.timer);
    if(d.type==='error')p.reject(Error(d.message));
