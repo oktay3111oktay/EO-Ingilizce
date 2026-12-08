@@ -1,3 +1,6 @@
+## 0.3.85
+- Add phonetic variants for reported speech errors (buld have, coult ev) and test red review spans. Persist explicit phone speech permission in device IndexedDB as well as localStorage, restore on startup, and expose revocation. Permission is excluded from learning backups. Fast recognition and manual lesson generation remain unchanged; unknown speech errors may still escape highlighting.
+
 ## 0.3.84
 - Prefer fast Turkish browser speech recognition on first launch where supported, with explicit consent before audio can be sent externally. Recognized text remains editable. Flag known phonetic aliases in a red review preview; tapping selects the corresponding original words. OK/Enter submits the reviewed question. Other speech modes remain available, and alternative results are collapsed in fast modes. Manual lesson generation remains unchanged. Unknown recognition errors may not be flagged; actual phone performance needs verification.
 
