@@ -232,17 +232,26 @@ with sync_playwright() as p:
     page.goto(BASE+"?launch=home#translator")
     expect(page.locator("main")).to_have_attribute("data-page","home")
     ctx.close()
-    # Vocabulary photo rotation rejects the displayed image and automatically shows another.
+    # Four visually distinct photos, new batch, tap to save and persistence.
     ctx=browser.new_context(viewport={"width":390,"height":844})
     page=ctx.new_page()
     dialogs=[]
     page.on("dialog",lambda d:(dialogs.append(d.message),d.dismiss()))
-    thumb="https://api.openverse.org/v1/images/00000000-0000-0000-0000-000000000001/thumb/"
-    import base64
-    png=base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jP1sAAAAASUVORK5CYII=")
-    page.route("https://api.openverse.org/v1/images/?*",lambda r:r.fulfill(json={"results":[{"category":"photograph","mature":False,"license":"by","license_version":"4.0","title":"Audit documents","creator":"Test photographer","foreign_landing_url":"https://example.org/photo","license_url":"https://creativecommons.org/licenses/by/4.0/","thumbnail":thumb,"tags":[{"name":"audit"},{"name":"documents"}]},{"category":"photograph","mature":False,"license":"by","license_version":"4.0","title":"Audit documents review","creator":"Test photographer","foreign_landing_url":"https://example.org/photo2","license_url":"https://creativecommons.org/licenses/by/4.0/","thumbnail":thumb.replace("0001/thumb","0002/thumb"),"tags":[{"name":"audit"},{"name":"documents"}]}]},headers={"Access-Control-Allow-Origin":"*"}))
+    import base64, random, struct, zlib
+    def photo_png(n):
+        rng=random.Random(n)
+        values=[[rng.randrange(20,235) for _ in range(9)] for _ in range(8)]
+        raw=b"".join(b"\x00"+bytes(v for x in range(90) for v in [values[y//10][x//10]]*3) for y in range(80))
+        def chunk(name,data):
+            return struct.pack(">I",len(data))+name+data+struct.pack(">I",zlib.crc32(name+data)&0xffffffff)
+        return b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",90,80,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(raw))+chunk(b"IEND",b"")
+    png=photo_png(99)
+    titles=["Audit ledger","Audit warehouse","Audit checklist","Audit interview","Audit inventory","Audit invoices","Audit spreadsheet","Audit inspection"]
+    thumbs=["https://api.openverse.org/v1/images/00000000-0000-0000-0000-%012d/thumb/"%(n+1) for n in range(8)]
+    rows=[{"category":"photograph","mature":False,"license":"by","license_version":"4.0","title":title,"creator":"Test photographer","foreign_landing_url":"https://example.org/photo"+str(n),"license_url":"https://creativecommons.org/licenses/by/4.0/","thumbnail":thumbs[n],"tags":[{"name":"audit"},{"name":"documents"}]} for n,title in enumerate(titles)]
+    page.route("https://api.openverse.org/v1/images/?*",lambda r:r.fulfill(json={"results":rows},headers={"Access-Control-Allow-Origin":"*"}))
     page.route("https://commons.wikimedia.org/w/api.php?*",lambda r:r.fulfill(json={"query":{"pages":[]}},headers={"Access-Control-Allow-Origin":"*"}))
-    page.route("https://api.openverse.org/v1/images/*/thumb/",lambda r:r.fulfill(body=png,content_type="image/png",headers={"Access-Control-Allow-Origin":"*"}))
+    page.route("https://api.openverse.org/v1/images/*/thumb/",lambda r:r.fulfill(body=photo_png(thumbs.index(r.request.url)+1),content_type="image/png",headers={"Access-Control-Allow-Origin":"*"}))
     page.goto(BASE+"#vocab")
     expect(page.locator('[data-act="be-photo-batch"]')).to_be_visible()
     page.evaluate("""async data=>{const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('erkan-ingilizce-independent-v1',1);r.onsuccess=()=>resolve(r.result);r.onerror=reject});await new Promise((resolve,reject)=>{const t=db.transaction('state','readwrite'),store=t.objectStore('state'),r=store.get('app');r.onsuccess=()=>{const state=r.result;state.businessLearning={ratings:{},extra:{},cursor:{},photos:{'audit-audit':{kind:'photo',encoding:'raster',description:'Old photo',source:'Old credit',data}}};store.put(state,'app')};t.oncomplete=resolve;t.onerror=reject});db.close()}""","data:image/png;base64,"+base64.b64encode(png).decode())
@@ -252,17 +261,19 @@ with sync_playwright() as p:
     expect(page.locator("#bePhoto figcaption")).to_have_count(0)
     expect(page.locator('[data-act="be-photo-search"]')).to_have_text("Find another photo")
     page.locator('[data-act="be-photo-search"]').click()
-    expect(page.locator(".be-photo-image img")).to_have_attribute("alt","Audit documents",timeout=30000)
-    expect(page.locator("#bePhoto img")).to_have_count(1)
-    expect(page.locator("#bePhoto figcaption")).to_have_count(0)
+    expect(page.locator(".be-photo-choice")).to_have_count(4,timeout=45000)
+    first=set(page.locator(".be-photo-choice img").evaluate_all("(imgs)=>imgs.map(x=>x.alt)"))
+    assert len(first)==4
     page.locator('[data-act="be-photo-search"]').click()
-    expect(page.locator(".be-photo-image img")).to_have_attribute("alt","Audit documents review",timeout=30000)
+    expect(page.locator(".be-photo-choice")).to_have_count(4,timeout=45000)
+    second=set(page.locator(".be-photo-choice img").evaluate_all("(imgs)=>imgs.map(x=>x.alt)"))
+    assert len(second)==4 and first.isdisjoint(second)
+    chosen=page.locator(".be-photo-choice img").first.get_attribute("alt")
+    page.locator(".be-photo-choice").first.click()
+    expect(page.locator(".be-photo-image img")).to_have_attribute("alt",chosen)
+    expect(page.locator(".be-photo-choice")).to_have_count(0)
     page.reload()
-    expect(page.locator(".be-photo-image img")).to_have_attribute("alt","Audit documents review")
-    page.locator('[data-act="be-photo-search"]').click()
-    expect(page.locator("#bePhoto img")).to_have_count(0)
-    expect(page.locator("#bePhoto")).to_contain_text("No different licensed photo found",timeout=45000)
-    expect(page.locator('[data-act="be-photo-search"]')).to_be_enabled()
+    expect(page.locator(".be-photo-image img")).to_have_attribute("alt",chosen)
     assert not dialogs,dialogs
     ctx.close()
     # Synthetic microphone stream exercises actual recording and PCM conversion; inference is mocked.
