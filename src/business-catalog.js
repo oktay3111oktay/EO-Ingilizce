@@ -6,7 +6,7 @@ export const coreTarget=200,extraBatchSize=50;
 // Migrate the previous boolean unlock into a count without changing any word ratings.
 export function extraBatchCount(dept,state){const value=state.extra?.[dept.id];return value===true?1:Number.isSafeInteger(value)&&value>=0?Math.min(value,Math.max(0,Math.floor((dept.words.length-coreTarget)/extraBatchSize))):0;}
 export function departmentTarget(dept,state){return coreTarget+extraBatchSize*extraBatchCount(dept,state);}
-export function newBusinessState(value){const x=value&&typeof value==='object'?value:{};return {ratings:{...(x.ratings||{})},extra:{...(x.extra||{})},cursor:{...(x.cursor||{})},photos:{...(x.photos||{})}};}
+export function newBusinessState(value){const x=value&&typeof value==='object'?value:{};return {ratings:{...(x.ratings||{})},extra:{...(x.extra||{})},cursor:{...(x.cursor||{})},photos:{...(x.photos||{})},photoRejected:Object.fromEntries(Object.entries(x.photoRejected||{}).filter(([,v])=>Array.isArray(v)).map(([k,v])=>[k,v.filter(t=>typeof t==='string').slice(-200)]))};}
 export function availableWords(dept,state){return dept.words.slice(0,departmentTarget(dept,state));}
 export function businessStats(dept,state){const words=availableWords(dept,state);const counts={known:0,familiar:0,new:0,unseen:0,total:words.length};for(const w of words){const r=state.ratings?.[w.id];counts[r===100?'known':r===50?'familiar':r===0?'new':'unseen']++;}return counts;}
 export function activeWords(dept,state){return availableWords(dept,state).filter(w=>state.ratings?.[w.id]!==100);}
