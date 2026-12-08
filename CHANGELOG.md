@@ -1,3 +1,6 @@
+## 0.3.80
+- Learning Coach compares Turkish-conditioned, automatic and short-segment multilingual transcriptions. Offers alternative text choices and an optional larger local model. No clear button; existing composer behavior retained. Real mixed-language Android speech accuracy still requires verification.
+
 ## 0.3.79
 - Remember the translation engine only after explicit online consent. Explain first-use downloads and network failures; reset failed translation workers. Improve quiet dictation, empty/undecodable recording diagnostics and cancellation. Android verification remains necessary.
 
