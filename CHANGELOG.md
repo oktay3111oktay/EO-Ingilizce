@@ -1,3 +1,6 @@
+## 0.3.95
+- Vocabulary local photo upload now requires only a selected image and Add photo. Remove mandatory source field and repeated confirmation. Mark user-supplied files as source unspecified, retain provider attribution for API photos, and resize local originals up to 60 megapixels subject to existing 20 MB limit. Syntax/source checks passed; browser regression and actual device testing pending.
+
 ## 0.3.94
 - Show direct Pexels search on all vocabulary cards. Connect a personal API key once per open session; select photos with one tap. Use Pexels for further searches while connected. Preserve the existing photo until replacement is selected. Live API and browser regression tests remain unverified.
 
