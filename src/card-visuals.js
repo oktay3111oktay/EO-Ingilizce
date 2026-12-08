@@ -110,3 +110,32 @@ export function businessPhotoIdentity(photo){
 export function unseenBusinessPhotos(rows,rejected=[]){
  const blocked=new Set(rejected);return diversePhotoCandidates(rows.filter(v=>!businessPhotoIdentity(v).some(k=>blocked.has(k))),12);
 }
+
+const photoSceneWords=new Set('photo image photograph picture file jpg jpeg png webp edited cropped crop copy version resized original the a an of at in and for with'.split(' '));
+function photoSceneTokens(title){return [...new Set(String(title||'').toLowerCase().replace(/\d+/g,' ').replace(/[^a-z ]/g,' ').split(/\s+/).filter(x=>x.length>2&&!photoSceneWords.has(x)))]}
+export function similarBusinessPhoto(a,b){
+ if(businessPhotoIdentity(a).some(k=>businessPhotoIdentity(b).includes(k)))return true;
+ const x=photoSceneTokens(a.title||a.description),y=photoSceneTokens(b.title||b.description),overlap=x.filter(k=>y.includes(k)).length;
+ if(overlap>=2&&overlap/Math.min(x.length,y.length)>=.8)return true;
+ const h=a.hash,k=b.hash;
+ if(typeof h==='string'&&typeof k==='string'&&h.length===64&&k.length===64&&h.split('').filter((v,i)=>v!==k[i]).length<=10)return true;
+ return false;
+}
+export function distinctBusinessPhotoSet(rows,previous=[],limit=4){
+ const result=[];
+ for(const candidate of rows){
+  if([...previous,...result].some(old=>similarBusinessPhoto(old,candidate)))continue;
+  result.push(candidate);if(result.length>=limit)break;
+ }
+ return result;
+}
+export function businessPhotoSearchScenes(w){
+ const key=String(w.en||'').toLowerCase(),base=String(w.photoQuery||'').trim();
+ const scenes={
+  recommendation:['manager advising colleague','business report review meeting','action plan checklist','consultant presenting proposal'],
+  'audit trail':['transaction receipts','accounting ledger records','computer audit log','document filing records'],
+  accountability:['employee reporting results','manager performance review','signed responsibility document','team project review'],
+  'internal audit':['auditor reviewing documents','warehouse inventory inspection','financial records audit','audit team meeting']
+ };
+ return [...new Set([...(scenes[key]||[]),...photoSearchQueries(base),key].filter(Boolean))].slice(0,5);
+}
