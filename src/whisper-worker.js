@@ -1,4 +1,4 @@
-import {speechSegments} from './audio-study.js?v=112';
+import {speechSegments} from './audio-study.js?v=113';
 // Optional on-device speech-to-text. Never sends audio to a hosted inference API.
 const mode=new URL(self.location.href).searchParams.get('mode'),mixed=mode==='mixed'||mode==='mixed-small';
 let transcriber=null,loading=null,busy=false;
@@ -27,13 +27,13 @@ self.onmessage=async({data})=>{
   if(!(data.audio instanceof Float32Array)||data.audio.length<1600||data.audio.length>16*16000)throw Error('Expected a short 16 kHz mono recording.');
   const pipe=await prepare();self.postMessage({type:'working',id:data.id});
   // No target sentence or prompt is supplied: the recognition remains independent.
-  const result=await pipe(data.audio,{max_new_tokens:128,return_timestamps:false,...(mixed?{task:'transcribe'}:{})});
+  const result=await pipe(data.audio,{max_new_tokens:128,return_timestamps:false,...(mixed?{task:'transcribe',...(data.coach&&data.fast?{language:'turkish'}:{})}:{})});
   const automatic=String(result?.text||'').trim();
   let text=automatic;
   const alternatives=[];
   // Learning Coach is designed for Turkish questions containing English terms.
   // Turkish conditioning is a separate hypothesis, not a guaranteed correction.
-  if(mixed&&data.coach){
+  if(mixed&&data.coach&&!data.fast){
    self.postMessage({type:'working',id:data.id,stage:'Checking Turkish + English…'});
    try{const tr=await pipe(data.audio,{language:'turkish',task:'transcribe',max_new_tokens:128,return_timestamps:false});const candidate=String(tr?.text||'').trim();if(candidate)text=candidate}catch{}
    if(automatic&&automatic.toLowerCase()!==text.toLowerCase())alternatives.push({label:'Automatic language detection',text:automatic});
