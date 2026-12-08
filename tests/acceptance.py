@@ -297,6 +297,18 @@ with sync_playwright() as p:
     page.locator(".be-photo-choice").first.click()
     expect(page.locator(".be-photo-image img")).to_have_attribute("alt",selected)
     expect(page.locator(".be-pexels-credit")).to_contain_text("Pexels")
+    page.locator(".be-stock-sources summary").click()
+    expect(page.locator("#beStockCredit")).to_have_count(0)
+    page.locator("#beStockFile").set_input_files({"name":"48378.png","mimeType":"image/png","buffer":photo_png(97)})
+    page.locator('[data-act="be-photo-upload"]').click()
+    expect(page.locator(".be-photo-image img")).to_have_attribute("alt","audit")
+    expect(page.locator(".be-photo-choice")).to_have_count(0)
+    page.reload()
+    expect(page.locator(".be-photo-image img")).to_have_attribute("alt","audit")
+    page.locator('[data-act="be-enlarge"]').click()
+    expect(page.locator(".visual-dialog small")).to_contain_text("User-supplied photo")
+    expect(page.locator(".visual-dialog small")).to_contain_text("48378.png")
+    page.locator(".visual-dialog button").click()
     assert not dialogs,dialogs
     ctx.close()
     # Synthetic microphone stream exercises actual recording and PCM conversion; inference is mocked.
