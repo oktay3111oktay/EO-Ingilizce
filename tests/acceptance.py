@@ -230,7 +230,7 @@ with sync_playwright() as p:
     window.Worker=class{
       constructor(url,opts){if(!String(url).includes('whisper-worker.js'))return new original(url,opts);}
       postMessage(d){setTimeout(()=>this.onmessage?.({data:{type:'progress',file:'test.onnx',percent:50}}),20);
-      setTimeout(()=>this.onmessage?.({data:{type:'result',id:d.id,text:'Would have ne demek',alternatives:[]}}),600)}
+      setTimeout(()=>this.onmessage?.({data:{type:'result',id:d.id,text:'Would have ne demek',alternatives:[{label:'Automatic language detection',text:'What does would have mean?'}]}}),600)}
       terminate(){}
     };
     navigator.mediaDevices.getUserMedia=async()=>{const ac=new AudioContext();await ac.resume();const o=ac.createOscillator(),g=ac.createGain(),dest=ac.createMediaStreamDestination();g.gain.value=.04;o.connect(g);g.connect(dest);o.start();window.__testAudio=[ac,o];return dest.stream};
@@ -244,5 +244,8 @@ with sync_playwright() as p:
     expect(page.locator("#quickStatus-main")).to_contain_text("Downloading speech model",timeout=10000)
     expect(page.locator("#problem")).to_have_value("Would have ne demek",timeout=10000)
     expect(mic).to_have_attribute("aria-label","Speak Turkish and English")
+    expect(page.locator('[data-act="quick-clear"]')).to_have_count(0)
+    page.locator('[data-act="quick-speech-choice"][data-val="main:0"]').click()
+    expect(page.locator("#problem")).to_have_value("What does would have mean?")
     ctx.close()
     browser.close()
