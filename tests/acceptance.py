@@ -262,6 +262,11 @@ with sync_playwright() as p:
     expect(page.locator('[data-act="be-photo-search"]')).to_have_text("Find another photo")
     page.locator('[data-act="be-photo-search"]').click()
     expect(page.locator(".be-photo-choice")).to_have_count(2,timeout=60000)
+    page.locator(".be-stock-sources summary").click()
+    expect(page.locator('.be-stock-sources a[href="https://www.pexels.com/search/audit/"]')).to_be_visible()
+    expect(page.locator('.be-stock-sources a[href="https://pixabay.com/photos/search/audit/"]')).to_be_visible()
+    expect(page.locator('.be-stock-sources a[href="https://unsplash.com/s/photos/audit"]')).to_be_visible()
+    expect(page.locator("#bePexelsKey")).to_have_attribute("type","password")
     first=set(page.locator(".be-photo-choice img").evaluate_all("(imgs)=>imgs.map(x=>x.alt)"))
     assert len(first)==2
     page.locator('[data-act="be-photo-search"]').click()
