@@ -236,6 +236,8 @@ with sync_playwright() as p:
     navigator.mediaDevices.getUserMedia=async()=>{const ac=new AudioContext();await ac.resume();const o=ac.createOscillator(),g=ac.createGain(),dest=ac.createMediaStreamDestination();g.gain.value=.04;o.connect(g);g.connect(dest);o.start();window.__testAudio=[ac,o];return dest.stream};
     """)
     page.goto(BASE+"#coach")
+    page.locator(".quick-speech-options summary").click()
+    page.locator('[data-act="quick-model"][data-val="mixed"]').click()
     mic=page.locator('[data-act="quick-voice"][data-val="main"]')
     mic.click()
     expect(page.locator("#quickStatus-main")).to_contain_text("Listening")
@@ -245,6 +247,7 @@ with sync_playwright() as p:
     expect(page.locator("#problem")).to_have_value("Would have ne demek",timeout=10000)
     expect(mic).to_have_attribute("aria-label","Speak Turkish and English")
     expect(page.locator('[data-act="quick-clear"]')).to_have_count(0)
+    page.locator("#quickSpeechChoices-main summary").click()
     page.locator('[data-act="quick-speech-choice"][data-val="main:0"]').click()
     expect(page.locator("#problem")).to_have_value("What does would have mean?")
     page.locator("#problem").fill("Could have, should have ve might have hangi durumlarda kullanılıyor? Bana business English ile ilgili üç örnek verir misin?")
@@ -258,7 +261,7 @@ with sync_playwright() as p:
     page=ctx.new_page()
     page.on("dialog",lambda d:d.accept())
     page.add_init_script("""window.SpeechRecognition=class{
-      start(){window.__speechLanguage=this.lang;this.onstart?.();setTimeout(()=>{const segment=[{transcript:'Could have ve should have arasındaki farkı anlamıyorum.',confidence:.9}];segment.isFinal=true;this.onresult?.({results:[segment]});this.onend?.()},100)}
+      start(){window.__speechLanguage=this.lang;this.onstart?.();setTimeout(()=>{const segment=[{transcript:'Kult ev ve şult ev arasındaki farkı anlamıyorum.',confidence:.9}];segment.isFinal=true;this.onresult?.({results:[segment]});this.onend?.()},100)}
       stop(){this.onend?.()}
     }""")
     page.goto(BASE+"#coach")
@@ -266,8 +269,17 @@ with sync_playwright() as p:
     page.locator('[data-act="quick-model"][data-val="phone-tr"]').click()
     assert page.evaluate("localStorage.getItem('english-coach-browser-consent')")=="yes"
     page.locator('[data-act="quick-voice"][data-val="main"]').click()
-    expect(page.locator("#problem")).to_have_value("Could have ve should have arasındaki farkı anlamıyorum.",timeout=10000)
+    expect(page.locator("#problem")).to_have_value("Kult ev ve şult ev arasındaki farkı anlamıyorum.",timeout=10000)
+    expect(page.locator(".quick-suspect")).to_have_count(2)
+    expect(page.locator(".quick-send")).to_have_text("OK")
+    expect(page.locator(".quick-topic")).to_have_count(0)
+    page.locator(".quick-suspect").first.click()
+    assert page.locator("#problem").evaluate("(el)=>el.value.slice(el.selectionStart,el.selectionEnd)")=="Kult ev"
+    page.locator("#problem").fill("Could have ve should have arasındaki farkı anlamıyorum.")
+    expect(page.locator(".quick-suspect")).to_have_count(0)
+    page.locator("#problem").press("Enter")
+    expect(page.locator(".quick-topic h2")).to_have_text(["Could have + V3","Should have + V3"])
     assert page.evaluate("window.__speechLanguage")=="tr-TR"
-    expect(page.locator("#quickStatus-main")).to_contain_text("Total:")
+    expect(page.locator(".quick-send")).to_have_attribute("aria-label","Send")
     ctx.close()
     browser.close()
