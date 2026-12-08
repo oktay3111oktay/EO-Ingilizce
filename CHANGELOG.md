@@ -1,3 +1,8 @@
+## 0.3.98
+- Compact vocabulary card: definition first, centered photo, one-row photo actions and automatic file selection upload.
+- Individual consistent audio controls, existing examples preserved, five additional contextual practice sentences behind a closed More examples disclosure.
+- No learning data schema change.
+
 ## 0.3.97
 - Optionally remember the personal Pexels API key in local browser storage (not encrypted), restore it after reload, and support disconnect/forget. Device-key helper tests passed.
 - Add clickable green/yellow/red vocabulary review groups by department and in Archive, full card review with previous/next, rerating, and restore to active/unrated cards. Preserve photos and learning content. App syntax checks passed; full browser and phone tests pending.
