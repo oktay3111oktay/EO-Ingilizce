@@ -1,7 +1,7 @@
-import {part1} from './business-expansion-1.js?v=111';
-import {part2} from './business-expansion-2.js?v=111';
-import {part3} from './business-expansion-3.js?v=111';
-import {part4} from './business-expansion-4.js?v=111';
+import {part1} from './business-expansion-1.js?v=112';
+import {part2} from './business-expansion-2.js?v=112';
+import {part3} from './business-expansion-3.js?v=112';
+import {part4} from './business-expansion-4.js?v=112';
 const groups={...part1,...part2,...part3,...part4};
 // Shared professional terms are intentionally repeated across relevant departments.
 const common=[
