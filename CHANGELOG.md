@@ -1,3 +1,6 @@
+## 0.3.81
+- Reviewed modal lessons now include might have and must have, with business examples and explicit three-example requests. Invalid AI output is retried using a simpler labeled format; incomplete output is rejected without losing the question. Mixed-language speech recognition remains unchanged.
+
 ## 0.3.80
 - Learning Coach compares Turkish-conditioned, automatic and short-segment multilingual transcriptions. Offers alternative text choices and an optional larger local model. No clear button; existing composer behavior retained. Real mixed-language Android speech accuracy still requires verification.
 
