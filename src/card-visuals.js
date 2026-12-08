@@ -99,3 +99,14 @@ export function reviewedPhotoTitles(headword,query){
  if(word==='stakeholder'&&q==='community stakeholders public consultation')return ['File:Picture of stakeholders attending an RCE meeting.JPG'];
  return [];
 }
+
+export function businessPhotoIdentity(photo){
+ const source=String(photo?.credit||photo?.source||'').match(/https?:\/\/[^\s·]+/i)?.[0]||'';
+ let canonical=source.toLowerCase().replace(/\/$/,'');
+ try{const u=new URL(source);canonical=u.hostname.toLowerCase()+decodeURIComponent(u.pathname).replace(/_/g,' ').toLowerCase().replace(/\/$/,'')}catch{}
+ const title=String(photo?.title||photo?.description||'').toLowerCase().replace(/\.(jpg|jpeg|png|webp)$/i,'').replace(/[_\s]+/g,' ').trim();
+ return [canonical&&'source:'+canonical,title&&'title:'+title].filter(Boolean);
+}
+export function unseenBusinessPhotos(rows,rejected=[]){
+ const blocked=new Set(rejected);return diversePhotoCandidates(rows.filter(v=>!businessPhotoIdentity(v).some(k=>blocked.has(k))),12);
+}
