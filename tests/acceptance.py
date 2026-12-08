@@ -132,6 +132,7 @@ with sync_playwright() as p:
         page.route("https://api.mymemory.translated.net/get?**", lambda r: r.fulfill(json={"responseStatus":200,"responseData":{"translatedText":"Mock online translation"}},headers={"Access-Control-Allow-Origin":"*"}))
         page.locator('[data-act="translator-engine"][data-val="online"]').click()
         expect(page.locator("#translate-en")).to_have_value("Mock online translation",timeout=10000)
+        assert page.evaluate("localStorage.getItem('english-translation-engine')") == "online"
         page.locator('[data-act="translator-engine"][data-val="local"]').click()
         expect(page.locator("#translate-en")).to_have_value("Mock English translation",timeout=10000)
         page.locator("#translate-tr").fill("Yeni metin")
