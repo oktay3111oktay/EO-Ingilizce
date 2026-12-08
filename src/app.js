@@ -877,7 +877,7 @@ async function quickSend(key){
    }
   }
   if(!quickValid(serial))return;
-  quickGenerated=key==='main'?generated:quickGenerated||generated;if(key==='main'){quickSavedId=null;const requested=q.match(/\b(üç|uc|three|3)\s+(?:tane\s+)?(?:örnek|examples?)/iu);quickSections=rows.map((s,i)=>({...s,shown:requested&&rows.length<=3?Math.min(s.examples.length,Math.floor(3/rows.length)+(i<3%rows.length?1:0)):2}));quickQuestion=q}else{quickSections.push(...rows.map(s=>({...s,shown:2})));quickQuestion=combined}quickFollow='';await syncSaved();paintQuick();updateSavedLink();quickStatus('main',quickGenerated?'AI-generated lesson · check important details.':'');
+  quickGenerated=key==='main'?generated:quickGenerated||generated;if(key==='main'){quickSavedId=null;const requested=q.match(/(?:^|\s)(üç|uc|three|3)\s+(?:tane\s+)?(?:örnek|examples?)/iu);quickSections=rows.map((s,i)=>({...s,shown:requested&&rows.length<=3?Math.min(s.examples.length,Math.floor(3/rows.length)+(i<3%rows.length?1:0)):2}));quickQuestion=q}else{quickSections.push(...rows.map(s=>({...s,shown:2})));quickQuestion=combined}quickFollow='';await syncSaved();paintQuick();updateSavedLink();quickStatus('main',quickGenerated?'AI-generated lesson · check important details.':'');
  }catch(e){if(quickValid(serial)){console.warn('Coach lesson generation:',e);quickStatus(key,'Lesson could not be prepared. The local AI could not produce a complete lesson. Your question is kept; try again or ask a shorter question.')}}
  finally{quickBusy=false}
 }
