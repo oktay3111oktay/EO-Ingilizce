@@ -1,3 +1,6 @@
+## 0.3.93
+- Add exact-word search links to Pexels, Pixabay and Unsplash, and licensed local photo import when automatic search is insufficient. Add optional personal Pexels API access for explicit single-card searches; key is memory-only, not stored in the repository or backups. No new automatic bulk stock-provider queries. Expand compliance-specific search scenes. Source-link and candidate validation checks plus app syntax check passed; live API, browser and phone tests remain unverified.
+
 ## 0.3.92
 - Target two photo choices on phones and four on larger screens. Expand and rotate short scene queries across multiple search rounds before returning a partial batch. Actual availability remains dependent on public image providers. Adaptive count and query rotation checks passed; full phone and browser tests are pending.
 
