@@ -264,14 +264,14 @@ export function coachSpeechSuggestion(text){
   return legacy===raw?null:legacy;
  }
  const entries=[
- ['would have','(?:vud|wud|wood|vuld|vult|vuldh|vudt|vud|would)'],
- ['could have','(?:kud|kood|kuld|kult|could)'],
- ['should have','(?:şud|şhud|shud|şuld|şult|shuld|shult|should)'],
+ ['would have','(?:vud|wud|wood|vuld|vult|vuldh|vudt|vud|buld|bult|wuld|wult|woud|would)'],
+ ['could have','(?:kud|kood|kuld|kult|coult|coud|kould|could)'],
+ ['should have','(?:şud|şhud|shud|şuld|şult|shuld|shult|shoud|shoul|şould|should)'],
  ['might have','(?:mayt|mait|mayd|might)'],
  ['must have','(?:mast|mıst|must)'],
  ['would be','(?:vud|wud|wood|vuld|vult|would)'],
- ['could be','(?:kud|kood|kuld|kult|could)'],
- ['should be','(?:şud|şhud|shud|şuld|şult|shuld|shult|should)'],
+ ['could be','(?:kud|kood|kuld|kult|coult|coud|kould|could)'],
+ ['should be','(?:şud|şhud|shud|şuld|şult|shuld|shult|shoud|shoul|şould|should)'],
  ];
  let suggestion=raw;
  for(const [term,stem] of entries){const tail=term.endsWith(' have')?'(?:hev|have|hav|ev|ef|av|of)':'(?:bi|bee|be)';const pattern=new RegExp('(^|[^\\p{L}\\p{N}])'+stem+'[\\s-]*'+tail+'(?=$|[^\\p{L}\\p{N}])','giu');suggestion=suggestion.replace(pattern,(all,boundary)=>all.slice(boundary.length).toLowerCase()===term.toLowerCase()?all:boundary+term)}
