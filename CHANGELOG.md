@@ -1,3 +1,6 @@
+## 0.3.90
+- Replace Vocabulary photo candidate grid and approval step with one automatically saved candidate at a time. Find another photo removes the rejected image and records its identity per word, rotates cached alternatives, and searches additional result pages. Show a retryable message when candidates are exhausted or providers are unavailable. Preserve speech controls, vocabulary ratings and existing photos until explicitly rejected. Isolated identity/filter and syntax checks passed; full browser and live provider tests remain necessary.
+
 ## 0.3.89
 - Add separate speaker controls for English definitions and sequential playback of all example sentences on Vocabulary and Archive cards. Reuse existing speech engine and pronunciation settings. Retain 0.3.88 photo and manual speech review changes. Add simulated playback regression checks; real-device audio remains unverified.
 
