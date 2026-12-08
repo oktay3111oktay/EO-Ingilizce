@@ -259,9 +259,13 @@ with sync_playwright() as p:
     # Browser recognition uses an explicit consent choice; simulated browser service.
     ctx=browser.new_context(viewport={"width":390,"height":844})
     page=ctx.new_page()
-    page.on("dialog",lambda d:d.accept())
+    consent_prompts=[]
+    def accept_speech(d):
+        consent_prompts.append(d.message)
+        d.accept()
+    page.on("dialog",accept_speech)
     page.add_init_script("""window.SpeechRecognition=class{
-      start(){window.__speechLanguage=this.lang;this.onstart?.();setTimeout(()=>{const segment=[{transcript:'Kult ev ve şult ev arasındaki farkı anlamıyorum.',confidence:.9}];segment.isFinal=true;this.onresult?.({results:[segment]});this.onend?.()},100)}
+      start(){window.__speechLanguage=this.lang;this.onstart?.();setTimeout(()=>{const segment=[{transcript:'buld have ve coult ev arasındaki farkı anlamıyorum',confidence:.9}];segment.isFinal=true;this.onresult?.({results:[segment]});this.onend?.()},100)}
       stop(){this.onend?.()}
     }""")
     page.goto(BASE+"#coach")
@@ -269,17 +273,29 @@ with sync_playwright() as p:
     page.locator('[data-act="quick-model"][data-val="phone-tr"]').click()
     assert page.evaluate("localStorage.getItem('english-coach-browser-consent')")=="yes"
     page.locator('[data-act="quick-voice"][data-val="main"]').click()
-    expect(page.locator("#problem")).to_have_value("Kult ev ve şult ev arasındaki farkı anlamıyorum.",timeout=10000)
+    expect(page.locator("#problem")).to_have_value("buld have ve coult ev arasındaki farkı anlamıyorum",timeout=10000)
     expect(page.locator(".quick-suspect")).to_have_count(2)
     expect(page.locator(".quick-send")).to_have_text("OK")
     expect(page.locator(".quick-topic")).to_have_count(0)
     page.locator(".quick-suspect").first.click()
-    assert page.locator("#problem").evaluate("(el)=>el.value.slice(el.selectionStart,el.selectionEnd)")=="Kult ev"
+    assert page.locator("#problem").evaluate("(el)=>el.value.slice(el.selectionStart,el.selectionEnd)")=="buld have"
     page.locator("#problem").fill("Could have ve should have arasındaki farkı anlamıyorum.")
     expect(page.locator(".quick-suspect")).to_have_count(0)
     page.locator("#problem").press("Enter")
     expect(page.locator(".quick-topic h2")).to_have_text(["Could have + V3","Should have + V3"])
     assert page.evaluate("window.__speechLanguage")=="tr-TR"
     expect(page.locator('[data-act="quick-send"][data-val="main"]')).to_have_attribute("aria-label","Send")
+    # Reload with localStorage permission missing; the separate device database must restore consent.
+    page.wait_for_function("""()=>new Promise(resolve=>{const req=indexedDB.open('erkan-ingilizce-independent-v1',1);req.onsuccess=()=>{const db=req.result;const get=db.transaction('state').objectStore('state').get('coach-speech-consent');get.onsuccess=()=>{db.close();resolve(get.result===true)}}})""")
+    assert len(consent_prompts)==1
+    page.evaluate("localStorage.removeItem('english-coach-browser-consent')")
+    page.reload()
+    expect(page.locator("#problem")).to_be_visible()
+    page.locator('[data-act="quick-voice"][data-val="main"]').click()
+    expect(page.locator(".quick-suspect")).to_have_count(2)
+    assert len(consent_prompts)==1
+    page.locator(".quick-speech-options summary").click()
+    page.locator('[data-act="quick-revoke-consent"]').click()
+    expect(page.locator('[data-act="quick-model"][data-val="mixed"]')).to_have_class("primary")
     ctx.close()
     browser.close()
