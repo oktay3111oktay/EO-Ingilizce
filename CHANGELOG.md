@@ -1,3 +1,6 @@
+## 0.3.83
+- Add explicitly opt-in browser speech recognition in Turkish or English. Offline fast mode uses a single Turkish-conditioned inference; detailed mode retains multiple hypotheses. Show total elapsed recording/recognition time. Browser multilingual accuracy and real device speed remain unverified. Lesson generation is unchanged.
+
 ## 0.3.82
 - Learning Coach offers dictionary-based phonetic corrections for selected English grammar and business terms in mixed Turkish-English speech. Original transcripts are preserved; users explicitly choose suggested text. Manual lesson generation is unchanged. These corrections do not constitute a general bilingual recognition engine.
 
