@@ -253,4 +253,21 @@ with sync_playwright() as p:
     expect(page.locator(".quick-example")).to_have_count(3)
     expect(page.locator(".quick-example").first).to_contain_text("We could have avoided the loss with better controls.")
     ctx.close()
+    # Browser recognition uses an explicit consent choice; simulated browser service.
+    ctx=browser.new_context(viewport={"width":390,"height":844})
+    page=ctx.new_page()
+    page.on("dialog",lambda d:d.accept())
+    page.add_init_script("""window.SpeechRecognition=class{
+      start(){window.__speechLanguage=this.lang;this.onstart?.();setTimeout(()=>{const segment=[{transcript:'Could have ve should have arasındaki farkı anlamıyorum.',confidence:.9}];segment.isFinal=true;this.onresult?.({results:[segment]});this.onend?.()},100)}
+      stop(){this.onend?.()}
+    }""")
+    page.goto(BASE+"#coach")
+    page.locator(".quick-speech-options summary").click()
+    page.locator('[data-act="quick-model"][data-val="phone-tr"]').click()
+    assert page.evaluate("localStorage.getItem('english-coach-browser-consent')")=="yes"
+    page.locator('[data-act="quick-voice"][data-val="main"]').click()
+    expect(page.locator("#problem")).to_have_value("Could have ve should have arasındaki farkı anlamıyorum.",timeout=10000)
+    assert page.evaluate("window.__speechLanguage")=="tr-TR"
+    expect(page.locator("#quickStatus-main")).to_contain_text("Total:")
+    ctx.close()
     browser.close()
