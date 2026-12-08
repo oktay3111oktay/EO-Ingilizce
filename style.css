@@ -424,3 +424,5 @@ main[data-page="translator"]{padding-top:8px}main[data-page="translator"] .back-
 .be-auto-photo{margin:8px 0 0}.be-auto-photo img{width:100%;max-height:230px;object-fit:contain;border-radius:12px;background:#fff}.be-auto-photo figcaption{font-size:11px;overflow-wrap:anywhere;color:var(--muted);margin:5px 0}.be-photo-slot[hidden]{display:none!important}
 
 #translatorRetry{margin:4px auto;color:var(--accent);display:block}#translatorRetry[hidden]{display:none!important}.translator-card textarea{resize:none!important}
+
+.quick-speech-options{margin-top:8px;font-size:12px;color:var(--muted)}.quick-speech-options summary{cursor:pointer}.quick-speech-options .row{margin:6px 0}.quick-speech-options small{display:block;line-height:1.4}
