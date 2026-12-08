@@ -1,3 +1,6 @@
+## 0.3.94
+- Show direct Pexels search on all vocabulary cards. Connect a personal API key once per open session; select photos with one tap. Use Pexels for further searches while connected. Preserve the existing photo until replacement is selected. Live API and browser regression tests remain unverified.
+
 ## 0.3.93
 - Add exact-word search links to Pexels, Pixabay and Unsplash, and licensed local photo import when automatic search is insufficient. Add optional personal Pexels API access for explicit single-card searches; key is memory-only, not stored in the repository or backups. No new automatic bulk stock-provider queries. Expand compliance-specific search scenes. Source-link and candidate validation checks plus app syntax check passed; live API, browser and phone tests remain unverified.
 
