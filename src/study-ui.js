@@ -294,6 +294,28 @@ export function coachSpeechSuggestion(text){
  return suggestion!==raw?suggestion:null;
 }
 
+// Find bounded, editable suspect spans without silently replacing the recognized text.
+// Known phonetic aliases are more reliable than generic comparison-context guesses.
+export function coachSpeechReviewSpans(text){
+ const raw=String(text||''),words=[...raw.matchAll(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu)],spans=[];
+ const context=/(?:arasındaki|arasindaki|farkı|farkını|farki|anlamıyorum|anlamiyorum|ne demek|nasıl|nasil|kullanılıyor|kullanilir|örnek|ornek|cümle|cumle|gramer|açıkla|acikla|nedir)/iu.test(raw);
+ if(!context)return spans;
+ for(let i=0;i<words.length;i++){
+  for(let size=Math.min(3,words.length-i);size>=1;size--){
+   const start=words[i].index,end=words[i+size-1].index+words[i+size-1][0].length,original=raw.slice(start,end);
+   if(/[^\p{L}\p{N}'’\s-]/u.test(original))continue;
+   const suffix=' ne demek',corrected=coachSpeechSuggestion(original+suffix);
+   if(!corrected||!corrected.endsWith(suffix))continue;
+   const suggestion=corrected.slice(0,-suffix.length);
+   // A span may not include unrelated neighboring words.
+   if(!/^(?:would|could|should|might|must) (?:have|be)$|^(?:present perfect|past simple|simple past|past perfect|present continuous|phrasal verb|internal audit|internal control|risk management|cash flow|business English)$/i.test(suggestion))continue;
+   if(original.toLowerCase()===suggestion.toLowerCase())continue;
+   spans.push({start,end,original,suggestion});i+=size-1;break;
+  }
+ }
+ return spans;
+}
+
 export function tutorFollowup(lessonId,scene,variant){
  if(!variant)return scene.q;
  if(scene.followup)return scene.followup;
