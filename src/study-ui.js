@@ -266,12 +266,12 @@ export function coachSpeechSuggestion(text){
  const entries=[
  ['would have','(?:vud|wud|wood|vuld|vult|volt|vuldh|vudt|vud|buld|bult|wuld|wult|woud|would)'],
  ['could have','(?:kud|kood|kuld|kult|coult|coud|kould|could)'],
- ['should have','(?:şud|şhud|shud|şuld|şult|shuld|shult|shoud|shoul|şould|should)'],
- ['might have','(?:mayt|mait|mayd|my|might)'],
+ ['should have','(?:şud|şhud|shud|şuld|şult|shuld|shult|shoud|shoul|shoult|şould|should)'],
+ ['might have','(?:mayt|mait|mayd|myt|my|might)'],
  ['must have','(?:mast|mıst|must)'],
  ['would be','(?:vud|wud|wood|vuld|vult|volt|would)'],
  ['could be','(?:kud|kood|kuld|kult|coult|coud|kould|could)'],
- ['should be','(?:şud|şhud|shud|şuld|şult|shuld|shult|shoud|shoul|şould|should)'],
+ ['should be','(?:şud|şhud|shud|şuld|şult|shuld|shult|shoud|shoul|shoult|şould|should)'],
  ];
  let suggestion=raw;
  for(const [term,stem] of entries){const tail=term.endsWith(' have')?'(?:hev|have|hav|hem|ev|ef|av|of)':'(?:bi|bee|be)';const pattern=new RegExp('(^|[^\\p{L}\\p{N}])'+stem+'[\\s-]*'+tail+'(?=$|[^\\p{L}\\p{N}])','giu');suggestion=suggestion.replace(pattern,(all,boundary)=>all.slice(boundary.length).toLowerCase()===term.toLowerCase()?all:boundary+term)}
@@ -301,7 +301,7 @@ const coachWordKey=s=>String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLo
 function coachSoundKey(s){return coachWordKey(s).replace(/ph/g,'f').replace(/sh/g,'s').replace(/ch/g,'c').replace(/ck/g,'k').replace(/qu/g,'k').replace(/c(?=[aou])/g,'k').replace(/w/g,'v').replace(/y/g,'i').replace(/[aeiou]/g,'').replace(/(.)\1+/g,'$1')}
 function coachDistance(a,b){let prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const row=[i];for(let j=1;j<=b.length;j++)row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+Number(a[i-1]!==b[j-1]));prev=row}return prev[b.length]}
 function coachNearTerm(text,terms){const a=coachWordKey(text),p=coachSoundKey(text);if(a.length<5||a.length>44||p.length<3)return null;let best=null,second=0;for(const term of terms){const b=coachWordKey(term);if(b===a)return null;if(Math.abs(a.length-b.length)>Math.max(4,Math.ceil(a.length*.4)))continue;const q=coachSoundKey(term);if(q.length<3||Math.abs(p.length-q.length)>3)continue;const spelling=1-coachDistance(a,b)/Math.max(a.length,b.length),sound=1-coachDistance(p,q)/Math.max(p.length,q.length),score=.45*spelling+.55*sound;if(score>(best?.score??0)){second=best?.score??0;best={term,score}}else second=Math.max(second,score)}return best&&best.score>=.70&&best.score-second>=.055?best.term:null}
-export function coachSpeechReviewSpans(text,dictionary=[]){
+function coachReviewSingle(text,dictionary=[]){
  const raw=String(text||''),words=[...raw.matchAll(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu)],spans=[];
  const context=/(?:arasındaki|arasindaki|farkı|farkını|farki|anlamıyorum|anlamiyorum|ne demek|nasıl|nasil|kullanılıyor|kullanılır|kullanilir|hangi durumlarda|örnek|ornek|cümle|cumle|gramer|açıkla|acikla|nedir)/iu.test(raw);
  if(!context)return spans;
@@ -323,18 +323,26 @@ export function coachSpeechReviewSpans(text,dictionary=[]){
  if(cue&&cue.index>0){
   const head=raw.slice(0,cue.index),terms=[...new Set([...coachCoreTerms,...dictionary.filter(x=>typeof x==='string'&&x.length<=70).map(x=>x.trim())])],known=new Set(terms.map(coachWordKey));
   const slots=[...head.matchAll(/[^,;]+?(?=\s+(?:ve|ile)\s+|[,;]|$)/giu)].map(m=>{const chunk=m[0].replace(/^\s*(?:ve|ile)\s+/iu,'').trim();const start=m.index+m[0].indexOf(chunk);return {start,end:start+chunk.length,original:chunk}}).filter(x=>x.original&&x.original.length<=70);
-  const modalContext=/\b(?:would|could|should|might|must)\s+have\b/i.test(head);
+  const modalContext=/\b(?:would|could|should|might|must)\s+have\b/i.test(head)||spans.some(x=>x.start<cue.index&&/^(?:would|could|should|might|must) have$/i.test(x.suggestion));
   const auditContext=/\binternal\s+(?:audit|control)\b/i.test(head);
   const report=(x,suggestion)=>{if(!spans.some(y=>y.start<x.end&&y.end>x.start))spans.push({...x,suggestion:suggestion||''})};
+  // A missing separator can leave a known or phonetic term followed by another term.
   for(const slot of slots){
    if(known.has(coachWordKey(slot.original)))continue;
+   const fragments=[...slot.original.matchAll(/[\p{L}]+/gu)];
+   if(modalContext){
+    for(const m of fragments)if(/^master$/i.test(m[0]))report({start:slot.start+m.index,end:slot.start+m.index+m[0].length,original:m[0]},'must have');
+   }
+   const split=slot.original.match(/^(accounto?\s+bil(?:i?ti|ti))\s+(very\s+sponsibility)$/i);
+   if(split){for(const [fragment,suggestion] of [[split[1],'accountability'],[split[2],'responsibility']]){const start=slot.start+slot.original.indexOf(fragment);report({start,end:start+fragment.length,original:fragment},suggestion)}continue}
+
    // A known term followed by an unrecognized fragment may be a list with dropped punctuation.
    const prefix=slot.original.match(/^(?:would|could|should|might|must)\s+have\s+/i);
    const x=prefix?{start:slot.start+prefix[0].length,end:slot.end,original:slot.original.slice(prefix[0].length)}:slot;
    if(!x.original||known.has(coachWordKey(x.original)))continue;
    let suggestion=null;
    if(modalContext&&/^master$/i.test(x.original))suggestion='must have';
-   if(auditContext&&/^internet\s+out$/i.test(x.original))suggestion='internal audit';
+   if(auditContext&&/^internet\s+out(?:let)?$/i.test(x.original))suggestion='internal audit';
    if(/^e\s+counto\s+bileti$/i.test(x.original))suggestion='accountability';
    if(/^respon\s+smity$/i.test(x.original))suggestion='responsibility';
    suggestion??=coachNearTerm(x.original,terms);
@@ -344,6 +352,14 @@ export function coachSpeechReviewSpans(text,dictionary=[]){
   }
  }
  return spans.sort((a,b)=>a.start-b.start);
+}
+// Treat each dictated question as its own context, even if browser speech drops punctuation.
+export function coachSpeechReviewSpans(text,dictionary=[]){
+ const raw=String(text||''),spans=[];let start=0;
+ const boundary=/\r?\n+|[?!]+\s*|(?:arasındaki\s+fark(?:ı|i)?\s+(?:anlamıyorum|anlamiyorum|nedir|ne|açıklar\s+mısın|aciklar\s+misin)|hangi\s+durumlarda\s+kullan[ıi]l[ıi]r|ne\s+demek)(?=\s|[?!.,]|$)/giu;
+ function scan(end){if(end<=start)return;for(const x of coachReviewSingle(raw.slice(start,end),dictionary))spans.push({...x,start:x.start+start,end:x.end+start});start=end}
+ for(const m of raw.matchAll(boundary))scan(m.index+m[0].length);
+ scan(raw.length);return spans;
 }
 export function coachSpeechContextSuggestion(text,dictionary=[]){const raw=String(text||'');const spans=coachSpeechReviewSpans(raw,dictionary);let result=raw;for(const span of [...spans].reverse())if(span.suggestion)result=result.slice(0,span.start)+span.suggestion+result.slice(span.end);return result===raw?null:result;}
 
