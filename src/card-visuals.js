@@ -132,6 +132,7 @@ export function distinctBusinessPhotoSet(rows,previous=[],limit=4){
 export function businessPhotoSearchScenes(w){
  const key=String(w.en||'').toLowerCase(),base=String(w.photoQuery||'').trim();
  const scenes={
+  compliance:['compliance','regulatory compliance','compliance checklist','legal documents','workplace safety inspection','policy document','quality inspection','business regulation'],
   recommendation:['business consultation','business meeting','action plan','business report','office teamwork','project planning','consultant presentation','checklist'],
   'audit trail':['transaction receipts','accounting ledger records','computer audit log','document filing records'],
   accountability:['employee reporting results','manager performance review','signed responsibility document','team project review'],
@@ -147,4 +148,16 @@ export function businessPhotoQueryRound(w,round){
  const queries=[...new Set([...all,...broader,base].filter(Boolean))];
  const start=(round*3)%queries.length;
  return [...queries.slice(start),...queries.slice(0,start)].slice(0,3);
+}
+
+export function stockPhotoSearchLinks(word){
+ const q=encodeURIComponent(String(word||'').trim());
+ return [{name:'Pexels',url:'https://www.pexels.com/search/'+q+'/'},{name:'Pixabay',url:'https://pixabay.com/photos/search/'+q+'/'},{name:'Unsplash',url:'https://unsplash.com/s/photos/'+q.replace(/%20/g,'-')}];
+}
+export function pexelsBusinessPhoto(row,query){
+ const thumb=String(row?.src?.medium||row?.src?.small||''),source=String(row?.url||''),author=String(row?.photographer||'').trim(),profile=String(row?.photographer_url||'');
+ if(!/^https:\/\/images\.pexels\.com\//i.test(thumb)||!/^https:\/\/www\.pexels\.com\/photo\//i.test(source)||!author||!/^https:\/\/www\.pexels\.com\/@/i.test(profile))return null;
+ const title=String(row.alt||query).trim().slice(0,300),credit=[author,'Pexels',source,profile,'https://www.pexels.com/license/','Resized JPEG copy'].join(' · ');
+ if(!title||credit.length>500)return null;
+ return {title,thumb,source,credit,license:'Pexels License',provider:'Pexels',photographer:author,profile,score:2+photoRelevance(query,title),scene:query};
 }
