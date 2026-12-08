@@ -1,17 +1,17 @@
-import {reviewFolders,syncReviewCopies,removeReviewCopy,findReviewCopies} from './review-copies.js?v=110';
-import {reviewArt} from './review-art.js?v=110';
-import {lessonCategories,lessonTitle,savedSnapshot,searchLessons} from './coach-archive.js?v=110';
-import {reviewedCoach,parseCoachSections,parseCoachExamples} from './coach-quick.js?v=110';
-import {onlineTranslation} from './online-translation.js?v=110';
-import {tutorVocabulary,tutorMessages,tutorCue,tutorIntroduction,guidedTutorQuestion,tutorCommand,parseTutorReply,transcriptTutorIssues} from './personal-tutor.js?v=110';
-import {departments,newBusinessState,availableWords,businessStats,activeWords,canUnlockExtra,setRating,restoreWord,unlockExtra,departmentTarget,extraBatchSize,coreTarget} from './business-catalog.js?v=110';
-import {phonemeAlignment,referencePhones,syllableEvidence} from './audio-study.js?v=110';
-import {parseScreenshots} from './ocr-structure.js?v=110';
-import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsPhoto,photoUpgradeAllowed,commonsPhotoCandidate,photoSearchQueries,photoRelevance,openversePhotoCandidate,photoMeaningMatches,diversePhotoCandidates,reviewedPhotoTitles} from './card-visuals.js?v=110';
-import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=110';
-import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=110';
-import {createOCR} from './ocr.js?v=110';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=110';import{load,save,pack,unpack}from './db.js?v=110';import{importFiles}from './importers.js?v=110';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=110';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=110';
+import {reviewFolders,syncReviewCopies,removeReviewCopy,findReviewCopies} from './review-copies.js?v=111';
+import {reviewArt} from './review-art.js?v=111';
+import {lessonCategories,lessonTitle,savedSnapshot,searchLessons} from './coach-archive.js?v=111';
+import {reviewedCoach,parseCoachSections,parseCoachExamples} from './coach-quick.js?v=111';
+import {onlineTranslation} from './online-translation.js?v=111';
+import {tutorVocabulary,tutorMessages,tutorCue,tutorIntroduction,guidedTutorQuestion,tutorCommand,parseTutorReply,transcriptTutorIssues} from './personal-tutor.js?v=111';
+import {departments,newBusinessState,availableWords,businessStats,activeWords,canUnlockExtra,setRating,restoreWord,unlockExtra,departmentTarget,extraBatchSize,coreTarget} from './business-catalog.js?v=111';
+import {phonemeAlignment,referencePhones,syllableEvidence} from './audio-study.js?v=111';
+import {parseScreenshots} from './ocr-structure.js?v=111';
+import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsPhoto,photoUpgradeAllowed,commonsPhotoCandidate,photoSearchQueries,photoRelevance,openversePhotoCandidate,photoMeaningMatches,diversePhotoCandidates,reviewedPhotoTitles} from './card-visuals.js?v=111';
+import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=111';
+import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=111';
+import {createOCR} from './ocr.js?v=111';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=111';import{load,save,pack,unpack}from './db.js?v=111';import{importFiles}from './importers.js?v=111';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=111';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=111';
 let lessons=[...builtInLessons];
 // A launcher startup opens Modes; ordinary web deep links remain usable.
 const installedDisplay=()=>Boolean(navigator.standalone||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(mode=>matchMedia('(display-mode: '+mode+')').matches));
@@ -284,7 +284,7 @@ function runTranslation(){
  if(route!=='translator'||translationPending||!translationNext)return;
  const job=translationNext;translationNext=null;translationPending=job;
  if(!translationWorker){
-  try{translationWorker=new Worker('./src/translator-worker.js?v=110',{type:'module'})}catch(e){translationPending=null;translatorStatus('Translation unavailable: '+e.message);return}
+  try{translationWorker=new Worker('./src/translator-worker.js?v=111',{type:'module'})}catch(e){translationPending=null;translatorStatus('Translation unavailable: '+e.message);return}
   translationWorker.onmessage=({data:d})=>{
    const p=translationPending;if(!p||p.id!==d.id)return;
    const current=route==='translator'&&p.id===translationSerial;
@@ -853,9 +853,9 @@ async function renameSaved(rowId){const r=savedRows().find(x=>x.id===rowId);if(!
 function paintQuick(){const el=$('#quickResults');if(el)el.innerHTML=quickLessonHeader()+quickCards()+(quickSections.length?quickComposer('follow',quickFollow):'')}
 function coach(){if(legacyCoachRoute()){legacyCoach();return}if(savedCoachRoute()){coachArchive();return}page('Learning Coach','','<div class="quick-lesson-head"><h1 class="quick-title">Learning Coach</h1>'+quickSavedLink()+'</div>'+quickComposer('main',coachDraft)+'<div id="quickResults">'+quickLessonHeader()+quickCards()+(quickSections.length?quickComposer('follow',quickFollow):'')+'</div>')}
 function quickValid(serial){return route==='coach'&&!legacyCoachRoute()&&!savedCoachRoute()&&serial===quickSerial&&!!$('#quickResults')}
-async function quickAI(prompt){
+async function quickAI(prompt,format='json'){
  if(!localChatConsent){if(!confirm('Use the on-device AI teacher? First use downloads a local model. Answers may contain mistakes.'))throw Error('Local AI not enabled.');localChatConsent=true}
- if(whisperWorker)resetWhisper();const r=await localChatRequest('coach',[{role:'system',content:'You teach English to Turkish speakers at B2 level. Give accurate, natural bilingual examples. Output only valid JSON, no markdown. Follow the requested format exactly.'},{role:'user',content:prompt.slice(0,3500)}]);return r.text
+ if(whisperWorker)resetWhisper();const r=await localChatRequest('coach',[{role:'system',content:'You teach English to Turkish speakers at B2 level. Give accurate, natural bilingual examples. '+(format==='lines'?'Use only the requested labeled lines. No markdown.':'Output only valid JSON, no markdown.')+' Follow the requested format exactly.'},{role:'user',content:prompt.slice(0,3500)}]);return r.text
 }
 async function quickSend(key){
  if(quickBusy||quickVoice)return;
@@ -868,18 +868,27 @@ async function quickSend(key){
   const matches=[...detect(q),...lessons.filter(l=>l.id.startsWith('custom-')&&norm(q).includes(norm(l.title)))];
   let rows=key==='main'?reviewedCoach(q,lessons,matches):[];
   const generated=!rows.length;
-  if(!rows.length)rows=parseCoachSections(await quickAI('Question: '+combined.slice(0,700)+'\nReturn JSON array of 1-3 objects: [{"title":"English topic","explanation":"Clear Turkish explanation","examples":[["English sentence","Turkish translation"],["Another English sentence","Turkish translation"]]}]. Each distinct usage has its own explanation and 2 examples. Mix daily and business contexts. No other text.'));
+  if(!rows.length){
+   const question=combined.slice(0,700);
+   const output=await quickAI('Question: '+question+'\nReturn a JSON array of 1-3 lesson objects, each with title (English), explanation (Turkish), and examples (array of 2 [English, Turkish] pairs). Give actual content, not placeholders. Match requested topic and context. No other text.');
+   try{rows=parseCoachSections(output)}catch{
+    if(!quickValid(serial))return;quickStatus(key,'Checking lesson format · retrying…');
+    rows=parseCoachSections(await quickAI('Question: '+question+'\nWrite each topic as four lines: TITLE: topic, EXPLANATION: Turkish explanation, EXAMPLE: English sentence ||| Turkish translation, EXAMPLE: another English sentence ||| Turkish translation. Use real content, no JSON, no markdown.','lines'));
+   }
+  }
   if(!quickValid(serial))return;
-  quickGenerated=key==='main'?generated:quickGenerated||generated;if(key==='main'){quickSavedId=null;quickSections=rows.map(s=>({...s,shown:2}));quickQuestion=q}else{quickSections.push(...rows.map(s=>({...s,shown:2})));quickQuestion=combined}quickFollow='';await syncSaved();paintQuick();updateSavedLink();quickStatus('main',quickGenerated?'AI-generated lesson · check important details.':'');
- }catch(e){if(quickValid(serial))quickStatus(key,'Lesson could not be prepared. '+e.message+' Try again.')}
+  quickGenerated=key==='main'?generated:quickGenerated||generated;if(key==='main'){quickSavedId=null;const requested=q.match(/\b(üç|uc|three|3)\s+(?:tane\s+)?(?:örnek|examples?)/iu);quickSections=rows.map((s,i)=>({...s,shown:requested&&rows.length<=3?Math.min(s.examples.length,Math.floor(3/rows.length)+(i<3%rows.length?1:0)):2}));quickQuestion=q}else{quickSections.push(...rows.map(s=>({...s,shown:2})));quickQuestion=combined}quickFollow='';await syncSaved();paintQuick();updateSavedLink();quickStatus('main',quickGenerated?'AI-generated lesson · check important details.':'');
+ }catch(e){if(quickValid(serial)){console.warn('Coach lesson generation:',e);quickStatus(key,'Lesson could not be prepared. The local AI could not produce a complete lesson. Your question is kept; try again or ask a shorter question.')}}
  finally{quickBusy=false}
 }
 async function quickMore(i){
  const s=quickSections[i];if(!s||quickBusy||quickVoice)return;
- if(s.shown+2<=s.examples.length){s.shown+=2;await syncSaved();paintQuick();return}
+ if(s.shown<s.examples.length){s.shown=Math.min(s.examples.length,s.shown+2);await syncSaved();paintQuick();return}
  const serial=quickSerial;quickBusy=true;const el=$('#quickMore-'+i);if(el){el.hidden=false;el.textContent='Preparing more examples…'}
  try{const existing=s.examples.map(x=>x[0]).join(' | ').slice(-1800);
- const extra=parseCoachExamples(await quickAI('Topic: '+s.title+'. Explanation: '+s.explanation.slice(0,600)+'\nAlready used: '+existing+'\nReturn exactly two NEW distinct examples, daily and business contexts, as JSON [["English sentence","Turkish translation"],["English sentence","Turkish translation"]]. No other text.'),s.examples);
+ let extra;const context='Topic: '+s.title+'. Explanation: '+s.explanation.slice(0,600)+'\nAlready used: '+existing;
+ const output=await quickAI(context+'\nReturn exactly two NEW distinct bilingual examples as a JSON array of pairs [English sentence, Turkish translation]. Do not echo placeholders.');
+ try{extra=parseCoachExamples(output,s.examples)}catch{if(!quickValid(serial))return;extra=parseCoachExamples(await quickAI(context+'\nWrite exactly two new lines in this format: EXAMPLE: English sentence ||| Turkish translation. No JSON or markdown.','lines'),s.examples)}
  if(!quickValid(serial)||quickSections[i]!==s)return;s.examples.push(...extra);s.shown=Math.min(s.examples.length,s.shown+2);await syncSaved();paintQuick();
  }catch(e){const out=$('#quickMore-'+i);if(quickValid(serial)&&out){out.hidden=false;out.textContent='More examples unavailable: '+e.message+' Tap to retry.'}}
  finally{quickBusy=false}
@@ -1281,7 +1290,7 @@ function requestWhisper(type,audio,mode='en',options={}){
  if(whisperPending)throw Error('Whisper is busy.');
  if(whisperWorker&&whisperMode!==mode){whisperWorker.terminate();whisperWorker=null;whisperReady=false;}
  if(!whisperWorker){
-  whisperMode=mode;whisperWorker=new Worker('./src/whisper-worker.js?v=110&mode='+encodeURIComponent(mode),{type:'module'});
+  whisperMode=mode;whisperWorker=new Worker('./src/whisper-worker.js?v=111&mode='+encodeURIComponent(mode),{type:'module'});
   whisperWorker.onmessage=({data:d})=>{
    if(d.type==='progress'){const msg='Downloading speech model: '+String(d.file||'').split('/').at(-1)+(d.percent==null?'':' · '+d.percent+'%');whisperStatus(msg);whisperPending?.status?.(msg);return}if(d.type==='working'){whisperPending?.status?.(d.stage||'Recognizing locally…');return}
    const p=whisperPending;if(!p||d.id!==p.id)return;
@@ -1360,7 +1369,7 @@ function stopPhonemes(reason='Phoneme model stopped.'){
 function phonemeRequest(type,audio){
  if(phonemePending)throw Error('Phoneme model is busy.');
  if(!phonemeWorker){
-  phonemeWorker=new Worker('./src/phoneme-worker.js?v=110',{type:'module'});
+  phonemeWorker=new Worker('./src/phoneme-worker.js?v=111',{type:'module'});
   phonemeWorker.onmessage=({data:d})=>{
    const p=phonemePending;if(!p||p.id!==d.id)return;
    if(d.type==='progress'){phonemeStatus('Model download: '+d.file+' · '+(d.percent??'…')+'%');return}
@@ -1522,7 +1531,7 @@ function stopLocalChat(reason='Local AI stopped.'){
 function localChatRequest(type,messages){
  if(localChatPending)throw Error('Local AI is busy.');
  if(!localChatWorker){
-  localChatWorker=new Worker('./src/local-chat-worker.js?v=110',{type:'module'});
+  localChatWorker=new Worker('./src/local-chat-worker.js?v=111',{type:'module'});
   localChatWorker.onmessage=({data:d})=>{
    const p=localChatPending;if(!p||d.id!==p.id)return;
    if(d.type==='progress'){chatStatus('Model download: '+d.file+' · '+(d.percent??'…')+'%');return}if(d.type==='status'){chatStatus(d.message);return}
