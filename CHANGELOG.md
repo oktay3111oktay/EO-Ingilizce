@@ -1,3 +1,7 @@
+## 0.3.97
+- Optionally remember the personal Pexels API key in local browser storage (not encrypted), restore it after reload, and support disconnect/forget. Device-key helper tests passed.
+- Add clickable green/yellow/red vocabulary review groups by department and in Archive, full card review with previous/next, rerating, and restore to active/unrated cards. Preserve photos and learning content. App syntax checks passed; full browser and phone tests pending.
+
 ## 0.3.96
 - Replace Vocabulary automatic Openverse/Commons suggestions and batch search with direct Pexels, Pixabay and Unsplash exact-word search links on each card. Keep manual local photo upload and optional Pexels API selection. Existing photos and learning progress remain intact. Local and cloud original files are not deleted. Syntax and search link checks passed; live mobile and full browser tests pending.
 
