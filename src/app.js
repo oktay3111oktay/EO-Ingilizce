@@ -1691,7 +1691,7 @@ const extraConversationSources=[["Talkpal","https://talkpal.ai/get-started/en/",
 function conversationPlatforms(){const saved=Array.isArray(S.platforms)?S.platforms:[],names=new Set(saved.map(x=>x.name.toLowerCase()));return [...saved,...extraConversationSources.map(([name,url,kind,quota,source],i)=>({id:'recommended-'+i,name,url,kind,quota,source})).filter(x=>!names.has(x.name.toLowerCase()))].map(p=>p.name==='Gliglish'?{...p,quota:'10 min/day',source:'https://gliglish.com/help'}:p.name==='Talkfirst'?{...p,quota:'35 min/week',source:'https://talkfirst.io/english/'}:p)}
 function live(){let p=S.programs.find(p=>p.id===activeProgram);page('Live Conversation','',localChatHTML()+'<section class="card conversation-platforms"><h2>Other Conversation Platforms</h2>'+conversationPlatforms().map(x=>'<article class="conversation-platform"><span class="platform-icon">'+studyIcon(x.kind==='Video'?'video':'mic')+'</span><div class="platform-copy"><strong>'+E(x.name)+'</strong><small>'+E(x.kind)+(x.source?' · <a href="'+attr(x.source)+'" target="_blank" rel="noopener noreferrer">'+E(x.quota)+'</a>':'')+'</small></div>'+B('Open ↗','open-platform',x.id,'primary platform-open')+'</article>').join('')+'</section><details class="card guided-tutor-fold" '+(tutorSession?'open':'')+'><summary>Guided grammar lessons (offline rules)</summary>'+tutorHTML()+'</details>'+`<details class="card platform-settings"><summary>Add / edit platform</summary><input id="platformId" type="hidden"><label>Ad<input id="platformName"></label><label>HTTPS bağlantı<input id="platformUrl" type="url"></label><label>Tür<select id="platformKind">${opts(['Video','Audio'])}</select></label><label>Ücretsiz kullanım açıklaması<input id="platformQuota"></label>${B('Kaydet','save-platform')}</details><details class="card platform-history"><summary>Conversation history</summary><label>Platform<select id="historyPlatform">${opts(S.platforms.map(x=>x.name))}</select></label><label>Konu<input id="historyTopic" value="${attr(p?.title||'')}"></label><label>Gerçek konuşma süresi (dk)<input id="historyMinutes" type="number" min="0" value="10"></label><label>Notlar / öğretmen özeti<textarea id="historyNotes"></textarea></label>${B('Oturumu kaydet','save-conversation')}${B('Özeti onay kuyruğuna aktar','import-conversation')}<div>${S.conversations.map(c=>`<div class="line"><b>${E(c.topic)}</b> · ${E(c.platform)} · ${c.minutes} dk <small>${date(c.date)}</small><p>${E(c.notes)}</p>${B('Sil','delete-conversation',c.id,'danger')}</div>`).join('')}</div></details>`);paintTutorWords();tutorClock()}
 
-const businessCandidates=new Map(),businessSearching=new Set(),businessAutoAttempted=new Set(),businessAutoResults=new Set();let businessAutoBusy=false;
+const businessCandidates=new Map(),businessSearching=new Set(),businessAutoAttempted=new Set(),businessAutoResults=new Set();let businessAutoBusy=false,businessPhotoBatch=false,businessPhotoStop=false;
 let archiveDept='all',archiveWord=null;
 const bd=id=>departments.find(d=>d.id===id);
 const bw=id=>departments.flatMap(d=>d.words).find(w=>w.id===id);
@@ -1701,15 +1701,16 @@ function businessKnownCount(state){return departments.reduce((n,d)=>n+businessSt
 function businessIcon(d){return studyIcon(d.id)}
 const businessHeroImage='https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Supermarket_shelves.jpg/960px-Supermarket_shelves.jpg';
 const businessHeroSource='https://commons.wikimedia.org/wiki/File:Supermarket_shelves.jpg';
+function businessPhotoCoverage(state){const rows=departments.flatMap(d=>d.words),done=rows.filter(w=>validateCardVisual(state.photos[w.id])?.kind==='photo').length;return {rows,done,total:rows.length}}
 function businessDirectory(){
- const state=bs(),known=businessKnownCount(state);
+ const state=bs(),known=businessKnownCount(state),coverage=businessPhotoCoverage(state);
  main.dataset.page=route;main.setAttribute('aria-label','Vocabulary');
- main.innerHTML='<a class="back-link" href="#home">← Back to modes</a><section class="be-hero"><img src="'+businessHeroImage+'" alt="" referrerpolicy="no-referrer"><div><span>FMCG &amp; Retail Professional Edition</span><h2>Business English</h2><p>Learn the language of your profession.</p></div></section><div class="be-credit">Photo: <a href="'+businessHeroSource+'" target="_blank" rel="noopener noreferrer">Frankie Fouganthin</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></div><a class="be-archive-link" href="#archive"><span class="be-archive-icon">'+studyIcon('archive')+'</span><span><strong>Archive (Kumbara)</strong><small>100% known · '+known+' words</small></span><span aria-hidden="true">›</span></a><div class="be-directory-head"><h2>Departments</h2><small>'+departments.length+' departments</small></div><div class="be-depts">'+departments.map(d=>{const p=businessStats(d,state);return '<a class="be-dept'+(['audit','risk'].includes(d.id)?' be-priority':'')+'" href="#department/'+d.id+'"><span class="be-dept-icon">'+businessIcon(d)+'</span><strong>'+E(d.name)+'</strong><span class="be-dept-count">'+p.known+' / '+departmentTarget(d,state)+' known · '+p.total+' ready</span><span class="be-mini-track"><span style="width:'+Math.round(p.known/departmentTarget(d,state)*100)+'%"></span></span></a>'}).join('')+'</div><p class="be-catalog-note">Each department has an independent 200-word core target and repeatable +50-word packs. '+departments.reduce((n,d)=>n+d.words.length,0)+' cards prepared across all departments so far. Order reflects editorial learning priority, not verified frequency.</p>';
+ main.innerHTML='<a class="back-link" href="#home">← Back to modes</a><section class="be-hero"><img src="'+businessHeroImage+'" alt="" referrerpolicy="no-referrer"><div><span>FMCG &amp; Retail Professional Edition</span><h2>Business English</h2><p>Learn the language of your profession.</p></div></section><div class="be-credit">Photo: <a href="'+businessHeroSource+'" target="_blank" rel="noopener noreferrer">Frankie Fouganthin</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></div><a class="be-archive-link" href="#archive"><span class="be-archive-icon">'+studyIcon('archive')+'</span><span><strong>Archive (Kumbara)</strong><small>100% known · '+known+' words</small></span><span aria-hidden="true">›</span></a><div class="be-directory-head"><h2>Departments</h2><small>'+departments.length+' departments</small></div><div class="be-depts">'+departments.map(d=>{const p=businessStats(d,state);return '<a class="be-dept'+(['audit','risk'].includes(d.id)?' be-priority':'')+'" href="#department/'+d.id+'"><span class="be-dept-icon">'+businessIcon(d)+'</span><strong>'+E(d.name)+'</strong><span class="be-dept-count">'+p.known+' / '+departmentTarget(d,state)+' known · '+p.total+' ready</span><span class="be-mini-track"><span style="width:'+Math.round(p.known/departmentTarget(d,state)*100)+'%"></span></span></a>'}).join('')+'</div><section class="card"><h3>Vocabulary photos</h3><p id="bePhotoBatchStatus">'+coverage.done+' / '+coverage.total+' photos saved</p>'+B(businessPhotoBatch?'Stop photo search':'Find missing photos',businessPhotoBatch?'be-photo-stop':'be-photo-batch','','primary')+'<small> Searches public photo libraries while this page stays open. Best matches are saved as unverified study photos; replace any unsuitable image.</small></section><p class="be-catalog-note">Each department has an independent 200-word core target and repeatable +50-word packs. '+departments.reduce((n,d)=>n+d.words.length,0)+' cards prepared across all departments so far. Order reflects editorial learning priority, not verified frequency.</p>';
 }
 function business(){page('Business English','Mesleki kelimeler, mülakatlar ve hedefli konuşmalar.',`<div class="card"><h2>Interview and internal audit</h2><p>What would you have done differently in an internal audit? ${T('What would you have done differently in an internal audit?')}</p>${B('Hedefli çalışma başlat','lesson-program','modal','primary')}<a class="btn" href="#live">Canlı mülakat senaryosu</a></div><section class="card"><h2>Professional scenario training</h2>${lessons.filter(l=>l.id.startsWith('business-')).map(l=>'<div class="line"><h3>'+E(l.title)+'</h3><small>'+E(l.level)+' · '+l.scenes.length+' dialogues</small><p>'+E(l.explanation)+'</p><div class="row">'+B('Start program','lesson-program',l.id)+B('Voice tutor','tutor-open',l.id,'primary')+'</div></div>').join('')}</section><div class="grid">${categories.slice(13).map(c=>`<a class="card cardlink" href="#legacy-vocab" data-business="${attr(c)}"><h3>${E(c)}</h3><small>${approved().filter(x=>x.category===c).length} onaylı kayıt</small></a>`).join('')}</div>`)}
 function businessPhotoMarkup(w,state){
  const saved=validateCardVisual(state.photos?.[w.id]);
- if(saved&&saved.kind==='photo')return '<figure class="be-photo"><button class="be-photo-image" data-act="be-enlarge" data-val="'+attr(w.id)+'">'+visualMarkup(saved,E)+'</button><figcaption>'+E(saved.source)+'</figcaption><button class="be-small" data-act="be-photo-search" data-val="'+attr(w.id)+'">Find another photo</button></figure>';
+ if(saved&&saved.kind==='photo')return '<div class="be-photo" id="bePhoto"><button class="be-photo-image" data-act="be-enlarge" data-val="'+attr(w.id)+'">'+visualMarkup(saved,E)+'</button><button class="be-small" data-act="be-photo-search" data-val="'+attr(w.id)+'">Find another photo</button><div id="bePhotoCandidates"></div></div>';
  return '<div class="be-photo" id="bePhoto"><div class="be-photo-slot"><span class="be-photo-glyph" aria-hidden="true">▧</span><span>'+(businessSearching.has(w.id)?'Searching for a licensed photo…':'Real photo not yet confirmed')+'</span></div><button class="be-small" data-act="be-photo-search" data-val="'+attr(w.id)+'">Find real photo</button><div id="bePhotoCandidates"></div></div>';
 }
 function beCard(w,state,archived=false){
@@ -1751,32 +1752,57 @@ function maybeAutoBusinessPhoto(w,state){
 }
 async function searchBusinessPhoto(wordId,automatic=false){
  const w=bw(wordId);if(!w||businessSearching.has(wordId))return;
- if(!automatic&&!confirm('Search public image libraries using only this catalogue phrase: '+w.photoQuery+'?'))return;
- businessSearching.add(wordId);businessCandidates.delete(wordId);if(automatic){businessAutoResults.add(wordId);const slot=$('#bePhoto .be-photo-slot span:last-child');if(slot)slot.textContent='Searching for a licensed photo…'}else{businessAutoResults.delete(wordId);render()}
- const candidates=[];
+ // The explicit search button authorizes sending the public catalogue query only.
+ businessSearching.add(wordId);businessCandidates.delete(wordId);if(automatic){businessAutoResults.add(wordId);const slot=$('#bePhoto .be-photo-slot span:last-child');if(slot)slot.textContent='Searching for a licensed photo…'}else{businessAutoResults.delete(wordId);render();const host=$('#bePhotoCandidates');if(host)host.textContent='Searching…'}
+ let candidates;try{candidates=await findBusinessPhotoCandidates(w)}catch(e){businessSearching.delete(wordId);if(currentBusinessWord()?.id===wordId){const host=$('#bePhotoCandidates');if(host)host.textContent=e.message+' Mevcut fotoğraf korundu.'}return}
+ businessSearching.delete(wordId);businessCandidates.set(wordId,candidates);if(currentBusinessWord()?.id===wordId){if(automatic){const slot=$('#bePhoto .be-photo-slot span:last-child');if(slot)slot.textContent='No matching licensed photo found yet';paintBusinessPhotos(w)}else render()}
+}
+async function findBusinessPhotoCandidates(w){
+ const candidates=[];let available=false;
+ for(const q of [...new Set([...photoSearchQueries(w.photoQuery),w.en])].filter(Boolean).slice(0,3)){
  try{
-  const q=w.photoQuery,u=new URL('https://api.openverse.org/v1/images/');
+  const u=new URL('https://api.openverse.org/v1/images/');
   u.search=new URLSearchParams({q,category:'photograph',license:'by,by-sa,cc0,pdm',mature:'false',page_size:'20'});
   const a=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
-  if(a.ok){const j=await a.json();for(const x of j.results||[]){const v=openversePhotoCandidate(x,q);if(v)candidates.push(v)}}
+  if(a.ok){const j=await a.json();available=true;for(const x of j.results||[]){const v=openversePhotoCandidate(x,q);if(v&&photoMeaningMatches(w.en,w.photoQuery,v))candidates.push(v)}}
  }catch{}
  if(candidates.length<3)try{
   const u=new URL('https://commons.wikimedia.org/w/api.php');
-  u.search=new URLSearchParams({action:'query',generator:'search',gsrsearch:w.photoQuery+' filetype:bitmap',gsrnamespace:'6',gsrlimit:'20',prop:'imageinfo',iiprop:'url|mime|extmetadata',iiurlwidth:'640',iiextmetadatafilter:'Artist|LicenseShortName|LicenseUrl',format:'json',formatversion:'2',origin:'*'});
+  u.search=new URLSearchParams({action:'query',generator:'search',gsrsearch:q+' filetype:bitmap',gsrnamespace:'6',gsrlimit:'20',prop:'imageinfo',iiprop:'url|mime|extmetadata',iiurlwidth:'640',iiextmetadatafilter:'Artist|LicenseShortName|LicenseUrl',format:'json',formatversion:'2',origin:'*'});
   const r=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
-  if(r.ok){const j=await r.json();for(const p of j.query?.pages||[]){const v=commonsPhotoCandidate(p);if(v&&!/\b(?:chart|map|poster|screenshot|infographic|schematic)\b/i.test(v.title)){const score=photoRelevance(w.photoQuery,v.title);if(score)candidates.push({...v,score})}}}
+  if(r.ok){const j=await r.json();available=true;for(const p of j.query?.pages||[]){const v=commonsPhotoCandidate(p);if(v&&!/\b(?:chart|map|poster|screenshot|infographic|schematic)\b/i.test(v.title)){const score=photoRelevance(q,v.title);if(score&&photoMeaningMatches(w.en,w.photoQuery,v))candidates.push({...v,score})}}}
  }catch{}
- businessSearching.delete(wordId);businessCandidates.set(wordId,diversePhotoCandidates(candidates,4));if(currentBusinessWord()?.id===wordId){if(automatic){const slot=$('#bePhoto .be-photo-slot span:last-child');if(slot)slot.textContent='No matching licensed photo found yet';paintBusinessPhotos(w)}else render()}
+ if(candidates.length>=4)break;
+ }
+ if(!available)throw Error('Fotoğraf sağlayıcılarına ulaşılamadı.');
+ return diversePhotoCandidates(candidates,4);
 }
 async function saveBusinessPhoto(value){
  const [id,n]=value.split(':'),w=bw(id),v=businessCandidates.get(id)?.[Number(n)];
  if(!w||!v)throw Error('Search for a photo first.');
- if(!confirm('Confirm that the selected real photo illustrates the word and the source and licence are suitable.'))return;
+ // Selecting a candidate explicitly authorizes replacing only the photo.
  const r=await fetch(v.thumb,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)});
  if(!r.ok)throw Error('Could not download the photo.');
  const image=validateCardVisual({kind:'photo',encoding:'raster',description:v.title.slice(0,500),source:v.credit,data:await localRaster(await r.blob())});
  if(!image)throw Error('Photo validation failed.');
- const state=bs();state.photos[id]=image;await saveBusiness(state);render();
+ const state=bs();state.photos[id]=image;await saveBusiness(state);businessCandidates.delete(id);businessAutoResults.delete(id);if(currentBusinessWord()?.id===id)render();
+}
+async function fillBusinessPhotos(){
+ if(businessPhotoBatch)return;
+ if(!confirm('Eksik kelimeler için herkese açık görsel kütüphaneleri taransın mı? Yalnızca katalog arama ifadeleri gönderilir. Bulunan uygun adaylar kaydedilir; mevcut fotoğraflar değiştirilmez.'))return;
+ businessPhotoBatch=true;businessPhotoStop=false;render();let saved=0,missing=0,failures=0;
+ const rows=businessPhotoCoverage(bs()).rows.filter(w=>!validateCardVisual(bs().photos[w.id]));
+ const status=msg=>{const el=$('#bePhotoBatchStatus');if(el)el.textContent=msg};
+ try{for(const w of rows){if(businessPhotoStop||route!=='vocab'||document.hidden)break;
+  status('Searching '+w.en+' · '+saved+' saved · '+missing+' no match');
+  try{const candidates=await findBusinessPhotoCandidates(w);const v=candidates[0];if(!v){missing++;continue}
+   if(businessPhotoStop||route!=='vocab'||document.hidden)break;
+   const r=await fetch(v.thumb,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('download');
+   const image=validateCardVisual({kind:'photo',encoding:'raster',description:v.title.slice(0,500),source:v.credit,data:await localRaster(await r.blob())});if(!image)throw Error('validation');
+   const next=bs();if(!validateCardVisual(next.photos[w.id])){next.photos[w.id]=image;await saveBusiness(next);saved++}failures=0;
+  }catch{missing++;if(++failures>=3)break}
+  await new Promise(resolve=>setTimeout(resolve,500));
+ }}finally{businessPhotoBatch=false;if(route==='vocab'){render();status(businessPhotoCoverage(bs()).done+' / '+businessPhotoCoverage(bs()).total+' saved · '+saved+' new · '+missing+' not found or unavailable. Resume to search remaining words.')} }
 }
 async function businessAction(a,v){
  const w=currentBusinessWord(),d=w&&bd(w.department);let state=bs();
@@ -1786,6 +1812,8 @@ async function businessAction(a,v){
  if(a==='be-restore'){await saveBusiness(restoreWord(state,v));if(archiveWord===v)archiveWord=null;render();notice('Restored to active cards.');return}
  if(a==='be-archive-open'){archiveWord=v;render();return}
  if(a==='be-archive-close'){archiveWord=null;render();return}
+ if(a==='be-photo-batch')return fillBusinessPhotos();
+ if(a==='be-photo-stop'){businessPhotoStop=true;return}
  if(a==='be-photo-search')return searchBusinessPhoto(v);
  if(a==='be-photo-save')return saveBusinessPhoto(v);
  if(a==='be-enlarge'){const photo=validateCardVisual(state.photos[v]);if(!photo)return;const dialog=document.createElement('dialog');dialog.className='visual-dialog';dialog.innerHTML='<button type="button">Close</button><div class="large-card-visual">'+visualMarkup(photo,E)+'</div><small>'+E(photo.source)+'</small>';document.body.append(dialog);dialog.querySelector('button').onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();}
