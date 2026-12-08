@@ -222,6 +222,34 @@ with sync_playwright() as p:
     page.goto(BASE+"?launch=home#translator")
     expect(page.locator("main")).to_have_attribute("data-page","home")
     ctx.close()
+    # Vocabulary photo replacement keeps the old photo until a new candidate is saved.
+    ctx=browser.new_context(viewport={"width":390,"height":844})
+    page=ctx.new_page()
+    dialogs=[]
+    page.on("dialog",lambda d:(dialogs.append(d.message),d.dismiss()))
+    thumb="https://api.openverse.org/v1/images/00000000-0000-0000-0000-000000000001/thumb/"
+    import base64
+    png=base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jP1sAAAAASUVORK5CYII=")
+    page.route("https://api.openverse.org/v1/images/?*",lambda r:r.fulfill(json={"results":[{"category":"photograph","mature":False,"license":"by","license_version":"4.0","title":"Audit documents","creator":"Test photographer","foreign_landing_url":"https://example.org/photo","license_url":"https://creativecommons.org/licenses/by/4.0/","thumbnail":thumb,"tags":[{"name":"audit"},{"name":"documents"}]}]},headers={"Access-Control-Allow-Origin":"*"}))
+    page.route("https://commons.wikimedia.org/w/api.php?*",lambda r:r.fulfill(json={"query":{"pages":[]}},headers={"Access-Control-Allow-Origin":"*"}))
+    page.route(thumb,lambda r:r.fulfill(body=png,content_type="image/png",headers={"Access-Control-Allow-Origin":"*"}))
+    page.goto(BASE+"#vocab")
+    expect(page.locator('[data-act="be-photo-batch"]')).to_be_visible()
+    page.evaluate("""async data=>{const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('erkan-ingilizce-independent-v1',1);r.onsuccess=()=>resolve(r.result);r.onerror=reject});await new Promise((resolve,reject)=>{const t=db.transaction('state','readwrite'),store=t.objectStore('state'),r=store.get('app');r.onsuccess=()=>{const state=r.result;state.businessLearning={ratings:{},extra:{},cursor:{},photos:{'audit-audit':{kind:'photo',encoding:'raster',description:'Old photo',source:'Old credit',data}}};store.put(state,'app')};t.oncomplete=resolve;t.onerror=reject});db.close()}""","data:image/png;base64,"+base64.b64encode(png).decode())
+    page.goto(BASE+"#department/audit")
+    page.reload()
+    expect(page.locator(".be-photo-image img")).to_have_attribute("alt","Old photo")
+    expect(page.locator("#bePhoto figcaption")).to_have_count(0)
+    expect(page.locator('[data-act="be-photo-search"]')).to_have_text("Find another photo")
+    page.locator('[data-act="be-photo-search"]').click()
+    expect(page.locator("#bePhotoCandidates [data-act='be-photo-save']").first).to_be_visible(timeout=30000)
+    expect(page.locator(".be-photo-image img")).to_have_attribute("alt","Old photo")
+    page.locator("#bePhotoCandidates [data-act='be-photo-save']").first.click()
+    expect(page.locator(".be-photo-image img")).to_have_attribute("alt","Audit documents")
+    expect(page.locator("#bePhoto figcaption")).to_have_count(0)
+    expect(page.locator("#bePhotoCandidates")).to_be_empty()
+    assert not dialogs,dialogs
+    ctx.close()
     # Synthetic microphone stream exercises actual recording and PCM conversion; inference is mocked.
     ctx=browser.new_context(viewport={"width":390,"height":844})
     page=ctx.new_page()
