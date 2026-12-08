@@ -11,7 +11,7 @@ import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsP
 import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=108';
 import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=108';
 import {createOCR} from './ocr.js?v=108';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=108';import{load,save,pack,unpack}from './db.js?v=108';import{importFiles}from './importers.js?v=108';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=108';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=108';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=109';import{load,save,pack,unpack}from './db.js?v=108';import{importFiles}from './importers.js?v=108';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=108';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=108';
 let lessons=[...builtInLessons];
 // A launcher startup opens Modes; ordinary web deep links remain usable.
 const installedDisplay=()=>Boolean(navigator.standalone||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(mode=>matchMedia('(display-mode: '+mode+')').matches));
@@ -242,19 +242,21 @@ function home(){const tile=([k,t,i])=>'<a class="mode-tile'+(['vocab','engoo','r
 
 let translationWorker=null,translationTimer=null,translationWatchdog=null,translationSerial=0,translationPending=null,translationNext=null,translationVoice=0,translationRecording=false;
 let translationText={tr:'',en:''},translationSource='tr',translationEngine='local',translationRemote=null;const translationCache=new Map();
+// Remember an explicitly selected engine, never enable a remote service silently.
+try{if(localStorage.getItem('english-translation-engine')==='online')translationEngine='online'}catch{}
 const translateIcon=(kind)=>'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+({copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',trash:'<path d="M3 6h18M9 6V3h6v3M5 6l1 14h12l1-14M10 10v6M14 10v6"/>',mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/>'}[kind]||'')+'</svg>';
 function translationButton(kind,action,lang,label){return '<button type="button" class="translator-action translator-'+kind+'" data-act="'+action+'" data-val="'+lang+'" aria-label="'+attr(label)+'" title="'+attr(label)+'">'+translateIcon(kind)+'</button>'}
 function translatorStatus(text){const el=$('#translatorStatus');if(el)el.textContent=text;const retry=$('#translatorRetry');if(retry)retry.hidden=!/timed out|unavailable|model failed|Online translation:/i.test(text)}
 function translator(){
  const panel=(lang,name,placeholder)=>'<section class="card translator-card"><div class="translator-head"><h2>'+name+'</h2><div class="translator-actions">'+translationButton('mic','translator-mic',lang,'Speak '+name)+translationButton('copy','translator-copy',lang,'Copy '+name)+translationButton('trash','translator-clear',lang,'Clear both languages')+'</div></div><textarea id="translate-'+lang+'" aria-label="'+name+'" maxlength="1000" rows="3" placeholder="'+placeholder+'">'+E(translationText[lang])+'</textarea></section>';
- page('Translator','','<section class="translator-screen">'+panel('tr','🇹🇷 Turkish','Türkçe yazın veya konuşun…')+'<p id="translatorStatus" role="status" aria-live="polite">⇅ Automatic translation</p><button id="translatorRetry" data-act="translator-retry" hidden>Retry translation</button>'+panel('en','🇬🇧 English','Type or speak in English…')+'<div class="translator-engines" aria-label="Translation engine">'+B('⚡ Fast online','translator-engine','online',translationEngine==='online'?'primary':'')+B('Offline','translator-engine','local',translationEngine==='local'?'primary':'')+'</div><p class="translator-engine-note">Online: MyMemory · free limited use · text sent to service. Offline: private, model download required.</p></section>');
+ page('Translator','','<section class="translator-screen">'+panel('tr','🇹🇷 Turkish','Türkçe yazın veya konuşun…')+'<p id="translatorStatus" role="status" aria-live="polite">'+(translationEngine==='online'?'Fast online · ready':'Offline · first use may require a model download')+'</p><button id="translatorRetry" data-act="translator-retry" hidden>Retry translation</button>'+panel('en','🇬🇧 English','Type or speak in English…')+'<div class="translator-engines" aria-label="Translation engine">'+B('⚡ Fast online','translator-engine','online',translationEngine==='online'?'primary':'')+B('Offline','translator-engine','local',translationEngine==='local'?'primary':'')+'</div><p class="translator-engine-note">Online: MyMemory · free limited use · text sent to service after consent. Offline: private · first model download requires internet. Your engine choice is remembered.</p></section>');
  if(translationText[translationSource].trim()&&!translationText[translationSource==='tr'?'en':'tr'])scheduleTranslation(translationSource,translationText[translationSource]);
 }
 function stopTranslatorWorker(){translationWorker?.terminate();translationWorker=null;translationPending=null;clearTimeout(translationWatchdog)}
 function cancelTranslation(){translationSerial++;clearTimeout(translationTimer);translationNext=null;translationRemote?.abort();translationRemote=null;stopTranslatorWorker()}
 function leaveTranslator(){cancelTranslation();translationVoice++;translationRecording=false}
 function clearTranslation(){leaveTranslator();if(whisperRecording||whisperPending)resetWhisper();stopMic();translationText={tr:'',en:''};main.querySelectorAll('.translator-mic').forEach(b=>b.classList.remove('is-recording'));for(const lang of ['tr','en']){const el=$('#translate-'+lang);if(el)el.value=''}translatorStatus('Type or tap a microphone.')}
-function chooseTranslationEngine(mode){if(!['online','local'].includes(mode))return;if(mode==='online'&&translationEngine!=='online'&&!confirm('Use fast online translation with MyMemory? Your text will be sent to this external service automatically as you type. Free anonymous usage is limited to 5,000 characters/day. Do not enter confidential information. Continue?'))return;cancelTranslation();translationEngine=mode;main.querySelectorAll('[data-act="translator-engine"]').forEach(b=>{b.classList.toggle('primary',b.dataset.val===mode)});if(translationText[translationSource].trim())scheduleTranslation(translationSource,translationText[translationSource]);else translatorStatus(mode==='online'?'Fast online · ready':'Offline · model loads when you type');}
+function chooseTranslationEngine(mode){if(!['online','local'].includes(mode))return;if(mode==='online'&&translationEngine!=='online'&&!confirm('Use fast online translation with MyMemory? Your text will be sent to this external service automatically as you type. Free anonymous usage is limited to 5,000 characters/day. Do not enter confidential information. Continue?'))return;cancelTranslation();translationEngine=mode;try{localStorage.setItem('english-translation-engine',mode)}catch{}main.querySelectorAll('[data-act="translator-engine"]').forEach(b=>{b.classList.toggle('primary',b.dataset.val===mode)});if(translationText[translationSource].trim())scheduleTranslation(translationSource,translationText[translationSource]);else translatorStatus(mode==='online'?'Fast online · ready':'Offline · model loads when you type');}
 function scheduleTranslation(lang,text){
  translationSource=lang;translationText[lang]=text;const target=lang==='tr'?'en':'tr';translationText[target]='';const other=$('#translate-'+target);if(other)other.value='';
  clearTimeout(translationTimer);translationRemote?.abort();translationRemote=null;const id=++translationSerial;translationNext=null;
@@ -269,7 +271,7 @@ function scheduleTranslation(lang,text){
 }
 async function runOnlineTranslation(job){
  const {id,lang,text}=job,current=()=>route==='translator'&&id===translationSerial&&translationEngine==='online';
- if(!current())return;const key=lang+'\0'+text,target=lang==='tr'?'en':'tr';
+ if(!current())return;if(navigator.onLine===false){translatorStatus('Online translation unavailable: no internet. Choose Offline or retry when connected.');return}const key=lang+'\0'+text,target=lang==='tr'?'en':'tr';
  const apply=value=>{if(!current())return;translationText[target]=value;const el=$('#translate-'+target);if(el)el.value=value;translatorStatus('⇅ Online translation ready')};
  if(translationCache.has(key)){apply(translationCache.get(key));return}
  const ctrl=new AbortController();translationRemote=ctrl;const timer=setTimeout(()=>ctrl.abort(),12000);
@@ -290,10 +292,10 @@ function runTranslation(){
    if(d.type==='loading'){if(current)translatorStatus('Loading local translation model…');return}
    if(d.type==='working'){if(current)translatorStatus('Translating…');return}
    clearTimeout(translationWatchdog);translationPending=null;
-   if(current){if(d.type==='result'){const lang=p.lang==='tr'?'en':'tr';translationText[lang]=d.text;const el=$('#translate-'+lang);if(el)el.value=d.text;translatorStatus('Translation ready.')}else translatorStatus('Translation unavailable: '+d.message)}
+   if(current){if(d.type==='result'){const lang=p.lang==='tr'?'en':'tr';translationText[lang]=d.text;const el=$('#translate-'+lang);if(el)el.value=d.text;translatorStatus('Translation ready.')}else {stopTranslatorWorker();translatorStatus('Translation unavailable: '+d.message+' · Retry or choose Fast online.')}}
    runTranslation();
   };
-  translationWorker.onerror=e=>{stopTranslatorWorker();translatorStatus('Translation model failed: '+(e.message||'worker error'));runTranslation()};
+  translationWorker.onerror=e=>{stopTranslatorWorker();translatorStatus('Translation model failed: '+(e.message||'worker error')+' · Retry or choose Fast online.');runTranslation()};
  }
  translatorStatus('Preparing translation…');
  translationWatchdog=setTimeout(()=>{stopTranslatorWorker();if(route==='translator'&&job.id===translationSerial)translatorStatus('Translation timed out. Edit the text to retry.');runTranslation()},300000);
@@ -732,7 +734,7 @@ async function localSpeech(mode,current,status=whisperStatus,auto=false){
   if(!valid())return null;
   if(auto&&!dictation&&captured.speechDetected===false){status('No speech detected. Try again.');return null}
   status('Recognizing locally…');
-  const audio=await whisperPCM(captured.blob);if(!valid())return null;
+  const audio=await whisperPCM(captured.blob,{dictation});if(!valid())return null;
   const result=await requestWhisper('transcribe',audio,mode,{status,fast:dictation});if(!valid())return null;
   whisperReady=true;status('Transcript ready. Review before checking.');
   return {text:result.text,engine:'whisper-local',alternatives:Array.isArray(result.alternatives)?result.alternatives:[]};
@@ -879,11 +881,11 @@ async function quickMore(i){
  finally{quickBusy=false}
 }
 async function quickSpeak(key){
- if(quickBusy)return;if(quickVoice){if(quickVoiceTarget===key&&!whisperPending)stopMic();return}
+ if(quickBusy)return;if(quickVoice){if(quickVoiceTarget===key){if(whisperPending){resetWhisper('Recognition cancelled. Tap the microphone to retry.');quickStatus(key,'Recognition cancelled. Tap the microphone to retry.')}else stopMic()}return}
  const el=$(key==='follow'?'#coachQuickFollow':'#problem'),btn=main.querySelector('[data-act="quick-voice"][data-val="'+key+'"]');if(!el||!btn)return;
  quickVoice=true;quickVoiceTarget=key;btn.innerHTML=quickIcon('stop');btn.setAttribute('aria-label','Stop recording');
  const current=()=>route==='coach'&&!legacyCoachRoute()&&el===$(key==='follow'?'#coachQuickFollow':'#problem');
- try{const result=await localSpeech('mixed',current,t=>{if(current())quickStatus(key,t.startsWith('Listening')?'Listening… tap to stop.':t.startsWith('Transcript ready')?'':t)},'dictation');
+ try{const result=await localSpeech('mixed',current,t=>{if(current())quickStatus(key,t.startsWith('Listening')?'Listening… tap to stop.':t.startsWith('Transcript ready')?'':t);if(current()&&/Downloading|Recognizing locally/.test(t))btn.setAttribute('aria-label','Cancel recognition')},'dictation');
  if(result?.text&&current()){el.value=(el.value.trim()+' '+result.text).trim();if(key==='main')coachDraft=el.value;else quickFollow=el.value;quickStatus(key,'')}
  }catch(e){if(current())quickStatus(key,e.message)}
  finally{quickVoice=false;quickVoiceTarget='';if(current()){btn.innerHTML=quickIcon('mic');btn.setAttribute('aria-label','Speak Turkish and English')}}
@@ -1300,14 +1302,17 @@ async function prepareWhisper(){
  try{await requestWhisper('prepare');whisperReady=true;whisperStatus('Whisper ready. Tap Speak with Whisper.')}
  catch(e){resetWhisper('Whisper unavailable: '+e.message);throw e}
 }
-async function whisperPCM(blob){
+async function whisperPCM(blob,{dictation=false}={}){
  const C=globalThis.AudioContext||globalThis.webkitAudioContext,O=globalThis.OfflineAudioContext||globalThis.webkitOfflineAudioContext;
  if(!C||!O)throw Error('Audio conversion is not supported by this browser.');
- const ctx=new C();let decoded;try{decoded=await ctx.decodeAudioData(await blob.arrayBuffer())}finally{await ctx.close()}
+ if(!blob?.size)throw Error('No audio was recorded. Check microphone permission and try again.');
+ const ctx=new C();let decoded;try{decoded=await ctx.decodeAudioData(await blob.arrayBuffer())}catch(e){throw Error('Recorded audio could not be decoded. Reopen the app or try Chrome. '+(e.message||''))}finally{await ctx.close()}
  if(decoded.duration<0.1||decoded.duration>16)throw Error('Record between 0.1 and 15 seconds.');
  const offline=new O(1,Math.ceil(decoded.duration*16000),16000),src=offline.createBufferSource();src.buffer=decoded;src.connect(offline.destination);src.start();
  const rendered=await offline.startRendering(),audio=Float32Array.from(rendered.getChannelData(0));let energy=0;for(const x of audio)energy+=x*x;
- if(Math.sqrt(energy/audio.length)<0.001)throw Error('Recording is too quiet. Try again.');
+ const rms=Math.sqrt(energy/audio.length);
+ if(rms<(dictation ? .0003 : .001))throw Error('Recording is too quiet. Check microphone permission, speak closer to the phone and try again.');
+ if(dictation&&rms<.02){const gain=Math.min(12,.02/rms);for(let i=0;i<audio.length;i++)audio[i]=Math.max(-1,Math.min(1,audio[i]*gain))}
  return audio;
 }
 async function speakWithWhisper(){
