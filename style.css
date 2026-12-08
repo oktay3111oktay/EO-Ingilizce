@@ -468,3 +468,30 @@ main[data-page="translator"]{padding-top:8px}main[data-page="translator"] .back-
 .be-card .be-definition{display:block;width:100%;box-sizing:border-box}
 .be-card .be-definition p{width:100%;margin:0;overflow-wrap:anywhere}
 .be-card .be-examples>h3{margin:0 0 8px}
+
+/* 0.3.101: floating card navigation, including archive cards. */
+main:has(>.be-pager){
+ padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));
+ scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));
+}
+main>.be-pager{
+ position:fixed;
+ z-index:3;
+ left:50%;
+ bottom:0;
+ transform:translateX(-50%);
+ width:min(100%,704px);
+ max-width:none;
+ margin:0;
+ padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
+ background:var(--bg);
+ border-top:1px solid var(--line);
+ box-shadow:0 -6px 20px #0002;
+ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ gap:8px;
+}
+main>.be-pager button{min-height:44px;min-width:0;white-space:nowrap}
+main>.be-pager span{text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+body:has(main>.be-pager) #notice{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+body:has(#nav.open) main>.be-pager{visibility:hidden}
+@media(max-width:340px){main>.be-pager{gap:5px;padding-inline:8px;font-size:11px}main>.be-pager button{font-size:11px}}

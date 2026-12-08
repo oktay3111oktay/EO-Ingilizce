@@ -1,3 +1,7 @@
+## 0.3.101
+- Pin Previous, Next and the card position counter to the bottom of the viewport on active vocabulary and archive cards.
+- Reserve space below card content so ratings remain accessible; keep the menu and notification layers clear of navigation.
+
 ## 0.3.100
 - Keep the active vocabulary card when returning from Pexels, Pixabay, Unsplash or the Android photo picker.
 - Preserve a saved photo-return location on reload and restore archive card context when valid.
