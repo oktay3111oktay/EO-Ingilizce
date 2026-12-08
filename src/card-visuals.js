@@ -132,10 +132,19 @@ export function distinctBusinessPhotoSet(rows,previous=[],limit=4){
 export function businessPhotoSearchScenes(w){
  const key=String(w.en||'').toLowerCase(),base=String(w.photoQuery||'').trim();
  const scenes={
-  recommendation:['manager advising colleague','business report review meeting','action plan checklist','consultant presenting proposal'],
+  recommendation:['business consultation','business meeting','action plan','business report','office teamwork','project planning','consultant presentation','checklist'],
   'audit trail':['transaction receipts','accounting ledger records','computer audit log','document filing records'],
   accountability:['employee reporting results','manager performance review','signed responsibility document','team project review'],
   'internal audit':['auditor reviewing documents','warehouse inventory inspection','financial records audit','audit team meeting']
  };
- return [...new Set([...(scenes[key]||[]),...photoSearchQueries(base),key].filter(Boolean))].slice(0,5);
+ return [...new Set([...(scenes[key]||[]),...photoSearchQueries(base),key].filter(Boolean))].slice(0,10);
+}
+
+export function businessPhotoChoiceCount(width,height){return width<=600||height<650?2:4}
+export function businessPhotoQueryRound(w,round){
+ const all=businessPhotoSearchScenes(w),base=String(w.photoQuery||'').trim(),terms=photoTerms(base);
+ const broader=terms.length>2?[terms.slice(0,2).join(' '),terms.slice(-2).join(' ')]:[];
+ const queries=[...new Set([...all,...broader,base].filter(Boolean))];
+ const start=(round*3)%queries.length;
+ return [...queries.slice(start),...queries.slice(0,start)].slice(0,3);
 }
