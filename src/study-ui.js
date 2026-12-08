@@ -361,6 +361,16 @@ export function coachSpeechReviewSpans(text,dictionary=[]){
  for(const m of raw.matchAll(boundary))scan(m.index+m[0].length);
  scan(raw.length);return spans;
 }
+// Manual review exposes suspect offsets only, not guessed replacements.
+export function coachManualReviewSpans(text,dictionary=[]){
+ const raw=String(text??''),spans=coachSpeechReviewSpans(raw,dictionary).map(({start,end,original})=>({start,end,original}));
+ const add=(start,end)=>{if(!spans.some(x=>x.start<end&&x.end>start))spans.push({start,end,original:raw.slice(start,end)})};
+ // Both words can be valid dictionary entries yet be suspect in a modal comparison.
+ // Require the pair and a usage/comparison cue, rather than flagging either word everywhere.
+ const pair=/(?:^|[^\p{L}])((?:master|maytap)\s+(?:ve|ile)\s+(?:master|maytap))(?=\s+(?:hangi durumlarda|arasındaki|nasıl kullanılır|ne demek))/giu;
+ for(const m of raw.matchAll(pair)){const phrase=m[1],start=m.index+m[0].lastIndexOf(phrase);if(!/master/i.test(phrase)||!/maytap/i.test(phrase))continue;for(const w of phrase.matchAll(/master|maytap/gi))add(start+w.index,start+w.index+w[0].length)}
+ return spans.sort((a,b)=>a.start-b.start);
+}
 export function coachSpeechContextSuggestion(text,dictionary=[]){const raw=String(text||'');const spans=coachSpeechReviewSpans(raw,dictionary);let result=raw;for(const span of [...spans].reverse())if(span.suggestion)result=result.slice(0,span.start)+span.suggestion+result.slice(span.end);return result===raw?null:result;}
 
 export function tutorFollowup(lessonId,scene,variant){
