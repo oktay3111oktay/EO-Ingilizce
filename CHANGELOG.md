@@ -1,3 +1,6 @@
+## 0.3.82
+- Learning Coach offers dictionary-based phonetic corrections for selected English grammar and business terms in mixed Turkish-English speech. Original transcripts are preserved; users explicitly choose suggested text. Manual lesson generation is unchanged. These corrections do not constitute a general bilingual recognition engine.
+
 ## 0.3.81
 - Reviewed modal lessons now include might have and must have, with business examples and explicit three-example requests. Invalid AI output is retried using a simpler labeled format; incomplete output is rejected without losing the question. Mixed-language speech recognition remains unchanged.
 
