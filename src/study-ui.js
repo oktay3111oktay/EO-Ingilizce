@@ -264,17 +264,17 @@ export function coachSpeechSuggestion(text){
   return legacy===raw?null:legacy;
  }
  const entries=[
- ['would have','(?:vud|wud|wood|vuld|vult|vuldh|vudt|vud|buld|bult|wuld|wult|woud|would)'],
+ ['would have','(?:vud|wud|wood|vuld|vult|volt|vuldh|vudt|vud|buld|bult|wuld|wult|woud|would)'],
  ['could have','(?:kud|kood|kuld|kult|coult|coud|kould|could)'],
  ['should have','(?:şud|şhud|shud|şuld|şult|shuld|shult|shoud|shoul|şould|should)'],
- ['might have','(?:mayt|mait|mayd|might)'],
+ ['might have','(?:mayt|mait|mayd|my|might)'],
  ['must have','(?:mast|mıst|must)'],
- ['would be','(?:vud|wud|wood|vuld|vult|would)'],
+ ['would be','(?:vud|wud|wood|vuld|vult|volt|would)'],
  ['could be','(?:kud|kood|kuld|kult|coult|coud|kould|could)'],
  ['should be','(?:şud|şhud|shud|şuld|şult|shuld|shult|shoud|shoul|şould|should)'],
  ];
  let suggestion=raw;
- for(const [term,stem] of entries){const tail=term.endsWith(' have')?'(?:hev|have|hav|ev|ef|av|of)':'(?:bi|bee|be)';const pattern=new RegExp('(^|[^\\p{L}\\p{N}])'+stem+'[\\s-]*'+tail+'(?=$|[^\\p{L}\\p{N}])','giu');suggestion=suggestion.replace(pattern,(all,boundary)=>all.slice(boundary.length).toLowerCase()===term.toLowerCase()?all:boundary+term)}
+ for(const [term,stem] of entries){const tail=term.endsWith(' have')?'(?:hev|have|hav|hem|ev|ef|av|of)':'(?:bi|bee|be)';const pattern=new RegExp('(^|[^\\p{L}\\p{N}])'+stem+'[\\s-]*'+tail+'(?=$|[^\\p{L}\\p{N}])','giu');suggestion=suggestion.replace(pattern,(all,boundary)=>all.slice(boundary.length).toLowerCase()===term.toLowerCase()?all:boundary+term)}
  const phrases=[
  ['present perfect','(?:prez[ei]nt|pres[ei]nt|prezent)[\\s-]+(?:p[öoe]rf[ei]kt|p[öoe]rfekt|perfect)'],
  ['past simple','(?:past|pest)[\\s-]+(?:simp[ıil]l?|simpel|simple)'],
@@ -296,7 +296,12 @@ export function coachSpeechSuggestion(text){
 
 // Find bounded, editable suspect spans without silently replacing the recognized text.
 // Known phonetic aliases are more reliable than generic comparison-context guesses.
-export function coachSpeechReviewSpans(text){
+const coachCoreTerms=['would have','could have','should have','might have','must have','would be','could be','should be','present perfect','simple past','past simple','past perfect','present continuous','past continuous','future simple','phrasal verb','internal audit','internal control','accountability','responsibility','risk assessment','risk management','compliance','corporate governance','cash flow','business English','despite','although','however'];
+const coachWordKey=s=>String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+function coachSoundKey(s){return coachWordKey(s).replace(/ph/g,'f').replace(/sh/g,'s').replace(/ch/g,'c').replace(/ck/g,'k').replace(/qu/g,'k').replace(/c(?=[aou])/g,'k').replace(/w/g,'v').replace(/y/g,'i').replace(/[aeiou]/g,'').replace(/(.)\1+/g,'$1')}
+function coachDistance(a,b){let prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const row=[i];for(let j=1;j<=b.length;j++)row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+Number(a[i-1]!==b[j-1]));prev=row}return prev[b.length]}
+function coachNearTerm(text,terms){const a=coachWordKey(text),p=coachSoundKey(text);if(a.length<5||a.length>44||p.length<3)return null;let best=null,second=0;for(const term of terms){const b=coachWordKey(term);if(b===a)return null;if(Math.abs(a.length-b.length)>Math.max(4,Math.ceil(a.length*.4)))continue;const q=coachSoundKey(term);if(q.length<3||Math.abs(p.length-q.length)>3)continue;const spelling=1-coachDistance(a,b)/Math.max(a.length,b.length),sound=1-coachDistance(p,q)/Math.max(p.length,q.length),score=.45*spelling+.55*sound;if(score>(best?.score??0)){second=best?.score??0;best={term,score}}else second=Math.max(second,score)}return best&&best.score>=.70&&best.score-second>=.055?best.term:null}
+export function coachSpeechReviewSpans(text,dictionary=[]){
  const raw=String(text||''),words=[...raw.matchAll(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu)],spans=[];
  const context=/(?:arasındaki|arasindaki|farkı|farkını|farki|anlamıyorum|anlamiyorum|ne demek|nasıl|nasil|kullanılıyor|kullanilir|örnek|ornek|cümle|cumle|gramer|açıkla|acikla|nedir)/iu.test(raw);
  if(!context)return spans;
@@ -313,8 +318,34 @@ export function coachSpeechReviewSpans(text){
    spans.push({start,end,original,suggestion});i+=size-1;break;
   }
  }
- return spans;
+ // Analyze complete topic slots in Turkish comparison/list questions, not arbitrary Turkish prose.
+ const cue=raw.match(/\s+(?:arasındaki|arasindaki|hangi durumlarda|hangi durumlarda|ne demek|nedir|nasıl kullanılır|nasil kullanilir)(?=\s|[?.!,]|$)/iu);
+ if(cue&&cue.index>0){
+  const head=raw.slice(0,cue.index),terms=[...new Set([...coachCoreTerms,...dictionary.filter(x=>typeof x==='string'&&x.length<=70).map(x=>x.trim())])],known=new Set(terms.map(coachWordKey));
+  const slots=[...head.matchAll(/[^,;]+?(?=\s+(?:ve|ile)\s+|[,;]|$)/giu)].map(m=>{const chunk=m[0].replace(/^\s*(?:ve|ile)\s+/iu,'').trim();const start=m.index+m[0].indexOf(chunk);return {start,end:start+chunk.length,original:chunk}}).filter(x=>x.original&&x.original.length<=70);
+  const modalContext=/\b(?:would|could|should|might|must)\s+have\b/i.test(head);
+  const auditContext=/\binternal\s+(?:audit|control)\b/i.test(head);
+  const report=(x,suggestion)=>{if(!spans.some(y=>y.start<x.end&&y.end>x.start))spans.push({...x,suggestion:suggestion||''})};
+  for(const slot of slots){
+   if(known.has(coachWordKey(slot.original)))continue;
+   // A known term followed by an unrecognized fragment may be a list with dropped punctuation.
+   const prefix=slot.original.match(/^(?:would|could|should|might|must)\s+have\s+/i);
+   const x=prefix?{start:slot.start+prefix[0].length,end:slot.end,original:slot.original.slice(prefix[0].length)}:slot;
+   if(!x.original||known.has(coachWordKey(x.original)))continue;
+   let suggestion=null;
+   if(modalContext&&/^master$/i.test(x.original))suggestion='must have';
+   if(auditContext&&/^internet\s+out$/i.test(x.original))suggestion='internal audit';
+   if(/^e\s+counto\s+bileti$/i.test(x.original))suggestion='accountability';
+   if(/^respon\s+smity$/i.test(x.original))suggestion='responsibility';
+   suggestion??=coachNearTerm(x.original,terms);
+   if(suggestion)report(x,suggestion);
+   // In a recognized modal comparison, flag any remaining short English-like slot for manual review.
+   else if(modalContext&&/^[a-z][a-z\s'-]{2,20}$/i.test(x.original))report(x,null);
+  }
+ }
+ return spans.sort((a,b)=>a.start-b.start);
 }
+export function coachSpeechContextSuggestion(text,dictionary=[]){const raw=String(text||'');const spans=coachSpeechReviewSpans(raw,dictionary);let result=raw;for(const span of [...spans].reverse())if(span.suggestion)result=result.slice(0,span.start)+span.suggestion+result.slice(span.end);return result===raw?null:result;}
 
 export function tutorFollowup(lessonId,scene,variant){
  if(!variant)return scene.q;
