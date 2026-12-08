@@ -1,5 +1,5 @@
-import {validateReviewCopies} from './review-copies.js?v=115';
-import {validateSavedLessons} from './coach-archive.js?v=115';
+import {validateReviewCopies} from './review-copies.js?v=116';
+import {validateSavedLessons} from './coach-archive.js?v=116';
 const DB='erkan-ingilizce-independent-v1',STORE='state';let dbPromise;
 function connect(){return dbPromise||=new Promise((resolve,reject)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 export async function load(){let db=await connect();return new Promise((res,rej)=>{let r=db.transaction(STORE).objectStore(STORE).get('app');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
