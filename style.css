@@ -463,3 +463,8 @@ main[data-page="translator"]{padding-top:8px}main[data-page="translator"] .back-
 .be-card .be-more-examples summary{cursor:pointer}
 @media(max-width:420px){.be-card .be-stock-arrow{display:none}}
 @media(max-width:340px){.be-card .be-compact-photo-tools{gap:3px}.be-card .be-compact-photo-tools .be-stock-link,.be-card .be-compact-photo-tools .be-add-photo{font-size:10px}}
+
+/* 0.3.99: full-width definition and one-sentence audio controls */
+.be-card .be-definition{display:block;width:100%;box-sizing:border-box}
+.be-card .be-definition p{width:100%;margin:0;overflow-wrap:anywhere}
+.be-card .be-examples>h3{margin:0 0 8px}

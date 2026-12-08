@@ -11,7 +11,7 @@ import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsP
 import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,coachManualReviewSpans,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=127';
 import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=127';
 import {createOCR} from './ocr.js?v=127';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=128';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent}from './db.js?v=127';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=129';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent}from './db.js?v=127';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
 let lessons=[...builtInLessons];
 // A launcher startup opens Modes; ordinary web deep links remain usable.
 const installedDisplay=()=>Boolean(navigator.standalone||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(mode=>matchMedia('(display-mode: '+mode+')').matches));
@@ -1766,13 +1766,15 @@ function businessMoreExamples(w){
  })();
  return [...special,...pattern].filter(x=>{const key=x.toLowerCase().trim();if(used.has(key))return false;used.add(key);return true}).slice(0,5);
 }
-function beSpeakButton(text,label){
- return '<button type="button" class="be-audio" data-act="say" data-val="'+attr(JSON.stringify({s:text,lang:'en-US'}))+'" aria-label="'+attr(label)+'" title="'+attr(label)+'">🔊</button>';
+function beSpeakButton(action,value,label){
+ return '<button type="button" class="be-audio" data-act="'+attr(action)+'" data-val="'+attr(value)+'" aria-label="'+attr(label)+'" title="'+attr(label)+'">🔊</button>';
 }
-function beExampleRow(text){return '<li class="be-audio-row be-example-row"><p>'+E(text)+'</p>'+beSpeakButton(text,'Listen to example')+'</li>';}
+function beExampleRow(text,w,index,extra=false){
+ return '<li class="be-audio-row be-example-row"><p>'+E(text)+'</p>'+beSpeakButton('be-example-audio',JSON.stringify({id:w.id,index,extra}),'Listen to this example')+'</li>';
+}
 function beCard(w,state,archived=false){
  const d=bd(w.department),r=state.ratings[w.id],examples=w.examples||[],more=businessMoreExamples(w);
- return '<article class="be-card" data-be-word="'+attr(w.id)+'"><div class="be-word-meta"><span>'+E(d.name)+'</span><span>'+(w.kind==='expression'?'Expression · ':'Term · ')+'#'+w.rank+'</span></div><div class="be-word-head"><h2>'+E(w.en)+'</h2>'+beSpeakButton(w.en,'Listen to word')+'</div><div class="be-definition be-audio-row"><p>'+E(w.definition)+'</p>'+beSpeakButton(w.definition,'Listen to definition')+'</div>'+businessPhotoMarkup(w,state)+'<details class="be-translation"><summary>Show Turkish meaning</summary><p>'+E(w.tr)+'</p></details><section class="be-examples"><div class="be-audio-row"><h3>Examples</h3>'+beSpeakButton(examples.join(' '),'Listen to all examples')+'</div><ol>'+examples.map(beExampleRow).join('')+'</ol><details class="be-translation be-more-examples"><summary>More examples</summary><ol>'+more.map(beExampleRow).join('')+'</ol></details></section>'+'<div class="be-rating" aria-label="How well do you know this word?">'+[100,50,0].map(n=>'<button type="button" data-act="be-rating" data-val="'+attr(w.id+':'+n)+'" class="be-rate be-rate-'+n+'" aria-pressed="'+(r===n)+'"><b>'+({100:'✓',50:'~',0:'×'}[n])+' '+n+'%</b><small>'+({100:'Know it',50:'Familiar',0:'New to me'}[n])+'</small></button>') .join('')+'</div>'+(archived?B('Restore to active cards','be-restore',w.id,'be-restore'):'')+'</article>';
+ return '<article class="be-card" data-be-word="'+attr(w.id)+'"><div class="be-word-meta"><span>'+E(d.name)+'</span><span>'+(w.kind==='expression'?'Expression · ':'Term · ')+'#'+w.rank+'</span></div><div class="be-word-head"><h2>'+E(w.en)+'</h2>'+beSpeakButton('be-word-audio',w.id,'Listen to word')+'</div><div class="be-definition"><p>'+E(w.definition)+'</p>'+'</div>'+businessPhotoMarkup(w,state)+'<details class="be-translation"><summary>Show Turkish meaning</summary><p>'+E(w.tr)+'</p></details><section class="be-examples"><h3>Examples</h3><ol>'+examples.map((text,index)=>beExampleRow(text,w,index)).join('')+'</ol><details class="be-translation be-more-examples"><summary>More examples</summary><ol>'+more.map((text,index)=>beExampleRow(text,w,index,true)).join('')+'</ol></details></section>'+'<div class="be-rating" aria-label="How well do you know this word?">'+[100,50,0].map(n=>'<button type="button" data-act="be-rating" data-val="'+attr(w.id+':'+n)+'" class="be-rate be-rate-'+n+'" aria-pressed="'+(r===n)+'"><b>'+({100:'✓',50:'~',0:'×'}[n])+' '+n+'%</b><small>'+({100:'Know it',50:'Familiar',0:'New to me'}[n])+'</small></button>') .join('')+'</div>'+(archived?B('Restore to active cards','be-restore',w.id,'be-restore'):'')+'</article>';
 }
 function businessDepartment(id){
  const d=bd(id);
@@ -1875,7 +1877,21 @@ async function businessAction(a,v){
  if(a==='be-archive-step'){const list=departments.flatMap(d=>availableWords(d,state)).filter(w=>(archiveDept==='all'||w.department===archiveDept)&&state.ratings[w.id]===Number(archiveRating)),i=list.findIndex(w=>w.id===archiveWord);if(i>=0&&list[i+(Number(v)>0?1:-1)]){archiveWord=list[i+(Number(v)>0?1:-1)].id;stopSpeech();render()}return}
  if(a==='be-archive-open'){archiveWord=v;render();return}
  if(a==='be-archive-close'){archiveWord=null;render();return}
- if(a==='be-definition-audio'||a==='be-examples-audio'){if(!w||w.id!==v)return;const items=a==='be-definition-audio'?[w.definition]:w.examples;const played=await speakSeries(items.filter(Boolean).map(text=>({text,lang:'en-US'})),S.settings);if(!played&&currentBusinessWord()?.id===v)notice('Audio stopped or unavailable.');return}
+ if(a==='be-word-audio'||a==='be-example-audio'){
+  if(!w)return;
+  let text;
+  if(a==='be-word-audio'){if(w.id!==v)return;text=w.en}
+  else{
+   let target;try{target=JSON.parse(v)}catch{return}
+   if(!target||target.id!==w.id||!Number.isInteger(target.index)||target.index<0||typeof target.extra!=='boolean')return;
+   const list=target.extra?businessMoreExamples(w):w.examples;
+   text=list?.[target.index];
+  }
+  if(typeof text!=='string'||!text.trim())return;
+  const played=await speak(text,S.settings,'en-US');
+  if(!played&&currentBusinessWord()?.id===w.id)notice('Audio stopped or unavailable.');
+  return;
+ }
  if(a==='be-pexels-open'){if(pexelsSessionKey)return searchBusinessPhoto(v);const panel=$('#bePhoto .be-stock-api');if(panel){panel.open=true;$('#bePexelsKey')?.focus();panel.scrollIntoView({block:'nearest'})}return}
  if(a==='be-photo-upload'){if(w?.id===v)$('#beStockFile')?.click();return}
  if(a==='be-pexels-search'){const key=$('#bePexelsKey')?.value.trim();if(key)setPexelsDeviceKey(key,!!$('#bePexelsRemember')?.checked);if(!pexelsSessionKey)throw Error('Enter your personal Pexels API key first.');return searchBusinessPhoto(v)}

@@ -1,3 +1,8 @@
+## 0.3.99
+- Removed the definition and Examples heading audio buttons; definition uses the full card width.
+- Each example, including More examples, plays only its own sentence; word pronunciation remains separate.
+- Aligned offline shell cache with the release and current module versions.
+
 ## 0.3.98
 - Compact vocabulary card: definition first, centered photo, one-row photo actions and automatic file selection upload.
 - Individual consistent audio controls, existing examples preserved, five additional contextual practice sentences behind a closed More examples disclosure.
