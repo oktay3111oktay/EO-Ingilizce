@@ -1,3 +1,6 @@
+## 0.3.96
+- Replace Vocabulary automatic Openverse/Commons suggestions and batch search with direct Pexels, Pixabay and Unsplash exact-word search links on each card. Keep manual local photo upload and optional Pexels API selection. Existing photos and learning progress remain intact. Local and cloud original files are not deleted. Syntax and search link checks passed; live mobile and full browser tests pending.
+
 ## 0.3.95
 - Vocabulary local photo upload now requires only a selected image and Add photo. Remove mandatory source field and repeated confirmation. Mark user-supplied files as source unspecified, retain provider attribution for API photos, and resize local originals up to 60 megapixels subject to existing 20 MB limit. Syntax/source checks passed; browser regression and actual device testing pending.
 
