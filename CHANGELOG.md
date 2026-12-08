@@ -1,3 +1,6 @@
+## 0.3.91
+- Vocabulary photo selection now shows up to four different, directly selectable photos in a responsive 2×2 grid. Find another photo rejects the displayed batch and searches fresh results; selected photos are saved locally. Filter duplicate sources, similar titles and perceptual thumbnail hashes, and diversify scene queries for selected abstract terms. Show an honest count if fewer than four distinct results are available. Isolated diversity and syntax checks passed; full browser and provider tests are not yet verified.
+
 ## 0.3.90
 - Replace Vocabulary photo candidate grid and approval step with one automatically saved candidate at a time. Find another photo removes the rejected image and records its identity per word, rotates cached alternatives, and searches additional result pages. Show a retryable message when candidates are exhausted or providers are unavailable. Preserve speech controls, vocabulary ratings and existing photos until explicitly rejected. Isolated identity/filter and syntax checks passed; full browser and live provider tests remain necessary.
 
