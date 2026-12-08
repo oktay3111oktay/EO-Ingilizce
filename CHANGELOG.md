@@ -1,3 +1,8 @@
+## 0.3.100
+- Keep the active vocabulary card when returning from Pexels, Pixabay, Unsplash or the Android photo picker.
+- Preserve a saved photo-return location on reload and restore archive card context when valid.
+- Keep explicit launcher starts opening Modes as before; align offline shell release metadata.
+
 ## 0.3.99
 - Removed the definition and Examples heading audio buttons; definition uses the full card width.
 - Each example, including More examples, plays only its own sentence; word pronunciation remains separate.
