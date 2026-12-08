@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {coachSpeechSuggestion,coachSpeechReviewSpans,coachSpeechContextSuggestion} from '../src/study-ui.js';
+import {coachSpeechSuggestion,coachSpeechReviewSpans,coachSpeechContextSuggestion,coachManualReviewSpans} from '../src/study-ui.js';
 test('joined and split modal recognition errors',()=>{
  assert.equal(coachSpeechSuggestion('"Vultev" ve "Shultev" arasındaki parka anlamıyorum.'),'"would have" ve "should have" arasındaki farkı anlamıyorum.');
  assert.equal(coachSpeechSuggestion('Vult ev ve şult ev arasındaki farkı anlamıyorum.'),'would have ve should have arasındaki farkı anlamıyorum.');
@@ -28,3 +28,5 @@ test('dictionary similarity can flag previously unlisted term; exact spelling is
 
 test('all questions in the actual accumulated phone transcript are reviewed independently',()=>{const input='shoult ev Master ve myt have hangi durumlarda kullanılır present perfect ile Simple Past arasındaki farkı anlamıyorum internet Outlet ile internal Control arasındaki fark nedir accounto bilti very sponsibility arasındaki farkı açıklar mısın';const spans=coachSpeechReviewSpans(input);assert.deepEqual(spans.map(x=>input.slice(x.start,x.end)),['shoult ev','Master','myt have','internet Outlet','accounto bilti','very sponsibility']);assert.deepEqual(spans.map(x=>x.suggestion),['should have','must have','might have','internal audit','accountability','responsibility']);});
 test('separate microphone recordings keep independent review offsets',()=>{const input='present perfect ile Simple Past arasındaki farkı anlamıyorum\ninternet Outlet ile internal Control arasındaki fark nedir';const spans=coachSpeechReviewSpans(input);assert.deepEqual(spans.map(x=>input.slice(x.start,x.end)),['internet Outlet']);assert.equal(coachSpeechContextSuggestion(input),'present perfect ile Simple Past arasındaki farkı anlamıyorum\ninternal audit ile internal Control arasındaki fark nedir');});
+
+test('manual review flags ambiguous paired terms but exposes no replacements',()=>{const input='Master ve maytap hangi durumlarda kullanılır';const spans=coachManualReviewSpans(input,['master']);assert.deepEqual(spans.map(x=>x.original),['Master','maytap']);assert.ok(spans.every(x=>!('suggestion' in x)));assert.deepEqual(coachManualReviewSpans('Must have ve might have hangi durumlarda kullanılır'),[]);assert.deepEqual(coachManualReviewSpans('Master ne demek',['master']),[])});
