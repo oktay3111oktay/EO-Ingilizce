@@ -1,3 +1,6 @@
+## 0.3.86
+- Add context-aware term review for Turkish comparison and usage questions, phonetic/spelling similarity against grammar and business vocabulary, plus regression tests for the four reported phone samples. Keep raw text and explicit OK approval. Fast speech engine unchanged. Unknown or ambiguous errors may still be missed; suggestions can be incorrect.
+
 ## 0.3.85
 - Add phonetic variants for reported speech errors (buld have, coult ev) and test red review spans. Persist explicit phone speech permission in device IndexedDB as well as localStorage, restore on startup, and expose revocation. Permission is excluded from learning backups. Fast recognition and manual lesson generation remain unchanged; unknown speech errors may still escape highlighting.
 
