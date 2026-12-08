@@ -1,4 +1,4 @@
-import {speechSegments} from './audio-study.js?v=109';
+import {speechSegments} from './audio-study.js?v=110';
 // Optional on-device speech-to-text. Never sends audio to a hosted inference API.
 const mode=new URL(self.location.href).searchParams.get('mode'),mixed=mode==='mixed'||mode==='mixed-small';
 let transcriber=null,loading=null,busy=false;
@@ -28,15 +28,23 @@ self.onmessage=async({data})=>{
   const pipe=await prepare();self.postMessage({type:'working',id:data.id});
   // No target sentence or prompt is supplied: the recognition remains independent.
   const result=await pipe(data.audio,{max_new_tokens:128,return_timestamps:false,...(mixed?{task:'transcribe'}:{})});
-  const text=String(result?.text||'').trim();
-  if(!text)throw Error('No speech recognized.');
+  const automatic=String(result?.text||'').trim();
+  let text=automatic;
   const alternatives=[];
+  // Learning Coach is designed for Turkish questions containing English terms.
+  // Turkish conditioning is a separate hypothesis, not a guaranteed correction.
+  if(mixed&&data.coach){
+   self.postMessage({type:'working',id:data.id,stage:'Checking Turkish + English…'});
+   try{const tr=await pipe(data.audio,{language:'turkish',task:'transcribe',max_new_tokens:128,return_timestamps:false});const candidate=String(tr?.text||'').trim();if(candidate)text=candidate}catch{}
+   if(automatic&&automatic.toLowerCase()!==text.toLowerCase())alternatives.push({label:'Automatic language detection',text:automatic});
+  }
+  if(!text)throw Error('No speech recognized.');
   if(mixed&&!data.fast){
    const add=(label,value)=>{const t=String(value||'').trim();if(t&&t.toLowerCase()!==text.toLowerCase()&&!alternatives.some(x=>x.text.toLowerCase()===t.toLowerCase()))alternatives.push({label,text:t})};
    // Same model, alternative language conditioning. Never automatically replace the independent transcript.
-   try{const tr=await pipe(data.audio,{language:'turkish',task:'transcribe',max_new_tokens:96,return_timestamps:false});add('Turkish-conditioned',tr.text)}catch{}
+   if(!data.coach){try{const tr=await pipe(data.audio,{language:'turkish',task:'transcribe',max_new_tokens:96,return_timestamps:false});add('Turkish-conditioned',tr.text)}catch{}}
    const segments=speechSegments(data.audio);
-   if(segments.length){try{const parts=[];for(const segment of segments){const r=await pipe(segment,{task:'transcribe',max_new_tokens:48,return_timestamps:false});if(r.text?.trim())parts.push(r.text.trim())}add('Segmented automatic',parts.join(' '))}catch{}}
+   if(segments.length&&(!data.coach||segments.length<=4)){try{if(data.coach)self.postMessage({type:'working',id:data.id,stage:'Checking speech segments…'});const parts=[];for(const segment of segments){const r=await pipe(segment,{task:'transcribe',max_new_tokens:48,return_timestamps:false});if(r.text?.trim())parts.push(r.text.trim())}add('Segmented automatic',parts.join(' '))}catch{}}
   }
   self.postMessage({type:'result',id:data.id,text,alternatives});
  }catch(error){self.postMessage({type:'error',id:data?.id,message:String(error?.message||error)})}
