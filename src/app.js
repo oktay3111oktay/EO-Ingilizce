@@ -1746,7 +1746,7 @@ function maybeAutoBusinessPhoto(w,state){
  searchBusinessPhoto(w.id,true).catch(()=>{}).finally(()=>{businessAutoBusy=false;const current=currentBusinessWord();if(current&&current.id!==w.id)maybeAutoBusinessPhoto(current,bs())});
 }
 async function downloadBusinessPhoto(v){
- const r=await fetch(v.thumb,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('Photo download failed.');
+ const r=await fetch(v.thumb,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(5000)});if(!r.ok)throw Error('Photo download failed.');
  const image=validateCardVisual({kind:'photo',encoding:'raster',description:v.title.slice(0,500),source:v.credit,data:await localRaster(await r.blob())});if(!image)throw Error('Photo validation failed.');return image;
 }
 async function searchBusinessPhoto(wordId,automatic=false){
@@ -1760,10 +1760,10 @@ async function searchBusinessPhoto(wordId,automatic=false){
    delete state.photos[wordId];await saveBusiness(state);
   }
   paintBusinessPhotos(w);
-  let queue=unseenBusinessPhotos(businessCandidates.get(wordId)||[],bs().photoRejected[wordId]||[]);
-  for(let pass=0;pass<2;pass++){
+  let queue=unseenBusinessPhotos(businessCandidates.get(wordId)||[],bs().photoRejected[wordId]||[]),attempts=0;
+  for(let pass=0;pass<2&&attempts<3;pass++){
    if(!queue.length){const page=businessPhotoPage.get(wordId)||1;businessPhotoPage.set(wordId,page>=5?1:page+1);queue=await findBusinessPhotoCandidates(w,page);}
-   while(queue.length){const candidate=queue.shift();businessCandidates.set(wordId,queue);
+   while(queue.length&&attempts++<3){const candidate=queue.shift();businessCandidates.set(wordId,queue);
     let image;try{image=await downloadBusinessPhoto(candidate)}catch{continue}
     const next=bs();if(!validateCardVisual(next.photos[wordId])&&unseenBusinessPhotos([candidate],next.photoRejected[wordId]||[]).length){next.photos[wordId]=image;await saveBusiness(next);return}
    }
@@ -1773,24 +1773,14 @@ async function searchBusinessPhoto(wordId,automatic=false){
  finally{businessSearching.delete(wordId);paintBusinessPhotos(w)}
 }
 async function findBusinessPhotoCandidates(w,page=1){
- const candidates=[];let available=false;
- const rejected=bs().photoRejected[w.id]||[];
- for(const q of [...new Set([...photoSearchQueries(w.photoQuery),w.en])].filter(Boolean).slice(0,3)){
- try{
-  const u=new URL('https://api.openverse.org/v1/images/');
-  u.search=new URLSearchParams({q,category:'photograph',license:'by,by-sa,cc0,pdm',mature:'false',page_size:'20',page:String(page)});
-  const a=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
-  if(a.ok){const j=await a.json();available=true;for(const x of j.results||[]){const v=openversePhotoCandidate(x,q);if(v&&photoMeaningMatches(w.en,w.photoQuery,v))candidates.push(v)}}
- }catch{}
- if(unseenBusinessPhotos(candidates,rejected).length<3)try{
-  const u=new URL('https://commons.wikimedia.org/w/api.php');
-  u.search=new URLSearchParams({action:'query',generator:'search',gsrsearch:q+' filetype:bitmap',gsrnamespace:'6',gsrlimit:'20',gsroffset:String((page-1)*20),prop:'imageinfo',iiprop:'url|mime|extmetadata',iiurlwidth:'640',iiextmetadatafilter:'Artist|LicenseShortName|LicenseUrl',format:'json',formatversion:'2',origin:'*'});
-  const r=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
-  if(r.ok){const j=await r.json();available=true;for(const p of j.query?.pages||[]){const v=commonsPhotoCandidate(p);if(v&&!/\b(?:chart|map|poster|screenshot|infographic|schematic)\b/i.test(v.title)){const score=photoRelevance(q,v.title);if(score&&photoMeaningMatches(w.en,w.photoQuery,v))candidates.push({...v,score})}}}
- }catch{}
- if(unseenBusinessPhotos(candidates,rejected).length>=4)break;
- }
- if(!available)throw Error('Fotoğraf sağlayıcılarına ulaşılamadı.');
+ const rejected=bs().photoRejected[w.id]||[],queries=[...new Set([...photoSearchQueries(w.photoQuery),w.en])].filter(Boolean).slice(0,3);
+ let available=false;const candidates=[];
+ const options=()=>({credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(6500)});
+ await Promise.all(queries.flatMap(q=>[
+  (async()=>{try{const u=new URL('https://api.openverse.org/v1/images/');u.search=new URLSearchParams({q,category:'photograph',license:'by,by-sa,cc0,pdm',mature:'false',page_size:'20',page:String(page)});const r=await fetch(u,options());if(!r.ok)return;const j=await r.json();if(!Array.isArray(j.results))return;available=true;for(const x of j.results){const v=openversePhotoCandidate(x,q);if(v&&photoMeaningMatches(w.en,w.photoQuery,v))candidates.push(v)}}catch{}})(),
+  (async()=>{try{const u=new URL('https://commons.wikimedia.org/w/api.php');u.search=new URLSearchParams({action:'query',generator:'search',gsrsearch:q+' filetype:bitmap',gsrnamespace:'6',gsrlimit:'20',gsroffset:String((page-1)*20),prop:'imageinfo',iiprop:'url|mime|extmetadata',iiurlwidth:'640',iiextmetadatafilter:'Artist|LicenseShortName|LicenseUrl',format:'json',formatversion:'2',origin:'*'});const r=await fetch(u,options());if(!r.ok)return;const j=await r.json();if(j.error)return;available=true;for(const p of j.query?.pages||[]){const v=commonsPhotoCandidate(p);if(!v||/\b(?:chart|map|poster|screenshot|infographic|schematic)\b/i.test(v.title))continue;const score=photoRelevance(q,v.title);if(score&&photoMeaningMatches(w.en,w.photoQuery,v))candidates.push({...v,score})}}catch{}})()
+ ]));
+ if(!available)throw Error('Photo services unavailable. Tap to retry.');
  return unseenBusinessPhotos(candidates,rejected);
 }
 async function fillBusinessPhotos(){
