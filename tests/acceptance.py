@@ -246,39 +246,21 @@ with sync_playwright() as p:
             return struct.pack(">I",len(data))+name+data+struct.pack(">I",zlib.crc32(name+data)&0xffffffff)
         return b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",90,80,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(raw))+chunk(b"IEND",b"")
     png=photo_png(99)
-    titles=["Audit ledger","Audit warehouse","Audit checklist","Audit interview","Audit inventory","Audit invoices","Audit spreadsheet","Audit inspection"]
-    thumbs=["https://api.openverse.org/v1/images/00000000-0000-0000-0000-%012d/thumb/"%(n+1) for n in range(8)]
-    rows=[{"category":"photograph","mature":False,"license":"by","license_version":"4.0","title":title,"creator":"Test photographer","foreign_landing_url":"https://example.org/photo"+str(n),"license_url":"https://creativecommons.org/licenses/by/4.0/","thumbnail":thumbs[n],"tags":[{"name":"audit"},{"name":"documents"}]} for n,title in enumerate(titles)]
-    page.route("https://api.openverse.org/v1/images/?*",lambda r:r.fulfill(json={"results":rows},headers={"Access-Control-Allow-Origin":"*"}))
-    page.route("https://commons.wikimedia.org/w/api.php?*",lambda r:r.fulfill(json={"query":{"pages":[]}},headers={"Access-Control-Allow-Origin":"*"}))
-    page.route("https://api.openverse.org/v1/images/*/thumb/",lambda r:r.fulfill(body=photo_png(thumbs.index(r.request.url)+1),content_type="image/png",headers={"Access-Control-Allow-Origin":"*"}))
+    legacy_requests=[]
+    page.route("https://api.openverse.org/v1/images/?*",lambda r:(legacy_requests.append(r.request.url),r.abort()))
+    page.route("https://commons.wikimedia.org/w/api.php?*",lambda r:(legacy_requests.append(r.request.url),r.abort()))
     page.goto(BASE+"#vocab")
-    expect(page.locator('[data-act="be-photo-batch"]')).to_be_visible()
+    expect(page.locator('[data-act="be-photo-batch"]')).to_have_count(0)
     page.evaluate("""async data=>{const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('erkan-ingilizce-independent-v1',1);r.onsuccess=()=>resolve(r.result);r.onerror=reject});await new Promise((resolve,reject)=>{const t=db.transaction('state','readwrite'),store=t.objectStore('state'),r=store.get('app');r.onsuccess=()=>{const state=r.result;state.businessLearning={ratings:{},extra:{},cursor:{},photos:{'audit-audit':{kind:'photo',encoding:'raster',description:'Old photo',source:'Old credit',data}}};store.put(state,'app')};t.oncomplete=resolve;t.onerror=reject});db.close()}""","data:image/png;base64,"+base64.b64encode(png).decode())
     page.goto(BASE+"#department/audit")
     page.reload()
     expect(page.locator(".be-photo-image img")).to_have_attribute("alt","Old photo")
     expect(page.locator("#bePhoto figcaption")).to_have_count(0)
-    expect(page.locator('[data-act="be-photo-search"]')).to_have_text("Find another photo")
-    page.locator('[data-act="be-photo-search"]').click()
-    expect(page.locator(".be-photo-choice")).to_have_count(2,timeout=60000)
-    page.locator(".be-stock-sources summary").click()
+    expect(page.locator('[data-act="be-photo-search"]')).to_have_count(0)
     expect(page.locator('.be-stock-sources a[href="https://www.pexels.com/search/audit/"]')).to_be_visible()
     expect(page.locator('.be-stock-sources a[href="https://pixabay.com/photos/search/audit/"]')).to_be_visible()
     expect(page.locator('.be-stock-sources a[href="https://unsplash.com/s/photos/audit"]')).to_be_visible()
-    expect(page.locator("#bePexelsKey")).to_have_attribute("type","password")
-    first=set(page.locator(".be-photo-choice img").evaluate_all("(imgs)=>imgs.map(x=>x.alt)"))
-    assert len(first)==2
-    page.locator('[data-act="be-photo-search"]').click()
-    expect(page.locator(".be-photo-choice")).to_have_count(2,timeout=60000)
-    second=set(page.locator(".be-photo-choice img").evaluate_all("(imgs)=>imgs.map(x=>x.alt)"))
-    assert len(second)==2 and first.isdisjoint(second)
-    chosen=page.locator(".be-photo-choice img").first.get_attribute("alt")
-    page.locator(".be-photo-choice").first.click()
-    expect(page.locator(".be-photo-image img")).to_have_attribute("alt",chosen)
-    expect(page.locator(".be-photo-choice")).to_have_count(0)
-    page.reload()
-    expect(page.locator(".be-photo-image img")).to_have_attribute("alt",chosen)
+    expect(page.locator("#beStockFile")).to_be_visible()
     pexels_rows=[{"alt":"Pexels audit sample "+str(n),"src":{"medium":"https://images.pexels.com/photos/"+str(n)+"/sample.jpeg"},"url":"https://www.pexels.com/photo/sample-"+str(n)+"/","photographer":"Test photographer","photographer_url":"https://www.pexels.com/@test/"} for n in range(20,24)]
     def pexels_route(r):
         headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization","Access-Control-Allow-Methods":"GET, OPTIONS"}
@@ -288,8 +270,8 @@ with sync_playwright() as p:
         return r.fulfill(json={"photos":pexels_rows},headers=headers)
     page.route("https://api.pexels.com/v1/search?*",pexels_route)
     page.route("https://images.pexels.com/photos/*/sample.jpeg",lambda r:r.fulfill(body=photo_png(int(r.request.url.split("/")[-2])),content_type="image/png",headers={"Access-Control-Allow-Origin":"*"}))
-    page.locator('[data-act="be-pexels-open"]').click()
-    expect(page.locator("#bePexelsKey")).to_be_focused()
+    page.locator(".be-stock-api summary").click()
+    expect(page.locator("#bePexelsKey")).to_be_visible()
     page.locator("#bePexelsKey").fill("test-only-key")
     page.locator('[data-act="be-pexels-search"]').click()
     expect(page.locator(".be-photo-choice")).to_have_count(2,timeout=60000)
@@ -297,7 +279,6 @@ with sync_playwright() as p:
     page.locator(".be-photo-choice").first.click()
     expect(page.locator(".be-photo-image img")).to_have_attribute("alt",selected)
     expect(page.locator(".be-pexels-credit")).to_contain_text("Pexels")
-    page.locator(".be-stock-sources summary").click()
     expect(page.locator("#beStockCredit")).to_have_count(0)
     page.locator("#beStockFile").set_input_files({"name":"48378.png","mimeType":"image/png","buffer":photo_png(97)})
     page.locator('[data-act="be-photo-upload"]').click()
@@ -309,6 +290,7 @@ with sync_playwright() as p:
     expect(page.locator(".visual-dialog small")).to_contain_text("User-supplied photo")
     expect(page.locator(".visual-dialog small")).to_contain_text("48378.png")
     page.locator(".visual-dialog button").click()
+    assert not legacy_requests,legacy_requests
     assert not dialogs,dialogs
     ctx.close()
     # Synthetic microphone stream exercises actual recording and PCM conversion; inference is mocked.
