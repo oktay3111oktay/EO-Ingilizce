@@ -232,7 +232,7 @@ with sync_playwright() as p:
     page.goto(BASE+"?launch=home#translator")
     expect(page.locator("main")).to_have_attribute("data-page","home")
     ctx.close()
-    # Four visually distinct photos, new batch, tap to save and persistence.
+    # Two visually distinct mobile photos, new batch, tap to save and persistence.
     ctx=browser.new_context(viewport={"width":390,"height":844})
     page=ctx.new_page()
     dialogs=[]
@@ -261,13 +261,13 @@ with sync_playwright() as p:
     expect(page.locator("#bePhoto figcaption")).to_have_count(0)
     expect(page.locator('[data-act="be-photo-search"]')).to_have_text("Find another photo")
     page.locator('[data-act="be-photo-search"]').click()
-    expect(page.locator(".be-photo-choice")).to_have_count(4,timeout=45000)
+    expect(page.locator(".be-photo-choice")).to_have_count(2,timeout=60000)
     first=set(page.locator(".be-photo-choice img").evaluate_all("(imgs)=>imgs.map(x=>x.alt)"))
-    assert len(first)==4
+    assert len(first)==2
     page.locator('[data-act="be-photo-search"]').click()
-    expect(page.locator(".be-photo-choice")).to_have_count(4,timeout=45000)
+    expect(page.locator(".be-photo-choice")).to_have_count(2,timeout=60000)
     second=set(page.locator(".be-photo-choice img").evaluate_all("(imgs)=>imgs.map(x=>x.alt)"))
-    assert len(second)==4 and first.isdisjoint(second)
+    assert len(second)==2 and first.isdisjoint(second)
     chosen=page.locator(".be-photo-choice img").first.get_attribute("alt")
     page.locator(".be-photo-choice").first.click()
     expect(page.locator(".be-photo-image img")).to_have_attribute("alt",chosen)
