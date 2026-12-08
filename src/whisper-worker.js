@@ -1,4 +1,4 @@
-import {speechSegments} from './audio-study.js?v=107';
+import {speechSegments} from './audio-study.js?v=108';
 // Optional on-device speech-to-text. Never sends audio to a hosted inference API.
 const mode=new URL(self.location.href).searchParams.get('mode'),mixed=mode==='mixed'||mode==='mixed-small';
 let transcriber=null,loading=null,busy=false;
@@ -25,13 +25,13 @@ self.onmessage=async({data})=>{
   if(!['prepare','transcribe'].includes(data?.type))throw Error('Unsupported request.');
   if(data.type==='prepare'){await prepare();self.postMessage({type:'ready',id:data.id});return}
   if(!(data.audio instanceof Float32Array)||data.audio.length<1600||data.audio.length>16*16000)throw Error('Expected a short 16 kHz mono recording.');
-  const pipe=await prepare();
+  const pipe=await prepare();self.postMessage({type:'working',id:data.id});
   // No target sentence or prompt is supplied: the recognition remains independent.
   const result=await pipe(data.audio,{max_new_tokens:128,return_timestamps:false,...(mixed?{task:'transcribe'}:{})});
   const text=String(result?.text||'').trim();
   if(!text)throw Error('No speech recognized.');
   const alternatives=[];
-  if(mixed){
+  if(mixed&&!data.fast){
    const add=(label,value)=>{const t=String(value||'').trim();if(t&&t.toLowerCase()!==text.toLowerCase()&&!alternatives.some(x=>x.text.toLowerCase()===t.toLowerCase()))alternatives.push({label,text:t})};
    // Same model, alternative language conditioning. Never automatically replace the independent transcript.
    try{const tr=await pipe(data.audio,{language:'turkish',task:'transcribe',max_new_tokens:96,return_timestamps:false});add('Turkish-conditioned',tr.text)}catch{}

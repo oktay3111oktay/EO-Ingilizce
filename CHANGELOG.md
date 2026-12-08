@@ -1,3 +1,6 @@
+## 0.3.78
+- Translator defaults to private local translation and retries failed requests. Dictation retains quiet recordings for PCM validation, supports longer pauses, shows download progress and worker errors, and uses one mixed-language inference pass. Added synthetic microphone UI regression; real Android microphone still requires device verification.
+
 ## 0.3.77
 - All 22 departments have 200 core cards and a 50-card expansion. Includes specialist headwords, shared business terms and explicitly labelled professional verb–noun expressions. Existing starter ranks and IDs preserved. New examples follow contextual templates. Automatic licensed photo suggestions when opening cards; existing approved photos retained. Photo matches are not individually verified or guaranteed.
 

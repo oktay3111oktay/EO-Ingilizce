@@ -1,5 +1,5 @@
-const CACHE='erkan-ingilizce-shell-v0.3.77',FILES=['./','./index.html','./style.css?v=107','./manifest.webmanifest','./icon.svg','./icon.svg?v=107','./icon-premium-192.png','./icon-premium-512.png','./vendor/jszip.min.js','./src/review-copies.js?v=107','./src/review-art.js?v=107','./src/coach-archive.js?v=107','./src/coach-quick.js?v=107','./src/core.js?v=107','./src/db.js?v=107','./src/importers.js?v=107','./src/speech.js?v=107','./src/lessons.js?v=107','./src/app.js?v=107','./src/translator-worker.js?v=107','./src/online-translation.js?v=107','./src/personal-tutor.js?v=107','./src/business-catalog.js?v=107','./src/business-expansion.js?v=107','./src/business-expansion-1.js?v=107','./src/business-expansion-2.js?v=107','./src/business-expansion-3.js?v=107','./src/business-expansion-4.js?v=107','./src/ocr.js?v=107','./src/ocr-frame.html','./src/ocr-structure.js?v=107','./src/consolidation.js?v=107','./src/study-ui.js?v=107','./src/card-visuals.js?v=107','./src/whisper-worker.js?v=107&mode=en','./src/whisper-worker.js?v=107&mode=mixed','./src/whisper-worker.js?v=107&mode=mixed-small','./src/local-chat-worker.js?v=107','./src/phoneme-worker.js?v=107','./src/phoneme-ctc.js?v=107','./src/audio-study.js?v=107'];
-const RELEASE='0.3.77';
+const CACHE='erkan-ingilizce-shell-v0.3.78',FILES=['./','./index.html','./style.css?v=108','./manifest.webmanifest','./icon.svg','./icon.svg?v=108','./icon-premium-192.png','./icon-premium-512.png','./vendor/jszip.min.js','./src/review-copies.js?v=108','./src/review-art.js?v=108','./src/coach-archive.js?v=108','./src/coach-quick.js?v=108','./src/core.js?v=108','./src/db.js?v=108','./src/importers.js?v=108','./src/speech.js?v=108','./src/lessons.js?v=108','./src/app.js?v=108','./src/translator-worker.js?v=108','./src/online-translation.js?v=108','./src/personal-tutor.js?v=108','./src/business-catalog.js?v=108','./src/business-expansion.js?v=108','./src/business-expansion-1.js?v=108','./src/business-expansion-2.js?v=108','./src/business-expansion-3.js?v=108','./src/business-expansion-4.js?v=108','./src/ocr.js?v=108','./src/ocr-frame.html','./src/ocr-structure.js?v=108','./src/consolidation.js?v=108','./src/study-ui.js?v=108','./src/card-visuals.js?v=108','./src/whisper-worker.js?v=108&mode=en','./src/whisper-worker.js?v=108&mode=mixed','./src/whisper-worker.js?v=108&mode=mixed-small','./src/local-chat-worker.js?v=108','./src/phoneme-worker.js?v=108','./src/phoneme-ctc.js?v=108','./src/audio-study.js?v=108'];
+const RELEASE='0.3.78';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  try{
@@ -8,7 +8,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   if(responses.some(r=>!r.ok))throw Error('Incomplete application shell');
   const html=await responses[FILES.indexOf('./index.html')].clone().text();
   if(!html.includes('name="english-release" content="'+RELEASE+'"'))throw Error('Release not yet consistent');
-  const core=await responses[FILES.indexOf('./src/core.js?v=107')].clone().text();
+  const core=await responses[FILES.indexOf('./src/core.js?v=108')].clone().text();
   if(!core.includes("VERSION='"+RELEASE+"'"))throw Error('Core release mismatch');
   await Promise.all(requests.map((req,i)=>cache.put(req,responses[i])));
   await self.skipWaiting();

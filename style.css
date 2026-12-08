@@ -422,3 +422,5 @@ main[data-page="translator"]{padding-top:8px}main[data-page="translator"] .back-
 
 /* Licensed photo suggestions on vocabulary cards */
 .be-auto-photo{margin:8px 0 0}.be-auto-photo img{width:100%;max-height:230px;object-fit:contain;border-radius:12px;background:#fff}.be-auto-photo figcaption{font-size:11px;overflow-wrap:anywhere;color:var(--muted);margin:5px 0}.be-photo-slot[hidden]{display:none!important}
+
+#translatorRetry{margin:4px auto;color:var(--accent);display:block}#translatorRetry[hidden]{display:none!important}.translator-card textarea{resize:none!important}

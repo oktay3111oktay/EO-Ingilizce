@@ -128,7 +128,7 @@ with sync_playwright() as p:
         expect(page.locator(".translator-mic")).to_have_count(2)
         assert page.evaluate("Array.from(document.querySelectorAll('.translator-mic')).every(x=>x.getBoundingClientRect().bottom<=innerHeight)"), "Both microphones visible without scrolling"
         page.locator("#translate-tr").fill("Merhaba")
-        expect(page.locator("#translatorStatus")).to_contain_text("Choose Fast online")
+        expect(page.locator("#translate-en")).to_have_value("Mock English translation",timeout=10000)
         page.route("https://api.mymemory.translated.net/get?**", lambda r: r.fulfill(json={"responseStatus":200,"responseData":{"translatedText":"Mock online translation"}},headers={"Access-Control-Allow-Origin":"*"}))
         page.locator('[data-act="translator-engine"][data-val="online"]').click()
         expect(page.locator("#translate-en")).to_have_value("Mock online translation",timeout=10000)
@@ -220,5 +220,28 @@ with sync_playwright() as p:
     page=ctx.new_page()
     page.goto(BASE+"?launch=home#translator")
     expect(page.locator("main")).to_have_attribute("data-page","home")
+    ctx.close()
+    # Synthetic microphone stream exercises actual recording and PCM conversion; inference is mocked.
+    ctx=browser.new_context(viewport={"width":390,"height":844})
+    page=ctx.new_page()
+    page.on("dialog",lambda d:d.accept())
+    page.add_init_script("""const original=window.Worker;
+    window.Worker=class{
+      constructor(url,opts){if(!String(url).includes('whisper-worker.js'))return new original(url,opts);}
+      postMessage(d){setTimeout(()=>this.onmessage?.({data:{type:'progress',file:'test.onnx',percent:50}}),20);
+      setTimeout(()=>this.onmessage?.({data:{type:'result',id:d.id,text:'Would have ne demek',alternatives:[]}}),600)}
+      terminate(){}
+    };
+    navigator.mediaDevices.getUserMedia=async()=>{const ac=new AudioContext();await ac.resume();const o=ac.createOscillator(),g=ac.createGain(),dest=ac.createMediaStreamDestination();g.gain.value=.04;o.connect(g);g.connect(dest);o.start();window.__testAudio=[ac,o];return dest.stream};
+    """)
+    page.goto(BASE+"#coach")
+    mic=page.locator('[data-act="quick-voice"][data-val="main"]')
+    mic.click()
+    expect(page.locator("#quickStatus-main")).to_contain_text("Listening")
+    page.wait_for_timeout(800)
+    mic.click()
+    expect(page.locator("#quickStatus-main")).to_contain_text("Downloading speech model",timeout=10000)
+    expect(page.locator("#problem")).to_have_value("Would have ne demek",timeout=10000)
+    expect(mic).to_have_attribute("aria-label","Speak Turkish and English")
     ctx.close()
     browser.close()

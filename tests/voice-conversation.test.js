@@ -1,3 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {voiceActivityStep} from '../src/speech.js';
 test('automatic turn detects voice then 1.4 seconds quiet',()=>{let s={start:0,noise:.003,frames:0,heard:false,lastVoice:0};for(let i=50;i<=300;i+=50)s=voiceActivityStep(s,.045,i);assert.ok(s.heard);assert.equal(s.stop,false);s=voiceActivityStep(s,.001,1600);assert.equal(s.stop,false);s=voiceActivityStep(s,.001,1700);assert.equal(s.stop,true);});
 test('silence times out without pretending speech was detected',()=>{let s={start:0,noise:.003,frames:0,heard:false,lastVoice:0};for(let i=50;i<=8000;i+=50)s=voiceActivityStep(s,.002,i);assert.equal(s.heard,false);assert.equal(s.stop,true);});
+
+test('dictation allows quiet speech and longer natural pauses',()=>{let s={start:0,noise:.002,frames:0,heard:false,lastVoice:0};for(let i=50;i<=250;i+=50)s=voiceActivityStep(s,.008,i,{dictation:true});assert.ok(s.heard);assert.equal(voiceActivityStep(s,.001,1800,{dictation:true}).stop,false);assert.equal(voiceActivityStep(s,.001,2450,{dictation:true}).stop,true);});

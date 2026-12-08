@@ -41,11 +41,11 @@ export async function recognize(lang,allowRemote,onStatus){let C=globalThis.Spee
  if(candidates.length)result={text:candidates[0].text,alternatives:candidates};
 };r.onerror=e=>{failed=true;finish();reject(Error('Konuşma tanıma: '+e.error))};r.onend=()=>{finish();if(!failed)result?resolve({...result,engine:local?'browser-local':'browser-remote'}):reject(Error('Konuşma algılanmadı.'))};try{r.start()}catch(e){finish();reject(e)}})}
 // Energy-based endpoint detection for automatic tutor turns only.
-export function voiceActivityStep(state,rms,now){
- const st={...state},floor=Number(st.noise)||.003,threshold=Math.max(.012,Math.min(.07,floor*3.5));
+export function voiceActivityStep(state,rms,now,options={}){
+ const st={...state},floor=Number(st.noise)||.003,threshold=options.dictation?Math.max(.005,Math.min(.045,floor*2.5)):Math.max(.012,Math.min(.07,floor*3.5));
  if(rms>threshold){st.frames=(st.frames||0)+1;if(st.frames>=3){st.heard=true;st.lastVoice=now}}
  else{st.frames=0;if(!st.heard)st.noise=.94*floor+.06*Math.min(rms,.025)}
- return {...st,stop:!!st.heard&&now-st.lastVoice>=1400||!st.heard&&now-st.start>=8000};
+ return {...st,stop:!!st.heard&&now-st.lastVoice>=(options.dictation?2200:1400)||!st.heard&&now-st.start>=(options.dictation?12000:8000)};
 }
 export async function record(onStatus,options={}){
  if(!navigator.mediaDevices?.getUserMedia||!globalThis.MediaRecorder)throw Error('Ses kaydı HTTPS veya localhost ve desteklenen tarayıcı gerektirir.');
@@ -62,7 +62,7 @@ export async function record(onStatus,options={}){
   try{r.start();onStatus(true);if(options.autoStop){
    const C=globalThis.AudioContext||globalThis.webkitAudioContext;
    if(C){try{ac=new C();source=ac.createMediaStreamSource(opened);const an=ac.createAnalyser();an.fftSize=1024;source.connect(an);const buf=new Float32Array(an.fftSize);ac.resume().catch(()=>{});vad={start:Date.now(),noise:.003,frames:0,heard:false,lastVoice:0};
-   monitor=setInterval(()=>{if(r.state!=='recording'||ac.state!=='running')return;an.getFloatTimeDomainData(buf);let e=0;for(const x of buf)e+=x*x;vad=voiceActivityStep(vad,Math.sqrt(e/buf.length),Date.now());if(vad.stop&&r.state==='recording')r.stop()},50)}catch{vad=null}}
+   monitor=setInterval(()=>{if(r.state!=='recording'||ac.state!=='running')return;an.getFloatTimeDomainData(buf);let e=0;for(const x of buf)e+=x*x;vad=voiceActivityStep(vad,Math.sqrt(e/buf.length),Date.now(),options);if(vad.stop&&r.state==='recording')r.stop()},50)}catch{vad=null}}
   }}catch(e){cleanup();reject(e)}
  })}catch(e){stream?.getTracks().forEach(t=>t.stop());stream=null;recorder=null;throw e}
 }
