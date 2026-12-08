@@ -1,17 +1,17 @@
-import {reviewFolders,syncReviewCopies,removeReviewCopy,findReviewCopies} from './review-copies.js?v=123';
-import {reviewArt} from './review-art.js?v=123';
-import {lessonCategories,lessonTitle,savedSnapshot,searchLessons} from './coach-archive.js?v=123';
-import {reviewedCoach,parseCoachSections,parseCoachExamples} from './coach-quick.js?v=123';
-import {onlineTranslation} from './online-translation.js?v=123';
-import {tutorVocabulary,tutorMessages,tutorCue,tutorIntroduction,guidedTutorQuestion,tutorCommand,parseTutorReply,transcriptTutorIssues} from './personal-tutor.js?v=123';
-import {departments,newBusinessState,availableWords,businessStats,activeWords,canUnlockExtra,setRating,restoreWord,unlockExtra,departmentTarget,extraBatchSize,coreTarget} from './business-catalog.js?v=123';
-import {phonemeAlignment,referencePhones,syllableEvidence} from './audio-study.js?v=123';
-import {parseScreenshots} from './ocr-structure.js?v=123';
-import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsPhoto,photoUpgradeAllowed,commonsPhotoCandidate,photoSearchQueries,photoRelevance,openversePhotoCandidate,photoMeaningMatches,diversePhotoCandidates,reviewedPhotoTitles,businessPhotoIdentity,unseenBusinessPhotos,distinctBusinessPhotoSet,businessPhotoSearchScenes,businessPhotoChoiceCount,businessPhotoQueryRound,stockPhotoSearchLinks,pexelsBusinessPhoto} from './card-visuals.js?v=123';
-import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,coachManualReviewSpans,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=123';
-import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=123';
-import {createOCR} from './ocr.js?v=123';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=123';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent}from './db.js?v=123';import{importFiles}from './importers.js?v=123';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=123';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=123';
+import {reviewFolders,syncReviewCopies,removeReviewCopy,findReviewCopies} from './review-copies.js?v=124';
+import {reviewArt} from './review-art.js?v=124';
+import {lessonCategories,lessonTitle,savedSnapshot,searchLessons} from './coach-archive.js?v=124';
+import {reviewedCoach,parseCoachSections,parseCoachExamples} from './coach-quick.js?v=124';
+import {onlineTranslation} from './online-translation.js?v=124';
+import {tutorVocabulary,tutorMessages,tutorCue,tutorIntroduction,guidedTutorQuestion,tutorCommand,parseTutorReply,transcriptTutorIssues} from './personal-tutor.js?v=124';
+import {departments,newBusinessState,availableWords,businessStats,activeWords,canUnlockExtra,setRating,restoreWord,unlockExtra,departmentTarget,extraBatchSize,coreTarget} from './business-catalog.js?v=124';
+import {phonemeAlignment,referencePhones,syllableEvidence} from './audio-study.js?v=124';
+import {parseScreenshots} from './ocr-structure.js?v=124';
+import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsPhoto,photoUpgradeAllowed,commonsPhotoCandidate,photoSearchQueries,photoRelevance,openversePhotoCandidate,photoMeaningMatches,diversePhotoCandidates,reviewedPhotoTitles,businessPhotoIdentity,unseenBusinessPhotos,distinctBusinessPhotoSet,businessPhotoSearchScenes,businessPhotoChoiceCount,businessPhotoQueryRound,stockPhotoSearchLinks,pexelsBusinessPhoto} from './card-visuals.js?v=124';
+import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,coachManualReviewSpans,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=124';
+import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=124';
+import {createOCR} from './ocr.js?v=124';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=124';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent}from './db.js?v=124';import{importFiles}from './importers.js?v=124';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=124';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=124';
 let lessons=[...builtInLessons];
 // A launcher startup opens Modes; ordinary web deep links remain usable.
 const installedDisplay=()=>Boolean(navigator.standalone||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(mode=>matchMedia('(display-mode: '+mode+')').matches));
@@ -284,7 +284,7 @@ function runTranslation(){
  if(route!=='translator'||translationPending||!translationNext)return;
  const job=translationNext;translationNext=null;translationPending=job;
  if(!translationWorker){
-  try{translationWorker=new Worker('./src/translator-worker.js?v=123',{type:'module'})}catch(e){translationPending=null;translatorStatus('Translation unavailable: '+e.message);return}
+  try{translationWorker=new Worker('./src/translator-worker.js?v=124',{type:'module'})}catch(e){translationPending=null;translatorStatus('Translation unavailable: '+e.message);return}
   translationWorker.onmessage=({data:d})=>{
    const p=translationPending;if(!p||p.id!==d.id)return;
    const current=route==='translator'&&p.id===translationSerial;
@@ -1305,7 +1305,7 @@ function requestWhisper(type,audio,mode='en',options={}){
  if(whisperPending)throw Error('Whisper is busy.');
  if(whisperWorker&&whisperMode!==mode){whisperWorker.terminate();whisperWorker=null;whisperReady=false;}
  if(!whisperWorker){
-  whisperMode=mode;whisperWorker=new Worker('./src/whisper-worker.js?v=123&mode='+encodeURIComponent(mode),{type:'module'});
+  whisperMode=mode;whisperWorker=new Worker('./src/whisper-worker.js?v=124&mode='+encodeURIComponent(mode),{type:'module'});
   whisperWorker.onmessage=({data:d})=>{
    if(d.type==='progress'){const msg='Downloading speech model: '+String(d.file||'').split('/').at(-1)+(d.percent==null?'':' · '+d.percent+'%');whisperStatus(msg);whisperPending?.status?.(msg);return}if(d.type==='working'){whisperPending?.status?.(d.stage||'Recognizing locally…');return}
    const p=whisperPending;if(!p||d.id!==p.id)return;
@@ -1384,7 +1384,7 @@ function stopPhonemes(reason='Phoneme model stopped.'){
 function phonemeRequest(type,audio){
  if(phonemePending)throw Error('Phoneme model is busy.');
  if(!phonemeWorker){
-  phonemeWorker=new Worker('./src/phoneme-worker.js?v=123',{type:'module'});
+  phonemeWorker=new Worker('./src/phoneme-worker.js?v=124',{type:'module'});
   phonemeWorker.onmessage=({data:d})=>{
    const p=phonemePending;if(!p||p.id!==d.id)return;
    if(d.type==='progress'){phonemeStatus('Model download: '+d.file+' · '+(d.percent??'…')+'%');return}
@@ -1546,7 +1546,7 @@ function stopLocalChat(reason='Local AI stopped.'){
 function localChatRequest(type,messages){
  if(localChatPending)throw Error('Local AI is busy.');
  if(!localChatWorker){
-  localChatWorker=new Worker('./src/local-chat-worker.js?v=123',{type:'module'});
+  localChatWorker=new Worker('./src/local-chat-worker.js?v=124',{type:'module'});
   localChatWorker.onmessage=({data:d})=>{
    const p=localChatPending;if(!p||d.id!==p.id)return;
    if(d.type==='progress'){chatStatus('Model download: '+d.file+' · '+(d.percent??'…')+'%');return}if(d.type==='status'){chatStatus(d.message);return}
@@ -1710,15 +1710,17 @@ function businessDirectory(){
 function business(){page('Business English','Mesleki kelimeler, mülakatlar ve hedefli konuşmalar.',`<div class="card"><h2>Interview and internal audit</h2><p>What would you have done differently in an internal audit? ${T('What would you have done differently in an internal audit?')}</p>${B('Hedefli çalışma başlat','lesson-program','modal','primary')}<a class="btn" href="#live">Canlı mülakat senaryosu</a></div><section class="card"><h2>Professional scenario training</h2>${lessons.filter(l=>l.id.startsWith('business-')).map(l=>'<div class="line"><h3>'+E(l.title)+'</h3><small>'+E(l.level)+' · '+l.scenes.length+' dialogues</small><p>'+E(l.explanation)+'</p><div class="row">'+B('Start program','lesson-program',l.id)+B('Voice tutor','tutor-open',l.id,'primary')+'</div></div>').join('')}</section><div class="grid">${categories.slice(13).map(c=>`<a class="card cardlink" href="#legacy-vocab" data-business="${attr(c)}"><h3>${E(c)}</h3><small>${approved().filter(x=>x.category===c).length} onaylı kayıt</small></a>`).join('')}</div>`)}
 function businessPhotoSources(w){
  const links=stockPhotoSearchLinks(w.en).map(x=>'<a href="'+attr(x.url)+'" target="_blank" rel="noopener noreferrer">'+E(x.name)+'</a>').join(' · ');
- return '<details class="be-stock-sources"><summary>More free photo sources</summary><p>'+links+'</p><small>Search the exact word, download a suitable photo with permission, then add it below.</small><label>Photo file<input id="beStockFile" type="file" accept="image/jpeg,image/png,image/webp"></label><label>Photo page and credit<input id="beStockCredit" type="text" maxlength="500" placeholder="Photo source URL / photographer"></label>'+B('Add photo','be-photo-upload',w.id,'be-small')+'<hr><small>Pexels in-app search (optional). Your own free API key is held in memory only until the page closes/reloads; this is a browser-only app, not a secure server. Do not use a shared or sensitive key.</small><p><a href="https://www.pexels.com/api/" target="_blank" rel="noopener noreferrer">Get a free Pexels API key</a></p><label>Personal Pexels API key<input type="password" autocomplete="off" id="bePexelsKey" placeholder="'+(pexelsSessionKey?'Connected for this session':'Enter key')+'"></label>'+B('Search Pexels','be-pexels-search',w.id,'be-small')+(pexelsSessionKey?B('Disconnect Pexels','be-pexels-disconnect',w.id,'be-small'):'')+'</details>';
+ return '<details class="be-stock-sources"><summary>More free photo sources</summary><p>'+links+'</p><small>Search the exact word, download a suitable photo with permission, then add it below.</small><label>Photo file<input id="beStockFile" type="file" accept="image/jpeg,image/png,image/webp"></label><label>Photo page and credit<input id="beStockCredit" type="text" maxlength="500" placeholder="Photo source URL / photographer"></label>'+B('Add photo','be-photo-upload',w.id,'be-small')+'<hr><small>Connect Pexels once per open session, then tap any photo to save it. The key stays in memory only; do not use a shared or sensitive key in this browser-only app.</small><p><a href="https://www.pexels.com/api/" target="_blank" rel="noopener noreferrer">Get a free Pexels API key</a></p><label>Personal Pexels API key<input type="password" autocomplete="off" id="bePexelsKey" placeholder="'+(pexelsSessionKey?'Connected for this session':'Enter key')+'"></label>'+B('Connect & search','be-pexels-search',w.id,'be-small')+(pexelsSessionKey?B('Disconnect Pexels','be-pexels-disconnect',w.id,'be-small'):'')+'</details>';
 }
+function businessPexelsButton(w,busy){return busy?'':'<button class="be-small be-pexels-direct" data-act="be-pexels-open" data-val="'+attr(w.id)+'">Search Pexels</button>'}
+function businessPexelsCredit(saved){const parts=String(saved?.source||'').split(' · ');const page=parts.find(x=>/^https:\/\/www\.pexels\.com\/photo\//i.test(x));if(!page)return '';return '<small class="be-pexels-credit"><a href="'+attr(page)+'" target="_blank" rel="noopener noreferrer">Photo by '+E(parts[0]||'photographer')+' on Pexels</a></small>'}
 function businessPhotoContent(w,state){
  const saved=validateCardVisual(state.photos?.[w.id]),busy=businessSearching.has(w.id),target=businessPhotoChoiceCount(window.innerWidth,window.innerHeight),choices=(businessCandidates.get(w.id)||[]).slice(0,target);
  const button='<button class="be-small" data-act="be-photo-search" data-val="'+attr(w.id)+'" '+(busy?'disabled':'')+'>'+(busy?'Searching…':'Find another photo')+'</button>';
- if(choices.length&&!busy)return '<div class="be-photo-grid">'+choices.map((c,n)=>'<div class="be-photo-option"><button type="button" class="be-photo-choice" data-act="be-photo-pick" data-val="'+attr(w.id+':'+n)+'" aria-label="Select photo '+(n+1)+'"><img src="'+attr(c.image.data)+'" alt="'+attr(c.title)+'" decoding="async"></button>'+(c.provider==='Pexels'?'<small><a href="'+attr(c.source)+'" target="_blank" rel="noopener noreferrer">Pexels</a> · <a href="'+attr(c.profile)+'" target="_blank" rel="noopener noreferrer">'+E(c.photographer)+'</a></small>':'')+'</div>').join('')+'</div>'+(choices.length<target?'<small class="be-photo-note">Only '+choices.length+' different photos found. Search again for other options.</small>':'')+button+businessPhotoSources(w);
- if(saved?.kind==='photo'&&!busy)return '<button class="be-photo-image" data-act="be-enlarge" data-val="'+attr(w.id)+'">'+visualMarkup(saved,E)+'</button>'+button;
+ if(choices.length&&!busy)return '<div class="be-photo-grid">'+choices.map((c,n)=>'<div class="be-photo-option"><button type="button" class="be-photo-choice" data-act="be-photo-pick" data-val="'+attr(w.id+':'+n)+'" aria-label="Select photo '+(n+1)+'"><img src="'+attr(c.image.data)+'" alt="'+attr(c.title)+'" decoding="async"></button>'+(c.provider==='Pexels'?'<small><a href="'+attr(c.source)+'" target="_blank" rel="noopener noreferrer">Pexels</a> · <a href="'+attr(c.profile)+'" target="_blank" rel="noopener noreferrer">'+E(c.photographer)+'</a></small>':'')+'</div>').join('')+'</div>'+(choices.length<target?'<small class="be-photo-note">Only '+choices.length+' different photos found. Search again for other options.</small>':'')+button+businessPexelsButton(w,busy)+businessPhotoSources(w);
+ if(saved?.kind==='photo'&&!busy)return '<button class="be-photo-image" data-act="be-enlarge" data-val="'+attr(w.id)+'">'+visualMarkup(saved,E)+'</button>'+businessPexelsCredit(saved)+(businessPhotoErrors.has(w.id)?'<small class="be-photo-note">'+E(businessPhotoErrors.get(w.id))+'</small>':'')+button+businessPexelsButton(w,busy)+businessPhotoSources(w);
  const message=busy?'Finding different photos…':businessPhotoErrors.get(w.id)||'No photo yet';
- return '<div class="be-photo-slot" role="status"><span class="be-photo-glyph" aria-hidden="true">▧</span><span>'+E(message)+'</span></div>'+button+(!busy?businessPhotoSources(w):'');
+ return '<div class="be-photo-slot" role="status"><span class="be-photo-glyph" aria-hidden="true">▧</span><span>'+E(message)+'</span></div>'+button+businessPexelsButton(w,busy)+(!busy?businessPhotoSources(w):'');
 }
 function businessPhotoMarkup(w,state){return '<div class="be-photo" id="bePhoto">'+businessPhotoContent(w,state)+'</div>';}
 function beCard(w,state,archived=false){
@@ -1797,7 +1799,7 @@ async function searchBusinessPhoto(wordId,automatic=false,pexelsOnly=false){
   if(automatic&&current?.kind==='photo')return;
   if(!automatic){
    const rejected=[...oldChoices];
-   if(current?.kind==='photo'){let hash='';try{hash=await businessPhotoHash(current.data)}catch{}rejected.push({...current,hash});delete state.photos[wordId]}
+   if(current?.kind==='photo'){let hash='';try{hash=await businessPhotoHash(current.data)}catch{}rejected.push({...current,hash})}
    if(rejected.length){rememberBusinessPhotos(state,wordId,rejected);await saveBusiness(state)}
   }
   businessCandidates.delete(wordId);paintBusinessPhotos(w);
@@ -1814,7 +1816,7 @@ async function searchBusinessPhoto(wordId,automatic=false,pexelsOnly=false){
    }
    if(choices.length)businessCandidates.set(wordId,choices);
   }
-  if(!choices.length)businessPhotoErrors.set(wordId,'No different licensed photos found. Tap to search again.');
+  if(!choices.length)businessPhotoErrors.set(wordId,'No different licensed photos found. Existing photo kept if available.');
  }catch(e){businessPhotoErrors.set(wordId,e.message||'Photo search unavailable. Try again.')}
  finally{businessSearching.delete(wordId);paintBusinessPhotos(w)}
 }
@@ -1857,7 +1859,8 @@ async function businessAction(a,v){
  if(a==='be-definition-audio'||a==='be-examples-audio'){if(!w||w.id!==v)return;const items=a==='be-definition-audio'?[w.definition]:w.examples;const played=await speakSeries(items.filter(Boolean).map(text=>({text,lang:'en-US'})),S.settings);if(!played&&currentBusinessWord()?.id===v)notice('Audio stopped or unavailable.');return}
  if(a==='be-photo-batch')return fillBusinessPhotos();
  if(a==='be-photo-stop'){businessPhotoStop=true;return}
- if(a==='be-photo-search')return searchBusinessPhoto(v);
+ if(a==='be-photo-search')return searchBusinessPhoto(v,false,!!pexelsSessionKey);
+ if(a==='be-pexels-open'){if(pexelsSessionKey)return searchBusinessPhoto(v,false,true);const panel=$('#bePhoto .be-stock-sources');if(panel){panel.open=true;$('#bePexelsKey')?.focus();panel.scrollIntoView({block:'nearest'})}return}
  if(a==='be-photo-upload')return uploadBusinessPhoto(v);
  if(a==='be-pexels-search'){const key=$('#bePexelsKey')?.value.trim();if(key){pexelsSessionKey=key;pexelsSearchCache.clear()}if(!pexelsSessionKey)throw Error('Enter your personal Pexels API key first.');return searchBusinessPhoto(v,false,true)}
  if(a==='be-pexels-disconnect'){pexelsSessionKey='';pexelsSearchCache.clear();if(w)paintBusinessPhotos(w);return}
