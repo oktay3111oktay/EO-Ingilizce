@@ -14,3 +14,5 @@ test('other grammar and business topics; do not modify already correct text',()=
 });
 
 test('review spans flag only suspect terms and retain exact original offsets',()=>{const input='Kult ev ve şult ev arasındaki farkı anlamıyorum.';const spans=coachSpeechReviewSpans(input);assert.deepEqual(spans.map(x=>input.slice(x.start,x.end)),['Kult ev','şult ev']);assert.deepEqual(spans.map(x=>x.suggestion),['could have','should have']);assert.deepEqual(coachSpeechReviewSpans('Could have ve should have arasındaki farkı anlamıyorum.'),[]);assert.deepEqual(coachSpeechReviewSpans('Bugün eve gidiyorum.'),[])});
+
+test('reported 0.3.84 phone recognition errors are highlighted',()=>{const text='buld have ve coult ev arasındaki farkı anlamıyorum';const spans=coachSpeechReviewSpans(text);assert.deepEqual(spans.map(x=>text.slice(x.start,x.end)),['buld have','coult ev']);assert.deepEqual(spans.map(x=>x.suggestion),['would have','could have']);assert.equal(coachSpeechSuggestion(text),'would have ve could have arasındaki farkı anlamıyorum');assert.deepEqual(coachSpeechReviewSpans('Would have ve could have arasındaki farkı anlamıyorum'),[])});
