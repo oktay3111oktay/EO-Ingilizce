@@ -272,6 +272,7 @@ with sync_playwright() as p:
     page.route("https://images.pexels.com/photos/*/sample.jpeg",lambda r:r.fulfill(body=photo_png(int(r.request.url.split("/")[-2])),content_type="image/png",headers={"Access-Control-Allow-Origin":"*"}))
     page.locator(".be-stock-api summary").click()
     expect(page.locator("#bePexelsKey")).to_be_visible()
+    expect(page.locator("#bePexelsRemember")).to_be_checked()
     page.locator("#bePexelsKey").fill("test-only-key")
     page.locator('[data-act="be-pexels-search"]').click()
     expect(page.locator(".be-photo-choice")).to_have_count(2,timeout=60000)
@@ -286,6 +287,14 @@ with sync_playwright() as p:
     expect(page.locator(".be-photo-choice")).to_have_count(0)
     page.reload()
     expect(page.locator(".be-photo-image img")).to_have_attribute("alt","audit")
+    expect(page.locator('[data-act="be-pexels-open"]')).to_be_visible()
+    assert page.evaluate("localStorage.getItem('be-pexels-device-key-v1')")=="test-only-key"
+    page.locator(".be-stock-api summary").click()
+    expect(page.locator(".be-stock-api")).to_contain_text("Remembered on this device")
+    page.locator('[data-act="be-pexels-disconnect"]').click()
+    assert page.evaluate("localStorage.getItem('be-pexels-device-key-v1')") is None
+    page.reload()
+    expect(page.locator('[data-act="be-pexels-open"]')).to_have_count(0)
     page.locator('[data-act="be-enlarge"]').click()
     expect(page.locator(".visual-dialog small")).to_contain_text("User-supplied photo")
     expect(page.locator(".visual-dialog small")).to_contain_text("48378.png")
