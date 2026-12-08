@@ -1,3 +1,6 @@
+## 0.3.89
+- Add separate speaker controls for English definitions and sequential playback of all example sentences on Vocabulary and Archive cards. Reuse existing speech engine and pronunciation settings. Retain 0.3.88 photo and manual speech review changes. Add simulated playback regression checks; real-device audio remains unverified.
+
 ## 0.3.88
 - Learning Coach retains original speech, highlights suspect phrases for manual editing and removes alternative transcription lists. Nine isolated review tests passed.
 - Vocabulary: remove repeated photo-search and replacement confirmation dialogs for explicit user actions; fix missing replacement-results container when a photo is already saved. Hide attribution below saved photos while retaining credits in the enlarged view. Add cancellable, user-initiated missing-photo search across the catalogue with saved-photo counts. Automatically found candidates are not independently verified, and network, licensing and storage limits may leave cards without a photo. Existing photos and learning records are preserved.
