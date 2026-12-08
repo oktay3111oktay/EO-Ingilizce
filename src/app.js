@@ -303,7 +303,7 @@ function runTranslation(){
 }
 async function translatorMic(lang){
  if(route!=='translator')return;
- if(translationRecording){if(whisperPending){translatorStatus('Recognizing speech…');return}stopMic();return}
+ if(translationRecording){if(whisperPending){resetWhisper('Recognition cancelled.');translatorStatus('Recognition cancelled. Tap the microphone to retry.');return}stopMic();return}
  if(whisperRecording||whisperPending)return;
  const el=$('#translate-'+lang),token=++translationVoice,valid=()=>route==='translator'&&token===translationVoice&&el===$('#translate-'+lang);
  cancelTranslation();translationRecording=true;const buttons=main.querySelectorAll('.translator-mic');buttons.forEach(b=>b.classList.toggle('is-recording',b.dataset.val===lang));translatorStatus('Listening…');
@@ -718,7 +718,7 @@ const speechModelConsent=new Set();try{for(const mode of JSON.parse(localStorage
 function allowLocalModel(mode){
  if(speechModelConsent.has(mode)||whisperReady&&whisperMode===mode)return true;
  if(!confirm('Use the local '+(mode==='mixed-small'?'Turkish + English Whisper Small (larger, experimental; hundreds of MB)':mode==='mixed'?'Turkish + English Whisper Base':'English')+' speech model? First use downloads the model and runtime from Hugging Face and jsDelivr. Audio is processed on your device; no paid API.'))return false;
- speechModelConsent.add(mode);try{localStorage.setItem('english-local-speech-consent',JSON.stringify([...speechModelConsent]))}catch{}return true;
+ speechModelConsent.add(mode);try{localStorage.setItem('english-local-speech-consent',JSON.stringify([...speechModelConsent]))}catch(e){console.warn('Speech model preference could not be saved:',e)}return true;
 }
 async function localSpeech(mode,current,status=whisperStatus,auto=false){
  if(phonemeRecording||phonemePending)throw Error('Finish phoneme recording first.');if(phonemeWorker)stopPhonemes();
