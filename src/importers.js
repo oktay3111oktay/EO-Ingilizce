@@ -1,6 +1,6 @@
-import {parseScreenshots} from './ocr-structure.js?v=123';
-import {hash,id,splitChat,candidate} from './core.js?v=123';
-import {classifyImportText,segmentImportText} from './study-ui.js?v=123';
+import {parseScreenshots} from './ocr-structure.js?v=124';
+import {hash,id,splitChat,candidate} from './core.js?v=124';
+import {classifyImportText,segmentImportText} from './study-ui.js?v=124';
 const parser=new DOMParser();
 export const ocrImage=name=>/\.(png|jpe?g|webp|bmp)$/i.test(name);
 const xml=s=>parser.parseFromString(s,'application/xml');const els=(n,tag)=>Array.from(n.getElementsByTagNameNS('*',tag));
