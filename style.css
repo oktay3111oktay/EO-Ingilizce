@@ -511,3 +511,8 @@ body:has(#nav.open) main>.be-pager{visibility:hidden}
 .quick-title-edit input:focus{border-color:var(--accent);outline:1px solid var(--accent)}
 .quick-lesson-footer{display:flex;justify-content:flex-end;margin-top:9px;padding-top:6px;border-top:1px solid var(--line)}
 .quick-lesson-footer .quick-saved-time{color:var(--muted);font-size:11px;font-weight:400;font-variant-numeric:tabular-nums}
+
+/* Learning Coach: added practice examples, kept below the originals. */
+.quick-example-extra{--example-orange:#a94e0a}
+:root[data-theme="dark"] .quick-example-extra{--example-orange:#f59e42}
+.quick-example-extra strong,.quick-example-extra small,.quick-example-extra .quick-listen{color:var(--example-orange)}
