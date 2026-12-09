@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {contextualCoach,extraContextExamples,completeCoachAlternatives} from '../src/coach-context.js';
+import {contextualCoach,extraContextExamples,completeCoachAlternatives,originalExampleCount,nextExampleVisibility} from '../src/coach-context.js';
 import {uniqueExamples,parseCoachExamples} from '../src/coach-quick.js';
 const question='Kasa mutabakatı yapıldı mı, yapılıyor mu, yapılmış mı, yapılmalı mı, yapılmamış mı, yapılmış olsaydı ne olurdu?';
 test('main comparison has both equivalent third conditional forms adjacent',()=>{
@@ -45,10 +45,39 @@ test('example controls retain hidden examples, target only one card and no cance
  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
  const less=app.slice(app.indexOf('async function quickLess(i)'),app.indexOf('async function quickMore(i)'));
  const more=app.slice(app.indexOf('async function quickMore(i)'),app.indexOf('async function quickSpeak(key)'));
- assert.ok(less.includes('s.shown=Math.min(2,s.examples.length)'));
+ assert.ok(less.includes('s.shown=nextExampleVisibility(s,false)'));
  assert.ok(!less.includes('s.examples=')&&!less.includes('paintQuick()'));
- assert.ok(more.includes('if(s.shown<s.examples.length){s.shown=s.examples.length'));
+ assert.ok(more.includes('const next=nextExampleVisibility(s,true)'));
  assert.ok(more.includes('45000'));assert.ok(!more.includes('paintQuick()'));
  assert.ok(!app.includes('quick-more-cancel'));
  assert.equal(parseCoachExamples(JSON.stringify([['A','a'],['B','b'],['C','c']]),[],3).length,3);
+});
+
+test('visibility cycles through originals and orange extras without changing the list',()=>{
+ const examples=Array.from({length:18},(_,i)=>['Example '+i,'Örnek '+i]);
+ const a={examples:[...examples],originalCount:9,shown:18};
+ const b={examples:[...examples],originalCount:9,shown:18};
+ const step=more=>{const n=nextExampleVisibility(a,more);if(n!==null)a.shown=n;return n};
+ assert.equal(step(false),9);assert.equal(step(false),2);
+ assert.equal(step(true),9);assert.equal(step(true),18);assert.equal(step(true),null);
+ assert.deepEqual(a.examples,examples);assert.equal(b.shown,18);
+ assert.equal(originalExampleCount(a),9);
+});
+test('two original examples need only one collapse step',()=>{
+ const s={examples:[['A','a'],['B','b'],['C','c']],originalCount:2,shown:3};
+ s.shown=nextExampleVisibility(s,false);assert.equal(s.shown,2);
+ assert.equal(nextExampleVisibility(s,true),3);
+});
+test('legacy comparison restores known original boundary and keeps all added examples',()=>{
+ const [s]=contextualCoach(question);const original=s.examples.length;
+ s.examples.push(...extraContextExamples(s));s.shown=s.examples.length;
+ const [upgraded]=completeCoachAlternatives([s]);assert.equal(upgraded.originalCount,original);
+ assert.deepEqual(upgraded.examples,s.examples);assert.equal(upgraded.shown,18);
+});
+test('orange examples are distinguished in markup and both themes',()=>{
+ const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../style.css',import.meta.url),'utf8');
+ assert.ok(app.includes("j>=originalExampleCount(s)?' quick-example-extra'"));
+ assert.ok(css.includes('.quick-example-extra strong,.quick-example-extra small'));
+ assert.ok(css.includes('#f59e42'));assert.ok(css.includes('#a94e0a'));
 });
