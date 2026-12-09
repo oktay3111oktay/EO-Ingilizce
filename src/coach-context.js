@@ -20,7 +20,7 @@ const passive=q=>/passive|edilgen|yapildi|yapiliyor|yapilmis|yapilmamis|yapilmal
 const question=q=>/soru|question|\b(mi|mu)\b|\?/.test(q);
 function patterns(t){
  const [,x,tr,v]=t,[past,ongoing,perfect,negative,should,future,conditional,routine,earlier,notDone,notOngoing]=verbs[v];
- return {
+ const p={
  past:row('Was … '+v+'? — Past simple passive','Was/Were + özne + V3? Bitmiş, belirli geçmiş zamanda işlemin yapılıp yapılmadığını sorar.',[['Was '+x+' '+v+' yesterday?',tr+' dün '+ask(past)],['Was '+x+' '+v+' last week?',tr+' geçen hafta '+ask(past)]]),
  progress:row('Is … being '+v+'? — Present continuous passive','Is/Are + özne + being + V3? Şu anda devam eden işlemi sorar. Being devam eden edilgen eylemi gösterir.',[['Is '+x+' being '+v+' now?',tr+' şu anda '+ask(ongoing)],['Is '+x+' being '+v+' at the moment?',tr+' şu an '+ask(ongoing)]]),
  perfect:row('Has … been '+v+'? — Present perfect passive','Has/Have + özne + been + V3? Şu ana kadar tamamlanıp tamamlanmadığını sorar. Been, be fiilinin V3 biçimidir; perfect yapıda edilgenliği kurar. Yesterday gibi bitmiş zamanla Was kullanılır.',[['Has '+x+' been '+v+' yet?',tr+' şu ana kadar '+ask(perfect)],['Has '+x+' already been '+v+'?',tr+' çoktan '+ask(perfect)]]),
@@ -34,11 +34,49 @@ function patterns(t){
  regret:row('Should … have been '+v+'? — Past modal passive','Should + özne + have been + V3? Geçmişte yapılması gereken bir işi sorgular. Should … be + V3? ise şimdiki veya gelecekteki beklentiyi sorar.',[['Should '+x+' have been '+v+' yesterday?',tr+' dün '+perfect+' olmalı mıydı?'],['Should '+x+' have been '+v+' before the meeting?',tr+' toplantıdan önce '+perfect+' olmalı mıydı?']]),
  wh:row('Why / When / By whom — Passive questions','Soru kelimesi + yardımcı fiil + özne + kalan fiil yapısı. Why nedeni; When zamanı; By whom yapan kişiyi sorar.',[['Why has '+x+' not been '+v+'?',tr+' neden henüz '+notDone+'?'],['When was '+x+' '+v+'?',tr+' ne zaman '+past+'?'],['Who was '+x+' '+v+' by?',tr+' kim tarafından '+past+'?']])
  };
+ const pastProgress=ongoing.replace(/yor$/,'yordu');
+ const canForms={completed:'tamamlanabilir',checked:'kontrol edilebilir',approved:'onaylanabilir',signed:'imzalanabilir',resolved:'çözülebilir',delivered:'teslim edilebilir',investigated:'incelenebilir',updated:'güncellenebilir',repaired:'onarılabilir',processed:'işleme alınabilir',reviewed:'değerlendirilebilir',sent:'gönderilebilir'};
+ const possible=canForms[v];
+ p.pastProgress=row('Was / Were … being V3? — Past continuous passive','Was/Were + özne + being + V3? Geçmişte devam eden edilgen işlem.',[
+ ['Was '+x+' being '+v+' when you called?',tr+' aradığında '+ask(pastProgress)],['Was '+x+' being '+v+' at noon?',tr+' öğle saatlerinde '+ask(pastProgress)]]);
+ p.obligation.examples.push(
+ ['Can '+x+' be '+v+' today?',tr+' bugün '+ask(possible)],
+ ['Could '+x+' be '+v+' by Friday?',tr+' cumaya kadar '+ask(possible)],
+ ['May '+x+' be '+v+' remotely?',tr+' uzaktan '+ask(possible)],
+ ['Would '+x+' be '+v+' if necessary?',tr+' gerekirse '+ask(routine)]);
+ p.obligation.explanation+=' Can/Could/May olasılık veya izin, Would koşula bağlı beklenti bildirir.';
+ p.obligation.examples[1][1]=tr+' bugün '+perfect+' olmak zorunda mı?';
+ p.regret.examples.push(
+ ['Could '+x+' have been '+v+' earlier?',tr+' daha önce '+perfect+' olabilir mi?'],
+ ['Might '+x+' have been '+v+' already?',tr+' çoktan '+perfect+' olabilir mi?'],
+ ['Must '+x+' have been '+v+' before the meeting?',tr+' toplantıdan önce '+perfect+' olması şart mıydı?'],
+ ['Would '+x+' have been '+v+' without our help?',tr+' yardımımız olmadan '+conditional.replace(/saydı$|seydi$/,'')+' olur muydu?']);
+ // Avoid mechanically deriving Turkish conditional suffixes for the last modal.
+ p.regret.examples[5][1]=tr+' yardımımız olmadan '+perfect+' olur muydu?';
+ p.regret.explanation+=' Could/Might have been geçmiş olasılığı; Must have been güçlü çıkarım veya bağlamda zorunluluk; Would have been varsayımsal sonucu ifade eder.';
+ p.negative.examples.push(
+ ["Isn't "+x+" "+v+" regularly?",tr+' düzenli olarak '+routine.replace(/ır$|ir$|ur$|ür$/,'')+' mı?'],
+ ["Won't "+x+" be "+v+" tomorrow?",tr+' yarın '+future.replace(/acak$|ecek$/,'')+' olmayacak mı?'],
+ ["Shouldn't "+x+" be "+v+" today?",tr+' bugün '+should+' değil mi?'],
+ ["Couldn't "+x+" be "+v+" earlier?",tr+' daha erken '+possible+' miydi?']);
+ const negativeRoutine={completed:'tamamlanmaz',checked:'kontrol edilmez',approved:'onaylanmaz',signed:'imzalanmaz',resolved:'çözülmez',delivered:'teslim edilmez',investigated:'incelenmez',updated:'güncellenmez',repaired:'onarılmaz',processed:'işleme alınmaz',reviewed:'değerlendirilmez',sent:'gönderilmez'};
+ const negativeFuture={completed:'tamamlanmayacak',checked:'kontrol edilmeyecek',approved:'onaylanmayacak',signed:'imzalanmayacak',resolved:'çözülmeyecek',delivered:'teslim edilmeyecek',investigated:'incelenmeyecek',updated:'güncellenmeyecek',repaired:'onarılmayacak',processed:'işleme alınmayacak',reviewed:'değerlendirilmeyecek',sent:'gönderilmeyecek'};
+ p.negative.examples[3][1]=tr+' düzenli olarak '+ask(negativeRoutine[v]);
+ p.negative.examples[4][1]=tr+' yarın '+ask(negativeFuture[v]);
+ p.negative.examples[6][1]=tr+' daha erken '+possible+' değil miydi?';
+ p.inversion.examples.push(['Would we have detected the error had '+x+' been '+v+'?',tr+' '+conditional+' hatayı tespit eder miydik?']);
+ p.wh.examples.push(['How was '+x+' '+v+'?',tr+' nasıl '+past+'?'],['Where was '+x+' '+v+'?',tr+' nerede '+past+'?'],['By whom was '+x+' '+v+'?',tr+' kim tarafından '+past+'?']);
+ p.futurePerfect=row('Will … have been V3? — Future perfect passive','Will + özne + have been + V3? Gelecekteki bir zamana kadar işlemin bitmiş olup olmayacağını sorar.',[
+ ['Will '+x+' have been '+v+' by Friday?',tr+' cumaya kadar '+perfect+' olacak mı?'],['Will '+x+' have been '+v+' by the end of the day?',tr+' gün sonuna kadar '+perfect+' olacak mı?']]);
+ return p;
 }
-const comparisonKeys=['past','progress','perfect','obligation','negative','conditional','inversion','routine','future'];
+const legacyComparisonKeys=['past','progress','perfect','obligation','negative','conditional','inversion','routine','future'];
+const comparisonKeys=['routine','past','progress','pastProgress','perfect','earlier','future','futurePerfect','obligation','regret','negative','conditional','inversion','wh'];
+// One representative for each distinct construction, not just one per tense.
+const comparisonSlots=()=>comparisonKeys.flatMap(k=>(['obligation','regret','negative','conditional','inversion','wh'].includes(k)?patterns(generic)[k].examples.map((_,i)=>i):[0]).map(i=>[k,i]));
 function comparison(t){
  const p=patterns(t);
- return row('Passive question forms — Aynı iş, farklı anlamlar','Was = bitmiş geçmiş; is being = şu anda devam ediyor; has been = şimdiye kadar; should be = beklenti; hasn’t been = olumsuz teyit; if … had been / had … been = gerçekleşmemiş geçmiş koşul; is = rutin; will be = gelecek. “Yapıldı mı?” bağlama göre Was …? veya Has … been? olabilir. Örneklerde zaman ifadesi farkı netleştirir.',comparisonKeys.map(k=>p[k].examples[0]));
+ return row('Passive question forms — Aynı iş, farklı anlamlar','Was = bitmiş geçmiş; is being = şu anda devam ediyor; has been = şimdiye kadar; should be = beklenti; hasn’t been = olumsuz teyit; if … had been / had … been = gerçekleşmemiş geçmiş koşul; is = rutin; will be = gelecek. “Yapıldı mı?” bağlama göre Was …? veya Has … been? olabilir. Örneklerde zaman ifadesi farkı netleştirir.',comparisonSlots().map(([k,i])=>p[k].examples[i]));
 }
 function active(){return [
  row('Do / Does / Did — Active questions','Do/Does + özne + V1? alışkanlık; Did + özne + V1? bitmiş geçmiş. Did ile fiil yalın kalır.',[['Do you check the cash balance every day?','Kasa bakiyesini her gün kontrol eder misin?'],['Does she approve invoices?','Faturaları o mu onaylıyor?'],['Did you check the cash balance yesterday?','Dün kasa bakiyesini kontrol ettin mi?']]),
@@ -70,11 +108,11 @@ export function contextualCoach(query,previousQuestion='',previousSections=[]){
   if(/neden.*being|being.*neden|why.*being/.test(q))add('progress');
   if(/wh.question|kim tarafindan|ne zaman|why has|why was|when was|how was/.test(q)&&!/neden.*been|why.*been/.test(q))add('wh');
   const withAlternatives=keys=>keys.flatMap(k=>k==='conditional'?[p.conditional,p.inversion]:[p[k]]);
-  if(keys.length>=3)return [comparison(t),...withAlternatives(keys)];
+  if(keys.length>=3||/tum.*(?:soru|kalip)|butun.*(?:soru|kalip)|all.*question forms|soru kali[bp]|question forms?/.test(q))return [comparison(t),...comparisonKeys.map(k=>p[k])];
   if(keys.includes('conditional')&&keys.length===2&&keys.includes('perfect'))return [p.conditional,p.inversion];
   if(keys.includes('regret')&&keys.length===2&&keys.includes('perfect'))return [p.regret];
   if(keys.length)return withAlternatives(keys);
-  if(question(q)&&passive(q)||newTopic&&reference||/ornek|example|ayni|bunlar/.test(q))return [comparison(t),p.conditional,p.inversion];
+  if(question(q)&&passive(q)||newTopic&&reference||/ornek|example|ayni|bunlar/.test(q))return [comparison(t),...comparisonKeys.map(k=>p[k])];
   return [];
  }
  if(/soru kali[bp]|soru cumle|question forms?|questions? (?:structure|pattern)|sorular.*nasil/.test(q)&&!passive(q))return active();
@@ -129,8 +167,8 @@ Object.assign(verbs,{
 });
 // A package is delivered, not a delivery itself.
 practiceSubjects[7]=[/x/,'the package','Paket','delivered'];
-const patternSuffix={past:'Past simple passive',progress:'Present continuous passive',perfect:'Present perfect passive',obligation:'Modal passive',negative:'Negative questions',conditional:'Third conditional',inversion:'Third conditional inversion',routine:'Present simple passive',future:'Future passive',earlier:'Past perfect passive',regret:'Past modal passive',wh:'Passive questions'};
-const formTitle={past:'Was / Were … V3?',progress:'Is / Are … being V3?',perfect:'Has / Have … been V3?',obligation:'Should / Must … be V3?',negative:"Hasn't / Wasn't / Isn't …?",conditional:'If … had been V3',inversion:'Had … been V3',routine:'Is / Are … V3?',future:'Will … be V3?',earlier:'Had … been V3?',regret:'Should … have been V3?',wh:'Why / When / By whom'};
+const patternSuffix={pastProgress:'Past continuous passive',futurePerfect:'Future perfect passive',past:'Past simple passive',progress:'Present continuous passive',perfect:'Present perfect passive',obligation:'Modal passive',negative:'Negative questions',conditional:'Third conditional',inversion:'Third conditional inversion',routine:'Present simple passive',future:'Future passive',earlier:'Past perfect passive',regret:'Past modal passive',wh:'Passive questions'};
+const formTitle={pastProgress:'Was / Were … being V3?',futurePerfect:'Will … have been V3?',past:'Was / Were … V3?',progress:'Is / Are … being V3?',perfect:'Has / Have … been V3?',obligation:'Should / Must / Can / Could … be V3?',negative:"Hasn't / Wasn't / Isn't …?",conditional:'If … had been V3',inversion:'Had … been V3',routine:'Is / Are … V3?',future:'Will … be V3?',earlier:'Had … been V3?',regret:'Should / Could / Might … have been V3?',wh:'Why / When / How / Where / By whom'};
 const sectionKey=s=>Object.keys(patternSuffix).find(k=>String(s?.title||'').endsWith('— '+patternSuffix[k]));
 const isComparison=s=>String(s?.title||'').startsWith('Passive question forms');
 const exampleKey=e=>fold(e).replace(/[.!?]+$/,'');
@@ -156,7 +194,7 @@ function legacyOriginalCount(s){
  const t=[...subjects,generic,...practiceSubjects].find(x=>first.includes(x[1]));
  if(!t)return s.examples.length;
  const key=sectionKey(s),p=patterns(t);
- const candidates=isComparison(s)?[comparison(t).examples,comparisonKeys.filter(k=>k!=='inversion').map(k=>p[k].examples[0])]:key?[p[key].examples]:[];
+ const candidates=isComparison(s)?[comparison(t).examples,legacyComparisonKeys.map(k=>p[k].examples[0]),legacyComparisonKeys.filter(k=>k!=='inversion').map(k=>p[k].examples[0])]:key?[p[key].examples]:[];
  for(const base of candidates)if(base.length<=s.examples.length&&base.every((e,i)=>exampleKey(e[0])===exampleKey(s.examples[i][0])))return base.length;
  return s.examples.length;
 }
@@ -188,25 +226,27 @@ export function completeCoachAlternatives(sections){
  return result;
 }
 export function extraContextExamples(section){
- const keys=isComparison(section)?comparisonKeys:[sectionKey(section)].filter(Boolean);
- if(!keys.length)return [];
+ const key=sectionKey(section),summary=isComparison(section);
+ if(!summary&&!key)return [];
  const existing=section.examples||[],seen=new Set(existing.map(e=>exampleKey(e[0]))),used=new Set();
  const initial=String(existing[0]?.[0]||'').toLowerCase();
  const counts=t=>existing.filter(e=>e[0].toLowerCase().includes(t[1])).length;
  const ordered=[...practiceSubjects].sort((a,b)=>counts(a)-counts(b));
  const out=[];
- // Summary: one fresh example per grammar form. Individual card: two distinct scenarios.
- const requested=keys.length===1?[keys[0],keys[0]]:keys;
- for(const key of requested){
+ const slots=summary?comparisonSlots():['obligation','regret','negative','conditional','inversion','wh'].includes(key)?patterns(generic)[key].examples.map((_,i)=>[key,i]):[[key,0],[key,1]];
+ for(const [k,i] of slots){
   let found=null;
-  for(const t of ordered){
-   if(initial.includes(t[1])||used.has(t[1]))continue;
-   const candidates=patterns(t)[key].examples;
-   const candidate=candidates.find(e=>!seen.has(exampleKey(e[0])));
-   if(candidate){found=[t,candidate];break}
+  for(const distinct of [true,false]){
+   for(const t of ordered){
+    if(initial.includes(t[1])||(distinct&&used.has(t[1])))continue;
+    const e=patterns(t)[k].examples[i];
+    if(e&&!seen.has(exampleKey(e[0]))){found=[t,e];break}
+   }
+   if(found)break;
   }
-  if(!found)continue;
+  if(!found)return []; // Never silently produce an incomplete comparison round.
   const [t,e]=found;used.add(t[1]);seen.add(exampleKey(e[0]));out.push(e);
  }
  return out;
 }
+export function coachExampleBatchSize(s){const key=sectionKey(s);return isComparison(s)?comparisonSlots().length:key&&['obligation','regret','negative','conditional','inversion','wh'].includes(key)?patterns(generic)[key].examples.length:2}
