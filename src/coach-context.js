@@ -27,6 +27,7 @@ function patterns(t){
  obligation:row('Should … be '+v+'? — Modal passive','Should + özne + be + V3? Yapılması uygun veya beklenen işlemi sorar. Must daha güçlü zorunluluk bildirir.',[['Should '+x+' be '+v+' today?',tr+' bugün '+ask(should)],['Must '+x+' be '+v+' today?',tr+' bugün mutlaka '+ask(should)]]),
  negative:row("Hasn't … been "+v+"? — Negative questions","Hasn't … been? şimdiye kadar yapılmamış olmayı; Wasn't …? bitmiş geçmişi; Isn't … being? şu an yapılmıyor olmayı sorar. Olumsuz soru şaşkınlık veya teyit beklentisi taşıyabilir.",[["Hasn't "+x+" been "+v+" yet?",tr+' hâlâ '+ask(negative)],["Wasn't "+x+" "+v+" yesterday?",tr+' dün '+ask(notDone)],['Is '+x+' not being '+v+' now?',tr+' şu anda '+ask(notOngoing)]]),
  conditional:row('If … had been '+v+' — Third conditional','Gerçekleşmemiş geçmiş koşul: If + özne + had been + V3; sonucu sormak için What would have happened? kullanılır. Had … been + V3? tek başına geçmişteki bir durumun sorusudur, koşul değildir.',[['If '+x+' had been '+v+', what would have happened?',tr+' '+conditional+', ne olurdu?'],['Would we have detected the error if '+x+' had been '+v+'?',tr+' '+conditional+' hatayı tespit eder miydik?']]),
+ inversion:row('Had … been '+v+' — Third conditional inversion','If + özne + had been + V3 yerine Had + özne + been + V3 kullanılır. Anlam değişmez; daha resmî bir yapıdır. Ana cümlede would/could/might have + V3 kullanılır.',[['Had '+x+' been '+v+', what would have happened?',tr+' '+conditional+', ne olurdu?'],['Had '+x+' been '+v+', would we have detected the error?',tr+' '+conditional+' hatayı tespit eder miydik?']]),
  routine:row('Is … '+v+'? — Present simple passive','Is/Are + özne + V3? Düzenli işlem veya prosedürü sorar. Is … being + V3? şimdi süren işlemi sorar.',[['Is '+x+' '+v+' regularly?',tr+' düzenli olarak '+ask(routine)],['Is '+x+' '+v+' every week?',tr+' her hafta '+ask(routine)]]),
  future:row('Will … be '+v+'? — Future passive','Will + özne + be + V3? Gelecekte yapılacak işlemi sorar.',[['Will '+x+' be '+v+' tomorrow?',tr+' yarın '+ask(future)],['Will '+x+' be '+v+' next week?',tr+' gelecek hafta '+ask(future)]]),
  earlier:row('Had … been '+v+'? — Past perfect passive','Had + özne + been + V3? Başka bir geçmiş olaydan önce işlemin gerçekleşip gerçekleşmediğini sorar.',[['Had '+x+' been '+v+' before the audit began?',tr+' denetim başlamadan önce '+earlier+'?'],['Had '+x+' been '+v+' before the meeting?',tr+' toplantıdan önce '+earlier+'?']]),
@@ -60,18 +61,19 @@ export function contextualCoach(query,previousQuestion='',previousSections=[]){
   if(/yapilmis\b|edilmis\b|onaylanmis\b|tamamlanmis\b|has been|have been|present perfect|has.*been/.test(q))add('perfect');
   if(/yapilmali|edilmeli|onaylanmali|should|must|zorunlu/.test(q))add(/should have|olmaliydi|yapilmaliydi|edilmeliydi/.test(q)?'regret':'obligation');
   if(/yapilmamis|olumsuz|negative|hasn't|haven't|wasn't|weren't|not been/.test(q))add('negative');
-  if(/olsaydi|olsay|yapilsa|third conditional|had been.*would|would have happened|ne olurdu/.test(q))add('conditional');
+  if(/olsaydi|olsay|yapilsa|third conditional|had been.*would|would have happened|ne olurdu|conditional inversion|devrik.*kosul/.test(q))add('conditional');
   if(/her gun|duzenli|rutin|present simple/.test(q))add('routine');
   if(/yapilacak|edilecek|will|gelecek|yarin/.test(q))add('future');
   if(/had been|past perfect|daha once|yapilmis miydi/.test(q)&&!keys.includes('conditional'))add('earlier');
   if(/neden.*been|been.*neden|why.*been/.test(q))add('perfect');
   if(/neden.*being|being.*neden|why.*being/.test(q))add('progress');
   if(/wh.question|kim tarafindan|ne zaman|why has|why was|when was|how was/.test(q)&&!/neden.*been|why.*been/.test(q))add('wh');
-  if(keys.length>=3)return [comparison(t),...keys.map(k=>p[k])];
-  if(keys.includes('conditional')&&keys.length===2&&keys.includes('perfect'))return [p.conditional];
+  const withAlternatives=keys=>keys.flatMap(k=>k==='conditional'?[p.conditional,p.inversion]:[p[k]]);
+  if(keys.length>=3)return [comparison(t),...withAlternatives(keys)];
+  if(keys.includes('conditional')&&keys.length===2&&keys.includes('perfect'))return [p.conditional,p.inversion];
   if(keys.includes('regret')&&keys.length===2&&keys.includes('perfect'))return [p.regret];
-  if(keys.length)return keys.map(k=>p[k]);
-  if(question(q)&&passive(q)||newTopic&&reference||/ornek|example|ayni|bunlar/.test(q))return [comparison(t)];
+  if(keys.length)return withAlternatives(keys);
+  if(question(q)&&passive(q)||newTopic&&reference||/ornek|example|ayni|bunlar/.test(q))return [comparison(t),p.conditional,p.inversion];
   return [];
  }
  if(/soru kali[bp]|soru cumle|question forms?|questions? (?:structure|pattern)|sorular.*nasil/.test(q)&&!passive(q))return active();
@@ -162,6 +164,12 @@ export function extraContextExamples(section){
   ['Would the manager have been informed if '+x+' had been '+v+'?',tr+' '+conditional+', yönetici bilgilendirilir miydi?'],
   ['If '+x+' had been '+v+' on time, would the audit have gone more smoothly?',tr+' zamanında '+conditional+', denetim daha sorunsuz ilerler miydi?'],
   ['Would we have found the discrepancy if '+x+' had been '+v+' yesterday?',tr+' dün '+conditional+', farkı tespit eder miydik?']
+ ];
+ if(title.endsWith('— Third conditional inversion'))return [
+  ['Had '+x+' been '+v+' earlier, would we have avoided the delay?',tr+' daha erken '+conditional+', gecikmeyi önleyebilir miydik?'],
+  ['Had '+x+' been '+v+', would the manager have been informed?',tr+' '+conditional+', yönetici bilgilendirilir miydi?'],
+  ['Had '+x+' been '+v+' on time, would the audit have gone more smoothly?',tr+' zamanında '+conditional+', denetim daha sorunsuz ilerler miydi?'],
+  ['Had '+x+' been '+v+' yesterday, would we have found the discrepancy?',tr+' dün '+conditional+', farkı tespit eder miydik?']
  ];
  if(title.endsWith('— Past modal passive'))return [
   ['Should '+x+' have been '+v+' last week?',tr+' geçen hafta '+perfect+' olmalı mıydı?'],
