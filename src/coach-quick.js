@@ -79,7 +79,7 @@ export function parseCoachSections(raw){
  for(const line of String(raw??'').split(/\r?\n/)){const m=line.trim().match(/^(TITLE|EXPLANATION|EXAMPLE)\s*:\s*(.+)$/i);if(!m)continue;const key=m[1].toUpperCase(),v=m[2].trim();if(key==='TITLE'){row={title:v,explanation:'',examples:[]};rows.push(row)}else if(row&&key==='EXPLANATION')row.explanation=v;else if(row&&key==='EXAMPLE'){const pair=v.split('|||').map(x=>x.trim());if(pair.length===2)row.examples.push(pair)}}
  return validateSections(rows);
 }
-export function parseCoachExamples(raw,existing){
- for(const rows of jsonArrays(raw)){const out=uniqueExamples(rows,existing);if(out.length>=2)return out.slice(0,2)}
- const rows=String(raw??'').split(/\r?\n/).map(x=>x.trim().replace(/^EXAMPLE:\s*/i,'').split('|||').map(v=>v.trim()));const out=uniqueExamples(rows,existing);if(out.length<2)throw Error('Not enough valid new examples.');return out.slice(0,2)
+export function parseCoachExamples(raw,existing,count=2){
+ for(const rows of jsonArrays(raw)){const out=uniqueExamples(rows,existing);if(out.length>=count)return out.slice(0,count)}
+ const rows=String(raw??'').split(/\r?\n/).map(x=>x.trim().replace(/^EXAMPLE:\s*/i,'').split('|||').map(v=>v.trim()));const out=uniqueExamples(rows,existing);if(out.length<count)throw Error('Not enough valid new examples.');return out.slice(0,count)
 }
