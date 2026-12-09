@@ -910,10 +910,10 @@ async function quickSend(key){
   const generated=!rows.length;
   if(!rows.length){
    const question=key==='follow'?coachConversationContext(quickQuestion,quickSections,q):q.slice(0,1600);
-   const output=await quickAI('Question: '+question+'\nReturn a JSON array of 1-3 lesson objects, each with title (English), explanation (Turkish), and examples (array of 2 [English, Turkish] pairs). Answer the CURRENT question directly. Preserve the exact scenario and sentence type. If asked for questions, give questions, not generic tense lessons. Include the formula and meaning. No placeholders or other text.');
+   const output=await quickAI('Question: '+question+'\nReturn a JSON array of 1-5 lesson objects, each with title (English), explanation (Turkish), and examples (array of 2 [English, Turkish] pairs). Answer the CURRENT question directly. Preserve the exact scenario and sentence type. If asked for questions, give questions, not generic tense lessons. Include all materially relevant alternative grammatical constructions with the same meaning as separate lesson objects (e.g. If + had vs Had inversion, If + should vs Should inversion, If + were vs Were inversion when applicable). Distinguish alternatives from structures with different meanings. Include the formula and meaning. No placeholders or other text.');
    try{rows=parseCoachSections(output)}catch{
     if(!quickValid(serial))return;quickStatus(key,'Checking lesson format · retrying…');
-    rows=parseCoachSections(await quickAI('Question: '+question+'\nWrite each topic as four lines: TITLE: topic, EXPLANATION: Turkish explanation, EXAMPLE: English sentence ||| Turkish translation, EXAMPLE: another English sentence ||| Turkish translation. Answer only the current question, preserve the exact scenario and requested sentence type. Use real content, no JSON, no markdown.','lines'));
+    rows=parseCoachSections(await quickAI('Question: '+question+'\nWrite each topic as four lines: TITLE: topic, EXPLANATION: Turkish explanation, EXAMPLE: English sentence ||| Turkish translation, EXAMPLE: another English sentence ||| Turkish translation. Answer only the current question, preserve the exact scenario and requested sentence type. Include relevant equivalent grammatical alternatives as separate topics, including conditional inversion when applicable. Use real content, no JSON, no markdown.','lines'));
    }
   }
   if(!quickValid(serial))return;
