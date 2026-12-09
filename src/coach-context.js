@@ -73,7 +73,7 @@ function patterns(t){
 const legacyComparisonKeys=['past','progress','perfect','obligation','negative','conditional','inversion','routine','future'];
 const comparisonKeys=['routine','past','progress','pastProgress','perfect','earlier','future','futurePerfect','obligation','regret','negative','conditional','inversion','wh'];
 // One representative for each distinct construction, not just one per tense.
-const comparisonSlots=()=>comparisonKeys.flatMap(k=>(['obligation','regret','negative','conditional','inversion','wh'].includes(k)?patterns(generic)[k].examples.map((_,i)=>i):[0]).map(i=>[k,i]));
+const comparisonSlots=()=>{const p=patterns(generic);return comparisonKeys.flatMap(k=>(['obligation','regret','negative','conditional','inversion','wh'].includes(k)?p[k].examples.map((_,i)=>i):[0]).map(i=>[k,i]))};
 function comparison(t){
  const p=patterns(t);
  return row('Passive question forms — Aynı iş, farklı anlamlar','Was = bitmiş geçmiş; is being = şu anda devam ediyor; has been = şimdiye kadar; should be = beklenti; hasn’t been = olumsuz teyit; if … had been / had … been = gerçekleşmemiş geçmiş koşul; is = rutin; will be = gelecek. “Yapıldı mı?” bağlama göre Was …? veya Has … been? olabilir. Örneklerde zaman ifadesi farkı netleştirir.',comparisonSlots().map(([k,i])=>p[k].examples[i]));
@@ -194,10 +194,16 @@ function legacyOriginalCount(s){
  const t=[...subjects,generic,...practiceSubjects].find(x=>first.includes(x[1]));
  if(!t)return s.examples.length;
  const key=sectionKey(s),p=patterns(t);
- const candidates=isComparison(s)?[comparison(t).examples,legacyComparisonKeys.map(k=>p[k].examples[0]),legacyComparisonKeys.filter(k=>k!=='inversion').map(k=>p[k].examples[0])]:key?[p[key].examples]:[];
+ const candidates=isComparison(s)?[comparison(t).examples,legacyComparisonKeys.map(k=>p[k].examples[0]),legacyComparisonKeys.filter(k=>k!=='inversion').map(k=>p[k].examples[0])]:key?[p[key].examples,p[key].examples.slice(0,({obligation:2,regret:2,negative:3,inversion:2,wh:3})[key]||p[key].examples.length)]:[];
  for(const base of candidates)if(base.length<=s.examples.length&&base.every((e,i)=>exampleKey(e[0])===exampleKey(s.examples[i][0])))return base.length;
  return s.examples.length;
 }
+function subjectFromSection(s){
+ const first=String(s.examples[0]?.[0]||'').toLowerCase();
+ return [...subjects,generic,...practiceSubjects].find(x=>first.includes(x[1]));
+}
+const sameExample=(a,b)=>exampleKey(a[0])===exampleKey(b[0]);
+const appendUnique=(base,additional)=>[...base,...additional.filter((e,i)=>!base.some(x=>sameExample(x,e))&&additional.findIndex(x=>sameExample(x,e))===i)];
 export function completeCoachAlternatives(sections){
  const result=[];
  for(const input of sections||[]){
@@ -205,25 +211,33 @@ export function completeCoachAlternatives(sections){
   const oldShown=s.shown,allShown=oldShown===undefined||oldShown>=s.examples.length;
   if(key&&formTitle[key])s.title=formTitle[key]+' — '+patternSuffix[key];
   s.originalCount=oldOriginal;
-  if(isComparison(s)){
-   const original=s.examples.slice(0,oldOriginal),extra=s.examples.slice(oldOriginal),seen=new Set(s.examples.map(e=>exampleKey(e[0]))),next=[];
-   for(const pair of original){next.push(pair);const inv=invertedPair(pair);if(inv&&!seen.has(exampleKey(inv[0]))){next.push(inv);seen.add(exampleKey(inv[0]))}}
-   s.examples=[...next,...extra];s.originalCount=next.length;
+  const original=s.examples.slice(0,oldOriginal),extra=s.examples.slice(oldOriginal),t=subjectFromSection(s);
+  if(t&&(isComparison(s)||key)){
+   const reviewed=isComparison(s)?comparison(t):patterns(t)[key];
+   // Put the complete reviewed set first. Retain older original wording and all extra examples.
+   const next=appendUnique(reviewed.examples,original);
+   s.examples=[...next,...extra];s.originalCount=next.length;s.explanation=reviewed.explanation;
    if(oldShown!==undefined)s.shown=allShown?s.examples.length:oldShown>=oldOriginal?oldShown+next.length-oldOriginal:oldShown;
   }
   result.push(s);
-  if(key==='conditional'){
-   const alternatives=s.examples.slice(0,s.originalCount).map(invertedPair).filter(Boolean);
-   if(alternatives.length&&!sections.some(other=>sectionKey(other)==='inversion'&&other.examples.some(e=>exampleKey(e[0])===exampleKey(alternatives[0][0])))){
-    const pair=alternatives[0],m=String(pair[0]).match(/^Had (.+?) been (.+?),/i);
-    const t=[...subjects,generic,...practiceSubjects].find(x=>m&&x[1]===m[1]&&x[3]===m[2]);
-    const p=t?patterns(t).inversion:null;
-    const extras=[...alternatives,...(p?.examples||[])].filter((e,i,a)=>a.findIndex(x=>exampleKey(x[0])===exampleKey(e[0]))===i);
-    if(extras.length>=2)result.push({...row(formTitle.inversion+' — '+patternSuffix.inversion,p?.explanation||'Had + özne + been + V3, if kullanılmadan aynı geçmiş koşulu ifade eder.',extras),originalCount:extras.length,...(s.shown===undefined?{}:{shown:2,showExplanation:s.showExplanation===true})});
-   }
+  if(key==='conditional'&&t&&!sections.some(other=>sectionKey(other)==='inversion'&&subjectFromSection(other)?.[1]===t[1])){
+   const p=patterns(t).inversion;
+   result.push({...p,title:formTitle.inversion+' — '+patternSuffix.inversion,originalCount:p.examples.length,...(s.shown===undefined?{}:{shown:2,showExplanation:s.showExplanation===true})});
   }
  }
+ // Existing saved broad passive lessons gain all the missing focused cards.
+ const first=result[0],t=first&&isComparison(first)?subjectFromSection(first):null;
+ if(t){
+  const p=patterns(t),missing=comparisonKeys.filter(k=>!result.some(s=>sectionKey(s)===k&&subjectFromSection(s)?.[1]===t[1]));
+  result.splice(1,0,...missing.map(k=>({...p[k],title:formTitle[k]+' — '+patternSuffix[k],originalCount:p[k].examples.length,...(first.shown===undefined?{}:{shown:Math.min(3,p[k].examples.length),showExplanation:false})})));
+ }
  return result;
+}
+export function isCoachOverview(s){return isComparison(s)||s?.overview===true}
+export function completeCoachOverview(rows){
+ if(rows.length<2||rows.some(isCoachOverview))return rows;
+ const examples=rows.reduce((all,s)=>appendUnique(all,s.examples.slice(0,originalExampleCount(s))),[]);
+ return [{title:'Learning overview — All relevant forms',explanation:rows.map(s=>s.title+': '+s.explanation).join('\n').slice(0,2000),examples,originalCount:examples.length,overview:true,overviewGroups:rows.map(s=>({title:s.title,examples:s.examples.slice(0,originalExampleCount(s))}))},...rows];
 }
 export function extraContextExamples(section){
  const key=sectionKey(section),summary=isComparison(section);
@@ -249,4 +263,4 @@ export function extraContextExamples(section){
  }
  return out;
 }
-export function coachExampleBatchSize(s){const key=sectionKey(s);return isComparison(s)?comparisonSlots().length:key&&['obligation','regret','negative','conditional','inversion','wh'].includes(key)?patterns(generic)[key].examples.length:2}
+export function coachExampleBatchSize(s){const key=sectionKey(s);return isComparison(s)?comparisonSlots().length:s?.overview===true?originalExampleCount(s):key&&['obligation','regret','negative','conditional','inversion','wh'].includes(key)?patterns(generic)[key].examples.length:2}
