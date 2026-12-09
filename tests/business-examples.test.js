@@ -1,0 +1,5 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {reviewedBusinessExamples,businessExamplePrompt,validatedBusinessExamples} from '../src/business-examples.js';
+test('reviewed terms use distinct original sentences',()=>{for(const en of ['root cause','audit','reconciliation','finding','evidence']){const w={en,examples:[]};const rows=reviewedBusinessExamples(w);assert.equal(rows.length,5);assert.equal(new Set(rows).size,5);assert.ok(rows.every(s=>s.toLowerCase().includes(en)));assert.equal(validatedBusinessExamples(rows.join('\n'),w).length,5)}assert.deepEqual(reviewedBusinessExamples({en:'unknown term'}),[])});
+test('reject duplicates, irrelevant text, and former templates',()=>{const w={en:'root cause',definition:'Underlying reason',department:'audit',examples:['We identified the root cause of the error.']};assert.equal(validatedBusinessExamples('The team discussed the root cause during the morning meeting.\nWe identified the root cause of the error.\nThis sentence does not contain the target expression.',w).length,0);assert.match(businessExamplePrompt(w),/Underlying reason/)});

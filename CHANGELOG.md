@@ -1,3 +1,7 @@
+## 0.3.110 — Original Vocabulary More examples
+
+- Remove shared sentence templates. Reviewed examples for 16 audit terms; other cards generate five meaning-specific examples on demand using the existing on-device AI, with duplicate and format rejection and retry instead of template fallback. Generated examples are not editorially verified. Ratings and existing examples are unchanged.
+
 ## 0.3.109
 - Complete main Learning Coach overview across relevant tenses, modals, negatives, conditionals, inversions and WH questions; focused cards stay grammar-specific.
 - Add a complete round of new examples per construction and expand older saved passive overviews without discarding their orange examples.

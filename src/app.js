@@ -1,3 +1,4 @@
+import {reviewedBusinessExamples,businessExamplePrompt,validatedBusinessExamples} from './business-examples.js?v=140';
 import {reviewFolders,syncReviewCopies,removeReviewCopy,findReviewCopies} from './review-copies.js?v=127';
 import {reviewArt} from './review-art.js?v=127';
 import {lessonCategories,lessonTitle,savedSnapshot,searchLessons,displayLessonTitle,originalLessonQuestion,lessonSavedTime} from './coach-archive.js?v=138';
@@ -12,7 +13,7 @@ import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsP
 import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,coachManualReviewSpans,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=127';
 import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=127';
 import {createOCR} from './ocr.js?v=127';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=139';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent}from './db.js?v=127';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=140';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent}from './db.js?v=127';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
 let lessons=[...builtInLessons];
 // A launcher startup opens Modes; ordinary web deep links remain usable.
 const installedDisplay=()=>Boolean(navigator.standalone||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(mode=>matchMedia('(display-mode: '+mode+')').matches));
@@ -1794,39 +1795,36 @@ function businessPhotoContent(w,state){
  return visual+businessPhotoSources(w)+(err?'<small class="be-photo-note" role="status">'+E(err)+'</small>':'');
 }
 function businessPhotoMarkup(w,state){return '<div class="be-photo" id="bePhoto">'+businessPhotoContent(w,state)+'</div>';}
+const businessExampleCache=new Map(),businessExampleBusy=new Set(),businessExampleErrors=new Map();
 function businessMoreExamples(w){
- const existing=w.examples||[], used=new Set(existing.map(x=>x.toLowerCase().trim()));
- const term=w.en, phrase=term.charAt(0).toLowerCase()+term.slice(1);
- const special=term.toLowerCase()==='reconciliation'?[
- 'We need a reconciliation between the inventory report and the sales log.',
- 'The finance team reviews reconciliation reports every Friday.',
- 'Accurate reconciliation reduces the risk of reporting mistakes.',
- 'She finished the reconciliation before submitting the final statement.',
- 'Good reconciliation procedures improve financial control.'
- ]:[];
- const pattern=w.kind==='expression'?[
- 'The team plans to '+phrase+' before the deadline.',
- 'Please '+phrase+' and let me know when you are finished.',
- 'We may need to '+phrase+' if the results change.',
- 'Who is responsible for making sure we '+phrase+'?',
- 'The manager asked us to '+phrase+' as part of the weekly review.',
- 'It is important to '+phrase+' before making a decision.',
- 'Can we '+phrase+' tomorrow morning?'
- ]:(()=>{
- const escaped=term.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&');
- const hasArticle=new RegExp('\\b(?:the|a|an|this|that|our)\\s+'+escaped+'\\b','i').test(existing.join(' '));
- const topic=(hasArticle?'the ':'')+term;
- return [
- 'The team discussed '+topic+' during the morning meeting.',
- 'Our training session covered '+topic+' in detail.',
- 'The report includes information about '+topic+'.',
- 'We need to understand '+topic+' before making a decision.',
- 'The manager asked a question about '+topic+'.',
- 'The new guidance provides examples related to '+topic+'.',
- 'We will review '+topic+' again next week.'
- ];
- })();
- return [...special,...pattern].filter(x=>{const key=x.toLowerCase().trim();if(used.has(key))return false;used.add(key);return true}).slice(0,5);
+ const reviewed=reviewedBusinessExamples(w);if(reviewed.length)return reviewed;
+ if(businessExampleCache.has(w.id))return businessExampleCache.get(w.id);
+ try{const stored=JSON.parse(localStorage.getItem('be-original-examples-v1:'+w.id)||'null');if(Array.isArray(stored)){const rows=validatedBusinessExamples(stored.join('\n'),w);if(rows.length===5){businessExampleCache.set(w.id,rows);return rows}}}catch{}
+ return [];
+}
+function businessExamplesContent(w){
+ const rows=businessMoreExamples(w);
+ if(rows.length)return '<ol>'+rows.map((text,index)=>beExampleRow(text,w,index,true)).join('')+'</ol>';
+ if(businessExampleBusy.has(w.id))return '<p role="status">Preparing original examples with the on-device AI…</p>';
+ const error=businessExampleErrors.get(w.id);
+ return (error?'<p role="status">'+E(error)+'</p>':'<p>Generate five original examples for this expression.</p>')+'<button type="button" data-act="be-more-generate" data-val="'+attr(w.id)+'">'+(error?'Retry':'Generate examples')+'</button>';
+}
+function paintBusinessExamples(w){
+ if(currentBusinessWord()?.id!==w.id)return;
+ const el=main.querySelector('.be-more-content');if(el)el.innerHTML=businessExamplesContent(w);
+}
+async function generateBusinessExamples(w){
+ if(!w||businessMoreExamples(w).length||businessExampleBusy.has(w.id))return;
+ if(localChatPending||quickBusy||whisperRecording||whisperPending){businessExampleErrors.set(w.id,'Another AI or speech task is running. Please retry.');paintBusinessExamples(w);return}
+ businessExampleBusy.add(w.id);businessExampleErrors.delete(w.id);paintBusinessExamples(w);
+ try{
+  const output=await quickAI(businessExamplePrompt(w),'lines',240000);
+  const rows=validatedBusinessExamples(output,w);
+  if(rows.length!==5)throw Error('The AI did not produce five distinct, usable sentences. No repeated templates were substituted.');
+  businessExampleCache.set(w.id,rows);
+  try{localStorage.setItem('be-original-examples-v1:'+w.id,JSON.stringify(rows))}catch{}
+ }catch(e){businessExampleErrors.set(w.id,String(e.message||e).slice(0,240))}
+ finally{businessExampleBusy.delete(w.id);paintBusinessExamples(w)}
 }
 function beSpeakButton(action,value,label){
  return '<button type="button" class="be-audio" data-act="'+attr(action)+'" data-val="'+attr(value)+'" aria-label="'+attr(label)+'" title="'+attr(label)+'">🔊</button>';
@@ -1835,8 +1833,8 @@ function beExampleRow(text,w,index,extra=false){
  return '<li class="be-audio-row be-example-row"><p>'+E(text)+'</p>'+beSpeakButton('be-example-audio',JSON.stringify({id:w.id,index,extra}),'Listen to this example')+'</li>';
 }
 function beCard(w,state,archived=false){
- const d=bd(w.department),r=state.ratings[w.id],examples=w.examples||[],more=businessMoreExamples(w);
- return '<article class="be-card" data-be-word="'+attr(w.id)+'"><div class="be-word-meta"><span>'+E(d.name)+'</span><span>'+(w.kind==='expression'?'Expression · ':'Term · ')+'#'+w.rank+'</span></div><div class="be-word-head"><h2>'+E(w.en)+'</h2>'+beSpeakButton('be-word-audio',w.id,'Listen to word')+'</div><div class="be-definition"><p>'+E(w.definition)+'</p>'+'</div>'+businessPhotoMarkup(w,state)+'<details class="be-translation"><summary>Show Turkish meaning</summary><p>'+E(w.tr)+'</p></details><section class="be-examples"><h3>Examples</h3><ol>'+examples.map((text,index)=>beExampleRow(text,w,index)).join('')+'</ol><details class="be-translation be-more-examples"><summary>More examples</summary><ol>'+more.map((text,index)=>beExampleRow(text,w,index,true)).join('')+'</ol></details></section>'+'<div class="be-rating" aria-label="How well do you know this word?">'+[100,50,0].map(n=>'<button type="button" data-act="be-rating" data-val="'+attr(w.id+':'+n)+'" class="be-rate be-rate-'+n+'" aria-pressed="'+(r===n)+'"><b>'+({100:'✓',50:'~',0:'×'}[n])+' '+n+'%</b><small>'+({100:'Know it',50:'Familiar',0:'New to me'}[n])+'</small></button>') .join('')+'</div>'+(archived?B('Restore to active cards','be-restore',w.id,'be-restore'):'')+'</article>';
+ const d=bd(w.department),r=state.ratings[w.id],examples=w.examples||[];
+ return '<article class="be-card" data-be-word="'+attr(w.id)+'"><div class="be-word-meta"><span>'+E(d.name)+'</span><span>'+(w.kind==='expression'?'Expression · ':'Term · ')+'#'+w.rank+'</span></div><div class="be-word-head"><h2>'+E(w.en)+'</h2>'+beSpeakButton('be-word-audio',w.id,'Listen to word')+'</div><div class="be-definition"><p>'+E(w.definition)+'</p>'+'</div>'+businessPhotoMarkup(w,state)+'<details class="be-translation"><summary>Show Turkish meaning</summary><p>'+E(w.tr)+'</p></details><section class="be-examples"><h3>Examples</h3><ol>'+examples.map((text,index)=>beExampleRow(text,w,index)).join('')+'</ol><details class="be-translation be-more-examples"><summary>More examples</summary><div class="be-more-content">'+businessExamplesContent(w)+'</div></details></section>'+'<div class="be-rating" aria-label="How well do you know this word?">'+[100,50,0].map(n=>'<button type="button" data-act="be-rating" data-val="'+attr(w.id+':'+n)+'" class="be-rate be-rate-'+n+'" aria-pressed="'+(r===n)+'"><b>'+({100:'✓',50:'~',0:'×'}[n])+' '+n+'%</b><small>'+({100:'Know it',50:'Familiar',0:'New to me'}[n])+'</small></button>') .join('')+'</div>'+(archived?B('Restore to active cards','be-restore',w.id,'be-restore'):'')+'</article>';
 }
 function businessDepartment(id){
  const d=bd(id);
@@ -1932,6 +1930,7 @@ async function searchBusinessPhoto(wordId){
 async function businessAction(a,v){
  if(['be-page','be-rating','be-extra','be-restore','be-review-group','be-archive-step','be-archive-open','be-archive-close'].includes(a))clearBusinessPhotoReturn();
  const w=currentBusinessWord(),d=w&&bd(w.department);let state=bs();
+ if(a==='be-more-generate'){if(w?.id===v)await generateBusinessExamples(w);return}
  if(a==='be-page'&&d){const rows=activeWords(d,state),i=rows.findIndex(x=>x.id===w.id),n=i+(Number(v)>0?1:-1);if(rows[n]){state.cursor[d.id]=rows[n].id;stopSpeech();await saveBusiness(state);render();main.querySelector('.be-card')?.scrollIntoView({block:'start'})}return}
  if(a==='be-rating'&&d){const [id,r]=v.split(':');if(id!==w.id)return;if(route==='archive'){state=setRating(state,d,id,Number(r));stopSpeech();await saveBusiness(state);if(String(r)!==archiveRating)archiveWord=null;render();notice('Rating updated.');return}const rows=activeWords(d,state),i=rows.findIndex(x=>x.id===id);state=setRating(state,d,id,Number(r));const left=activeWords(d,state);const next=rows[i+1]||left[0];state.cursor[d.id]=next?.id||'';stopSpeech();await saveBusiness(state);render();notice(Number(r)===100?'Moved to archive.':'Rating saved.');return}
  if(a==='be-extra'){const dep=bd(v);if(!dep)return;await saveBusiness(unlockExtra(state,dep));render();return}
