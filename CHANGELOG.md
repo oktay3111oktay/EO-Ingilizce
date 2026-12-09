@@ -1,3 +1,8 @@
+## 0.3.102
+- Context-first Learning Coach with reviewed passive and active question forms, comparison lessons and contextual follow-ups.
+- Exact topic matching, current-question-first prompt with prior answer, cancellation, visible failure reason and copy-to-ChatGPT fallback.
+- Saved data and speech preferences preserved.
+
 ## 0.3.101
 - Pin Previous, Next and the card position counter to the bottom of the viewport on active vocabulary and archive cards.
 - Reserve space below card content so ratings remain accessible; keep the menu and notification layers clear of navigation.
