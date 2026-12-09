@@ -1,3 +1,7 @@
+## 0.3.109
+- Complete main Learning Coach overview across relevant tenses, modals, negatives, conditionals, inversions and WH questions; focused cards stay grammar-specific.
+- Add a complete round of new examples per construction and expand older saved passive overviews without discarding their orange examples.
+
 ## 0.3.108
 - Distinguish added Learning Coach examples in orange below originals; preserve all examples and original boundaries in Saved lessons.
 - Show less hides added examples first, then collapses originals to two. More examples restores originals, then added examples, before generating new ones.
