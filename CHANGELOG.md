@@ -1,3 +1,7 @@
+## 0.3.107
+- Include Had inversion directly in the passive comparison and upgrade old saved lessons when opened.
+- Add different subjects and verbs for More examples, with a full nine-pattern batch for the comparison card. Remove the More examples Cancel button.
+
 ## 0.3.106
 - Keep all Learning Coach examples when collapsing a topic; reopen the full set before requesting new examples.
 - Update only the selected topic. Add instant contextual examples, cancellation and a 45-second limit for AI requests.
