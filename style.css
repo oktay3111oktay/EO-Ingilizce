@@ -495,3 +495,11 @@ main>.be-pager span{text-align:center;white-space:nowrap;font-variant-numeric:ta
 body:has(main>.be-pager) #notice{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 body:has(#nav.open) main>.be-pager{visibility:hidden}
 @media(max-width:340px){main>.be-pager{gap:5px;padding-inline:8px;font-size:11px}main>.be-pager button{font-size:11px}}
+
+/* 0.3.104: saved lesson metadata */
+.quick-lesson-label{flex:1;min-width:0}
+.quick-lesson-label .quick-saved-time,.quick-open-saved .quick-saved-time{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:3px;font-variant-numeric:tabular-nums}
+.quick-open-saved .quick-question-preview{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;line-height:1.4;font-size:12px;margin:7px 0}
+.quick-saved-question{margin:0 0 10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.quick-saved-question summary{color:var(--accent);font-size:13px;cursor:pointer;font-weight:600}
+.quick-saved-question p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;font-size:13px}

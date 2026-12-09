@@ -1,3 +1,7 @@
+## 0.3.104
+- Saved Learning Coach lessons use a concise topic title, original question preview and expandable full question history.
+- Display the original favorite date and time; sort by creation date, not modification date. Preserve manual titles and old records.
+
 ## 0.3.103
 - Learning Coach displays bilingual examples without explanatory paragraphs by default.
 - Only an explicit follow-up explanation request reveals explanations in its new response; explanations remain available internally and saved lesson data is preserved.

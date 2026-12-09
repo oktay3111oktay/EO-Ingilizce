@@ -1,6 +1,6 @@
 import {reviewFolders,syncReviewCopies,removeReviewCopy,findReviewCopies} from './review-copies.js?v=127';
 import {reviewArt} from './review-art.js?v=127';
-import {lessonCategories,lessonTitle,savedSnapshot,searchLessons} from './coach-archive.js?v=127';
+import {lessonCategories,lessonTitle,savedSnapshot,searchLessons,displayLessonTitle,originalLessonQuestion,lessonSavedTime} from './coach-archive.js?v=134';
 import {reviewedCoach,parseCoachSections,parseCoachExamples} from './coach-quick.js?v=127';
 import {contextualCoach,explicitCoachMatches,coachConversationContext,coachWantsExplanation,coachExplanationRows} from './coach-context.js?v=133';
 import {onlineTranslation} from './online-translation.js?v=127';
@@ -12,7 +12,7 @@ import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsP
 import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,coachManualReviewSpans,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=127';
 import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=127';
 import {createOCR} from './ocr.js?v=127';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=133';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent}from './db.js?v=127';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=134';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent}from './db.js?v=127';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
 let lessons=[...builtInLessons];
 // A launcher startup opens Modes; ordinary web deep links remain usable.
 const installedDisplay=()=>Boolean(navigator.standalone||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(mode=>matchMedia('(display-mode: '+mode+')').matches));
@@ -853,7 +853,11 @@ function savedRows(){return S.savedLessons??=[]}
 function currentSaved(){return savedRows().find(r=>r.id===quickSavedId)}
 function starSVG(on){return '<svg viewBox="0 0 24 24" width="27" height="27" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.95-4.75 4.6 1.12 6.55L12 17.5l-5.87 3.1 1.12-6.55L2.5 9.45l6.6-.95z"/></svg>'}
 function quickStar(on,act='quick-star',val=''){return '<button class="quick-star" data-act="'+act+'" data-val="'+attr(val)+'" aria-pressed="'+on+'" aria-label="'+(on?'Remove saved lesson':'Save lesson')+'" title="'+(on?'Remove saved lesson':'Save lesson')+'">'+starSVG(on)+'</button>'}
-function quickLessonHeader(){if(!quickSections.length)return '';return '<div class="quick-lesson-head"><h2>'+E(currentSaved()?.title||lessonTitle(quickSections,quickQuestion))+'</h2>'+quickStar(!!currentSaved())+'</div>'}
+function quickLessonHeader(){
+ if(!quickSections.length)return '';
+ const saved=currentSaved(),title=saved?displayLessonTitle(saved):lessonTitle(quickSections,quickQuestion);
+ return '<div class="quick-lesson-head"><div class="quick-lesson-label"><h2>'+E(title)+'</h2>'+(saved?'<small class="quick-saved-time">'+E(lessonSavedTime(saved))+'</small>':'')+'</div>'+quickStar(!!saved)+'</div>'+(saved?'<details class="quick-saved-question"><summary>Original question</summary><p>'+E(originalLessonQuestion(saved))+'</p>'+ (saved.question.includes(' / Follow-up: ')?'<small>Follow-up questions</small><p>'+E(saved.question.split(' / Follow-up: ').slice(1).join('\n\n'))+'</p>':'')+'</details>':'')
+}
 function quickSavedLink(){return '<a class="quick-saved-link" href="#coach-saved">Saved ('+savedRows().length+')</a>'}
 function updateSavedLink(){const a=$('.quick-saved-link');if(a)a.textContent='Saved ('+savedRows().length+')'}
 async function syncSaved(){
@@ -871,14 +875,14 @@ async function toggleQuickStar(){
 async function removeSaved(rowId){const old=savedRows();S.savedLessons=old.filter(r=>r.id!==rowId);try{await persist()}catch(e){S.savedLessons=old;throw e}if(quickSavedId===rowId)quickSavedId=null}
 function archiveList(){
  const rows=searchLessons(savedRows(),quickArchiveQuery,quickArchiveCategory,quickArchiveSort);
- return rows.length?rows.map(r=>'<article class="card quick-saved-row"><div class="quick-saved-line"><button class="quick-open-saved" data-act="quick-open-saved" data-val="'+attr(r.id)+'"><strong>'+E(r.title)+'</strong><small>'+E(r.category)+' · '+E(new Date(r.updated).toLocaleDateString('tr-TR'))+' · '+r.sections.reduce((n,s)=>n+Math.min(s.shown,s.examples.length),0)+' examples</small></button>'+quickStar(true,'quick-remove-saved',r.id)+'</div><button class="quick-rename" data-act="quick-rename" data-val="'+attr(r.id)+'" aria-label="Rename lesson">Rename</button></article>').join(''):'<p class="muted">No saved lessons found.</p>'
+ return rows.length?rows.map(r=>'<article class="card quick-saved-row"><div class="quick-saved-line"><button class="quick-open-saved" data-act="quick-open-saved" data-val="'+attr(r.id)+'"><strong>'+E(displayLessonTitle(r))+'</strong><small class="quick-saved-time">'+E(lessonSavedTime(r))+'</small><small class="quick-question-preview">'+E(originalLessonQuestion(r))+'</small><small>'+E(r.category)+' · '+r.sections.reduce((n,s)=>n+Math.min(s.shown,s.examples.length),0)+' examples</small></button>'+quickStar(true,'quick-remove-saved',r.id)+'</div><button class="quick-rename" data-act="quick-rename" data-val="'+attr(r.id)+'" aria-label="Rename lesson">Rename</button></article>').join(''):'<p class="muted">No saved lessons found.</p>'
 }
 function paintArchive(){const el=$('#quickArchiveList');if(el)el.innerHTML=archiveList()}
 function coachArchive(){
  page('Saved Lessons','','<div class="quick-lesson-head"><h1 class="quick-title">Saved Lessons</h1><a class="quick-saved-link" href="#coach">Learning Coach</a></div><section class="card quick-archive-tools"><input id="quickArchiveSearch" type="search" aria-label="Search saved lessons" placeholder="Search saved lessons…" value="'+attr(quickArchiveQuery)+'"><div class="quick-archive-filters"><select id="quickArchiveCategory" aria-label="Category">'+opts(['All',...lessonCategories],quickArchiveCategory)+'</select><select id="quickArchiveSort" aria-label="Sort"><option value="recent" '+(quickArchiveSort==='recent'?'selected':'')+'>Most recent</option><option value="az" '+(quickArchiveSort==='az'?'selected':'')+'>A–Z</option></select></div></section><div id="quickArchiveList">'+archiveList()+'</div>')
 }
-function openSaved(rowId){if(quickBusy||quickVoice)return;const r=savedRows().find(x=>x.id===rowId);if(!r)return;quickSavedId=r.id;quickQuestion=r.question;coachDraft=r.question;quickSections=structuredClone(r.sections);quickGenerated=!!r.generated;quickFollow='';location.hash='coach'}
-async function renameSaved(rowId){const r=savedRows().find(x=>x.id===rowId);if(!r)return;const title=prompt('Lesson title',r.title)?.trim().slice(0,180);if(!title)return;const old=r.title;r.title=title;try{await persist()}catch(e){r.title=old;throw e}paintArchive()}
+function openSaved(rowId){if(quickBusy||quickVoice)return;const r=savedRows().find(x=>x.id===rowId);if(!r)return;quickSavedId=r.id;quickQuestion=r.question;coachDraft=originalLessonQuestion(r);quickSections=structuredClone(r.sections);quickGenerated=!!r.generated;quickFollow='';location.hash='coach'}
+async function renameSaved(rowId){const r=savedRows().find(x=>x.id===rowId);if(!r)return;const title=prompt('Lesson title',displayLessonTitle(r))?.trim().slice(0,180);if(!title)return;const old=r.title,oldCustom=r.titleCustom;r.title=title;r.titleCustom=true;try{await persist()}catch(e){r.title=old;if(oldCustom===undefined)delete r.titleCustom;else r.titleCustom=oldCustom;throw e}paintArchive()}
 
 function paintQuick(){const el=$('#quickResults');if(el)el.innerHTML=quickLessonHeader()+quickCards()+(quickSections.length?quickComposer('follow',quickFollow):'')}
 function coach(){if(legacyCoachRoute()){legacyCoach();return}if(savedCoachRoute()){coachArchive();return}page('Learning Coach','','<div class="quick-lesson-head"><h1 class="quick-title">Learning Coach</h1>'+quickSavedLink()+'</div>'+quickComposer('main',coachDraft)+'<div id="quickResults">'+quickLessonHeader()+quickCards()+(quickSections.length?quickComposer('follow',quickFollow):'')+'</div>')}
