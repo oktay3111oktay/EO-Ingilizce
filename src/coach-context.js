@@ -101,7 +101,7 @@ export function coachExplanationRows(query,sections=[]){
  const q=fold(query);
  // A bare request to explain the previous answer should work without the local AI.
  if(!/^(?:(?:peki|lutfen)\s+)*(?:(?:bu|bunu|bunlari|bunlarin|ornekleri|bu ornekleri|bu kaliplari|kaliplari|onceki cevabi|bunlarin aciklamasini)\s+)?(?:acikla(?:r misin|yabilir misin|masini yap|masini ver)?|anlat(?:ir misin|abilir misin)?|aciklama (?:yap|ver|istiyorum|yazar misin|yaz)|explain(?: these| this| them)?)(?:\s+lutfen)?[.!?]*$/.test(q))return [];
- return sections.filter(s=>s.explanation&&s.examples?.length>=2&&!s.showExplanation).slice(-8).map(s=>({title:s.title,explanation:s.explanation,examples:s.examples}));
+ return sections.filter(s=>s.explanation&&s.examples?.length>=2&&!s.showExplanation).slice(-8).map(s=>({title:s.title,explanation:s.explanation,examples:s.examples,originalCount:originalExampleCount(s)}));
 }
 
 // Each scenario changes both the subject and (where possible) the action.
@@ -139,25 +139,49 @@ function invertedPair(pair){
  return m?['Had '+m[1]+' been '+m[2]+', '+m[3],pair[1]]:null;
 }
 // Upgrade older saved lessons on opening without deleting or rewriting any existing examples.
+// Original and additional examples are stored together, with a stable boundary.
+export function originalExampleCount(s){
+ const n=s.examples.length;
+ return Number.isInteger(s.originalCount)&&s.originalCount>=Math.min(2,n)&&s.originalCount<=n?s.originalCount:n;
+}
+export function nextExampleVisibility(s,more){
+ const original=originalExampleCount(s),total=s.examples.length,shown=Math.min(total,s.shown??total);
+ if(more)return shown<original?original:shown<total?total:null;
+ return shown>original?original:Math.min(2,original);
+}
+// Recover older boundaries only when the exact reviewed original prefix matches.
+function legacyOriginalCount(s){
+ if(Number.isInteger(s.originalCount))return originalExampleCount(s);
+ const first=String(s.examples[0]?.[0]||'').toLowerCase();
+ const t=[...subjects,generic,...practiceSubjects].find(x=>first.includes(x[1]));
+ if(!t)return s.examples.length;
+ const key=sectionKey(s),p=patterns(t);
+ const candidates=isComparison(s)?[comparison(t).examples,comparisonKeys.filter(k=>k!=='inversion').map(k=>p[k].examples[0])]:key?[p[key].examples]:[];
+ for(const base of candidates)if(base.length<=s.examples.length&&base.every((e,i)=>exampleKey(e[0])===exampleKey(s.examples[i][0])))return base.length;
+ return s.examples.length;
+}
 export function completeCoachAlternatives(sections){
  const result=[];
- for(const s of sections||[]){
-  const key=sectionKey(s),allShown=s.shown===undefined||s.shown>=s.examples.length;
+ for(const input of sections||[]){
+  const s={...input,examples:[...input.examples]},key=sectionKey(s),oldOriginal=legacyOriginalCount(s);
+  const oldShown=s.shown,allShown=oldShown===undefined||oldShown>=s.examples.length;
   if(key&&formTitle[key])s.title=formTitle[key]+' — '+patternSuffix[key];
+  s.originalCount=oldOriginal;
   if(isComparison(s)){
-   const seen=new Set(s.examples.map(e=>exampleKey(e[0]))),next=[];
-   for(const pair of s.examples){next.push(pair);const inv=invertedPair(pair);if(inv&&!seen.has(exampleKey(inv[0]))){next.push(inv);seen.add(exampleKey(inv[0]))}}
-   s.examples=next;if(allShown&&s.shown!==undefined)s.shown=next.length;
+   const original=s.examples.slice(0,oldOriginal),extra=s.examples.slice(oldOriginal),seen=new Set(s.examples.map(e=>exampleKey(e[0]))),next=[];
+   for(const pair of original){next.push(pair);const inv=invertedPair(pair);if(inv&&!seen.has(exampleKey(inv[0]))){next.push(inv);seen.add(exampleKey(inv[0]))}}
+   s.examples=[...next,...extra];s.originalCount=next.length;
+   if(oldShown!==undefined)s.shown=allShown?s.examples.length:oldShown>=oldOriginal?oldShown+next.length-oldOriginal:oldShown;
   }
   result.push(s);
   if(key==='conditional'){
-   const alternatives=s.examples.map(invertedPair).filter(Boolean);
+   const alternatives=s.examples.slice(0,s.originalCount).map(invertedPair).filter(Boolean);
    if(alternatives.length&&!sections.some(other=>sectionKey(other)==='inversion'&&other.examples.some(e=>exampleKey(e[0])===exampleKey(alternatives[0][0])))){
     const pair=alternatives[0],m=String(pair[0]).match(/^Had (.+?) been (.+?),/i);
     const t=[...subjects,generic,...practiceSubjects].find(x=>m&&x[1]===m[1]&&x[3]===m[2]);
     const p=t?patterns(t).inversion:null;
     const extras=[...alternatives,...(p?.examples||[])].filter((e,i,a)=>a.findIndex(x=>exampleKey(x[0])===exampleKey(e[0]))===i);
-    if(extras.length>=2)result.push({...row(formTitle.inversion+' — '+patternSuffix.inversion,p?.explanation||'Had + özne + been + V3, if kullanılmadan aynı geçmiş koşulu ifade eder.',extras),...(s.shown===undefined?{}:{shown:2,showExplanation:s.showExplanation===true})});
+    if(extras.length>=2)result.push({...row(formTitle.inversion+' — '+patternSuffix.inversion,p?.explanation||'Had + özne + been + V3, if kullanılmadan aynı geçmiş koşulu ifade eder.',extras),originalCount:extras.length,...(s.shown===undefined?{}:{shown:2,showExplanation:s.showExplanation===true})});
    }
   }
  }
