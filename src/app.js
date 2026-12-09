@@ -2,7 +2,7 @@ import {reviewFolders,syncReviewCopies,removeReviewCopy,findReviewCopies} from '
 import {reviewArt} from './review-art.js?v=127';
 import {lessonCategories,lessonTitle,savedSnapshot,searchLessons} from './coach-archive.js?v=127';
 import {reviewedCoach,parseCoachSections,parseCoachExamples} from './coach-quick.js?v=127';
-import {contextualCoach,explicitCoachMatches,coachConversationContext} from './coach-context.js?v=132';
+import {contextualCoach,explicitCoachMatches,coachConversationContext,coachWantsExplanation,coachExplanationRows} from './coach-context.js?v=133';
 import {onlineTranslation} from './online-translation.js?v=127';
 import {tutorVocabulary,tutorMessages,tutorCue,tutorIntroduction,guidedTutorQuestion,tutorCommand,parseTutorReply,transcriptTutorIssues} from './personal-tutor.js?v=127';
 import {departments,newBusinessState,availableWords,businessStats,activeWords,canUnlockExtra,setRating,restoreWord,unlockExtra,departmentTarget,extraBatchSize,coreTarget} from './business-catalog.js?v=127';
@@ -12,7 +12,7 @@ import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsP
 import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,coachManualReviewSpans,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=127';
 import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=127';
 import {createOCR} from './ocr.js?v=127';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=132';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent}from './db.js?v=127';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=133';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent}from './db.js?v=127';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
 let lessons=[...builtInLessons];
 // A launcher startup opens Modes; ordinary web deep links remain usable.
 const installedDisplay=()=>Boolean(navigator.standalone||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(mode=>matchMedia('(display-mode: '+mode+')').matches));
@@ -846,7 +846,7 @@ function paintQuickReview(key){const el=$(key==='follow'?'#coachQuickFollow':'#p
 function quickEditSuspect(value){const [key,start,end]=value.split(':'),el=$(key==='follow'?'#coachQuickFollow':'#problem');if(!el||!quickReview.has(key))return;el.focus();el.setSelectionRange(Number(start),Number(end));}
 function quickStatus(key,msg){const el=$('#quickStatus-'+key);if(el){el.textContent=msg;el.hidden=!msg}}
 function quickCards(){
- return quickSections.map((s,i)=>'<section class="card quick-topic" data-topic="'+i+'"><h2>'+E(s.title)+'</h2><p>'+E(s.explanation)+'</p><div class="quick-example-head"><strong>Examples</strong><small>'+Math.min(s.shown,s.examples.length)+' examples</small></div>'+s.examples.slice(0,s.shown).map(x=>'<div class="quick-example"><button class="quick-listen" data-act="say" data-val="'+attr(JSON.stringify({s:x[0],lang:'en-US'}))+'" aria-label="Listen">'+quickIcon('speaker')+'</button><div><strong>'+E(x[0])+'</strong><small>'+E(x[1])+'</small></div></div>').join('')+'<button class="quick-more" data-act="quick-more" data-val="'+i+'">＋ More examples</button>'+(s.shown>2?'<button class="quick-less" data-act="quick-less" data-val="'+i+'">⌃ Show less</button>':'')+'<p class="quick-status" id="quickMore-'+i+'" role="status" hidden></p></section>').join('')
+ return quickSections.map((s,i)=>'<section class="card quick-topic" data-topic="'+i+'"><h2>'+E(s.title)+'</h2>'+(s.showExplanation===true?'<p class="quick-explanation">'+E(s.explanation)+'</p>':'')+'<div class="quick-example-head"><strong>Examples</strong><small>'+Math.min(s.shown,s.examples.length)+' examples</small></div>'+s.examples.slice(0,s.shown).map(x=>'<div class="quick-example"><button class="quick-listen" data-act="say" data-val="'+attr(JSON.stringify({s:x[0],lang:'en-US'}))+'" aria-label="Listen">'+quickIcon('speaker')+'</button><div><strong>'+E(x[0])+'</strong><small>'+E(x[1])+'</small></div></div>').join('')+'<button class="quick-more" data-act="quick-more" data-val="'+i+'">＋ More examples</button>'+(s.shown>2?'<button class="quick-less" data-act="quick-less" data-val="'+i+'">⌃ Show less</button>':'')+'<p class="quick-status" id="quickMore-'+i+'" role="status" hidden></p></section>').join('')
 }
 
 function savedRows(){return S.savedLessons??=[]}
@@ -896,7 +896,9 @@ async function quickSend(key){
  try{
   const combined=key==='follow'&&quickQuestion?quickQuestion+' / Follow-up: '+q:q;
   const matches=explicitCoachMatches(q,[...detect(q),...lessons.filter(l=>l.id.startsWith('custom-')&&norm(q).includes(norm(l.title)))]);
-  let rows=contextualCoach(q,key==='follow'?quickQuestion:'',key==='follow'?quickSections:[]);
+  const showExplanation=coachWantsExplanation(q,key);
+  let rows=showExplanation?coachExplanationRows(q,quickSections):[];
+  if(!rows.length)rows=contextualCoach(q,key==='follow'?quickQuestion:'',key==='follow'?quickSections:[]);
   if(!rows.length)rows=reviewedCoach(q,lessons,matches);
   const generated=!rows.length;
   if(!rows.length){
@@ -908,7 +910,7 @@ async function quickSend(key){
    }
   }
   if(!quickValid(serial))return;
-  quickGenerated=key==='main'?generated:quickGenerated||generated;if(key==='main'){quickSavedId=null;const requested=q.match(/(?:^|\s)(üç|uc|three|3)\s+(?:tane\s+)?(?:örnek|examples?)/iu);quickSections=rows.map((s,i)=>({...s,shown:s.title.startsWith('Passive question forms')?s.examples.length:requested&&rows.length<=3?Math.max(2,Math.min(s.examples.length,Math.floor(3/rows.length)+(i<3%rows.length?1:0))):Math.min(3,s.examples.length)}));quickQuestion=q}else{quickSections.push(...rows.map(s=>({...s,shown:s.title.startsWith('Passive question forms')?s.examples.length:Math.min(3,s.examples.length)})));quickQuestion=combined}quickFollow='';await syncSaved();paintQuick();updateSavedLink();quickStatus(key,generated?'AI-generated answer · check important details.':'Answer ready.');if(key==='follow'){const firstNew=main.querySelector('[data-topic="'+(quickSections.length-rows.length)+'"]');firstNew?.scrollIntoView({block:'start',behavior:'smooth'})}
+  quickGenerated=key==='main'?generated:quickGenerated||generated;if(key==='main'){quickSavedId=null;const requested=q.match(/(?:^|\s)(üç|uc|three|3)\s+(?:tane\s+)?(?:örnek|examples?)/iu);quickSections=rows.map((s,i)=>({...s,showExplanation:false,shown:s.title.startsWith('Passive question forms')?s.examples.length:requested&&rows.length<=3?Math.max(2,Math.min(s.examples.length,Math.floor(3/rows.length)+(i<3%rows.length?1:0))):Math.min(3,s.examples.length)}));quickQuestion=q}else{quickSections.push(...rows.map(s=>({...s,showExplanation,shown:s.title.startsWith('Passive question forms')?s.examples.length:Math.min(3,s.examples.length)})));quickQuestion=combined}quickFollow='';await syncSaved();paintQuick();updateSavedLink();quickStatus(key,generated?'AI-generated answer · check important details.':'Answer ready.');if(key==='follow'){const firstNew=main.querySelector('[data-topic="'+(quickSections.length-rows.length)+'"]');firstNew?.scrollIntoView({block:'start',behavior:'smooth'})}
  }catch(e){if(quickValid(serial)){console.warn('Coach lesson generation:',e);quickStatus(key,'Answer unavailable: '+String(e.message||e).slice(0,220)+'. Your question is kept. Retry or use Copy for ChatGPT.');const out=$('#quickStatus-'+key);if(out){const old=$('#quickCopy-'+key);old?.remove();const b=document.createElement('button');b.id='quickCopy-'+key;b.type='button';b.textContent='Copy for ChatGPT';b.dataset.act='quick-copy-question';b.dataset.val=key;out.after(b)}}}
  finally{quickBusy=false;quickActiveKey='';$('#quickCancel')?.remove()}
 }

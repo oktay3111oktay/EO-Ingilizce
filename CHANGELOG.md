@@ -1,3 +1,7 @@
+## 0.3.103
+- Learning Coach displays bilingual examples without explanatory paragraphs by default.
+- Only an explicit follow-up explanation request reveals explanations in its new response; explanations remain available internally and saved lesson data is preserved.
+
 ## 0.3.102
 - Context-first Learning Coach with reviewed passive and active question forms, comparison lessons and contextual follow-ups.
 - Exact topic matching, current-question-first prompt with prior answer, cancellation, visible failure reason and copy-to-ChatGPT fallback.

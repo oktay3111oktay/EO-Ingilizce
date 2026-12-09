@@ -85,3 +85,18 @@ export function coachConversationContext(question,sections,follow){
  const content=(sections||[]).slice(-4).map(s=>s.title+': '+s.explanation.slice(0,250)+' | '+s.examples.slice(0,2).map(x=>x.join(' = ')).join('; ')).join('\n').slice(-1300);
  return 'CURRENT QUESTION (answer this only): '+String(follow).slice(0,1000)+'\nPrevious question(s): '+previous+'\nPrevious answer: '+content;
 }
+
+
+// Examples-first presentation. Explanations are shown only on an explicit follow-up.
+export function coachWantsExplanation(query,key='follow'){
+ if(key!=='follow')return false;
+ const q=fold(query);
+ if(/aciklama (?:istemi|yapma|yazma|verme)|aciklamasiz|sadece ornek|yalnizca ornek|only examples|no explanation|without explanation/.test(q))return false;
+ return /acikla|anlat|neden|nicin|ne demek|ne anlama|anlami ne|fark(?:i|lari)? (?:ne|nedir)|arasindaki fark|nasil kullan|kullanim(?:i|ini)|why\b|explain\b|explanation\b|what (?:does|is .* meaning)|difference\b|how (?:do|does|to) .* use/.test(q);
+}
+export function coachExplanationRows(query,sections=[]){
+ const q=fold(query);
+ // A bare request to explain the previous answer should work without the local AI.
+ if(!/^(?:(?:peki|lutfen)\s+)*(?:(?:bu|bunu|bunlari|bunlarin|ornekleri|bu ornekleri|bu kaliplari|kaliplari|onceki cevabi|bunlarin aciklamasini)\s+)?(?:acikla(?:r misin|yabilir misin|masini yap|masini ver)?|anlat(?:ir misin|abilir misin)?|aciklama (?:yap|ver|istiyorum|yazar misin|yaz)|explain(?: these| this| them)?)(?:\s+lutfen)?[.!?]*$/.test(q))return [];
+ return sections.filter(s=>s.explanation&&s.examples?.length>=2&&!s.showExplanation).slice(-8).map(s=>({title:s.title,explanation:s.explanation,examples:s.examples}));
+}
