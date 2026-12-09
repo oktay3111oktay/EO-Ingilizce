@@ -15,3 +15,5 @@ test('short title, original question and stable favorite date',()=>{
  assert.equal(displayLessonTitle(legacy),r.title);assert.equal(originalLessonQuestion(legacy),q);
  assert.equal(displayLessonTitle({...legacy,title:'My custom title',titleCustom:true}),'My custom title');assert.equal(validateSavedLessons([next,second]).length,2);
 });
+
+test('manual title before starring survives follow-ups',()=>{const sections=[{title:'Passive question forms',explanation:'x',examples:[['A','B'],['C','D']],shown:2}];const r=savedSnapshot({id:'custom',question:'Kasa mutabakatı',sections,title:'  Kasa – soru kalıpları  ',now:1000});assert.equal(r.title,'Kasa – soru kalıpları');assert.equal(r.titleCustom,true);const next=savedSnapshot({id:r.id,question:r.question+' / Follow-up: neden?',sections,previous:r,now:3000});assert.equal(displayLessonTitle(next),r.title);assert.equal(next.created,1000);assert.equal(originalLessonQuestion(next),r.question);assert.equal(savedSnapshot({id:'empty',question:r.question,sections,title:'  '}).title,'Cash Reconciliation – Question Forms');});

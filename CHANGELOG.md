@@ -1,3 +1,7 @@
+## 0.3.105
+- Edit the suggested Learning Coach title before starring the lesson; retain the custom title on subsequent updates.
+- Move the original saved date and time to the bottom of each saved card and the lesson detail.
+
 ## 0.3.104
 - Saved Learning Coach lessons use a concise topic title, original question preview and expandable full question history.
 - Display the original favorite date and time; sort by creation date, not modification date. Preserve manual titles and old records.

@@ -30,8 +30,9 @@ export function displayLessonTitle(row){
 }
 export function lessonSavedAt(row){return Number.isFinite(row.created)?row.created:row.updated}
 export function lessonSavedTime(row){const d=new Date(lessonSavedAt(row)),pad=n=>String(n).padStart(2,'0');return pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear()+' · '+pad(d.getHours())+':'+pad(d.getMinutes())}
-export function savedSnapshot({id,question,sections,previous,now=Date.now(),generated=false}){
- return {id,title:previous?displayLessonTitle(previous):lessonTitle(sections,question),...(previous?.titleCustom===true?{titleCustom:true}:{}),category:previous?.category||lessonCategory(question,sections),question:String(question),originalQuestion:originalLessonQuestion(previous||{question}),sections:structuredClone(sections),generated:!!generated,created:previous?.created??now,updated:now};
+export function savedSnapshot({id,question,sections,previous,now=Date.now(),generated=false,title}){
+ const custom=typeof title==='string'?title.trim().slice(0,180):'';
+ return {id,title:custom||(previous?displayLessonTitle(previous):lessonTitle(sections,question)),...(custom||previous?.titleCustom===true?{titleCustom:true}:{}),category:previous?.category||lessonCategory(question,sections),question:String(question),originalQuestion:originalLessonQuestion(previous||{question}),sections:structuredClone(sections),generated:!!generated,created:previous?.created??now,updated:now};
 }
 export function searchLessons(rows,query='',category='All',sort='recent'){
  const words=fold(query).trim().split(/\s+/).filter(Boolean);
