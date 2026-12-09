@@ -35,9 +35,10 @@ function patterns(t){
  wh:row('Why / When / By whom — Passive questions','Soru kelimesi + yardımcı fiil + özne + kalan fiil yapısı. Why nedeni; When zamanı; By whom yapan kişiyi sorar.',[['Why has '+x+' not been '+v+'?',tr+' neden henüz '+notDone+'?'],['When was '+x+' '+v+'?',tr+' ne zaman '+past+'?'],['Who was '+x+' '+v+' by?',tr+' kim tarafından '+past+'?']])
  };
 }
+const comparisonKeys=['past','progress','perfect','obligation','negative','conditional','inversion','routine','future'];
 function comparison(t){
  const p=patterns(t);
- return row('Passive question forms — Aynı iş, farklı anlamlar','Was = bitmiş geçmiş; is being = şu anda devam ediyor; has been = şimdiye kadar; should be = beklenti; hasn’t been = olumsuz teyit; if … had been = gerçekleşmemiş geçmiş koşul; is = rutin; will be = gelecek. “Yapıldı mı?” bağlama göre Was …? veya Has … been? olabilir. Örneklerde zaman ifadesi farkı netleştirir.',['past','progress','perfect','obligation','negative','conditional','routine','future'].map(k=>p[k].examples[0]));
+ return row('Passive question forms — Aynı iş, farklı anlamlar','Was = bitmiş geçmiş; is being = şu anda devam ediyor; has been = şimdiye kadar; should be = beklenti; hasn’t been = olumsuz teyit; if … had been / had … been = gerçekleşmemiş geçmiş koşul; is = rutin; will be = gelecek. “Yapıldı mı?” bağlama göre Was …? veya Has … been? olabilir. Örneklerde zaman ifadesi farkı netleştirir.',comparisonKeys.map(k=>p[k].examples[0]));
 }
 function active(){return [
  row('Do / Does / Did — Active questions','Do/Does + özne + V1? alışkanlık; Did + özne + V1? bitmiş geçmiş. Did ile fiil yalın kalır.',[['Do you check the cash balance every day?','Kasa bakiyesini her gün kontrol eder misin?'],['Does she approve invoices?','Faturaları o mu onaylıyor?'],['Did you check the cash balance yesterday?','Dün kasa bakiyesini kontrol ettin mi?']]),
@@ -103,85 +104,85 @@ export function coachExplanationRows(query,sections=[]){
  return sections.filter(s=>s.explanation&&s.examples?.length>=2&&!s.showExplanation).slice(-8).map(s=>({title:s.title,explanation:s.explanation,examples:s.examples}));
 }
 
-/* Reviewed extensions for contextual passive-question lessons. Keep the exact subject
-   from this card rather than borrowing the subject of a later follow-up. */
+// Each scenario changes both the subject and (where possible) the action.
+const practiceSubjects=[
+ subjects[3],subjects[4],subjects[6],subjects[2],subjects[5],subjects[7],
+ [/x/,'the customer complaint','Müşteri şikâyeti','resolved'],
+ [/x/,'the delivery','Teslimat','delivered'],
+ [/x/,'the security incident','Güvenlik olayı','investigated'],
+ [/x/,'the software','Yazılım','updated'],
+ [/x/,'the equipment','Ekipman','repaired'],
+ [/x/,'the refund','Para iadesi','processed'],
+ [/x/,'the job application','İş başvurusu','reviewed'],
+ [/x/,'the invitation','Davet','sent'],
+ subjects[0],subjects[1]
+];
+Object.assign(verbs,{
+ resolved:['çözüldü','çözülüyor','çözülmüş','çözülmemiş','çözülmeli','çözülecek','çözülseydi','çözülür','çözülmüş müydü','çözülmedi','çözülmüyor','resolve'],
+ delivered:['teslim edildi','teslim ediliyor','teslim edilmiş','teslim edilmemiş','teslim edilmeli','teslim edilecek','teslim edilseydi','teslim edilir','teslim edilmiş miydi','teslim edilmedi','teslim edilmiyor','deliver'],
+ investigated:['incelendi','inceleniyor','incelenmiş','incelenmemiş','incelenmeli','incelenecek','incelenseydi','incelenir','incelenmiş miydi','incelenmedi','incelenmiyor','investigate'],
+ updated:['güncellendi','güncelleniyor','güncellenmiş','güncellenmemiş','güncellenmeli','güncellenecek','güncellenseydi','güncellenir','güncellenmiş miydi','güncellenmedi','güncellenmiyor','update'],
+ repaired:['onarıldı','onarılıyor','onarılmış','onarılmamış','onarılmalı','onarılacak','onarılsaydı','onarılır','onarılmış mıydı','onarılmadı','onarılmıyor','repair'],
+ processed:['işleme alındı','işleme alınıyor','işleme alınmış','işleme alınmamış','işleme alınmalı','işleme alınacak','işleme alınsaydı','işleme alınır','işleme alınmış mıydı','işleme alınmadı','işleme alınmıyor','process'],
+ reviewed:['değerlendirildi','değerlendiriliyor','değerlendirilmiş','değerlendirilmemiş','değerlendirilmeli','değerlendirilecek','değerlendirilseydi','değerlendirilir','değerlendirilmiş miydi','değerlendirilmedi','değerlendirilmiyor','review'],
+ sent:['gönderildi','gönderiliyor','gönderilmiş','gönderilmemiş','gönderilmeli','gönderilecek','gönderilseydi','gönderilir','gönderilmiş miydi','gönderilmedi','gönderilmiyor','send']
+});
+// A package is delivered, not a delivery itself.
+practiceSubjects[7]=[/x/,'the package','Paket','delivered'];
+const patternSuffix={past:'Past simple passive',progress:'Present continuous passive',perfect:'Present perfect passive',obligation:'Modal passive',negative:'Negative questions',conditional:'Third conditional',inversion:'Third conditional inversion',routine:'Present simple passive',future:'Future passive',earlier:'Past perfect passive',regret:'Past modal passive',wh:'Passive questions'};
+const formTitle={past:'Was / Were … V3?',progress:'Is / Are … being V3?',perfect:'Has / Have … been V3?',obligation:'Should / Must … be V3?',negative:"Hasn't / Wasn't / Isn't …?",conditional:'If … had been V3',inversion:'Had … been V3',routine:'Is / Are … V3?',future:'Will … be V3?',earlier:'Had … been V3?',regret:'Should … have been V3?',wh:'Why / When / By whom'};
+const sectionKey=s=>Object.keys(patternSuffix).find(k=>String(s?.title||'').endsWith('— '+patternSuffix[k]));
+const isComparison=s=>String(s?.title||'').startsWith('Passive question forms');
+const exampleKey=e=>fold(e).replace(/[.!?]+$/,'');
+function invertedPair(pair){
+ const m=String(pair?.[0]||'').match(/^If\s+(.+?)\s+had\s+been\s+(.+?),\s*(.+\?)$/i);
+ return m?['Had '+m[1]+' been '+m[2]+', '+m[3],pair[1]]:null;
+}
+// Upgrade older saved lessons on opening without deleting or rewriting any existing examples.
+export function completeCoachAlternatives(sections){
+ const result=[];
+ for(const s of sections||[]){
+  const key=sectionKey(s),allShown=s.shown===undefined||s.shown>=s.examples.length;
+  if(key&&formTitle[key])s.title=formTitle[key]+' — '+patternSuffix[key];
+  if(isComparison(s)){
+   const seen=new Set(s.examples.map(e=>exampleKey(e[0]))),next=[];
+   for(const pair of s.examples){next.push(pair);const inv=invertedPair(pair);if(inv&&!seen.has(exampleKey(inv[0]))){next.push(inv);seen.add(exampleKey(inv[0]))}}
+   s.examples=next;if(allShown&&s.shown!==undefined)s.shown=next.length;
+  }
+  result.push(s);
+  if(key==='conditional'){
+   const alternatives=s.examples.map(invertedPair).filter(Boolean);
+   if(alternatives.length&&!sections.some(other=>sectionKey(other)==='inversion'&&other.examples.some(e=>exampleKey(e[0])===exampleKey(alternatives[0][0])))){
+    const pair=alternatives[0],m=String(pair[0]).match(/^Had (.+?) been (.+?),/i);
+    const t=[...subjects,generic,...practiceSubjects].find(x=>m&&x[1]===m[1]&&x[3]===m[2]);
+    const p=t?patterns(t).inversion:null;
+    const extras=[...alternatives,...(p?.examples||[])].filter((e,i,a)=>a.findIndex(x=>exampleKey(x[0])===exampleKey(e[0]))===i);
+    if(extras.length>=2)result.push({...row(formTitle.inversion+' — '+patternSuffix.inversion,p?.explanation||'Had + özne + been + V3, if kullanılmadan aynı geçmiş koşulu ifade eder.',extras),...(s.shown===undefined?{}:{shown:2,showExplanation:s.showExplanation===true})});
+   }
+  }
+ }
+ return result;
+}
 export function extraContextExamples(section){
- const sample=String(section?.examples?.[0]?.[0]||''),title=String(section?.title||'');
- const t=[...subjects,generic].find(([,en])=>sample.toLowerCase().includes(en.toLowerCase()));
- if(!t)return [];
- const [,x,tr,v]=t,[past,ongoing,perfect,negative,should,future,conditional,routine,earlier,notDone,notOngoing]=verbs[v];
- const pairs=(prefix,verb,ending,items)=>items.map(([en,tu])=>[prefix+x+' '+ending+v+' '+en+'?',tr+' '+tu+' '+ask(verb)]);
- if(title.endsWith('— Present continuous passive'))return pairs('Is ',ongoing,'being ',[
-  ['by the finance team','finans ekibi tarafından'],['in the system','sistem üzerinden'],
-  ['at the head office','genel merkezde'],['as part of the audit','denetim kapsamında'],
-  ['under the new procedure','yeni prosedüre göre'],['by the responsible employee','sorumlu çalışan tarafından'],
-  ['in accordance with company policy','şirket politikasına uygun olarak'],['with the latest figures','en güncel rakamlarla']
- ]);
- if(title.endsWith('— Present perfect passive'))return pairs('Has ',perfect,'been ',[
-  ['by the finance team','finans ekibi tarafından'],['in the system','sistemde'],
-  ['for this month','bu ay için'],['since the shift began','vardiya başladığından beri'],
-  ['in accordance with company policy','şirket politikasına uygun olarak'],['with the latest figures','en güncel rakamlarla'],
-  ['as part of the audit','denetim kapsamında'],['by the responsible employee','sorumlu çalışan tarafından']
- ]);
- if(title.endsWith('— Past simple passive'))return pairs('Was ',past,'',[
-  ['on Monday','pazartesi günü'],['before the meeting','toplantıdan önce'],
-  ['at the end of the shift','vardiyanın sonunda'],['by the finance team yesterday','dün finans ekibi tarafından'],
-  ['last month','geçen ay'],['during the audit','denetim sırasında'],
-  ['before the store closed','mağaza kapanmadan önce'],['two days ago','iki gün önce']
- ]);
- if(title.endsWith('— Modal passive'))return pairs('Should ',should,'be ',[
-  ['before the meeting','toplantıdan önce'],['by the end of the day','gün sonuna kadar'],
-  ['by the finance team','finans ekibi tarafından'],['in the system','sistemde'],
-  ['before the store opens','mağaza açılmadan önce'],['in accordance with the procedure','prosedüre uygun olarak'],
-  ['with the latest figures','en güncel rakamlarla'],['before the next audit','bir sonraki denetimden önce']
- ]);
- if(title.endsWith('— Present simple passive'))return pairs('Is ',routine,'',[
-  ['every morning','her sabah'],['at the end of each shift','her vardiyanın sonunda'],
-  ['on Mondays','pazartesi günleri'],['by the finance team','finans ekibi tarafından'],
-  ['every month','her ay'],['before the store closes','mağaza kapanmadan önce'],
-  ['in accordance with the procedure','prosedüre uygun olarak'],['in the system','sistemde']
- ]);
- if(title.endsWith('— Future passive'))return pairs('Will ',future,'be ',[
-  ['before the meeting','toplantıdan önce'],['by Friday','cuma gününe kadar'],
-  ['after the audit','denetimden sonra'],['at the end of the shift','vardiyanın sonunda'],
-  ['next month','gelecek ay'],['by the finance team','finans ekibi tarafından'],
-  ['in the system','sistemde'],['before the store opens','mağaza açılmadan önce']
- ]);
- if(title.endsWith('— Past perfect passive'))return [
-  ['Had '+x+' been '+v+' before the store opened?',tr+' mağaza açılmadan önce '+earlier+'?'],
-  ['Had '+x+' been '+v+' by the end of the previous shift?',tr+' önceki vardiyanın sonuna kadar '+earlier+'?'],
-  ['Had '+x+' been '+v+' before the manager arrived?',tr+' yönetici gelmeden önce '+earlier+'?'],
-  ['Had '+x+' been '+v+' before the system failed?',tr+' sistem arızalanmadan önce '+earlier+'?']
- ];
- if(title.endsWith('— Negative questions'))return [
-  ["Hasn't "+x+" been "+v+" by the finance team?",tr+' finans ekibi tarafından '+ask(negative)],
-  ["Wasn't "+x+" "+v+" before the meeting?",tr+' toplantıdan önce '+ask(notDone)],
-  ["Isn't "+x+" being "+v+" in the system?",tr+' sistemde '+ask(notOngoing)],
-  ["Hasn't "+x+" been "+v+" for this month?",tr+' bu ay için '+ask(negative)]
- ];
- if(title.endsWith('— Third conditional'))return [
-  ['If '+x+' had been '+v+' earlier, would we have avoided the delay?',tr+' daha erken '+conditional+', gecikmeyi önleyebilir miydik?'],
-  ['Would the manager have been informed if '+x+' had been '+v+'?',tr+' '+conditional+', yönetici bilgilendirilir miydi?'],
-  ['If '+x+' had been '+v+' on time, would the audit have gone more smoothly?',tr+' zamanında '+conditional+', denetim daha sorunsuz ilerler miydi?'],
-  ['Would we have found the discrepancy if '+x+' had been '+v+' yesterday?',tr+' dün '+conditional+', farkı tespit eder miydik?']
- ];
- if(title.endsWith('— Third conditional inversion'))return [
-  ['Had '+x+' been '+v+' earlier, would we have avoided the delay?',tr+' daha erken '+conditional+', gecikmeyi önleyebilir miydik?'],
-  ['Had '+x+' been '+v+', would the manager have been informed?',tr+' '+conditional+', yönetici bilgilendirilir miydi?'],
-  ['Had '+x+' been '+v+' on time, would the audit have gone more smoothly?',tr+' zamanında '+conditional+', denetim daha sorunsuz ilerler miydi?'],
-  ['Had '+x+' been '+v+' yesterday, would we have found the discrepancy?',tr+' dün '+conditional+', farkı tespit eder miydik?']
- ];
- if(title.endsWith('— Past modal passive'))return [
-  ['Should '+x+' have been '+v+' last week?',tr+' geçen hafta '+perfect+' olmalı mıydı?'],
-  ['Should '+x+' have been '+v+' before the store closed?',tr+' mağaza kapanmadan önce '+perfect+' olmalı mıydı?'],
-  ['Should '+x+' have been '+v+' by the finance team?',tr+' finans ekibi tarafından '+perfect+' olmalı mıydı?'],
-  ['Should '+x+' have been '+v+' before the audit began?',tr+' denetim başlamadan önce '+perfect+' olmalı mıydı?']
- ];
- if(title.endsWith('— Passive questions'))return [
-  ['Where was '+x+' '+v+'?',tr+' nerede '+past+'?'],
-  ['How was '+x+' '+v+'?',tr+' nasıl '+past+'?'],
-  ['Why is '+x+' being '+v+' now?',tr+' neden şimdi '+ongoing+'?'],
-  ['When will '+x+' be '+v+'?',tr+' ne zaman '+future+'?']
- ];
- return [];
+ const keys=isComparison(section)?comparisonKeys:[sectionKey(section)].filter(Boolean);
+ if(!keys.length)return [];
+ const existing=section.examples||[],seen=new Set(existing.map(e=>exampleKey(e[0]))),used=new Set();
+ const initial=String(existing[0]?.[0]||'').toLowerCase();
+ const counts=t=>existing.filter(e=>e[0].toLowerCase().includes(t[1])).length;
+ const ordered=[...practiceSubjects].sort((a,b)=>counts(a)-counts(b));
+ const out=[];
+ // Summary: one fresh example per grammar form. Individual card: two distinct scenarios.
+ const requested=keys.length===1?[keys[0],keys[0]]:keys;
+ for(const key of requested){
+  let found=null;
+  for(const t of ordered){
+   if(initial.includes(t[1])||used.has(t[1]))continue;
+   const candidates=patterns(t)[key].examples;
+   const candidate=candidates.find(e=>!seen.has(exampleKey(e[0])));
+   if(candidate){found=[t,candidate];break}
+  }
+  if(!found)continue;
+  const [t,e]=found;used.add(t[1]);seen.add(exampleKey(e[0]));out.push(e);
+ }
+ return out;
 }
