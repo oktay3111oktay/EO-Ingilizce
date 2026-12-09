@@ -1,3 +1,7 @@
+## 0.3.106
+- Keep all Learning Coach examples when collapsing a topic; reopen the full set before requesting new examples.
+- Update only the selected topic. Add instant contextual examples, cancellation and a 45-second limit for AI requests.
+
 ## 0.3.105
 - Edit the suggested Learning Coach title before starring the lesson; retain the custom title on subsequent updates.
 - Move the original saved date and time to the bottom of each saved card and the lesson detail.
