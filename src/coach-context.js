@@ -100,3 +100,80 @@ export function coachExplanationRows(query,sections=[]){
  if(!/^(?:(?:peki|lutfen)\s+)*(?:(?:bu|bunu|bunlari|bunlarin|ornekleri|bu ornekleri|bu kaliplari|kaliplari|onceki cevabi|bunlarin aciklamasini)\s+)?(?:acikla(?:r misin|yabilir misin|masini yap|masini ver)?|anlat(?:ir misin|abilir misin)?|aciklama (?:yap|ver|istiyorum|yazar misin|yaz)|explain(?: these| this| them)?)(?:\s+lutfen)?[.!?]*$/.test(q))return [];
  return sections.filter(s=>s.explanation&&s.examples?.length>=2&&!s.showExplanation).slice(-8).map(s=>({title:s.title,explanation:s.explanation,examples:s.examples}));
 }
+
+/* Reviewed extensions for contextual passive-question lessons. Keep the exact subject
+   from this card rather than borrowing the subject of a later follow-up. */
+export function extraContextExamples(section){
+ const sample=String(section?.examples?.[0]?.[0]||''),title=String(section?.title||'');
+ const t=[...subjects,generic].find(([,en])=>sample.toLowerCase().includes(en.toLowerCase()));
+ if(!t)return [];
+ const [,x,tr,v]=t,[past,ongoing,perfect,negative,should,future,conditional,routine,earlier,notDone,notOngoing]=verbs[v];
+ const pairs=(prefix,verb,ending,items)=>items.map(([en,tu])=>[prefix+x+' '+ending+v+' '+en+'?',tr+' '+tu+' '+ask(verb)]);
+ if(title.endsWith('— Present continuous passive'))return pairs('Is ',ongoing,'being ',[
+  ['by the finance team','finans ekibi tarafından'],['in the system','sistem üzerinden'],
+  ['at the head office','genel merkezde'],['as part of the audit','denetim kapsamında'],
+  ['under the new procedure','yeni prosedüre göre'],['by the responsible employee','sorumlu çalışan tarafından'],
+  ['in accordance with company policy','şirket politikasına uygun olarak'],['with the latest figures','en güncel rakamlarla']
+ ]);
+ if(title.endsWith('— Present perfect passive'))return pairs('Has ',perfect,'been ',[
+  ['by the finance team','finans ekibi tarafından'],['in the system','sistemde'],
+  ['for this month','bu ay için'],['since the shift began','vardiya başladığından beri'],
+  ['in accordance with company policy','şirket politikasına uygun olarak'],['with the latest figures','en güncel rakamlarla'],
+  ['as part of the audit','denetim kapsamında'],['by the responsible employee','sorumlu çalışan tarafından']
+ ]);
+ if(title.endsWith('— Past simple passive'))return pairs('Was ',past,'',[
+  ['on Monday','pazartesi günü'],['before the meeting','toplantıdan önce'],
+  ['at the end of the shift','vardiyanın sonunda'],['by the finance team yesterday','dün finans ekibi tarafından'],
+  ['last month','geçen ay'],['during the audit','denetim sırasında'],
+  ['before the store closed','mağaza kapanmadan önce'],['two days ago','iki gün önce']
+ ]);
+ if(title.endsWith('— Modal passive'))return pairs('Should ',should,'be ',[
+  ['before the meeting','toplantıdan önce'],['by the end of the day','gün sonuna kadar'],
+  ['by the finance team','finans ekibi tarafından'],['in the system','sistemde'],
+  ['before the store opens','mağaza açılmadan önce'],['in accordance with the procedure','prosedüre uygun olarak'],
+  ['with the latest figures','en güncel rakamlarla'],['before the next audit','bir sonraki denetimden önce']
+ ]);
+ if(title.endsWith('— Present simple passive'))return pairs('Is ',routine,'',[
+  ['every morning','her sabah'],['at the end of each shift','her vardiyanın sonunda'],
+  ['on Mondays','pazartesi günleri'],['by the finance team','finans ekibi tarafından'],
+  ['every month','her ay'],['before the store closes','mağaza kapanmadan önce'],
+  ['in accordance with the procedure','prosedüre uygun olarak'],['in the system','sistemde']
+ ]);
+ if(title.endsWith('— Future passive'))return pairs('Will ',future,'be ',[
+  ['before the meeting','toplantıdan önce'],['by Friday','cuma gününe kadar'],
+  ['after the audit','denetimden sonra'],['at the end of the shift','vardiyanın sonunda'],
+  ['next month','gelecek ay'],['by the finance team','finans ekibi tarafından'],
+  ['in the system','sistemde'],['before the store opens','mağaza açılmadan önce']
+ ]);
+ if(title.endsWith('— Past perfect passive'))return [
+  ['Had '+x+' been '+v+' before the store opened?',tr+' mağaza açılmadan önce '+earlier+'?'],
+  ['Had '+x+' been '+v+' by the end of the previous shift?',tr+' önceki vardiyanın sonuna kadar '+earlier+'?'],
+  ['Had '+x+' been '+v+' before the manager arrived?',tr+' yönetici gelmeden önce '+earlier+'?'],
+  ['Had '+x+' been '+v+' before the system failed?',tr+' sistem arızalanmadan önce '+earlier+'?']
+ ];
+ if(title.endsWith('— Negative questions'))return [
+  ["Hasn't "+x+" been "+v+" by the finance team?",tr+' finans ekibi tarafından '+ask(negative)],
+  ["Wasn't "+x+" "+v+" before the meeting?",tr+' toplantıdan önce '+ask(notDone)],
+  ["Isn't "+x+" being "+v+" in the system?",tr+' sistemde '+ask(notOngoing)],
+  ["Hasn't "+x+" been "+v+" for this month?",tr+' bu ay için '+ask(negative)]
+ ];
+ if(title.endsWith('— Third conditional'))return [
+  ['If '+x+' had been '+v+' earlier, would we have avoided the delay?',tr+' daha erken '+conditional+', gecikmeyi önleyebilir miydik?'],
+  ['Would the manager have been informed if '+x+' had been '+v+'?',tr+' '+conditional+', yönetici bilgilendirilir miydi?'],
+  ['If '+x+' had been '+v+' on time, would the audit have gone more smoothly?',tr+' zamanında '+conditional+', denetim daha sorunsuz ilerler miydi?'],
+  ['Would we have found the discrepancy if '+x+' had been '+v+' yesterday?',tr+' dün '+conditional+', farkı tespit eder miydik?']
+ ];
+ if(title.endsWith('— Past modal passive'))return [
+  ['Should '+x+' have been '+v+' last week?',tr+' geçen hafta '+perfect+' olmalı mıydı?'],
+  ['Should '+x+' have been '+v+' before the store closed?',tr+' mağaza kapanmadan önce '+perfect+' olmalı mıydı?'],
+  ['Should '+x+' have been '+v+' by the finance team?',tr+' finans ekibi tarafından '+perfect+' olmalı mıydı?'],
+  ['Should '+x+' have been '+v+' before the audit began?',tr+' denetim başlamadan önce '+perfect+' olmalı mıydı?']
+ ];
+ if(title.endsWith('— Passive questions'))return [
+  ['Where was '+x+' '+v+'?',tr+' nerede '+past+'?'],
+  ['How was '+x+' '+v+'?',tr+' nasıl '+past+'?'],
+  ['Why is '+x+' being '+v+' now?',tr+' neden şimdi '+ongoing+'?'],
+  ['When will '+x+' be '+v+'?',tr+' ne zaman '+future+'?']
+ ];
+ return [];
+}
