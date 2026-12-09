@@ -50,9 +50,7 @@ function patterns(t){
  ['Could '+x+' have been '+v+' earlier?',tr+' daha önce '+perfect+' olabilir mi?'],
  ['Might '+x+' have been '+v+' already?',tr+' çoktan '+perfect+' olabilir mi?'],
  ['Must '+x+' have been '+v+' before the meeting?',tr+' toplantıdan önce '+perfect+' olması şart mıydı?'],
- ['Would '+x+' have been '+v+' without our help?',tr+' yardımımız olmadan '+conditional.replace(/saydı$|seydi$/,'')+' olur muydu?']);
- // Avoid mechanically deriving Turkish conditional suffixes for the last modal.
- p.regret.examples[5][1]=tr+' yardımımız olmadan '+perfect+' olur muydu?';
+ ['Would '+x+' have been '+v+' without our help?',tr+' yardımımız olmadan '+perfect+' olur muydu?']);
  p.regret.explanation+=' Could/Might have been geçmiş olasılığı; Must have been güçlü çıkarım veya bağlamda zorunluluk; Would have been varsayımsal sonucu ifade eder.';
  p.negative.examples.push(
  ["Isn't "+x+" "+v+" regularly?",tr+' düzenli olarak '+routine.replace(/ır$|ir$|ur$|ür$/,'')+' mı?'],
@@ -172,10 +170,6 @@ const formTitle={pastProgress:'Was / Were … being V3?',futurePerfect:'Will …
 const sectionKey=s=>Object.keys(patternSuffix).find(k=>String(s?.title||'').endsWith('— '+patternSuffix[k]));
 const isComparison=s=>String(s?.title||'').startsWith('Passive question forms');
 const exampleKey=e=>fold(e).replace(/[.!?]+$/,'');
-function invertedPair(pair){
- const m=String(pair?.[0]||'').match(/^If\s+(.+?)\s+had\s+been\s+(.+?),\s*(.+\?)$/i);
- return m?['Had '+m[1]+' been '+m[2]+', '+m[3],pair[1]]:null;
-}
 // Upgrade older saved lessons on opening without deleting or rewriting any existing examples.
 // Original and additional examples are stored together, with a stable boundary.
 export function originalExampleCount(s){
@@ -215,7 +209,7 @@ export function completeCoachAlternatives(sections){
   if(t&&(isComparison(s)||key)){
    const reviewed=isComparison(s)?comparison(t):patterns(t)[key];
    // Put the complete reviewed set first. Retain older original wording and all extra examples.
-   const next=appendUnique(reviewed.examples,original);
+   const next=appendUnique(reviewed.examples.map(e=>original.find(x=>sameExample(x,e))||e),original);
    s.examples=[...next,...extra];s.originalCount=next.length;s.explanation=reviewed.explanation;
    if(oldShown!==undefined)s.shown=allShown?s.examples.length:oldShown>=oldOriginal?oldShown+next.length-oldOriginal:oldShown;
   }
