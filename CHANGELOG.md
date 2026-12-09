@@ -1,3 +1,7 @@
+## 0.3.108
+- Distinguish added Learning Coach examples in orange below originals; preserve all examples and original boundaries in Saved lessons.
+- Show less hides added examples first, then collapses originals to two. More examples restores originals, then added examples, before generating new ones.
+
 ## 0.3.107
 - Include Had inversion directly in the passive comparison and upgrade old saved lessons when opened.
 - Add different subjects and verbs for More examples, with a full nine-pattern batch for the comparison card. Remove the More examples Cancel button.
