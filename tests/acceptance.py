@@ -345,8 +345,8 @@ with sync_playwright() as p:
     expect(page.locator(".quick-suspect")).to_have_count(0)
     page.locator("#problem").fill("Could have, should have ve might have hangi durumlarda kullanılıyor? Bana business English ile ilgili üç örnek verir misin?")
     page.locator('[data-act="quick-send"][data-val="main"]').click()
-    expect(page.locator(".quick-topic h2")).to_have_text(["Could have + V3","Should have + V3","Might have + V3"])
-    expect(page.locator(".quick-example")).to_have_count(3)
+    expect(page.locator(".quick-topic h2")).to_have_text(["Learning overview — All relevant forms","Could have + V3","Should have + V3","Might have + V3"])
+    assert page.locator(".quick-topic").first.locator(".quick-example").count()>=6
     expect(page.locator(".quick-example").first).to_contain_text("We could have avoided the loss with better controls.")
     ctx.close()
     # Browser recognition uses an explicit consent choice; simulated browser service.
@@ -376,7 +376,7 @@ with sync_playwright() as p:
     page.locator("#problem").fill("Could have ve should have arasındaki farkı anlamıyorum.")
     expect(page.locator(".quick-suspect")).to_have_count(0)
     page.locator("#problem").press("Enter")
-    expect(page.locator(".quick-topic h2")).to_have_text(["Could have + V3","Should have + V3"])
+    expect(page.locator(".quick-topic h2")).to_have_text(["Learning overview — All relevant forms","Could have + V3","Should have + V3"])
     assert page.evaluate("window.__speechLanguage")=="tr-TR"
     expect(page.locator('[data-act="quick-send"][data-val="main"]')).to_have_attribute("aria-label","Send")
     # Reload with localStorage permission missing; the separate device database must restore consent.
