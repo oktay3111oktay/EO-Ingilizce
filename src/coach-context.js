@@ -43,9 +43,9 @@ function patterns(t){
  ['Can '+x+' be '+v+' today?',tr+' bugün '+ask(possible)],
  ['Could '+x+' be '+v+' by Friday?',tr+' cumaya kadar '+ask(possible)],
  ['May '+x+' be '+v+' remotely?',tr+' uzaktan '+ask(possible)],
- ['Would '+x+' be '+v+' if necessary?',tr+' gerekirse '+ask(routine)]);
+ ['Would '+x+' be '+v+' if we had more time?',tr+' daha fazla zamanımız olsaydı '+ask(routine).replace('?','ydı?')]);
  p.obligation.explanation+=' Can/Could/May olasılık veya izin, Would koşula bağlı beklenti bildirir.';
- p.obligation.examples[1][1]=tr+' bugün '+perfect+' olmak zorunda mı?';
+ p.obligation.examples[1][1]=tr+' bugün '+should.replace(/malı$/,'ması').replace(/meli$/,'mesi')+' zorunlu mu?';
  p.regret.examples.push(
  ['Could '+x+' have been '+v+' earlier?',tr+' daha önce '+perfect+' olabilir mi?'],
  ['Might '+x+' have been '+v+' already?',tr+' çoktan '+perfect+' olabilir mi?'],
@@ -73,7 +73,7 @@ function patterns(t){
 const legacyComparisonKeys=['past','progress','perfect','obligation','negative','conditional','inversion','routine','future'];
 const comparisonKeys=['routine','past','progress','pastProgress','perfect','earlier','future','futurePerfect','obligation','regret','negative','conditional','inversion','wh'];
 // One representative for each distinct construction, not just one per tense.
-const comparisonSlots=()=>{const p=patterns(generic);return comparisonKeys.flatMap(k=>(['obligation','regret','negative','conditional','inversion','wh'].includes(k)?p[k].examples.map((_,i)=>i):[0]).map(i=>[k,i]))};
+const comparisonSlots=()=>{const p=patterns(generic);return comparisonKeys.flatMap(k=>k==='conditional'?[['conditional',0],['inversion',0],['conditional',1],['inversion',2],['inversion',1]]:k==='inversion'?[]:(['obligation','regret','negative','wh'].includes(k)?p[k].examples.map((_,i)=>i):[0]).map(i=>[k,i]))};
 function comparison(t){
  const p=patterns(t);
  return row('Passive question forms — Aynı iş, farklı anlamlar','Was = bitmiş geçmiş; is being = şu anda devam ediyor; has been = şimdiye kadar; should be = beklenti; hasn’t been = olumsuz teyit; if … had been / had … been = gerçekleşmemiş geçmiş koşul; is = rutin; will be = gelecek. “Yapıldı mı?” bağlama göre Was …? veya Has … been? olabilir. Örneklerde zaman ifadesi farkı netleştirir.',comparisonSlots().map(([k,i])=>p[k].examples[i]));
