@@ -1,3 +1,8 @@
+## 0.3.116
+- Compact side-by-side Archive and My Vocabulary shortcuts with unchanged premium 3D icons; keep My Vocabulary on one line.
+- Remove utility buttons from Modes. Retain Backup in menu and optional import/visual tools under Settings.
+- Move the original photo attribution, source, license and display modification notice to About & Credits.
+
 ## 0.3.115
 - Invitation link opens a dedicated installation page with browser-provided confirmation or platform instructions.
 - First-time invited or installed learners choose a local username; existing records and icons remain unchanged. Firebase stays disabled.
