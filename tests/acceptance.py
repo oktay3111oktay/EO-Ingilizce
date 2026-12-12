@@ -204,9 +204,12 @@ with sync_playwright() as p:
         page.locator("#personalWordDialog [data-pv='close']").click()
         expect(page.locator(".be-example-row .personal-phrase")).to_have_count(0)
         expect(page.locator(".be-examples > ol [data-act='be-example-audio']")).to_have_count(3)
-        page.locator(".be-examples > ol > li").first.get_by_text("audit",exact=True).click()
+        audit_token=page.locator(".be-examples > ol > li").get_by_text("audit",exact=True).first
+        original_sentence=audit_token.evaluate("el=>JSON.parse(el.dataset.val).en")
+        audit_token.click()
         expect(page.locator("#personalWordDialog .personal-context")).to_have_count(0)
-        assert page.locator("#pvExamples").input_value().splitlines()[0].startswith("The audit covered 25 retail stores.")
+        assert page.locator("#pvExamples").input_value().splitlines()[0].split(" ||| ")[0]==original_sentence
+        expect(page.locator("#pvStatus")).to_contain_text("The AI did not provide a complete valid card.")
         page.locator("#personalWordDialog [data-pv='close']").click()
         page.evaluate("""()=>{window.__beSpoken=[];Object.defineProperty(window.speechSynthesis,'getVoices',{configurable:true,value:()=>[{lang:'en-US',localService:true,voiceURI:'test'}]});Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(text){this.text=text}}});Object.defineProperty(window.speechSynthesis,'speak',{configurable:true,value:u=>{window.__beSpoken.push(u.text);setTimeout(()=>u.onend?.(),10)}});Object.defineProperty(window.speechSynthesis,'cancel',{configurable:true,value:()=>{}})}""")
         page.locator('[data-act="be-word-audio"]').click()
