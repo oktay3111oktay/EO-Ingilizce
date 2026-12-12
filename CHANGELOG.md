@@ -1,3 +1,6 @@
+## 0.3.118
+- Place compact original 3D Archive and My Vocabulary shortcuts to the right of Departments, centered vertically with symmetrical spacing. Remove department count and fixed bottom bar.
+
 ## 0.3.117
 - Two small fixed 3D shortcuts at the bottom of Vocabulary; departments start immediately below the unchanged hero. Remove photo summary and catalog footer.
 - Optional simple Update button without additional confirmation on the existing legacy device; invited users retain postpone and skip choices.
