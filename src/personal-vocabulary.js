@@ -10,13 +10,14 @@ const reviewed={
  reconciliation:{tr:'mutabakat',definition:'Comparing records to identify and resolve differences.',partOfSpeech:'Noun',pronunciation:'/ˌrekənsɪliˈeɪʃən/',synonyms:'matching, verification (in accounting contexts)',family:'reconcile, reconciled',examples:[['The daily cash reconciliation revealed a shortage.','Günlük kasa mutabakatı bir açık ortaya çıkardı.'],['Finance performed the stock reconciliation.','Finans ekibi stok mutabakatını gerçekleştirdi.'],['The reconciliation must be reviewed independently.','Mutabakat bağımsız olarak incelenmelidir.']]},
  impartially:{tr:'tarafsız bir şekilde; objektif olarak',definition:'Without favouring one person or side over another.',partOfSpeech:'Adverb',pronunciation:'/ɪmˈpɑːʃəli/',synonyms:'objectively, fairly, neutrally',family:'impartial, impartiality',examples:[['Auditors must act impartially.','Denetçiler tarafsız davranmalıdır.'],['All candidates should be evaluated impartially.','Tüm adaylar tarafsız bir şekilde değerlendirilmelidir.'],['The committee investigated the complaint impartially.','Komite şikâyeti tarafsız bir şekilde araştırdı.']]}
 };
+Object.assign(reviewed,{"corroborate":{"tr":"destekleyici kanıtla doğrulamak; teyit etmek","definition":"To support a statement or finding with independent evidence.","synonyms":"substantiate, confirm, verify, support","examples":[["The auditor used bank records to corroborate the allegation.","Denetçi iddiayı destekleyici kanıtla doğrulamak için banka kayıtlarını kullandı."],["Witness statements helped corroborate the findings.","Tanık ifadeleri bulguların doğrulanmasına yardımcı oldu."],["We need additional evidence to corroborate the employee's account.","Çalışanın anlatımını doğrulamak için ek kanıta ihtiyacımız var."],["The investigator reviewed security footage to corroborate the timeline.","Soruşturmacı olayların zaman sırasını doğrulamak için güvenlik görüntülerini inceledi."]]},"corroboration":{"tr":"destekleyici kanıtla doğrulama; teyit","definition":"Confirmation of a statement or finding through independent supporting evidence.","synonyms":"confirmation, substantiation, verification","examples":[["The allegation requires corroboration from independent sources.","İddianın bağımsız kaynaklarca doğrulanması gerekir."],["The auditor sought corroboration of the reported cash shortage.","Denetçi bildirilen kasa açığını doğrulayan ek kanıt aradı."],["The investigation report included corroboration from transaction records.","Soruşturma raporu işlem kayıtlarından elde edilen destekleyici kanıtları içeriyordu."],["Without corroboration, the witness's account remained unverified.","Destekleyici kanıt olmadan tanığın anlatımı doğrulanmamış olarak kaldı."]]},"corroborated":{"tr":"destekleyici kanıtla doğruladı; teyit etti","definition":"Supported a statement or finding with independent evidence.","synonyms":"confirmed, substantiated, verified","examples":[["The receipts corroborated the cashier's statement.","Fişler kasiyerin ifadesini doğruladı."],["Security footage corroborated the reported incident.","Güvenlik görüntüleri bildirilen olayı doğruladı."],["The bank statements corroborated the audit finding.","Banka ekstreleri denetim bulgusunu destekledi."],["Two independent witnesses corroborated the sequence of events.","İki bağımsız tanık olayların sırasını doğruladı."]]}});
 const reviewedFourth={"maintained":["The company maintained adequate insurance coverage throughout the year.","Şirket yıl boyunca yeterli sigorta teminatını sürdürdü."],"examination":["The examination revealed weaknesses in access controls.","İnceleme erişim kontrollerindeki zayıflıkları ortaya çıkardı."],"handled":["The logistics team handled the damaged goods separately.","Lojistik ekibi hasarlı ürünleri ayrı olarak işleme aldı."],"misbehaviour":["Managers must address misbehaviour consistently.","Yöneticiler uygunsuz davranışları tutarlı biçimde ele almalıdır."],"reconciliation":["The monthly bank reconciliation identified an outstanding transfer.","Aylık banka mutabakatı henüz sonuçlanmamış bir transferi belirledi."],"impartially":["The panel assessed the supplier bids impartially.","Heyet tedarikçi tekliflerini tarafsızca değerlendirdi."]};
-export function reviewedPersonalWord(term,{minimum=3}={}){const k=vocabularyKey(term);if(!Object.hasOwn(reviewed,k))return null;const row=structuredClone(reviewed[k]);if(minimum>=4&&Object.hasOwn(reviewedFourth,k))row.examples.push([...reviewedFourth[k]]);return row}
+export function reviewedPersonalWord(term,{minimum=3}={}){const k=vocabularyKey(term);if(!Object.hasOwn(reviewed,k))return null;const row=structuredClone(reviewed[k]);if(minimum>=4&&row.examples.length<4&&Object.hasOwn(reviewedFourth,k))row.examples.push([...reviewedFourth[k]]);return row}
 export function personalExamples(rows,term){
  const seen=new Map(),out=[],target=vocabularyKey(term);
  for(const row of Array.isArray(rows)?rows:[]){
   const en=clean(Array.isArray(row)?row[0]:row),tr=clean(Array.isArray(row)?row[1]:'');
-  const k=vocabularyKey(en);if(!en||!target||!(' '+k.replace(/[^a-z' -]/g,' ').replace(/\s+/g,' ')+' ').includes(' '+target+' '))continue;if(seen.has(k)){const pair=out[seen.get(k)];if(!pair[1]&&tr)pair[1]=tr;continue}seen.set(k,out.length);out.push([en,tr]);
+  const normalized=vocabularyKey(en).replace(/[–—]/g,'-'),k=normalized.replace(/[.!?]+$/,'').trim();if(!en||!target||!(' '+normalized.replace(/[^a-z' -]/g,' ').replace(/\s+/g,' ').trim()+' ').includes(' '+target.replace(/[–—]/g,'-')+' '))continue;if(seen.has(k)){const pair=out[seen.get(k)];if(!pair[1]&&tr)pair[1]=tr;continue}seen.set(k,out.length);out.push([en,tr]);
  }
  return out.slice(0,100);
 }
@@ -24,6 +25,27 @@ export function personalExamples(rows,term){
 export function personalExampleRows(term,contexts=[],examples=[]){
  const originals=personalExamples(contexts,term),rows=personalExamples(examples,term);
  return personalExamples([...originals.slice(0,1),...rows,...originals.slice(1)],term);
+}
+// Reuse authentic existing sentences from the study corpus before asking the model.
+export function corpusPersonalExamples(term,departments,preferred){
+ const ordered=[...departments].sort((a,b)=>Number(b.id===preferred)-Number(a.id===preferred));
+ return personalExamples(ordered.flatMap(d=>d.words.flatMap(w=>(w.examples||[]).map(e=>[e,w.translations?.[e]||'']))),term);
+}
+export function cleanPersonalSynonyms(value,term){
+ const text=clean(value).replace(/^(?:the\s+)?synonyms?\s+(?:of|for)\s+.+?\s+(?:include|are)\s*[: ]*/i,'');
+ return [...new Set(text.split(/[,;|]/).map(s=>s.trim().replace(/[.!]+$/,'')).filter(s=>validTerm(s)&&s.split(/\s+/).length<=5&&vocabularyKey(s)!==vocabularyKey(term)&&validPersonalContent(s)))].slice(0,5).join(', ');
+}
+// Accept real English sentences even when the local model cannot supply a translation.
+export function parsePersonalExampleLines(raw,term){
+ const rows=[];
+ for(const line of String(raw||'').replace(/\*\*/g,'').split(/\r?\n/)){
+  const body=line.trim().replace(/^(?:[-*•]|\d+[.)])\s+/,'').replace(/^(?:EXAMPLE|SENTENCE)(?:\s*\d+)?\s*:\s*/i,'');
+  if(!body||/^(?:MEANING|DEFINITION|TYPE|IPA|SYNONYMS|FAMILY|TRANSLATION)\s*:/i.test(body))continue;
+  const pair=body.split(/\s*\|\|\|?\s*/);const en=pair[0]?.trim(),tr=pair[1]?.trim()||'';
+  if(!validPersonalContent(en)||en.split(/\s+/).length<3||!/^[A-Za-z]/.test(en)||!/[.!?]["']?$/.test(en))continue;
+  rows.push([en,validPersonalContent(tr)&&vocabularyKey(tr)!==vocabularyKey(en)?tr:'']);
+ }
+ return personalExamples(rows,term);
 }
 export function personalWordFromCatalog(w){return {tr:w.tr,definition:w.definition,examples:(w.examples||[]).map(e=>[e,w.translations?.[e]||''])}}
 // Reject instruction echoes and placeholders before they enter the editable card.
@@ -42,7 +64,7 @@ export function parsePersonalWord(raw,term,{partial=false}={}){
    if(pair.length===2&&validPersonalContent(pair[0])&&validPersonalContent(pair[1])&&vocabularyKey(pair[0])!==vocabularyKey(pair[1])&&pair[0].split(/\s+/).length>=3)out.examples.push(pair);
   }else if(validPersonalContent(v)&&!(label==='MEANING'&&vocabularyKey(v)===vocabularyKey(term)))out[fields[label]]=clean(v);
  }
- out.examples=personalExamples(out.examples,term);
+ out.examples=personalExamples([...out.examples,...parsePersonalExampleLines(raw,term)],term);if(out.synonyms)out.synonyms=cleanPersonalSynonyms(out.synonyms,term);
  if(!partial&&(!out.tr||!out.definition||out.examples.length<3))throw Error('The AI response was incomplete. Edit the fields or retry.');
  return out;
 }
