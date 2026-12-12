@@ -3,14 +3,15 @@ export const vocabularyKey=value=>String(value||'').normalize('NFKC').toLowerCas
 const clean=(value,max=500)=>typeof value==='string'?value.trim().slice(0,max):'';
 export function validTerm(value){return /^[A-Za-z][A-Za-z'’ -]{0,99}$/.test(String(value||'').trim())}
 const reviewed={
+ reconciliation:{tr:'mutabakat',definition:'Comparing records to identify and resolve differences.',partOfSpeech:'Noun',pronunciation:'/ˌrekənsɪliˈeɪʃən/',synonyms:'matching, verification (in accounting contexts)',family:'reconcile, reconciled',examples:[['The daily cash reconciliation revealed a shortage.','Günlük kasa mutabakatı bir açık ortaya çıkardı.'],['Finance performed the stock reconciliation.','Finans ekibi stok mutabakatını gerçekleştirdi.'],['The reconciliation must be reviewed independently.','Mutabakat bağımsız olarak incelenmelidir.']]},
  impartially:{tr:'tarafsız bir şekilde; objektif olarak',definition:'Without favouring one person or side over another.',partOfSpeech:'Adverb',pronunciation:'/ɪmˈpɑːʃəli/',synonyms:'objectively, fairly, neutrally',family:'impartial, impartiality',examples:[['Auditors must act impartially.','Denetçiler tarafsız davranmalıdır.'],['All candidates should be evaluated impartially.','Tüm adaylar tarafsız bir şekilde değerlendirilmelidir.'],['The committee investigated the complaint impartially.','Komite şikâyeti tarafsız bir şekilde araştırdı.']]}
 };
 export function reviewedPersonalWord(term){const k=vocabularyKey(term);return Object.hasOwn(reviewed,k)?structuredClone(reviewed[k]):null}
 export function personalExamples(rows,term){
- const seen=new Set(),out=[],target=vocabularyKey(term);
+ const seen=new Map(),out=[],target=vocabularyKey(term);
  for(const row of Array.isArray(rows)?rows:[]){
   const en=clean(Array.isArray(row)?row[0]:row),tr=clean(Array.isArray(row)?row[1]:'');
-  const k=vocabularyKey(en);if(!en||seen.has(k)||!(' '+k.replace(/[^a-z' -]/g,' ')+' ').includes(' '+target+' '))continue;seen.add(k);out.push([en,tr]);
+  const k=vocabularyKey(en);if(!en||!target||!(' '+k.replace(/[^a-z' -]/g,' ').replace(/\s+/g,' ')+' ').includes(' '+target+' '))continue;if(seen.has(k)){const pair=out[seen.get(k)];if(!pair[1]&&tr)pair[1]=tr;continue}seen.set(k,out.length);out.push([en,tr]);
  }
  return out.slice(0,100);
 }
