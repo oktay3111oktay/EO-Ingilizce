@@ -1,6 +1,6 @@
 import {cloudConfigured,cloudSignIn,cloudRegister,cloudReset,cloudResume,cloudSignOut} from './cloud-service.js?v=144';
 import {DEFAULT_PROFILE,defaultProfiles,createLocalProfile,renameLocalProfile,verifyPassword,normalizeUsername} from './local-profiles.js?v=144';
-import {bindProfile,readProfileRegistry,writeProfileRegistry} from './db.js?v=144';
+import {bindProfile,readProfileRegistry,writeProfileRegistry,load} from './db.js?v=144';
 
 const SESSION='english-local-profile-session-v1';
 const readSession=()=>sessionStorage.getItem(SESSION);
@@ -91,8 +91,24 @@ async function manageProfile(){
  addCloudLogin(form,status,async p=>{reloadForProfile(p.id)});
  button(form,'Close',close);
 }
-export async function initializeProfiles(){
+async function welcomeProfile(list){
+ return new Promise(resolve=>{
+  const {dialog,form,status,close}=profileDialog('Welcome to Business English');
+  dialog.addEventListener('cancel',e=>e.preventDefault());
+  form.append(element('p','Choose your name once to start learning. Your records stay on this device. No online account is required.'));
+  const name=input(form,'Your username');name.autocomplete='nickname';
+  const pass=input(form,'Local password (optional)','password');
+  const start=button(form,'Start learning',()=>guarded(start,status,async()=>{
+   const next=await renameLocalProfile(list,DEFAULT_PROFILE,name.value,pass.value);
+   await writeProfileRegistry(next,list);activate(next.find(p=>p.id===DEFAULT_PROFILE));close();resolve();
+  }));
+ });
+}
+export async function initializeProfiles({invited=false,installed=false}={}){
  const list=await registry(),session=readSession();
+ if((invited||installed)&&session===null&&list.length===1&&list[0].id===DEFAULT_PROFILE&&list[0].name==='Local profile'&&!list[0].password&&!await load()){
+  await welcomeProfile(list);document.getElementById('profileButton').onclick=()=>manageProfile().catch(e=>alert(String(e.message||e)));return;
+ }
  let p=list.find(x=>x.id===session)||(session===null?list.find(x=>x.id===DEFAULT_PROFILE&&!x.password):null);
  if(!p&&cloudConfigured&&session?.startsWith('cloud-')){try{p=await cloudResume(session)}catch{}}
  if(p)activate(p);else await chooseProfile(list);
