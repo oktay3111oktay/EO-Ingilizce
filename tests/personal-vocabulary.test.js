@@ -8,7 +8,9 @@ test('reviewed impartially card is bilingual and duplicate safe',()=>{
  assert.equal(Object.keys(second).length,1);
  const w=findPersonalWord(second,'Impartially');
  assert.equal(w.added,100);assert.equal(w.updated,200);assert.equal(w.contexts.length,2);assert.equal(w.examples.length,3);
- assert.equal(personalCard(w).examples.length,5);
+ assert.equal(personalCard(w).examples.length,4);
+ assert.equal(personalCard(w).examples[0],'The panel acted impartially.');
+ assert.equal(personalCard(w).additionalPersonalExamples.length,1);
 });
 test('catalog ID reused and personal records are independent',()=>{
  const draft={en:'impartially',department:'audit',...reviewedPersonalWord('impartially')};
@@ -39,4 +41,13 @@ test('maintained has a reviewed bilingual card and old hidden metadata is retain
 test('inline labeled fields are parsed without copying the next label into the meaning',()=>{
  const result=parsePersonalWord('MEANING: korudu; DEFINITION: Kept something in good condition.\nEXAMPLE: We maintained the system. ||| Sistemi koruduk.','maintained',{partial:true});
  assert.equal(result.tr,'korudu');assert.equal(result.definition,'Kept something in good condition.');assert.equal(result.examples.length,1);
+});
+
+test('selected original sentence is first and four examples are displayed without duplicates',()=>{
+ const row=reviewedPersonalWord('maintained'),original='We maintained the chain of custody for electronic evidence.';
+ const draft={en:'maintained',department:'audit',...row,contexts:[[original,'Elektronik delillerin muhafaza zincirini koruduk.']],examples:[[original,''],...row.examples]};
+ const saved=savePersonalWord({},draft,null,()=> 'personal-maintained',1);
+ const card=personalCard(saved['personal-maintained']);
+ assert.equal(card.examples.length,4);assert.equal(card.examples[0],original);assert.equal(new Set(card.examples).size,4);
+ assert.equal(card.translations[original],'Elektronik delillerin muhafaza zincirini koruduk.');
 });
