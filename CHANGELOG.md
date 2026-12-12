@@ -1,3 +1,7 @@
+## 0.3.113
+- Add a separate My Vocabulary area for restored personal cards; keep the department catalog unchanged.
+- Personal cards in My Vocabulary use existing full card controls and return to Archive after rating.
+
 ## 0.3.112
 - Show personally added vocabulary in orange in Archive, without changing learning-level colours.
 - Update mobile regression to match current per-example audio controls.
