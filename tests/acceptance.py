@@ -263,6 +263,7 @@ with sync_playwright() as p:
     page.route("https://api.openverse.org/v1/images/?*",lambda r:(legacy_requests.append(r.request.url),r.abort()))
     page.route("https://commons.wikimedia.org/w/api.php?*",lambda r:(legacy_requests.append(r.request.url),r.abort()))
     page.goto(BASE+"#vocab")
+    expect(page.locator(".be-depts")).to_be_visible()
     expect(page.locator('[data-act="be-photo-batch"]')).to_have_count(0)
     page.evaluate("""async data=>{const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('erkan-ingilizce-independent-v1',1);r.onsuccess=()=>resolve(r.result);r.onerror=reject});await new Promise((resolve,reject)=>{const t=db.transaction('state','readwrite'),store=t.objectStore('state'),r=store.get('app');r.onsuccess=()=>{const state=r.result;state.businessLearning={ratings:{},extra:{},cursor:{},photos:{'audit-audit':{kind:'photo',encoding:'raster',description:'Old photo',source:'Old credit',data}}};store.put(state,'app')};t.oncomplete=resolve;t.onerror=reject});db.close()}""","data:image/png;base64,"+base64.b64encode(png).decode())
     page.goto(BASE+"#department/audit")
