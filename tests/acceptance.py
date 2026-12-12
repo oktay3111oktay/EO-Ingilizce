@@ -370,6 +370,17 @@ with sync_playwright() as p:
     expect(page.locator(".quick-explanation")).to_contain_text("misxonduct → misconduct")
     expect(page.locator(".quick-example").first).to_contain_text("serious misconduct")
     expect(page.locator("#quickStatus-main")).to_have_text("Answer ready.")
+    expect(page.locator(".quick-example .personal-phrase")).to_have_count(0)
+    assert page.locator(".quick-example .personal-token").count()>0
+    expect(page.locator(".quick-more")).to_have_text("More examples")
+    page.locator("#coachQuickFollow").fill("Örneğin işe geç gelmek, mola saatlerine uymamak misbehaviour iken, zimmete oara germek misconduckt mı oluyor")
+    page.locator('[data-act="quick-send"][data-val="follow"]').click()
+    expect(page.locator(".quick-topic h2").last).to_have_text("Misconduct vs misbehaviour — workplace examples")
+    expect(page.locator(".quick-explanation").last).to_contain_text("gross misconduct")
+    expect(page.locator(".quick-explanation").last).to_contain_text("misconduckt → misconduct")
+    expect(page.locator(".quick-example .personal-phrase")).to_have_count(0)
+    expect(page.locator("#quickCancel")).to_have_count(0)
+    expect(page.locator('[data-act="quick-send"][data-val="follow"]')).to_be_enabled()
     ctx.close()
     # Browser recognition uses an explicit consent choice; simulated browser service.
     ctx=browser.new_context(viewport={"width":390,"height":844})
