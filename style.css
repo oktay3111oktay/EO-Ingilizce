@@ -218,7 +218,7 @@ body:has(main[data-page="home"]){background:var(--bg)}
 header .brand{font-size:clamp(12px,3.5vw,18px);letter-spacing:.045em}
 header #releaseCheck{font-size:10px;padding:4px 5px}
 @media(max-width:390px){header{gap:5px;padding-inline:9px}#micStatus{font-size:9px}#themeToggle,#menuToggle{min-width:30px;width:30px;height:34px}}
-main[data-page="home"],main[data-page="vocab"],main[data-page="business"],main[data-page^="department/"],main[data-page="archive"]{max-width:920px;--be-gold:#f2d28a;--be-white:#f4f7fb;--be-deep:#0b1b2b;--be-edge:#35516a}
+main[data-page="home"],main[data-page="vocab"],main[data-page="business"],main[data-page^="department/"],main[data-page="archive"],main[data-page="my-vocabulary"]{max-width:920px;--be-gold:#f2d28a;--be-white:#f4f7fb;--be-deep:#0b1b2b;--be-edge:#35516a}
 .be-hero{position:relative;isolation:isolate;min-height:152px;overflow:hidden;border-radius:18px;border:1px solid #55718b;background:#0d2537;display:flex;align-items:center;padding:20px;color:var(--be-white);box-shadow:0 6px 18px #101c3040}
 .be-hero img{position:absolute;right:0;top:0;width:66%;height:100%;object-fit:cover;z-index:-2}
 .be-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#091b2d 8%,#102639f5 36%,#10263955 78%,#10263915);z-index:-1}
