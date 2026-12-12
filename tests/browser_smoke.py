@@ -1,11 +1,15 @@
 """Isolated mobile regression, using typed responses; no microphone or private user records."""
 import os
+from uuid import uuid4
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright, expect
 
 BASE = os.environ.get("APP_URL", "http://127.0.0.1:8765/")
 with sync_playwright() as p, TemporaryDirectory() as tmp:
+    first_fixture = uuid4().hex
+    second_fixture = uuid4().hex
+    rejected_fixture = uuid4().hex
     b = p.chromium.launch(args=["--no-sandbox"])
     ctx = b.new_context(viewport={"width":390,"height":844}, is_mobile=True,
                         has_touch=True, accept_downloads=True)
@@ -125,6 +129,7 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     dialog=page.locator("#personalWordDialog")
     expect(dialog.locator("#pvTerm")).to_have_value("impartially")
     expect(dialog.locator("#pvMeaning")).to_have_value("tarafsız bir şekilde; objektif olarak")
+    assert len(dialog.locator("#pvExamples").input_value().splitlines())==4
     dialog.locator('[data-pv="save"][data-rating="0"]').click()
     expect(dialog).to_have_count(0)
     route("archive", ".be-review-tabs")
@@ -152,13 +157,15 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     page.locator('[data-act="be-rating"][data-val$=":50"]').click()
     expect(page.locator(".be-empty")).to_contain_text("No active personal words")
     route("department/audit", ".be-progress")
-    expect(page.locator(".be-progress")).to_contain_text("0 / 200 known")
+    expect(page.locator(".be-progress-foot small")).to_have_text("200 cards prepared")
     route("coach","#problem")
     page.locator("#problem").fill("Kasa mutabakatı yapıldı mı, yapılıyor mu, yapılmış mı? Soru kalıpları")
     click("quick-send","main")
     page.locator(".quick-topic").first.locator(".personal-token").filter(has_text="reconciliation").first.click()
     expect(dialog.locator("#pvTerm")).to_have_value("reconciliation")
-    expect(dialog.locator(".personal-context")).to_contain_text("cash reconciliation")
+    assert "cash reconciliation" in dialog.locator("#pvExamples").input_value().splitlines()[0].lower()
+    assert len(dialog.locator("#pvExamples").input_value().splitlines())==4
+    expect(dialog.locator(".personal-context")).to_have_count(0)
     dialog.locator('[data-pv="save"][data-rating="0"]').click()
     expect(dialog).to_have_count(0)
     route("archive",".be-review-tabs")
@@ -224,12 +231,12 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     page.locator("#profileButton").click()
     profile=page.locator(".account-dialog")
     profile.get_by_label("Username",exact=True).fill("First Learner")
-    profile.get_by_label("New password (optional)",exact=True).fill("owner-pass-123")
+    profile.get_by_label("New password (optional)",exact=True).fill(first_fixture)
     profile.get_by_role("button",name="Save profile",exact=True).click()
     expect(page.locator("#profileButton")).to_have_text("First Learner")
     page.locator("#profileButton").click()
     profile.get_by_label("New username",exact=True).fill("Second Learner")
-    profile.get_by_label("New password (minimum 8 characters)",exact=True).fill("second-pass-123")
+    profile.get_by_label("New password (minimum 8 characters)",exact=True).fill(second_fixture)
     profile.get_by_role("button",name="Create and switch",exact=True).click()
     expect(page.locator("#profileButton")).to_have_text("Second Learner",timeout=20000)
     route("archive",".be-review-tabs")
@@ -239,10 +246,10 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     profile.get_by_role("button",name="Switch profile / Sign out",exact=True).click()
     expect(profile).to_be_visible()
     profile.locator("#localProfileSelect").select_option(label="First Learner")
-    profile.get_by_label("Password",exact=True).fill("incorrect")
+    profile.get_by_label("Password",exact=True).fill(rejected_fixture)
     profile.get_by_role("button",name="Sign in",exact=True).click()
     expect(profile.get_by_role("status")).to_contain_text("Incorrect password")
-    profile.get_by_label("Password",exact=True).fill("owner-pass-123")
+    profile.get_by_label("Password",exact=True).fill(first_fixture)
     profile.get_by_role("button",name="Sign in",exact=True).click()
     expect(page.locator("#profileButton")).to_have_text("First Learner")
     route("archive",".be-review-tabs")
