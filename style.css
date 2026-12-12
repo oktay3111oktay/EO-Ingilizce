@@ -555,3 +555,17 @@ body:has(#nav.open) main>.be-pager{visibility:hidden}
 .release-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .release-actions button{white-space:normal}
 @media(max-width:480px){#profileButton{max-width:70px;font-size:11px;padding:4px}.release-notice{flex-wrap:wrap}.release-actions{justify-content:flex-start}}
+
+/* Invitation-only setup; existing application layout stays untouched. */
+.invite-install[hidden]{display:none!important}
+body.invite-mode{background:#081524;color:#f3f5f9;min-height:100dvh;display:grid;place-items:center}
+body.invite-mode>header,body.invite-mode>.shell,body.invite-mode>#releaseNotice{display:none!important}
+.invite-install{width:min(100% - 32px,440px);box-sizing:border-box;margin:24px auto;padding:30px 24px;text-align:center;border:1px solid #36495f;border-radius:24px;background:#102235;color:#f3f5f9;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 18px 60px #0005}
+.invite-install img{border-radius:24px;box-shadow:0 10px 24px #0005}
+.invite-install h1{font-size:clamp(23px,6vw,31px);color:#edcb81;margin:8px 0 0}
+.invite-install p,.invite-install small{color:#b5c6d9;line-height:1.5;margin:0}
+.invite-install button{width:100%;min-height:48px;border-radius:12px}
+.invite-install button[hidden]{display:none}
+.invite-install .primary{background:#edcb81;color:#081524;border-color:#edcb81;font-weight:700}
+#installContinue{background:transparent;border:1px solid #53677b;color:#f3f5f9}
+#installStatus:empty{display:none}
