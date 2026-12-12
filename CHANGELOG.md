@@ -1,3 +1,7 @@
+## 0.3.120
+- Reorder the 22 department tiles to the requested professional priority. Warehouse remains covered by Logistics rather than duplicated.
+- Remove redundant ready counts and compact cards while retaining 3D icons, known counts and progress bars.
+
 ## 0.3.119
 - Keep the three learner release choices on a single row with concise labels. Owner retains a single Update button without confirmation.
 
