@@ -1,5 +1,5 @@
-import {geminiCoachConfig as config} from './gemini-config.js?v=166';
-export function geminiPilotActive(c=config,search=''){return c.enabled===true&&(!c.pilotOnly||new URLSearchParams(search).get('gemini')==='1')}
+import {geminiCoachConfig as config} from './gemini-config.js?v=167';
+export function geminiPilotActive(c=config,search=''){const mode=new URLSearchParams(search).get('gemini');return c.enabled===true&&mode!=='0'&&(!c.pilotOnly||mode==='1')}
 export const geminiCoachEnabled=geminiPilotActive(config,typeof location==='undefined'?'':location.search);
 export function geminiConfigured(c=config){return !!(c.enabled&&c.firebase?.apiKey&&c.firebase?.projectId&&c.firebase?.appId&&c.recaptchaSiteKey&&c.model)}
 const instructions='You are a Business English teacher for Turkish speakers. Answer the exact current question, including multiword terms, directly. Prior conversation is context. Explain ambiguity rather than silently replacing terms. Use natural, accurate Turkish translations and distinct business scenarios. Never invent facts or placeholders.';
@@ -20,7 +20,7 @@ export function parseGeminiCoach(raw,mode,count){
 }
 let pending,appCheckInstance;
 let consent=false;
-function requireConsent(){if(consent)return;if(typeof window==='undefined')throw Error('Gemini requires a browser.');if(!window.confirm('Learning Coach will send your question and relevant lesson context to Google Gemini. Free-tier data may be used to improve Google products. Do not include confidential or personal information. Continue?'))throw Error('Gemini consent declined. Your question is kept.');consent=true;}
+function requireConsent(){if(consent)return;if(typeof window==='undefined')throw Error('Gemini requires a browser.');if(!window.confirm('Learning Coach sorunu ve ilgili ders bağlamını Google Gemini’ye gönderecek. Ücretsiz kullanımda veriler Google ürünlerini geliştirmek için kullanılabilir. Gizli veya kişisel bilgi yazma. Devam edilsin mi?'))throw Error('Gemini consent declined. Your question is kept.');consent=true;}
 async function sdk(){
  if(!geminiConfigured())throw Error('Gemini free project and App Check are not configured.');
  return pending||=(async()=>{
