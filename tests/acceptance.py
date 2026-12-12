@@ -209,7 +209,8 @@ with sync_playwright() as p:
         audit_token.click()
         expect(page.locator("#personalWordDialog .personal-context")).to_have_count(0)
         assert page.locator("#pvExamples").input_value().splitlines()[0].split(" ||| ")[0]==original_sentence
-        expect(page.locator("#pvStatus")).to_contain_text("The AI did not provide a complete valid card.")
+        expect(page.locator("#pvStatus")).to_contain_text("Review the card")
+        assert len(page.locator("#pvExamples").input_value().splitlines())==4
         page.locator("#personalWordDialog [data-pv='close']").click()
         page.evaluate("""()=>{window.__beSpoken=[];Object.defineProperty(window.speechSynthesis,'getVoices',{configurable:true,value:()=>[{lang:'en-US',localService:true,voiceURI:'test'}]});Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(text){this.text=text}}});Object.defineProperty(window.speechSynthesis,'speak',{configurable:true,value:u=>{window.__beSpoken.push(u.text);setTimeout(()=>u.onend?.(),10)}});Object.defineProperty(window.speechSynthesis,'cancel',{configurable:true,value:()=>{}})}""")
         page.locator('[data-act="be-word-audio"]').click()
