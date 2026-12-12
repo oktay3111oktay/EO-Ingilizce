@@ -38,3 +38,15 @@ export function savePersonalWord(rows,draft,existingCatalogId,makeId,now=Date.no
 export function personalCard(w,catalog){
  return {...catalog,...w,personal:true,kind:w.en.includes(' ')?'expression':'term',rank:catalog?.rank||0,photoQuery:catalog?.photoQuery||w.en,examples:personalExamples([...(w.contexts||[]),...(w.examples||[])],w.en).map(e=>e[0]),translations:Object.fromEntries([...(w.examples||[]),...(w.contexts||[])].filter(e=>e[1]).map(e=>[e[0],e[1]]))};
 }
+
+export function validatePersonalVocabulary(rows){
+ if(rows==null)return;
+ if(typeof rows!=='object'||Array.isArray(rows))throw Error('Invalid personal vocabulary.');
+ const keys=new Set();
+ for(const [id,w] of Object.entries(rows)){
+  if(!/^[a-zA-Z0-9_-]{1,120}$/.test(id)||!w||w.id!==id||!validTerm(w.en)||keys.has(vocabularyKey(w.en))||typeof w.department!=='string'||!w.department||typeof w.tr!=='string'||typeof w.definition!=='string'||!Number.isFinite(w.added)||!Number.isFinite(w.updated))throw Error('Invalid personal word.');
+  for(const field of ['examples','contexts'])if(!Array.isArray(w[field])||w[field].length>100||w[field].some(e=>!Array.isArray(e)||e.length!==2||e.some(v=>typeof v!=='string')))throw Error('Invalid personal examples.');
+  if(w.examples.length<3)throw Error('Incomplete personal word.');
+  keys.add(vocabularyKey(w.en));
+ }
+}
