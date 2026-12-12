@@ -6,6 +6,9 @@ const SESSION='english-local-profile-session-v1';
 const readSession=()=>sessionStorage.getItem(SESSION);
 const storeSession=id=>sessionStorage.setItem(SESSION,id);
 let current=null;
+const updatePreference='english-owner-update-style-v1';
+function simpleUpdates(){try{return localStorage.getItem(updatePreference)==='simple'}catch{return false}}
+function setUpdateStyle(simple){try{localStorage.setItem(updatePreference,simple?'simple':'standard')}catch{}window.dispatchEvent(new Event('english-update-style-changed'))}
 const registry=async()=>await readProfileRegistry()||defaultProfiles();
 const element=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
 function input(form,label,type='text',value=''){
@@ -72,6 +75,7 @@ async function manageProfile(){
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
  if(p.cloud){form.append(element('p','Online account: '+p.name));button(form,'Cloud backup / Administration',()=>{close();location.hash='settings'});const signout=button(form,'Sign out',()=>guarded(signout,status,async()=>{if(!confirm('Sign out? Saved local records stay on this device.'))return;await cloudSignOut();reloadForProfile('signed-out')}));button(form,'Close',close);return}
  const username=input(form,'Username','text',p.name);
+ const updateLabel=element('label','Simple update button (this device)');const updateToggle=element('input');updateToggle.type='checkbox';updateToggle.checked=simpleUpdates();updateLabel.prepend(updateToggle);form.append(updateLabel);updateToggle.onchange=()=>setUpdateStyle(updateToggle.checked);
  const oldPassword=p.password?input(form,'Current password','password'):null;
  const password=input(form,'New password (optional)','password');
  const save=button(form,'Save profile',()=>guarded(save,status,async()=>{
@@ -106,6 +110,8 @@ async function welcomeProfile(list){
 }
 export async function initializeProfiles({invited=false,installed=false}={}){
  const list=await registry(),session=readSession();
+ // One-time migration: the old unnamed profile with existing data gets the simplified developer workflow. New invited learners keep normal choices.
+ try{if(localStorage.getItem(updatePreference)===null){const existing= !invited&&list.length===1&&list[0].id===DEFAULT_PROFILE&&list[0].name==='Local profile'&&!!await load();setUpdateStyle(existing)}}catch{}
  if((invited||installed)&&session===null&&list.length===1&&list[0].id===DEFAULT_PROFILE&&list[0].name==='Local profile'&&!list[0].password&&!await load()){
   await welcomeProfile(list);document.getElementById('profileButton').onclick=()=>manageProfile().catch(e=>alert(String(e.message||e)));return;
  }
