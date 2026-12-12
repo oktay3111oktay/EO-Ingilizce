@@ -1,4 +1,4 @@
-import {cloudConfigured,cloudSignIn,cloudRegister,cloudReset,cloudResume,cloudSignOut} from './cloud-service.js?v=144';
+import {cloudConfigured,cloudSignIn,cloudRegister,cloudReset,cloudResume,cloudSignOut} from './cloud-service.js?v=166';
 import {DEFAULT_PROFILE,defaultProfiles,createLocalProfile,renameLocalProfile,verifyPassword,normalizeUsername} from './local-profiles.js?v=144';
 import {bindProfile,readProfileRegistry,writeProfileRegistry,load} from './db.js?v=164';
 
