@@ -605,3 +605,9 @@ main[data-page="vocab"] .be-directory-head h2{flex:1;min-width:0;margin:0;line-h
   header #profileButton{flex:0 1 70px;min-width:0}
 }
 @media(max-width:350px){header #profileButton{max-width:50px;padding:4px 3px}header #micStatus{font-size:8px}header{gap:4px;padding-inline:7px}}
+
+/* Compact department cards: retain full-size 3D icons and progress bars. */
+main[data-page="vocab"] .be-dept{min-height:126px;gap:5px;padding:9px 5px}
+main[data-page="vocab"] .be-dept-count{white-space:nowrap;line-height:1.35}
+@media(max-width:720px){main[data-page="vocab"] .be-dept{min-height:114px}}
+@media(max-width:340px){main[data-page="vocab"] .be-dept{min-height:105px}}
