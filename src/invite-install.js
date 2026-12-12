@@ -28,7 +28,7 @@ export async function showInviteInstall(){
  help.textContent=instruction;
  button.hidden=platform.apple||platform.embedded;
  // The early listener in index.html retains the install event even before modules load.
- const refresh=()=>{if(window.englishInstallPrompt){button.hidden=false;button.textContent='Install Application';status.textContent='Ready to install.'}};
+ const refresh=()=>{if(window.englishInstallPrompt&&!platform.apple&&!platform.embedded){button.hidden=false;button.textContent='Install Application';status.textContent='Ready to install.'}};
  refresh();
  window.addEventListener('english-install-ready',refresh);
  // Register before continuing: a first-time invitation must become installable
