@@ -1,6 +1,6 @@
 const MODEL='onnx-community/SmolLM2-360M-Instruct-ONNX';
 let generator=null,busy=false,backend='wasm';
-async function prepare(id){
+async function prepareOnce(id){
  if(generator)return generator;
  const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');
  env.allowLocalModels=false;env.useBrowserCache=true;env.backends.onnx.wasm.numThreads=1;env.backends.onnx.wasm.proxy=false;
@@ -11,6 +11,7 @@ async function prepare(id){
  if(!generator){backend='wasm';generator=await pipeline('text-generation',MODEL,{device:'wasm',dtype:'q4',progress_callback})}
  return generator;
 }
+async function prepare(id){try{return await prepareOnce(id)}catch(e){if(!/network|fetch|download|load|connection|offline/i.test(String(e?.message||e)))throw e;generator=null;self.postMessage({type:'status',id,message:'AI model connection interrupted · retrying…'});await new Promise(r=>setTimeout(r,800));return await prepareOnce(id)}}
 self.onmessage=async({data:d})=>{
  if(busy)return self.postMessage({type:'error',id:d?.id,message:'Local AI is busy.'});
  busy=true;
