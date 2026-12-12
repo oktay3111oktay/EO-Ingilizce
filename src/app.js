@@ -1773,6 +1773,80 @@ function businessActiveRows(d,state){return archiveBusinessWords(state).filter(w
 function rateBusinessWord(state,d,id,r){if(S.personalVocabulary?.[id]){if(![0,50,100].includes(r))throw Error('Invalid rating');const next=newBusinessState(state);next.ratings[id]=r;return next}return setRating(state,d,id,r)}
 const bs=()=>newBusinessState(S.businessLearning);
 async function saveBusiness(next){const prev=S.businessLearning;S.businessLearning=next;try{await persist()}catch(e){S.businessLearning=prev;throw e}}
+function personalSentenceMarkup(en,tr,source){
+ const context={en,tr,source};
+ return String(en).split(/([A-Za-z]+(?:['’-][A-Za-z]+)*)/).map((part,i)=>i%2?'<span class="personal-token" role="button" tabindex="0" data-act="personal-word" data-val="'+attr(JSON.stringify({...context,term:part}))+'">'+E(part)+'</span>':E(part)).join('')+' <button type="button" class="personal-phrase" data-act="personal-word" data-val="'+attr(JSON.stringify({...context,term:''}))+'" aria-label="Save a phrase from this sentence" title="Save a phrase">＋</button>';
+}
+let personalDialogSerial=0;
+function personalDraftFromForm(dialog){
+ const value=id=>dialog.querySelector('#'+id)?.value.trim()||'';
+ return {en:value('pvTerm'),tr:value('pvMeaning'),definition:value('pvDefinition'),department:value('pvDept'),partOfSpeech:value('pvType'),pronunciation:value('pvIPA'),synonyms:value('pvSynonyms'),family:value('pvFamily'),examples:value('pvExamples').split('\n').filter(Boolean).map(s=>s.split('|||').map(v=>v.trim()))};
+}
+function fillPersonalForm(dialog,row,force=false){
+ for(const [id,key] of [['pvMeaning','tr'],['pvDefinition','definition'],['pvType','partOfSpeech'],['pvIPA','pronunciation'],['pvSynonyms','synonyms'],['pvFamily','family']]){
+  const el=dialog.querySelector('#'+id);if(row[key]&&(force||!el.value))el.value=row[key];
+ }
+ const el=dialog.querySelector('#pvExamples');if(row.examples?.length&&(force||!el.value))el.value=row.examples.map(e=>Array.isArray(e)?e.join(' ||| '):e).join('\n');
+}
+function matchCatalogWord(term,department){
+ const key=vocabularyKey(term),matches=departments.flatMap(d=>d.words).filter(w=>vocabularyKey(w.en)===key);
+ return matches.find(w=>w.department===department)||matches[0];
+}
+async function openPersonalWord(p){
+ if(!S)return;
+ const selection=window.getSelection()?.toString().trim();
+ const term=validTerm(p.term)?p.term:validTerm(selection)?selection:'';
+ const serial=++personalDialogSerial;document.querySelector('#personalWordDialog')?.remove();
+ const dialog=document.createElement('dialog');dialog.id='personalWordDialog';dialog.className='personal-dialog';
+ const existing=findPersonalWord(S.personalVocabulary,term),catalog=matchCatalogWord(term,p.source);
+ const department=existing?.department||catalog?.department||(bd(p.source)?p.source:(/audit|denetim|investigat|impartial|reconciliation/i.test((p.en||'')+' '+term)?'audit':departments[0].id));
+ dialog.innerHTML='<div class="personal-dialog-head"><h2>Personal vocabulary</h2><button type="button" data-pv="close" aria-label="Close">×</button></div><label>Word / expression<input id="pvTerm" maxlength="100" value="'+attr(term)+'"></label><div class="personal-dialog-actions"><button type="button" data-pv="speak">🔊 Listen</button><button type="button" data-pv="prepare">Prepare word card</button></div>'+(p.en?'<p class="personal-context"><b>Original sentence</b><br>'+E(p.en)+(p.tr?'<br><small>'+E(p.tr)+'</small>':'')+'</p>':'')+'<label>Turkish meaning<input id="pvMeaning" maxlength="500" value="'+attr(p.translation||'')+'"></label><label>English definition<textarea id="pvDefinition" rows="2" maxlength="500"></textarea></label><div class="personal-fields"><label>Word type<input id="pvType" maxlength="80"></label><label>Pronunciation (IPA)<input id="pvIPA" maxlength="120"></label></div><label>Synonyms<input id="pvSynonyms" maxlength="500"></label><label>Word family<input id="pvFamily" maxlength="500"></label><label>Examples <small>One sentence per line; English ||| Turkish</small><textarea id="pvExamples" rows="6" maxlength="15000"></textarea></label><label>Department<select id="pvDept">'+departments.map(d=>'<option value="'+attr(d.id)+'" '+(d.id===department?'selected':'')+'>'+E(d.name)+'</option>').join('')+'</select></label><p id="pvStatus" role="status" aria-live="polite"></p><div class="be-rating" aria-label="Add to Archive">'+[100,50,0].map(n=>'<button type="button" data-pv="save" data-rating="'+n+'" class="be-rate be-rate-'+n+'"><b>'+n+'%</b><small>'+({100:'Known',50:'Familiar',0:'New'}[n])+'</small></button>').join('')+'</div>';
+ document.body.append(dialog);dialog.showModal();
+ const status=msg=>{const el=dialog.querySelector('#pvStatus');if(el)el.textContent=msg};
+ const current=()=>serial===personalDialogSerial&&dialog.isConnected;
+ const close=()=>{if(current())personalDialogSerial++;dialog.close();dialog.remove()};
+ dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+ dialog.addEventListener('close',()=>{if(current())personalDialogSerial++;dialog.remove()});
+ let busy=false;
+ let preparedTerm=vocabularyKey(term);
+ const prepare=async(useAI=true)=>{
+  const draft=personalDraftFromForm(dialog);
+  if(!validTerm(draft.en)){status('Enter an English word or expression first.');return}
+  const key=vocabularyKey(draft.en);
+  if(preparedTerm!==key){for(const id of ['pvMeaning','pvDefinition','pvType','pvIPA','pvSynonyms','pvFamily','pvExamples'])dialog.querySelector('#'+id).value='';preparedTerm=key}
+  const known=findPersonalWord(S.personalVocabulary,draft.en),local=reviewedPersonalWord(draft.en),cat=matchCatalogWord(draft.en,draft.department);
+  if(known||local||cat){fillPersonalForm(dialog,known||local||personalWordFromCatalog(cat),true);if(known||cat)dialog.querySelector('#pvDept').value=known?.department||cat.department;status(known?'Already in your vocabulary. New context will be added to the existing card.':'Review the card, then choose a learning level.');return}
+  if(!useAI){status('Tap Prepare word card to use on-device AI, or enter the details manually.');return}
+  if(localChatPending||quickBusy||whisperRecording||whisperPending){status('Another AI or speech task is running. Retry when it finishes.');return}
+  if(busy)return;busy=true;status('Preparing word card with on-device AI…');
+  try{
+   const raw=await quickAI('Teach the English expression "'+draft.en+'". Context: '+String(p.en||'').slice(0,500)+'\nUse exact labeled lines: MEANING: Turkish meaning; DEFINITION: English definition; TYPE: part of speech; IPA: pronunciation; SYNONYMS: English synonyms; FAMILY: related words. Then exactly three separate lines EXAMPLE: a distinct English sentence using the exact expression ||| accurate Turkish translation. Each label starts its own line. No markdown.','lines',90000);
+   if(!current()||vocabularyKey(personalDraftFromForm(dialog).en)!==key)return;
+   fillPersonalForm(dialog,parsePersonalWord(raw,draft.en));status('AI draft ready. Check the meaning and examples, then choose a learning level.');
+  }catch(e){if(current())status(String(e.message||e)+ ' You can retry or edit the fields manually.')}
+  finally{busy=false}
+ };
+ dialog.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-pv]');if(!b||b.disabled)return;const action=b.dataset.pv;
+  if(action==='close'){close();return}
+  if(action==='speak'){const word=personalDraftFromForm(dialog).en;if(word)await say(word,'en-US');return}
+  if(action==='prepare'){b.disabled=true;try{await prepare()}finally{b.disabled=false}return}
+  if(action!=='save'||busy)return;
+  b.disabled=true;
+  try{
+   const draft=personalDraftFromForm(dialog),cat=matchCatalogWord(draft.en,draft.department),known=findPersonalWord(S.personalVocabulary,draft.en);
+   if(cat&&!known)draft.department=cat.department;
+   draft.contexts=p.en?[[p.en,p.tr||'']]:[];
+   const old=S.personalVocabulary,oldBusiness=S.businessLearning;
+   const next=savePersonalWord(old||{},draft,cat?.id,()=> 'personal-'+id());
+   const word=findPersonalWord(next,draft.en);const state=bs();state.ratings[word.id]=Number(b.dataset.rating);
+   S.personalVocabulary=next;S.businessLearning=state;
+   try{await persist()}catch(err){S.personalVocabulary=old;S.businessLearning=oldBusiness;throw err}
+   notice('Saved to Archive · '+draft.en+' · '+b.dataset.rating+'%');close();if(route==='archive')render();
+  }catch(err){status(String(err.message||err))}finally{b.disabled=false}
+ });
+ if(term){await prepare(true)}else{status('Enter the word or select a phrase from the original sentence.');dialog.querySelector('#pvTerm').focus()}
+}
 function businessKnownCount(state){return archiveBusinessWords(state).filter(w=>state.ratings[w.id]===100).length}
 function businessIcon(d){return studyIcon(d.id)}
 const businessHeroImage='https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Supermarket_shelves.jpg/960px-Supermarket_shelves.jpg';
