@@ -516,3 +516,22 @@ body:has(#nav.open) main>.be-pager{visibility:hidden}
 .quick-example-extra{--example-orange:#a94e0a}
 :root[data-theme="dark"] .quick-example-extra{--example-orange:#f59e42}
 .quick-example-extra strong,.quick-example-extra small,.quick-example-extra .quick-listen{color:var(--example-orange)}
+
+/* Personal vocabulary: leave the original example typography and colour intact. */
+.personal-token{cursor:pointer;display:inline;touch-action:manipulation;border-radius:3px}
+.personal-token:focus-visible,.personal-token:hover{outline:1px solid var(--accent);outline-offset:1px}
+.personal-phrase{display:inline;padding:0 4px;margin-left:3px;min-height:22px;border:0;background:transparent;color:var(--accent);font-size:14px;vertical-align:baseline}
+.personal-add-translator{width:100%;border-color:var(--accent);color:var(--accent);margin:8px 0}
+.personal-dialog{color:var(--ink);background:var(--card);border:1px solid var(--accent);border-radius:18px;padding:16px;width:min(94vw,520px);max-height:88dvh;overflow:auto;box-shadow:var(--shadow);box-sizing:border-box}
+.personal-dialog::backdrop{background:#0009}
+.personal-dialog label{display:block;margin:9px 0;color:var(--ink)}
+.personal-dialog input,.personal-dialog select,.personal-dialog textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px}
+.personal-dialog-head,.personal-dialog-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.personal-dialog-head h2{margin:0;color:var(--accent)}
+.personal-dialog-head button{font-size:24px;min-width:42px}
+.personal-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.personal-fields label{min-width:0}
+.personal-context{padding:10px;background:var(--surface);border-radius:9px;line-height:1.5}
+.personal-example-tr,.personal-context-label,.personal-added{display:block;color:var(--muted);font-size:13px}
+.personal-context-label{color:var(--accent);margin-bottom:4px}
+#pvStatus{color:var(--accent);font-size:13px;min-height:1em}
