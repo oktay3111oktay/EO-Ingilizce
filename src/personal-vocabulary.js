@@ -3,6 +3,9 @@ export const vocabularyKey=value=>String(value||'').normalize('NFKC').toLowerCas
 const clean=(value,max=500)=>typeof value==='string'?value.trim().slice(0,max):'';
 export function validTerm(value){return /^[A-Za-z][A-Za-z'’ -]{0,99}$/.test(String(value||'').trim())}
 const reviewed={
+ maintained:{tr:'korudu; sürdürdü; muhafaza etti',definition:'Kept something in an existing condition or ensured that it continued.',synonyms:'preserved, sustained, kept',examples:[['We maintained accurate records throughout the investigation.','Soruşturma boyunca doğru kayıtları muhafaza ettik.'],['The team maintained the required security standards during the audit.','Ekip denetim boyunca gerekli güvenlik standartlarını korudu.'],['The warehouse maintained the cold chain throughout transport.','Depo taşıma boyunca soğuk zinciri korudu.']]},
+ examination:{tr:'inceleme; tetkik',definition:'A careful inspection or study of something.',synonyms:'inspection, review, scrutiny',examples:[['The examination of the invoices revealed duplicate payments.','Faturaların incelenmesi mükerrer ödemeleri ortaya çıkardı.'],['A detailed examination of the records supported the finding.','Kayıtların ayrıntılı incelenmesi bulguyu destekledi.'],['The examination focused on supplier contracts.','İnceleme tedarikçi sözleşmelerine odaklandı.']]},
+ handled:{tr:'ele aldı; işledi; (delili) teslim aldı veya üzerinde işlem yaptı',definition:'Dealt with, managed or physically took care of something.',synonyms:'managed, dealt with, processed',examples:[['Only authorised staff handled the evidence.','Delil üzerinde yalnızca yetkili personel işlem yaptı.'],['The supervisor handled the customer complaint.','Yönetici müşteri şikâyetini ele aldı.'],['The finance team handled the payment request.','Finans ekibi ödeme talebini işleme aldı.']]},
  misbehaviour:{tr:'uygunsuz davranış; kötü davranış; disipline aykırı davranış',definition:'Behaviour that is inappropriate, unacceptable or against rules.',partOfSpeech:'Noun (uncountable)',pronunciation:'/ˌmɪsbɪˈheɪvjə/',synonyms:'misconduct, inappropriate behaviour, bad behaviour',family:'misbehave, behaviour, behavioural',examples:[['The supervisor documented the employee’s misbehaviour.','Yönetici çalışanın uygunsuz davranışını kayıt altına aldı.'],['Repeated misbehaviour can lead to disciplinary action.','Tekrarlanan uygunsuz davranış disiplin cezasına yol açabilir.'],['The company investigated the reported misbehaviour.','Şirket bildirilen uygunsuz davranışı soruşturdu.']]},
  reconciliation:{tr:'mutabakat',definition:'Comparing records to identify and resolve differences.',partOfSpeech:'Noun',pronunciation:'/ˌrekənsɪliˈeɪʃən/',synonyms:'matching, verification (in accounting contexts)',family:'reconcile, reconciled',examples:[['The daily cash reconciliation revealed a shortage.','Günlük kasa mutabakatı bir açık ortaya çıkardı.'],['Finance performed the stock reconciliation.','Finans ekibi stok mutabakatını gerçekleştirdi.'],['The reconciliation must be reviewed independently.','Mutabakat bağımsız olarak incelenmelidir.']]},
  impartially:{tr:'tarafsız bir şekilde; objektif olarak',definition:'Without favouring one person or side over another.',partOfSpeech:'Adverb',pronunciation:'/ɪmˈpɑːʃəli/',synonyms:'objectively, fairly, neutrally',family:'impartial, impartiality',examples:[['Auditors must act impartially.','Denetçiler tarafsız davranmalıdır.'],['All candidates should be evaluated impartially.','Tüm adaylar tarafsız bir şekilde değerlendirilmelidir.'],['The committee investigated the complaint impartially.','Komite şikâyeti tarafsız bir şekilde araştırdı.']]}
@@ -16,12 +19,22 @@ export function personalExamples(rows,term){
  }
  return out.slice(0,100);
 }
-export function personalWordFromCatalog(w){return {tr:w.tr,definition:w.definition,examples:(w.examples||[]).map(e=>[e,''])}}
+export function personalWordFromCatalog(w){return {tr:w.tr,definition:w.definition,examples:(w.examples||[]).map(e=>[e,w.translations?.[e]||''])}}
+// Reject instruction echoes and placeholders before they enter the editable card.
+export function validPersonalContent(value){
+ const s=clean(value);return !!s&&!/\b(?:MEANING|DEFINITION|TYPE|IPA|SYNONYMS|FAMILY|EXAMPLE)\s*\d*\s*:/i.test(s)&&!/(?:^|\b)(?:Turkish meaning|English definition|accurate Turkish translation|a distinct English sentence|part of speech|related words|exact expression|insert .{0,30} here|your answer here|no markdown|placeholder)(?:\b|$)/i.test(s)&&!/^(?:n\/a|none|unknown|undefined|null|translation|definition|example|\.\.\.)$/i.test(s)&&!/[<>[\]{}]/.test(s);
+}
 export function parsePersonalWord(raw,term,{partial=false}={}){
  const out={examples:[]},fields={MEANING:'tr',DEFINITION:'definition',TYPE:'partOfSpeech',IPA:'pronunciation',SYNONYMS:'synonyms',FAMILY:'family'};
- for(const line of String(raw||'').split(/\r?\n/)){
-  const m=line.trim().replace(/^[-*•]\s+/,'').replace(/\*\*/g,'').match(/^(MEANING|DEFINITION|TYPE|IPA|SYNONYMS|FAMILY|EXAMPLE)(?:\s*\d+)?\s*:\s*(.+)$/i);if(!m)continue;
-  const label=m[1].toUpperCase();if(label==='EXAMPLE'){const pair=m[2].split('|||').map(x=>x.trim());if(pair.length===2&&pair[1])out.examples.push(pair);else if(partial&&pair[0])out.examples.push([pair[0],''])}else out[fields[label]]=clean(m[2]);
+ // Accept line-based output as well as labels separated by semicolons.
+ const text=String(raw||'').replace(/\*\*/g,'').replace(/;\s*(?=(?:MEANING|DEFINITION|TYPE|IPA|SYNONYMS|FAMILY|EXAMPLE)(?:\s*\d+)?\s*:)/gi,'\n');
+ for(const line of text.split(/\r?\n/)){
+  const m=line.trim().replace(/^(?:[-*•]|\d+[.)])\s+/,'').match(/^(MEANING|DEFINITION|TYPE|IPA|SYNONYMS|FAMILY|EXAMPLE)(?:\s*\d+)?\s*:\s*(.+)$/i);if(!m)continue;
+  const label=m[1].toUpperCase(),v=m[2].trim();
+  if(label==='EXAMPLE'){
+   const pair=v.split('|||').map(x=>x.trim());
+   if(pair.length===2&&validPersonalContent(pair[0])&&validPersonalContent(pair[1])&&vocabularyKey(pair[0])!==vocabularyKey(pair[1])&&pair[0].split(/\s+/).length>=3)out.examples.push(pair);
+  }else if(validPersonalContent(v)&&!(label==='MEANING'&&vocabularyKey(v)===vocabularyKey(term)))out[fields[label]]=clean(v);
  }
  out.examples=personalExamples(out.examples,term);
  if(!partial&&(!out.tr||!out.definition||out.examples.length<3))throw Error('The AI response was incomplete. Edit the fields or retry.');
@@ -29,12 +42,12 @@ export function parsePersonalWord(raw,term,{partial=false}={}){
 }
 export function findPersonalWord(rows,term){const key=vocabularyKey(term);return Object.values(rows||{}).find(w=>vocabularyKey(w.en)===key)}
 export function savePersonalWord(rows,draft,existingCatalogId,makeId,now=Date.now(),{allowIncomplete=false}={}){
- if(!validTerm(draft.en)||!clean(draft.tr)||(!allowIncomplete&&!clean(draft.definition))||!clean(draft.department))throw Error('Enter a word, its meaning, definition and department.');
+ if(!validTerm(draft.en)||!validPersonalContent(draft.tr)||(!allowIncomplete&&!clean(draft.definition))||(clean(draft.definition)&&!validPersonalContent(draft.definition))||!clean(draft.department))throw Error('Enter a word, its meaning, definition and department.');
  const existing=findPersonalWord(rows,draft.en),id=existing?.id||existingCatalogId||makeId();
  const examples=personalExamples([...(existing?.examples||[]),...(draft.examples||[])],draft.en);
  if(!allowIncomplete&&examples.length<3)throw Error('Add at least three distinct examples containing the expression.');
  const contexts=personalExamples([...(existing?.contexts||[]),...(draft.contexts||[])],draft.en);
- const word={id,en:clean(existing?.en||draft.en,100),tr:clean(draft.tr),definition:clean(draft.definition),partOfSpeech:clean(draft.partOfSpeech,80),pronunciation:clean(draft.pronunciation,120),synonyms:clean(draft.synonyms),family:clean(draft.family),department:clean(draft.department,80),examples,contexts,...(!clean(draft.definition)||examples.length<3?{draft:true}:{}),added:existing?.added??now,updated:now};
+ const word={id,en:clean(existing?.en||draft.en,100),tr:clean(draft.tr),definition:clean(draft.definition),partOfSpeech:clean(draft.partOfSpeech??existing?.partOfSpeech,80),pronunciation:clean(draft.pronunciation??existing?.pronunciation,120),synonyms:clean(draft.synonyms),family:clean(draft.family??existing?.family),department:clean(draft.department,80),examples,contexts,...(!clean(draft.definition)||examples.length<3?{draft:true}:{}),added:existing?.added??now,updated:now};
  return {...rows,[id]:word};
 }
 export function personalCard(w,catalog){
