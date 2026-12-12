@@ -363,6 +363,12 @@ with sync_playwright() as p:
     expect(page.locator(".quick-topic h2")).to_have_text(["Learning overview — All relevant forms","Could have + V3","Should have + V3","Might have + V3"])
     assert page.locator(".quick-topic").first.locator(".quick-example").count()>=6
     expect(page.locator(".quick-example").first).to_contain_text("We could have avoided the loss with better controls.")
+    page.locator("#problem").fill("Misconduct ile misbehaviour arasında fark var mı")
+    page.locator('[data-act="quick-send"][data-val="main"]').click()
+    expect(page.locator(".quick-topic h2")).to_have_text("misconduct vs misbehaviour")
+    expect(page.locator(".quick-explanation")).to_contain_text("disiplin")
+    expect(page.locator(".quick-example").first).to_contain_text("serious misconduct")
+    expect(page.locator("#quickStatus-main")).to_have_text("Answer ready.")
     ctx.close()
     # Browser recognition uses an explicit consent choice; simulated browser service.
     ctx=browser.new_context(viewport={"width":390,"height":844})
