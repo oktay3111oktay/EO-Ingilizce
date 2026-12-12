@@ -1,5 +1,6 @@
 import {geminiCoachConfig as config} from './gemini-config.js?v=166';
-export const geminiCoachEnabled=config.enabled===true;
+export function geminiPilotActive(c=config,search=''){return c.enabled===true&&(!c.pilotOnly||new URLSearchParams(search).get('gemini')==='1')}
+export const geminiCoachEnabled=geminiPilotActive(config,typeof location==='undefined'?'':location.search);
 export function geminiConfigured(c=config){return !!(c.enabled&&c.firebase?.apiKey&&c.firebase?.projectId&&c.firebase?.appId&&c.recaptchaSiteKey&&c.model)}
 const instructions='You are a Business English teacher for Turkish speakers. Answer the exact current question, including multiword terms, directly. Prior conversation is context. Explain ambiguity rather than silently replacing terms. Use natural, accurate Turkish translations and distinct business scenarios. Never invent facts or placeholders.';
 export function coachPrompt(question,mode,count){
@@ -17,20 +18,24 @@ export function parseGeminiCoach(raw,mode,count){
  if(!Array.isArray(obj.sections)||!obj.sections.length||obj.sections.length>5)throw Error('Missing lesson.');
  return {sections:obj.sections.map(s=>{if(typeof s.title!=='string'||!s.title.trim()||s.title.length>150||typeof s.explanation!=='string'||!s.explanation.trim()||s.explanation.length>2000)throw Error('Incomplete explanation.');const examples=pairs(s.examples);if(examples.length<2||examples.length>8)throw Error('Incomplete examples.');return {title:s.title.trim(),explanation:s.explanation.trim(),examples}})};
 }
-let pending;
+let pending,appCheckInstance;
+let consent=false;
+function requireConsent(){if(consent)return;if(typeof window==='undefined')throw Error('Gemini requires a browser.');if(!window.confirm('Learning Coach will send your question and relevant lesson context to Google Gemini. Free-tier data may be used to improve Google products. Do not include confidential or personal information. Continue?'))throw Error('Gemini consent declined. Your question is kept.');consent=true;}
 async function sdk(){
  if(!geminiConfigured())throw Error('Gemini free project and App Check are not configured.');
  return pending||=(async()=>{
- const root='https://www.gstatic.com/firebasejs/11.10.0/';
+ const root='https://www.gstatic.com/firebasejs/13.4.0/';
  const [app,check,ai]=await Promise.all(['firebase-app.js','firebase-app-check.js','firebase-ai.js'].map(f=>import(root+f)));
  const instance=app.getApps().find(a=>a.name==='business-english-gemini')||app.initializeApp(config.firebase,'business-english-gemini');
- check.initializeAppCheck(instance,{provider:new check.ReCaptchaEnterpriseProvider(config.recaptchaSiteKey),isTokenAutoRefreshEnabled:true});
+ appCheckInstance??=check.initializeAppCheck(instance,{provider:new check.ReCaptchaEnterpriseProvider(config.recaptchaSiteKey),isTokenAutoRefreshEnabled:true});
+ await check.getToken(appCheckInstance,false);
  const backend=ai.getAI(instance,{backend:new ai.GoogleAIBackend()});
  return {ai,backend};
  })().catch(e=>{pending=null;throw e});
 }
 export async function geminiCoachRequest(question,mode='answer',count=0,{load=sdk}={}){
  const prompt=coachPrompt(question,mode,count);
+ if(load===sdk)requireConsent();
  const {ai,backend}=await load(),S=ai.Schema;
  const pair=S.object({properties:{en:S.string(),tr:S.string()}});
  const schema=mode==='answer'?S.object({properties:{sections:S.array({items:S.object({properties:{title:S.string(),explanation:S.string(),examples:S.array({items:pair})}})})}}):S.object({properties:{examples:S.array({items:pair})}});
