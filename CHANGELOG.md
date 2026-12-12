@@ -1,3 +1,7 @@
+## 0.3.112
+- Show personally added vocabulary in orange in Archive, without changing learning-level colours.
+- Update mobile regression to match current per-example audio controls.
+
 ## 0.3.111
 - Tap words in Learning Coach or Vocabulary examples, or use Add to Archive in Translator, to prepare a personal vocabulary card.
 - Preserve original example context, avoid duplicate personal entries, and save cards under the existing three learning levels. Rename Archive (Kumbara) to Archive.
