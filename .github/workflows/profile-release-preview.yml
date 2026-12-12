@@ -1,7 +1,7 @@
 name: Local profile and release preview
 on:
   push:
-    branches: [feature/accounts-updates-114, feature/invite-install-115, feature/compact-layout-116, fix/vocabulary-bottom-nav-117, fix/vocabulary-header-118, fix/update-actions-119]
+    branches: [feature/accounts-updates-114, feature/invite-install-115, feature/compact-layout-116, fix/vocabulary-bottom-nav-117, fix/vocabulary-header-118, fix/update-actions-119, fix/department-order-120]
   pull_request:
     branches: [main]
 permissions:
