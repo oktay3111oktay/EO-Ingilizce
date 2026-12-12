@@ -2,7 +2,7 @@ import {lexicalCoach,lexicalQuestion,correctLexicalQuestion,lexicalFollowup} fro
 import {reviewedRelations,validateRelations,relationPrompt,parseRelations} from './word-relations.js?v=159';
 import {cloudConfigured,cloudHead,cloudUpload,cloudDownload,cloudAdminUsers} from './cloud-service.js?v=144';
 import {profilePreferenceKey} from './local-profiles.js?v=144';
-import {vocabularyKey,validTerm,reviewedPersonalWord,personalWordFromCatalog,parsePersonalWord,validPersonalContent,personalExamples,findPersonalWord,savePersonalWord,personalCard} from './personal-vocabulary.js?v=160';
+import {vocabularyKey,validTerm,reviewedPersonalWord,personalWordFromCatalog,parsePersonalWord,validPersonalContent,personalExamples,personalExampleRows,findPersonalWord,savePersonalWord,personalCard} from './personal-vocabulary.js?v=162';
 import {reviewedBusinessExamples,businessExamplePrompt,validatedBusinessExamples} from './business-examples.js?v=140';
 import {reviewFolders,syncReviewCopies,removeReviewCopy,findReviewCopies} from './review-copies.js?v=141';
 import {reviewArt} from './review-art.js?v=127';
@@ -18,7 +18,7 @@ import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsP
 import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,coachManualReviewSpans,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=127';
 import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=127';
 import {createOCR} from './ocr.js?v=127';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=161';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent,currentProfileId}from './db.js?v=160';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=162';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent,currentProfileId}from './db.js?v=162';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
 const scopedStorage=storage=>({getItem:key=>storage.getItem(profilePreferenceKey(currentProfileId(),key)),setItem:(key,value)=>storage.setItem(profilePreferenceKey(currentProfileId(),key),value),removeItem:key=>storage.removeItem(profilePreferenceKey(currentProfileId(),key))});
 const profileLocal=scopedStorage(localStorage),profileSession=scopedStorage(sessionStorage);
 let lessons=[...builtInLessons];
@@ -1808,11 +1808,11 @@ function personalDraftFromForm(dialog){
  const value=id=>dialog.querySelector('#'+id)?.value.trim()||'';
  return {en:value('pvTerm'),tr:value('pvMeaning'),definition:value('pvDefinition'),department:value('pvDept'),synonyms:value('pvSynonyms'),examples:value('pvExamples').split('\n').filter(Boolean).map(s=>s.split('|||').map(v=>v.trim()))};
 }
-function fillPersonalForm(dialog,row,force=false){
+function fillPersonalForm(dialog,row,force=false,contexts=[]){
  for(const [id,key] of [['pvMeaning','tr'],['pvDefinition','definition'],['pvSynonyms','synonyms']]){
   const el=dialog.querySelector('#'+id);if(validPersonalContent(row[key])&&(force||!validPersonalContent(el.value)))el.value=row[key];else if(el.value&&!validPersonalContent(el.value))el.value='';
  }
- const el=dialog.querySelector('#pvExamples');if(row.examples?.length&&(force||!el.value))el.value=row.examples.map(e=>Array.isArray(e)?e.join(' ||| '):e).join('\n');
+ const el=dialog.querySelector('#pvExamples'),draft=personalDraftFromForm(dialog);const rows=personalExampleRows(draft.en,contexts,[...(force?[]:draft.examples),...(row.examples||[])]);el.value=rows.slice(0,4).map(e=>e[1]?e.join(' ||| '):e[0]).join('\n');
 }
 function matchCatalogWord(term,department){
  const key=vocabularyKey(term),matches=departments.flatMap(d=>d.words).filter(w=>vocabularyKey(w.en)===key);
@@ -1826,7 +1826,7 @@ async function openPersonalWord(p){
  const dialog=document.createElement('dialog');dialog.id='personalWordDialog';dialog.className='personal-dialog';
  const existing=findPersonalWord(S.personalVocabulary,term),catalog=matchCatalogWord(term,p.source);
  const department=existing?.department||catalog?.department||(bd(p.source)?p.source:(/audit|denetim|investigat|impartial|reconciliation/i.test((p.en||'')+' '+term)?'audit':departments[0].id));
- dialog.innerHTML='<div class="personal-dialog-head"><h2>Personal vocabulary</h2><button type="button" data-pv="close" aria-label="Close">×</button></div><label>Word / expression<input id="pvTerm" maxlength="100" value="'+attr(term)+'"></label><div class="personal-dialog-actions"><button type="button" data-pv="speak">🔊 Listen</button><button type="button" data-pv="prepare">Prepare word card</button></div>'+(p.en?'<p class="personal-context"><b>Original sentence</b><br>'+E(p.en)+(p.tr?'<br><small>'+E(p.tr)+'</small>':'')+'</p>':'')+'<p id="pvStatus" class="pv-status" role="status" aria-live="polite"></p><details id="pvMeaningDetails" class="be-translation pv-meaning-details"><summary><span class="pv-meaning-show">Show Turkish meaning</span><span class="pv-meaning-hide">Hide Turkish meaning</span></summary><label><input id="pvMeaning" aria-label="Turkish meaning" maxlength="500" value="'+attr(p.translation||'')+'"></label></details><label>English definition<textarea id="pvDefinition" rows="2" maxlength="500"></textarea></label><label>Synonyms<input id="pvSynonyms" maxlength="500"></label><label>Examples <small>One sentence per line; English ||| Turkish</small><textarea id="pvExamples" rows="6" maxlength="15000"></textarea></label><label>Department<select id="pvDept">'+departments.map(d=>'<option value="'+attr(d.id)+'" '+(d.id===department?'selected':'')+'>'+E(d.name)+'</option>').join('')+'</select></label><div class="pv-save-area"><button type="button" class="primary pv-save-active" data-pv="save">Save to My Vocabulary</button><small>Or save to Archive with a learning level:</small><div class="be-rating" aria-label="Add to Archive">'+[100,50,0].map(n=>'<button type="button" data-pv="save" data-rating="'+n+'" class="be-rate be-rate-'+n+'"><b>'+n+'%</b><small>'+({100:'Known',50:'Familiar',0:'New'}[n])+'</small></button>').join('')+'</div></div>';
+ dialog.innerHTML='<div class="personal-dialog-head"><h2>Personal vocabulary</h2><button type="button" data-pv="close" aria-label="Close">×</button></div><label>Word / expression<input id="pvTerm" maxlength="100" value="'+attr(term)+'"></label><div class="personal-dialog-actions"><button type="button" data-pv="speak">🔊 Listen</button><button type="button" data-pv="prepare">Prepare word card</button></div><p id="pvStatus" class="pv-status" role="status" aria-live="polite"></p><details id="pvMeaningDetails" class="be-translation pv-meaning-details"><summary><span class="pv-meaning-show">Show Turkish meaning</span><span class="pv-meaning-hide">Hide Turkish meaning</span></summary><label><input id="pvMeaning" aria-label="Turkish meaning" maxlength="500" value="'+attr(p.translation||'')+'"></label></details><label>English definition<textarea id="pvDefinition" rows="2" maxlength="500"></textarea></label><label>Synonyms<input id="pvSynonyms" maxlength="500"></label><label>Examples <small>4 sentences · Original sentence first when available. English ||| Turkish</small><textarea id="pvExamples" rows="6" maxlength="15000"></textarea></label><label>Department<select id="pvDept">'+departments.map(d=>'<option value="'+attr(d.id)+'" '+(d.id===department?'selected':'')+'>'+E(d.name)+'</option>').join('')+'</select></label><div class="pv-save-area"><button type="button" class="primary pv-save-active" data-pv="save">Save to My Vocabulary</button><small>Or save to Archive with a learning level:</small><div class="be-rating" aria-label="Add to Archive">'+[100,50,0].map(n=>'<button type="button" data-pv="save" data-rating="'+n+'" class="be-rate be-rate-'+n+'"><b>'+n+'%</b><small>'+({100:'Known',50:'Familiar',0:'New'}[n])+'</small></button>').join('')+'</div></div>';
  document.body.append(dialog);dialog.showModal();
  const status=msg=>{const el=dialog.querySelector('#pvStatus');if(el)el.textContent=msg};
  const current=()=>serial===personalDialogSerial&&dialog.isConnected;
@@ -1835,7 +1835,11 @@ async function openPersonalWord(p){
  dialog.addEventListener('close',()=>{if(current())personalDialogSerial++;dialog.remove()});
  let busy=false,saving=false;
  let preparedTerm=vocabularyKey(term);
- const resetForChangedTerm=()=>{const key=vocabularyKey(dialog.querySelector('#pvTerm').value);if(key===preparedTerm)return;for(const id of ['pvMeaning','pvDefinition','pvSynonyms','pvExamples'])dialog.querySelector('#'+id).value='';dialog.querySelector('#pvMeaningDetails').open=false;preparedTerm=key;status('Word changed. Prepare the new card or enter its meaning.');};
+ const sourceContexts=word=>personalExamples(p.en?[[p.en,p.tr||'']]:[],word);
+ const cardContexts=word=>personalExamples([...sourceContexts(word),...(findPersonalWord(S.personalVocabulary,word)?.contexts||[])],word);
+ const refreshExamples=()=>{const x=personalDraftFromForm(dialog);fillPersonalForm(dialog,{},false,cardContexts(x.en))};
+ refreshExamples();
+ const resetForChangedTerm=()=>{const key=vocabularyKey(dialog.querySelector('#pvTerm').value);if(key===preparedTerm)return;for(const id of ['pvMeaning','pvDefinition','pvSynonyms','pvExamples'])dialog.querySelector('#'+id).value='';dialog.querySelector('#pvMeaningDetails').open=false;preparedTerm=key;refreshExamples();status('Word changed. Prepare the new card or enter its meaning.');};
  dialog.querySelector('#pvTerm').addEventListener('input',resetForChangedTerm);
  const prepare=async(useAI=true)=>{
   const draft=personalDraftFromForm(dialog);
@@ -1843,10 +1847,11 @@ async function openPersonalWord(p){
   const key=vocabularyKey(draft.en);
   if(preparedTerm!==key){resetForChangedTerm();return prepare(useAI)}
   const known=findPersonalWord(S.personalVocabulary,draft.en),local=reviewedPersonalWord(draft.en),cat=matchCatalogWord(draft.en,draft.department);
-  const complete=()=>{const x=personalDraftFromForm(dialog);return validPersonalContent(x.tr)&&validPersonalContent(x.definition)&&personalExamples(x.examples,x.en).length>=3};
+  const contexts=cardContexts(draft.en);
+  const complete=()=>{const x=personalDraftFromForm(dialog);return validPersonalContent(x.tr)&&validPersonalContent(x.definition)&&personalExampleRows(x.en,contexts,x.examples).length>=4};
   if(known||local||cat){
-   if(known)fillPersonalForm(dialog,known,true);
-   if(local||cat)fillPersonalForm(dialog,local||personalWordFromCatalog(cat),false);
+   if(known)fillPersonalForm(dialog,known,true,contexts);
+   if(local||cat)fillPersonalForm(dialog,local||personalWordFromCatalog(cat),false,contexts);
    if(known||cat)dialog.querySelector('#pvDept').value=known?.department||cat.department;
    if(complete()){status('Review the card, then save or choose a learning level.');return}
   }
@@ -1855,10 +1860,10 @@ async function openPersonalWord(p){
   if(busy)return;busy=true;status('Preparing word card with on-device AI…');
   try{
    const context=String(p.en||'').slice(0,500);
-   const prompt='Create a bilingual vocabulary card for '+JSON.stringify(draft.en)+'. Interpret the word in this English sentence: '+JSON.stringify(context)+'. Give a real Turkish translation, a short English definition, English synonyms if suitable, and three different business English sentences using the exact selected word with Turkish translations. Output each field on its own line. Prefix the translation with MEANING:, definition with DEFINITION:, synonyms with SYNONYMS:, each bilingual sentence with EXAMPLE: and separate its two languages with |||. Do not repeat the instructions.';
+   const prompt='Create a bilingual vocabulary card for '+JSON.stringify(draft.en)+'. Interpret the word in this English sentence: '+JSON.stringify(context)+'. Give a real Turkish translation, a short English definition, English synonyms if suitable, and '+(contexts.length?'three additional':'four')+' different business English sentences using the exact selected word with Turkish translations. Do not repeat the original context sentence. Output each field on its own line. Prefix the translation with MEANING:, definition with DEFINITION:, synonyms with SYNONYMS:, each bilingual sentence with EXAMPLE: and separate its two languages with |||. Do not repeat the instructions.';
    const raw=await quickAI(prompt,'lines',90000,msg=>{if(current())status(msg)});
    if(!current()||vocabularyKey(personalDraftFromForm(dialog).en)!==key)return;
-   const parsed=parsePersonalWord(raw,draft.en,{partial:true});fillPersonalForm(dialog,parsed);
+   const parsed=parsePersonalWord(raw,draft.en,{partial:true});fillPersonalForm(dialog,parsed,false,contexts);
    if(!complete())status('The AI did not provide a complete valid card. Retry or enter missing details. Invalid AI text was not added.');
    else status('Card ready. Review and save.');
   }catch(e){if(current())status(String(e.message||e)+ ' You can retry or edit the fields manually.')}
@@ -1874,7 +1879,13 @@ async function openPersonalWord(p){
   try{
    resetForChangedTerm();const draft=personalDraftFromForm(dialog),cat=matchCatalogWord(draft.en,draft.department);
    // The suggested department can be changed before saving.
-   draft.contexts=p.en?[[p.en,p.tr||'']]:[];
+   draft.contexts=sourceContexts(draft.en);
+   const original=cardContexts(draft.en).slice(0,1);
+   const visibleRows=personalExampleRows(draft.en,original,draft.examples).slice(0,4);
+   draft.examples=visibleRows.filter(e=>!original.some(o=>vocabularyKey(o[0])===vocabularyKey(e[0])));
+   // Preserve any translation the learner added to the original sentence.
+   if(original.length){const translated=visibleRows[0];draft.contexts=personalExamples([translated,...draft.contexts],draft.en)}
+   if(b.dataset.rating!==undefined&&visibleRows.length<4)throw Error('Prepare four distinct examples before rating, or save a draft to My Vocabulary.');
    if(!bd(draft.department))throw Error('Choose a valid department.');
    const old=S.personalVocabulary,oldBusiness=S.businessLearning;
    const next=savePersonalWord(old||{},draft,cat?.id,()=> 'personal-'+id(),Date.now(),{allowIncomplete:true});
@@ -1918,6 +1929,7 @@ function businessPhotoContent(w,state){
 function businessPhotoMarkup(w,state){return '<div class="be-photo" id="bePhoto">'+businessPhotoContent(w,state)+'</div>';}
 const businessExampleCache=new Map(),businessExampleBusy=new Set(),businessExampleErrors=new Map();
 function businessMoreExamples(w){
+ if(w.personal&&w.additionalPersonalExamples?.length)return w.additionalPersonalExamples;
  const reviewed=reviewedBusinessExamples(w);if(reviewed.length)return reviewed;
  if(businessExampleCache.has(w.id))return businessExampleCache.get(w.id);
  try{const stored=JSON.parse(profileLocal.getItem('be-original-examples-v1:'+w.id)||'null');if(Array.isArray(stored)){const rows=validatedBusinessExamples(stored.join('\n'),w);if(rows.length===5){businessExampleCache.set(w.id,rows);return rows}}}catch{}
