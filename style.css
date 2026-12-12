@@ -537,3 +537,8 @@ body:has(#nav.open) main>.be-pager{visibility:hidden}
 #pvStatus{color:var(--accent);font-size:13px;min-height:1em}
 
 .personal-phrase::before{content:'＋'}
+
+/* Personal additions are orange in Archive, regardless of learning rating. */
+.be-archive-personal{--personal-orange:#a94e0a}
+:root[data-theme="dark"] .be-archive-personal{--personal-orange:#f59e42}
+.be-archive-personal .be-archive-word strong,.be-archive-personal .be-archive-word small,.be-archive-personal .be-word-head h2,.be-archive-personal .be-word-meta{color:var(--personal-orange)}
