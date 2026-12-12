@@ -1,4 +1,4 @@
-import {lexicalCoach,lexicalQuestion,correctLexicalQuestion} from './coach-lexical.js?v=155';
+import {lexicalCoach,lexicalQuestion,correctLexicalQuestion,lexicalFollowup} from './coach-lexical.js?v=156';
 import {reviewedRelations,validateRelations,relationPrompt,parseRelations} from './word-relations.js?v=153';
 import {cloudConfigured,cloudHead,cloudUpload,cloudDownload,cloudAdminUsers} from './cloud-service.js?v=144';
 import {profilePreferenceKey} from './local-profiles.js?v=144';
@@ -18,7 +18,7 @@ import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsP
 import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,coachManualReviewSpans,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=127';
 import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=127';
 import {createOCR} from './ocr.js?v=127';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=155';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent,currentProfileId}from './db.js?v=144';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=156';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent,currentProfileId}from './db.js?v=144';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
 const scopedStorage=storage=>({getItem:key=>storage.getItem(profilePreferenceKey(currentProfileId(),key)),setItem:(key,value)=>storage.setItem(profilePreferenceKey(currentProfileId(),key),value),removeItem:key=>storage.removeItem(profilePreferenceKey(currentProfileId(),key))});
 const profileLocal=scopedStorage(localStorage),profileSession=scopedStorage(sessionStorage);
 let lessons=[...builtInLessons];
@@ -856,7 +856,7 @@ function quickEditSuspect(value){const [key,start,end]=value.split(':'),el=$(key
 function quickStatus(key,msg){const el=$('#quickStatus-'+key);if(el){el.textContent=msg;el.hidden=!msg}}
 function quickCards(){return quickSections.map(quickCard).join('')}
 function quickCard(s,i){
- return '<section class="card quick-topic" data-topic="'+i+'"><h2>'+E(s.title)+'</h2>'+(s.showExplanation===true?'<p class="quick-explanation">'+E(s.explanation)+'</p>':'')+'<div class="quick-example-head"><strong>Examples</strong><small>'+Math.min(s.shown,s.examples.length)+' examples</small></div>'+s.examples.slice(0,s.shown).map((x,j)=>'<div class="quick-example'+(j>=originalExampleCount(s)?' quick-example-extra':'')+'"><button class="quick-listen" data-act="say" data-val="'+attr(JSON.stringify({s:x[0],lang:'en-US'}))+'" aria-label="Listen">'+quickIcon('speaker')+'</button><div><strong>'+personalSentenceMarkup(x[0],x[1],'Learning Coach')+'</strong><small>'+E(x[1]||'Türkçe çeviri çevrimdışı mevcut değil.')+'</small></div></div>').join('')+'<button class="quick-more" data-act="quick-more" data-val="'+i+'"'+(quickMoreIndex===i?' disabled':'')+'>＋ More examples</button>'+(s.shown>2?'<button class="quick-less" data-act="quick-less" data-val="'+i+'">⌃ Show less</button>':'')+'<p class="quick-status" id="quickMore-'+i+'" role="status" aria-live="polite"'+(quickMoreIndex===i?'':' hidden')+'>'+(quickMoreIndex===i?'Preparing more examples…':'')+'</p>'+'</section>'
+ return '<section class="card quick-topic" data-topic="'+i+'"><h2>'+E(s.title)+'</h2>'+(s.showExplanation===true?'<p class="quick-explanation">'+E(s.explanation)+'</p>':'')+'<div class="quick-example-head"><strong>Examples</strong><small>'+Math.min(s.shown,s.examples.length)+' examples</small></div>'+s.examples.slice(0,s.shown).map((x,j)=>'<div class="quick-example'+(j>=originalExampleCount(s)?' quick-example-extra':'')+'"><button class="quick-listen" data-act="say" data-val="'+attr(JSON.stringify({s:x[0],lang:'en-US'}))+'" aria-label="Listen">'+quickIcon('speaker')+'</button><div><strong>'+personalSentenceMarkup(x[0],x[1],'Learning Coach',false)+'</strong><small>'+E(x[1]||'Türkçe çeviri çevrimdışı mevcut değil.')+'</small></div></div>').join('')+'<button class="quick-more" data-act="quick-more" data-val="'+i+'"'+(quickMoreIndex===i?' disabled':'')+'>More examples</button>'+(s.shown>2?'<button class="quick-less" data-act="quick-less" data-val="'+i+'">⌃ Show less</button>':'')+'<p class="quick-status" id="quickMore-'+i+'" role="status" aria-live="polite"'+(quickMoreIndex===i?'':' hidden')+'>'+(quickMoreIndex===i?'Preparing more examples…':'')+'</p>'+'</section>'
 }
 
 function savedRows(){return S.savedLessons??=[]}
@@ -906,7 +906,7 @@ async function quickAI(prompt,format='json',timeout){
 async function quickSend(key){
  if(quickBusy||quickVoice){quickStatus(key,quickVoice?'Finish or cancel the microphone first.':'A question is being prepared. Cancel it before retrying.');return}
  const el=$(key==='follow'?'#coachQuickFollow':'#problem'),original=el?.value.trim();if(!original){quickStatus(key,'Write or speak a question.');return}
- const spelling=correctLexicalQuestion(original,departments.flatMap(d=>d.words));const q=spelling.question;
+ const prior=key==='follow'?quickQuestion+' '+quickSections.map(s=>s.title).join(' '):'';const spelling=correctLexicalQuestion(original,departments.flatMap(d=>d.words),{context:prior});const q=spelling.question;
  if(key==='main')coachDraft=original;else quickFollow=original;
  quickReview.delete(key);paintQuickReview(key);
  const serial=++quickSerial;quickBusy=true;quickActiveKey=key;quickStatus(key,'Preparing your exact question…');$('#quickCancel')?.remove();$('#quickCopy-'+key)?.remove();$('#quickRetry-'+key)?.remove();const statusEl=$('#quickStatus-'+key);if(statusEl){const cancel=document.createElement('button');cancel.type='button';cancel.id='quickCancel';cancel.textContent='Cancel';cancel.dataset.act='quick-cancel';statusEl.after(cancel)}
@@ -914,16 +914,17 @@ async function quickSend(key){
   const combined=key==='follow'&&quickQuestion?quickQuestion+' / Follow-up: '+original:original;
   const matches=explicitCoachMatches(q,[...detect(q),...lessons.filter(l=>l.id.startsWith('custom-')&&norm(q).includes(norm(l.title)))]);
   const showExplanation=coachWantsExplanation(q,key);
-  let rows=lexicalCoach(q);if(!rows.length&&navigator.onLine===false)rows=lexicalCoach(q,archiveBusinessWords(bs()),{fallback:true});if(!rows.length)rows=showExplanation?coachExplanationRows(q,quickSections):[];
+  let rows=key==='follow'?lexicalFollowup(q,quickQuestion,quickSections):[];if(!rows.length)rows=lexicalCoach(q);if(!rows.length&&navigator.onLine===false)rows=lexicalCoach(q,archiveBusinessWords(bs()),{fallback:true});if(!rows.length)rows=showExplanation?coachExplanationRows(q,quickSections):[];
   if(!rows.length)rows=contextualCoach(q,key==='follow'?quickQuestion:'',key==='follow'?quickSections:[]);
   if(!rows.length)rows=reviewedCoach(q,lessons,matches);
   let generated=!rows.length;
   if(!rows.length){
    const question=key==='follow'?coachConversationContext(quickQuestion,quickSections,q):q.slice(0,1600);
-   try{const output=await quickAI('Question: '+question+'\nReturn a JSON array of 1-5 lesson objects, each with title (English), explanation (Turkish), and examples (array of 2 [English, Turkish] pairs). Infer likely spelling mistakes from the entire question and its context. If ambiguous, state the uncertainty; never silently substitute an unrelated word. Answer the CURRENT question directly. Preserve the exact scenario and sentence type. If asked for questions, give questions, not generic tense lessons. Cover all grammatical constructions relevant to the exact request, including differences in tense, modality, negation, question words and word order when applicable. Include materially relevant equivalent grammatical alternatives with the same meaning as separate lesson objects (e.g. If + had vs Had inversion, If + should vs Should inversion, If + were vs Were inversion when applicable). Distinguish alternatives from structures with different meanings. Include the formula and meaning. No placeholders or other text.');
+   quickStatus(key,key==='follow'?'Reading your previous answer · preparing follow-up…':'Preparing AI answer…');
+   try{const output=await quickAI('Question: '+question+'\nReturn a JSON array of 1-5 lesson objects, each with title (English), explanation (Turkish), and examples (array of 2 [English, Turkish] pairs). Infer likely spelling mistakes from the entire question and its context. If ambiguous, state the uncertainty; never silently substitute an unrelated word. Answer the CURRENT question directly. Preserve the exact scenario and sentence type. If asked for questions, give questions, not generic tense lessons. Cover all grammatical constructions relevant to the exact request, including differences in tense, modality, negation, question words and word order when applicable. Include materially relevant equivalent grammatical alternatives with the same meaning as separate lesson objects (e.g. If + had vs Had inversion, If + should vs Should inversion, If + were vs Were inversion when applicable). Distinguish alternatives from structures with different meanings. Include the formula and meaning. No placeholders or other text.','json',90000);
    try{rows=parseCoachSections(output)}catch{
     if(!quickValid(serial))return;quickStatus(key,'Checking lesson format · retrying…');
-    rows=parseCoachSections(await quickAI('Question: '+question+'\nWrite each topic as four lines: TITLE: topic, EXPLANATION: Turkish explanation, EXAMPLE: English sentence ||| Turkish translation, EXAMPLE: another English sentence ||| Turkish translation. Answer only the current question, preserve the exact scenario and requested sentence type. Include relevant equivalent grammatical alternatives as separate topics, including conditional inversion when applicable. Use real content, no JSON, no markdown.','lines'));
+    rows=parseCoachSections(await quickAI('Question: '+question+'\nWrite each topic as four lines: TITLE: topic, EXPLANATION: Turkish explanation, EXAMPLE: English sentence ||| Turkish translation, EXAMPLE: another English sentence ||| Turkish translation. Answer only the current question, preserve the exact scenario and requested sentence type. Include relevant equivalent grammatical alternatives as separate topics, including conditional inversion when applicable. Use real content, no JSON, no markdown.','lines',45000));
    }
    }catch(error){if(!quickValid(serial))return;rows=lexicalCoach(q,archiveBusinessWords(bs()),{fallback:true});if(!rows.length)throw error;generated=false;}
   }
@@ -1615,7 +1616,7 @@ function chatStatus(s){if(route==='coach'&&!legacyCoachRoute()&&quickBusy){const
 let localChatForceCPU=false;
 function stopLocalChat(reason='Local AI stopped.'){
  localChatWorker?.terminate();localChatWorker=null;localChatReady=false;
- if(localChatPending){const p=localChatPending;localChatPending=null;clearTimeout(p.timer);p.reject(Error(reason))}
+ if(localChatPending){const p=localChatPending;localChatPending=null;clearTimeout(p.timer);clearTimeout(p.idleTimer);p.reject(Error(reason))}
  chatStatus(reason);
 }
 function localChatRequest(type,messages,timeout){
