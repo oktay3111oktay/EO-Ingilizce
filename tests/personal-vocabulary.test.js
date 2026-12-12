@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {reviewedPersonalWord,savePersonalWord,findPersonalWord,personalCard,parsePersonalWord,validTerm} from '../src/personal-vocabulary.js';
+import {reviewedPersonalWord,savePersonalWord,findPersonalWord,personalCard,parsePersonalWord,validTerm,parsePersonalExampleLines,corpusPersonalExamples,cleanPersonalSynonyms} from '../src/personal-vocabulary.js';
 test('reviewed impartially card is bilingual and duplicate safe',()=>{
  const draft={en:'impartially',department:'audit',...reviewedPersonalWord('impartially'),contexts:[['The investigator assessed the allegation impartially.','Soruşturmacı iddiayı tarafsızca değerlendirdi.']]};
  const first=savePersonalWord({},draft,null,()=> 'personal-test',100);
@@ -52,3 +52,17 @@ test('selected original sentence is first and four examples are displayed withou
  assert.equal(card.translations[original],'Elektronik delillerin muhafaza zincirini koruduk.');
 });
 test('reviewed four-example cards work with and without original context, including duplicate context',()=>{for(const term of ["maintained","examination","handled","misbehaviour","reconciliation","impartially"]){const row=reviewedPersonalWord(term,{minimum:4});assert.equal(row.examples.length,4);const original=row.examples[0];const draft={en:term,department:'audit',...row,contexts:[original]};const saved=savePersonalWord({},draft,null,()=> 'personal-test',1);assert.equal(personalCard(saved['personal-test']).examples.length,4);assert.equal(personalCard(saved['personal-test']).examples[0],original[0]);}});
+
+test('corroborate and corroboration have independent four-example bilingual cards',()=>{
+ for(const term of ['corroborate','corroboration','corroborated']){
+  const row=reviewedPersonalWord(term,{minimum:4});assert.equal(row.examples.length,4);assert.equal(new Set(row.examples.map(x=>x[0])).size,4);assert.ok(row.examples.every(x=>x[1]));
+ }
+});
+test('numbered English-only output is accepted instead of leaving Examples blank',()=>{
+ const rows=parsePersonalExampleLines('1. We corroborate findings with receipts.\n2. Auditors corroborate statements independently.\nEXAMPLE 3: The team must corroborate the allegation. ||| Ekip iddiayı doğrulamalıdır.\nMEANING: Turkish meaning','corroborate');
+ assert.equal(rows.length,3);assert.equal(rows[0][1],'');assert.equal(rows[2][1],'Ekip iddiayı doğrulamalıdır.');
+});
+test('existing catalog examples are recovered for non-headword vocabulary',()=>{
+ const rows=corpusPersonalExamples('corroborate',[{id:'audit',words:[{en:'finding',examples:['We corroborate the finding with records.','We corroborate the finding with records!','Auditors corroborate the statement.']}]}],'audit');assert.equal(rows.length,2);
+ assert.equal(cleanPersonalSynonyms('Synonyms of corroboration include corroboration, confirmation, verification.','corroboration'),'confirmation, verification');
+});
