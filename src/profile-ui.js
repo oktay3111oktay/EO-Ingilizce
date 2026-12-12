@@ -7,8 +7,9 @@ const readSession=()=>sessionStorage.getItem(SESSION);
 const storeSession=id=>sessionStorage.setItem(SESSION,id);
 let current=null;
 const updatePreference='english-owner-update-style-v1';
-function simpleUpdates(){try{return localStorage.getItem(updatePreference)==='simple'}catch{return false}}
-function setUpdateStyle(simple){try{localStorage.setItem(updatePreference,simple?'simple':'standard')}catch{}window.dispatchEvent(new Event('english-update-style-changed'))}
+function simpleUpdates(){try{return current?.id===DEFAULT_PROFILE&&localStorage.getItem(updatePreference)==='simple'}catch{return false}}
+function paintProfileButton(){const b=document.getElementById('profileButton');if(!current)return;b.textContent=current.name;b.hidden=simpleUpdates();document.body.classList.toggle('local-owner-mode',simpleUpdates());window.dispatchEvent(new Event('english-update-style-changed'))}
+function setUpdateStyle(simple){try{localStorage.setItem(updatePreference,simple?'simple':'standard')}catch{}paintProfileButton()}
 const registry=async()=>await readProfileRegistry()||defaultProfiles();
 const element=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
 function input(form,label,type='text',value=''){
@@ -28,7 +29,7 @@ async function guarded(button,status,fn){
  if(button.disabled)return;button.disabled=true;status.textContent='';
  try{await fn()}catch(error){status.textContent=String(error.message||error)}finally{button.disabled=false}
 }
-function activate(profile){storeSession(profile.id);current=profile;bindProfile(profile.id);const b=document.getElementById('profileButton');b.textContent=profile.name;b.title='Manage local profile';b.hidden=false}
+function activate(profile){storeSession(profile.id);current=profile;bindProfile(profile.id);const b=document.getElementById('profileButton');b.textContent=profile.name;b.title='Manage local profile';paintProfileButton()}
 function reloadForProfile(id){storeSession(id);location.reload()}
 function addCloudLogin(form,status,onSignedIn){
  if(!cloudConfigured){form.append(element('p','Cloud accounts are not enabled by the owner yet.'));return}
@@ -75,13 +76,13 @@ async function manageProfile(){
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
  if(p.cloud){form.append(element('p','Online account: '+p.name));button(form,'Cloud backup / Administration',()=>{close();location.hash='settings'});const signout=button(form,'Sign out',()=>guarded(signout,status,async()=>{if(!confirm('Sign out? Saved local records stay on this device.'))return;await cloudSignOut();reloadForProfile('signed-out')}));button(form,'Close',close);return}
  const username=input(form,'Username','text',p.name);
- const updateLabel=element('label','Simple update button (this device)');const updateToggle=element('input');updateToggle.type='checkbox';updateToggle.checked=simpleUpdates();updateLabel.prepend(updateToggle);form.append(updateLabel);updateToggle.onchange=()=>setUpdateStyle(updateToggle.checked);
+ if(p.id===DEFAULT_PROFILE){const updateLabel=element('label','Owner layout and simple Update button (this device)');const updateToggle=element('input');updateToggle.type='checkbox';updateToggle.checked=simpleUpdates();updateLabel.prepend(updateToggle);form.append(updateLabel);updateToggle.onchange=()=>setUpdateStyle(updateToggle.checked);}
  const oldPassword=p.password?input(form,'Current password','password'):null;
  const password=input(form,'New password (optional)','password');
  const save=button(form,'Save profile',()=>guarded(save,status,async()=>{
   const latest=await registry(),existing=latest.find(x=>x.id===p.id);if(!existing||!await verifyPassword(oldPassword?.value||'',existing.password))throw Error('Incorrect current password.');
   const next=await renameLocalProfile(latest,p.id,username.value,password.value);await writeProfileRegistry(next,latest);
-  current=next.find(x=>x.id===p.id);document.getElementById('profileButton').textContent=current.name;
+  current=next.find(x=>x.id===p.id);paintProfileButton();
   status.textContent='Profile saved. Existing learning records were retained.';password.value='';if(oldPassword)oldPassword.value='';
   close();
  }));
@@ -109,6 +110,7 @@ async function welcomeProfile(list){
  });
 }
 export async function initializeProfiles({invited=false,installed=false}={}){
+ document.addEventListener('click',e=>{const link=e.target.closest?.('[data-open-profile]');if(!link)return;e.preventDefault();document.getElementById('nav')?.classList.remove('open');manageProfile().catch(e=>alert(String(e.message||e)))});
  const list=await registry(),session=readSession();
  // One-time migration: the old unnamed profile with existing data gets the simplified developer workflow. New invited learners keep normal choices.
  try{if(localStorage.getItem(updatePreference)===null){const existing= !invited&&list.length===1&&list[0].id===DEFAULT_PROFILE&&list[0].name==='Local profile'&&!!await load();setUpdateStyle(existing)}}catch{}
