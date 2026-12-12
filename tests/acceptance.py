@@ -184,6 +184,7 @@ with sync_playwright() as p:
         expect(page.locator("#wordRelationsDialog .wr-section h3")).to_have_text(["Synonyms", "Antonyms"])
         expect(page.locator("#wordRelationsDialog .wr-term").first).to_contain_text("examination")
         expect(page.locator("#wordRelationsDialog .wr-empty")).to_contain_text("No natural antonym")
+        expect(page.locator('#wordRelationsDialog [data-wr="generate"]')).not_to_be_visible()
         page.locator("#wordRelationsDialog .wr-term").first.click()
         expect(page.locator("#personalWordDialog #pvTerm")).to_have_value("examination")
         expect(page.locator("#personalWordDialog #pvMeaning")).not_to_have_value("")
