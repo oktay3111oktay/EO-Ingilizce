@@ -238,7 +238,7 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     page.locator("#profileButton").click()
     profile.get_by_role("button",name="Switch profile / Sign out",exact=True).click()
     expect(profile).to_be_visible()
-    profile.get_by_label("Username",exact=True).select_option(label="First Learner")
+    profile.locator("#localProfileSelect").select_option(label="First Learner")
     profile.get_by_label("Password",exact=True).fill("incorrect")
     profile.get_by_role("button",name="Sign in",exact=True).click()
     expect(profile.get_by_role("status")).to_contain_text("Incorrect password")
