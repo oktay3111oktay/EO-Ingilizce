@@ -1,5 +1,5 @@
 import {lexicalCoach,lexicalQuestion,correctLexicalQuestion,lexicalFollowup} from './coach-lexical.js?v=156';
-import {reviewedRelations,validateRelations,relationPrompt,parseRelations} from './word-relations.js?v=153';
+import {reviewedRelations,validateRelations,relationPrompt,parseRelations} from './word-relations.js?v=159';
 import {cloudConfigured,cloudHead,cloudUpload,cloudDownload,cloudAdminUsers} from './cloud-service.js?v=144';
 import {profilePreferenceKey} from './local-profiles.js?v=144';
 import {vocabularyKey,validTerm,reviewedPersonalWord,personalWordFromCatalog,parsePersonalWord,findPersonalWord,savePersonalWord,personalCard} from './personal-vocabulary.js?v=151';
@@ -18,7 +18,7 @@ import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsP
 import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,coachManualReviewSpans,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=127';
 import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=127';
 import {createOCR} from './ocr.js?v=127';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=158';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent,currentProfileId}from './db.js?v=144';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=159';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent,currentProfileId}from './db.js?v=144';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
 const scopedStorage=storage=>({getItem:key=>storage.getItem(profilePreferenceKey(currentProfileId(),key)),setItem:(key,value)=>storage.setItem(profilePreferenceKey(currentProfileId(),key),value),removeItem:key=>storage.removeItem(profilePreferenceKey(currentProfileId(),key))});
 const profileLocal=scopedStorage(localStorage),profileSession=scopedStorage(sessionStorage);
 let lessons=[...builtInLessons];
@@ -899,9 +899,9 @@ async function renameSaved(rowId){const r=savedRows().find(x=>x.id===rowId);if(!
 function paintQuick(){const el=$('#quickResults');if(el)el.innerHTML=quickLessonHeader()+quickCards()+(quickSections.length?quickComposer('follow',quickFollow):'')+quickLessonFooter()}
 function coach(){if(legacyCoachRoute()){legacyCoach();return}if(savedCoachRoute()){coachArchive();return}page('Learning Coach','','<div class="quick-lesson-head"><h1 class="quick-title">Learning Coach</h1>'+quickSavedLink()+'</div>'+quickComposer('main',coachDraft)+'<div id="quickResults">'+quickLessonHeader()+quickCards()+(quickSections.length?quickComposer('follow',quickFollow):'')+quickLessonFooter()+'</div>')}
 function quickValid(serial){return route==='coach'&&!legacyCoachRoute()&&!savedCoachRoute()&&serial===quickSerial&&!!$('#quickResults')}
-async function quickAI(prompt,format='json',timeout){
+async function quickAI(prompt,format='json',timeout,onProgress){
  if(!localChatConsent){if(!confirm('Use the on-device AI teacher? First use downloads a local model. Answers may contain mistakes.'))throw Error('Local AI not enabled.');localChatConsent=true}
- if(whisperWorker)resetWhisper();const r=await localChatRequest('coach',[{role:'system',content:'You teach English to Turkish speakers at B2 level. Give accurate, natural bilingual examples. '+(format==='lines'?'Use only the requested labeled lines. No markdown.':'Output only valid JSON, no markdown.')+' Follow the requested format exactly.'},{role:'user',content:prompt.slice(0,3500)}],timeout);return r.text
+ if(whisperWorker)resetWhisper();const r=await localChatRequest('coach',[{role:'system',content:'You teach English to Turkish speakers at B2 level. Give accurate, natural bilingual examples. '+(format==='lines'?'Use only the requested labeled lines. No markdown.':'Output only valid JSON, no markdown.')+' Follow the requested format exactly.'},{role:'user',content:prompt.slice(0,3500)}],timeout,onProgress);return r.text
 }
 async function quickSend(key){
  if(quickBusy||quickVoice){quickStatus(key,quickVoice?'Finish or cancel the microphone first.':'A question is being prepared. Cancel it before retrying.');return}
@@ -1619,13 +1619,13 @@ function stopLocalChat(reason='Local AI stopped.'){
  if(localChatPending){const p=localChatPending;localChatPending=null;clearTimeout(p.timer);clearTimeout(p.idleTimer);p.reject(Error(reason))}
  chatStatus(reason);
 }
-function localChatRequest(type,messages,timeout){
+function localChatRequest(type,messages,timeout,onProgress){
  if(localChatPending)throw Error('Local AI is busy.');
  if(!localChatWorker){
-  localChatWorker=new Worker('./src/local-chat-worker.js?v=155',{type:'module'});
+  localChatWorker=new Worker('./src/local-chat-worker.js?v=159',{type:'module'});
   localChatWorker.onmessage=({data:d})=>{
    const p=localChatPending;if(!p||d.id!==p.id)return;
-   if(d.type==='progress'){const done=Number(d.percent)>=100&&/\.onnx(?:_data)?$/.test(String(d.file||''));p.touch(done?'initialize':'download');chatStatus(done?'Model file downloaded · initializing AI…':'Model download: '+d.file+' · '+(d.percent??'…')+'%');return}if(d.type==='status'){p.touch(d.stage||p.stage);chatStatus(d.message);return}
+   if(d.type==='progress'){const done=Number(d.percent)>=100&&/\.onnx(?:_data)?$/.test(String(d.file||''));p.touch(done?'initialize':'download');const message=done?'Model file downloaded · initializing AI…':'Model download: '+d.file+' · '+(d.percent??'…')+'%';chatStatus(message);p.onProgress?.(message);return}if(d.type==='status'){p.touch(d.stage||p.stage);chatStatus(d.message);p.onProgress?.(d.message);return}
    localChatPending=null;clearTimeout(p.timer);clearTimeout(p.idleTimer);
    if(d.type==='error'){if(/network|fetch|download|load|connection|offline/i.test(String(d.message))){localChatWorker?.terminate();localChatWorker=null;localChatReady=false}p.reject(Error(d.message))}else p.resolve(d);
   };
@@ -1634,7 +1634,7 @@ function localChatRequest(type,messages,timeout){
  return new Promise((resolve,reject)=>{
  const id=++localChatSerial,limit=timeout??(autoTutorActive?(type==='reply'?65000:180000):240000);
  const fail=()=>{if(localChatPending?.id!==id)return;localChatForceCPU=true;stopLocalChat('AI model timed out during '+localChatPending.stage+'. Retry uses CPU compatibility mode.')};
- const p={id,timer:setTimeout(fail,limit),idleTimer:null,stage:'startup',resolve,reject,touch(stage){clearTimeout(this.idleTimer);this.stage=stage;this.idleTimer=setTimeout(fail,stage==='generate'?60000:stage==='initialize'?45000:60000)}};
+ const p={id,timer:setTimeout(fail,limit),idleTimer:null,stage:'startup',resolve,reject,onProgress,touch(stage){clearTimeout(this.idleTimer);this.stage=stage;this.idleTimer=setTimeout(fail,stage==='generate'?60000:stage==='initialize'?45000:60000)}};
  localChatPending=p;p.touch('startup');try{localChatWorker.postMessage({id,type,messages,forceCPU:localChatForceCPU})}catch(e){clearTimeout(p.timer);clearTimeout(p.idleTimer);localChatPending=null;reject(e)}
  });
 }
@@ -1966,8 +1966,8 @@ function openWordRelations(w){
  if(busy||rows)return;
  if(localChatPending||quickBusy||whisperRecording||whisperPending){status('Another AI or speech task is running. Please retry.');return}
  busy=true;const b=dialog.querySelector('[data-wr="generate"]');b.disabled=true;status('Preparing suggestions…');
- try{const raw=await quickAI(relationPrompt(w),'lines',180000);if(!dialog.isConnected)return;const parsed=parseRelations(raw,w.en);if(!parsed)throw Error('No usable suggestions returned. Please retry.');rows=parsed;source='ai';try{profileLocal.setItem(cacheKey,JSON.stringify(rows))}catch{}paint()}
- catch(e){status(String(e.message||e))}finally{busy=false;b.disabled=false}
+ try{const raw=await quickAI(relationPrompt(w),'lines',90000,status);if(!dialog.isConnected)return;const parsed=parseRelations(raw,w.en);if(!parsed)throw Error('No usable suggestions returned. Please retry.');rows=parsed;source='ai';try{profileLocal.setItem(cacheKey,JSON.stringify(rows))}catch{}paint()}
+ catch(e){status('Suggestions unavailable. '+String(e.message||e)+'. Tap Prepare suggestions to retry.')}finally{busy=false;b.disabled=false}
  }
  dialog.addEventListener('cancel',e=>{e.preventDefault();close()});dialog.addEventListener('close',()=>dialog.remove());
  dialog.addEventListener('click',async e=>{
