@@ -1768,7 +1768,7 @@ let archiveDept='all',archiveWord=null,archiveRating='100';
 const bd=id=>departments.find(d=>d.id===id);
 const catalogWord=id=>departments.flatMap(d=>d.words).find(w=>w.id===id);
 const bw=id=>S?.personalVocabulary?.[id]?personalCard(S.personalVocabulary[id],catalogWord(id)):catalogWord(id);
-function archiveBusinessWords(state){const all=new Map(departments.flatMap(d=>availableWords(d,state)).map(w=>[w.id,bw(w.id)]));for(const id of Object.keys(S.personalVocabulary||{})){const w=bw(id);if(w&&bd(w.department))all.set(id,w)}return [...all.values()]}
+function archiveBusinessWords(state){const all=new Map(departments.flatMap(d=>availableWords(d,state)).map(w=>[w.id,S.personalVocabulary?.[w.id]?personalCard(S.personalVocabulary[w.id],w):w]));for(const id of Object.keys(S.personalVocabulary||{})){const w=bw(id);if(w&&bd(w.department))all.set(id,w)}return [...all.values()]}
 function businessActiveRows(d,state){return archiveBusinessWords(state).filter(w=>w.department===d.id&&state.ratings[w.id]!==100)}
 function rateBusinessWord(state,d,id,r){if(S.personalVocabulary?.[id]){if(![0,50,100].includes(r))throw Error('Invalid rating');const next=newBusinessState(state);next.ratings[id]=r;return next}return setRating(state,d,id,r)}
 const bs=()=>newBusinessState(S.businessLearning);
@@ -1807,7 +1807,7 @@ async function openPersonalWord(p){
  const close=()=>{if(current())personalDialogSerial++;dialog.close();dialog.remove()};
  dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
  dialog.addEventListener('close',()=>{if(current())personalDialogSerial++;dialog.remove()});
- let busy=false;
+ let busy=false,saving=false;
  let preparedTerm=vocabularyKey(term);
  const prepare=async(useAI=true)=>{
   const draft=personalDraftFromForm(dialog);
@@ -1831,19 +1831,20 @@ async function openPersonalWord(p){
   if(action==='close'){close();return}
   if(action==='speak'){const word=personalDraftFromForm(dialog).en;if(word)await say(word,'en-US');return}
   if(action==='prepare'){b.disabled=true;try{await prepare()}finally{b.disabled=false}return}
-  if(action!=='save'||busy)return;
-  b.disabled=true;
+  if(action!=='save'||busy||saving)return;
+  saving=true;b.disabled=true;
   try{
    const draft=personalDraftFromForm(dialog),cat=matchCatalogWord(draft.en,draft.department),known=findPersonalWord(S.personalVocabulary,draft.en);
    if(cat&&!known)draft.department=cat.department;
    draft.contexts=p.en?[[p.en,p.tr||'']]:[];
+   if(!bd(draft.department))throw Error('Choose a valid department.');
    const old=S.personalVocabulary,oldBusiness=S.businessLearning;
    const next=savePersonalWord(old||{},draft,cat?.id,()=> 'personal-'+id());
    const word=findPersonalWord(next,draft.en);const state=bs();state.ratings[word.id]=Number(b.dataset.rating);
    S.personalVocabulary=next;S.businessLearning=state;
    try{await persist()}catch(err){S.personalVocabulary=old;S.businessLearning=oldBusiness;throw err}
    notice('Saved to Archive · '+draft.en+' · '+b.dataset.rating+'%');close();if(route==='archive')render();
-  }catch(err){status(String(err.message||err))}finally{b.disabled=false}
+  }catch(err){status(String(err.message||err))}finally{saving=false;b.disabled=false}
  });
  if(term){await prepare(true)}else{status('Enter the word or select a phrase from the original sentence.');dialog.querySelector('#pvTerm').focus()}
 }
@@ -1909,7 +1910,7 @@ function beSpeakButton(action,value,label){
  return '<button type="button" class="be-audio" data-act="'+attr(action)+'" data-val="'+attr(value)+'" aria-label="'+attr(label)+'" title="'+attr(label)+'">🔊</button>';
 }
 function beExampleRow(text,w,index,extra=false){
- return '<li class="be-audio-row be-example-row"><p>'+personalSentenceMarkup(text,w.translations?.[text]||'',w.department)+(w.translations?.[text]?'<small class="personal-example-tr">'+E(w.translations[text])+'</small>':'')+'</p>'+beSpeakButton('be-example-audio',JSON.stringify({id:w.id,index,extra}),'Listen to this example')+'</li>';
+ return '<li class="be-audio-row be-example-row"><p>'+(w.personal&&w.contexts?.some(e=>e[0]===text)?'<small class="personal-context-label">Original sentence</small>':'')+personalSentenceMarkup(text,w.translations?.[text]||'',w.department)+(w.translations?.[text]?'<small class="personal-example-tr">'+E(w.translations[text])+'</small>':'')+'</p>'+beSpeakButton('be-example-audio',JSON.stringify({id:w.id,index,extra}),'Listen to this example')+'</li>';
 }
 function beCard(w,state,archived=false){
  const d=bd(w.department),r=state.ratings[w.id],examples=w.examples||[];
