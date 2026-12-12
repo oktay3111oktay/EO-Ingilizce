@@ -1,3 +1,7 @@
+## 0.3.115
+- Invitation link opens a dedicated installation page with browser-provided confirmation or platform instructions.
+- First-time invited or installed learners choose a local username; existing records and icons remain unchanged. Firebase stays disabled.
+
 ## 0.3.114
 - Add local, separately stored named profiles with optional password protection of the original profile. Password verifiers use salted PBKDF2; no server authentication or cloud synchronization is implied.
 - Preserve original learning records and scope new profile preferences, learning data, and speech permissions separately.
