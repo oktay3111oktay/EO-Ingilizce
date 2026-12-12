@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {coachPrompt,geminiCoachRequest,geminiConfigured,geminiPilotActive,parseGeminiCoach} from '../src/gemini-coach.js';
-test('Gemini pilot is configured but never runs without explicit opt-in',()=>{assert.equal(geminiConfigured(),true);assert.equal(geminiPilotActive(undefined,''),false);assert.equal(geminiPilotActive(undefined,'?gemini=1'),true);assert.equal(geminiPilotActive({enabled:false,pilotOnly:false},'?gemini=1'),false)});
+test('Gemini is default with or without query; local is explicit only',()=>{assert.equal(geminiConfigured(),true);assert.equal(geminiPilotActive(undefined,''),true);assert.equal(geminiPilotActive(undefined,'?gemini=1'),true);assert.equal(geminiPilotActive(undefined,'?gemini=0'),false);assert.equal(geminiPilotActive({enabled:false,pilotOnly:false},'?gemini=1'),false)});
 test('mock Gemini request preserves two multi-word audit terms and yields bilingual cards',async()=>{
  const question='"Engagement plan" ve "audit scope" arasındaki fark nedir?';
  const reply={sections:[{title:'Engagement plan vs audit scope',explanation:'Plan çalışmanın nasıl yürütüleceğini, kapsam ise sınırlarını belirler.',examples:[{en:'The engagement plan sets the timing.',tr:'Görev planı zamanlamayı belirler.'},{en:'The audit scope defines the boundaries.',tr:'Denetim kapsamı sınırları belirler.'}]}]};
