@@ -14,7 +14,7 @@ import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsP
 import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,coachManualReviewSpans,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=127';
 import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=127';
 import {createOCR} from './ocr.js?v=127';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=141';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent}from './db.js?v=127';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=141';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent}from './db.js?v=141';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
 let lessons=[...builtInLessons];
 // A launcher startup opens Modes; ordinary web deep links remain usable.
 const installedDisplay=()=>Boolean(navigator.standalone||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(mode=>matchMedia('(display-mode: '+mode+')').matches));
@@ -1805,7 +1805,7 @@ async function openPersonalWord(p){
  const status=msg=>{const el=dialog.querySelector('#pvStatus');if(el)el.textContent=msg};
  const current=()=>serial===personalDialogSerial&&dialog.isConnected;
  const close=()=>{if(current())personalDialogSerial++;dialog.close();dialog.remove()};
- dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+ dialog.addEventListener('cancel',e=>{e.preventDefault();if(!saving)close()});
  dialog.addEventListener('close',()=>{if(current())personalDialogSerial++;dialog.remove()});
  let busy=false,saving=false;
  let preparedTerm=vocabularyKey(term);
@@ -1828,14 +1828,14 @@ async function openPersonalWord(p){
  };
  dialog.addEventListener('click',async e=>{
   const b=e.target.closest('[data-pv]');if(!b||b.disabled)return;const action=b.dataset.pv;
-  if(action==='close'){close();return}
+  if(action==='close'){if(!saving)close();return}
   if(action==='speak'){const word=personalDraftFromForm(dialog).en;if(word)await say(word,'en-US');return}
   if(action==='prepare'){b.disabled=true;try{await prepare()}finally{b.disabled=false}return}
   if(action!=='save'||busy||saving)return;
   saving=true;b.disabled=true;
   try{
-   const draft=personalDraftFromForm(dialog),cat=matchCatalogWord(draft.en,draft.department),known=findPersonalWord(S.personalVocabulary,draft.en);
-   if(cat&&!known)draft.department=cat.department;
+   const draft=personalDraftFromForm(dialog),cat=matchCatalogWord(draft.en,draft.department);
+   // The suggested department can be changed before saving.
    draft.contexts=p.en?[[p.en,p.tr||'']]:[];
    if(!bd(draft.department))throw Error('Choose a valid department.');
    const old=S.personalVocabulary,oldBusiness=S.businessLearning;
