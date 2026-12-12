@@ -1,0 +1,77 @@
+import {DEFAULT_PROFILE,defaultProfiles,createLocalProfile,renameLocalProfile,verifyPassword,normalizeUsername} from './local-profiles.js?v=144';
+import {bindProfile,readProfileRegistry,writeProfileRegistry} from './db.js?v=144';
+
+const SESSION='english-local-profile-session-v1';
+const readSession=()=>sessionStorage.getItem(SESSION);
+const storeSession=id=>sessionStorage.setItem(SESSION,id);
+let current=null;
+const registry=async()=>await readProfileRegistry()||defaultProfiles();
+const element=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
+function input(form,label,type='text',value=''){
+ const wrap=element('label',label),el=element('input');el.type=type;el.value=value;el.maxLength=type==='password'?128:32;el.autocomplete=type==='password'?'off':'username';wrap.append(el);form.append(wrap);return el;
+}
+function button(form,label,handler){
+ const el=element('button',label);el.type='button';el.addEventListener('click',handler);form.append(el);return el;
+}
+function profileDialog(title){
+ const dialog=element('dialog');dialog.className='personal-dialog account-dialog';
+ const head=element('h2',title),description=element('p','Profiles and passwords are local to this browser. They separate learning records but do not provide secure online authentication or cloud backup.');
+ dialog.append(head,description);const form=element('div');dialog.append(form);const status=element('p');status.setAttribute('role','status');dialog.append(status);
+ document.body.append(dialog);dialog.showModal();
+ return {dialog,form,status,close:()=>{dialog.close();dialog.remove()}};
+}
+async function guarded(button,status,fn){
+ if(button.disabled)return;button.disabled=true;status.textContent='';
+ try{await fn()}catch(error){status.textContent=String(error.message||error)}finally{button.disabled=false}
+}
+function activate(profile){storeSession(profile.id);current=profile;bindProfile(profile.id);const b=document.getElementById('profileButton');b.textContent=profile.name;b.title='Manage local profile';b.hidden=false}
+function reloadForProfile(id){storeSession(id);location.reload()}
+function chooseProfile(list){
+ return new Promise(resolve=>{
+  const {dialog,form,status,close}=profileDialog('Sign in to a local profile');
+  dialog.addEventListener('cancel',e=>e.preventDefault());
+  const select=element('select');for(const p of list){const option=element('option',p.name);option.value=p.id;select.append(option)}
+  const label=element('label','Username');label.append(select);form.append(label);
+  const password=input(form,'Password','password');
+  const signin=button(form,'Sign in',()=>guarded(signin,status,async()=>{
+   const latest=await registry(),p=latest.find(x=>x.id===select.value);if(!p||!await verifyPassword(password.value,p.password))throw Error('Incorrect password.');
+   activate(p);close();resolve(p);
+  }));
+  const separator=element('hr');form.append(separator);
+  const name=input(form,'New username'),newPassword=input(form,'New password (minimum 8 characters)','password');
+  const create=button(form,'Create local profile',()=>guarded(create,status,async()=>{
+   const latest=await registry(),next=await createLocalProfile(latest,name.value,newPassword.value);
+   await writeProfileRegistry(next,latest);activate(next.at(-1));close();resolve(next.at(-1));
+  }));
+ });
+}
+async function manageProfile(){
+ const list=await registry(),p=list.find(x=>x.id===current?.id);if(!p)throw Error('Profile unavailable.');
+ const {dialog,form,status,close}=profileDialog('My profile');
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ const username=input(form,'Username','text',p.name);
+ const oldPassword=p.password?input(form,'Current password','password'):null;
+ const password=input(form,'New password (optional)','password');
+ const save=button(form,'Save profile',()=>guarded(save,status,async()=>{
+  const latest=await registry(),existing=latest.find(x=>x.id===p.id);if(!existing||!await verifyPassword(oldPassword?.value||'',existing.password))throw Error('Incorrect current password.');
+  const next=await renameLocalProfile(latest,p.id,username.value,password.value);await writeProfileRegistry(next,latest);
+  current=next.find(x=>x.id===p.id);document.getElementById('profileButton').textContent=current.name;
+  status.textContent='Profile saved. Existing learning records were retained.';password.value='';if(oldPassword)oldPassword.value='';
+  close();
+ }));
+ form.append(element('hr'));
+ const newName=input(form,'New username'),newPassword=input(form,'New password (minimum 8 characters)','password');
+ const create=button(form,'Create and switch',()=>guarded(create,status,async()=>{
+  if(!confirm('Switch profiles? Saved records stay with the current profile. Unsaved input may be lost.'))return;
+  const latest=await registry(),next=await createLocalProfile(latest,newName.value,newPassword.value);await writeProfileRegistry(next,latest);reloadForProfile(next.at(-1).id);
+ }));
+ button(form,'Switch profile / Sign out',()=>{if(confirm('Sign out? Your saved learning records stay on this device.'))reloadForProfile('signed-out')});
+ button(form,'Close',close);
+}
+export async function initializeProfiles(){
+ const list=await registry(),session=readSession();
+ const p=list.find(x=>x.id===session)||(session===null?list.find(x=>x.id===DEFAULT_PROFILE&&!x.password):null);
+ if(p)activate(p);else await chooseProfile(list);
+ const b=document.getElementById('profileButton');
+ b.onclick=()=>manageProfile().catch(e=>alert(String(e.message||e)));
+}
