@@ -1,3 +1,4 @@
+import {validatePersonalVocabulary} from './personal-vocabulary.js?v=141';
 import {validateReviewCopies} from './review-copies.js?v=127';
 import {validateSavedLessons} from './coach-archive.js?v=127';
 const DB='erkan-ingilizce-independent-v1',STORE='state';let dbPromise;
@@ -16,7 +17,7 @@ export function validateBackupState(s){
  if(s.settings!=null&&(typeof s.settings!=='object'||Array.isArray(s.settings)))throw Error('Invalid settings.');
  for(const c of s.cards){if(typeof c.en!=='string'||(c.tr!=null&&typeof c.tr!=='string')||(c.examples!=null&&!Array.isArray(c.examples))||(c.review!=null&&(typeof c.review!=='object'||Array.isArray(c.review))))throw Error('Invalid vocabulary card: '+c.id)}
  for(const p of s.programs){if(p.lessonId!=null&&typeof p.lessonId!=='string')throw Error('Invalid program: '+p.id)}
- if(s.savedLessons!=null)validateSavedLessons(s.savedLessons);validateReviewCopies(s.reviewCopies);
+ if(s.savedLessons!=null)validateSavedLessons(s.savedLessons);validateReviewCopies(s.reviewCopies);validatePersonalVocabulary(s.personalVocabulary);
  return s;
 }
 export async function unpack(file){let zip=await JSZip.loadAsync(await file.arrayBuffer());let raw=zip.file('state.json');if(!raw)throw Error('Geçerli yedek değil.');const declared=raw._data?.uncompressedSize;if(Number.isFinite(declared)&&declared>100*1024*1024)throw Error('Backup metadata exceeds 100 MB.');let json=await raw.async('string');if(json.length>100*1024*1024)throw Error('Backup metadata exceeds 100 MB.');let p=JSON.parse(json);if(p.format!=='erkan-ingilizce-backup'||p.schema!==1)throw Error('Yedek sürümü desteklenmiyor.');let s=validateBackupState(p.state);for(const [list,dir] of [[s.sources,'source'],[s.recordings,'audio']])for(const x of list){if(x.fileRef){let f=zip.file(dir+'/'+x.id);if(!f)throw Error('Eksik dosya: '+x.id);x.blob=new Blob([await f.async('uint8array')],{type:x.mime||'application/octet-stream'});delete x.fileRef}}return s}
