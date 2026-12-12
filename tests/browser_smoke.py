@@ -18,13 +18,21 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("dialog", lambda d: d.accept())
     def route(name, selector):
-        page.goto(BASE + "#" + name)
+        page.goto(BASE + "?gemini=0#" + name)
         page.locator(selector).first.wait_for(state="visible")
     def click(action, val=None):
         s = '[data-act="'+action+'"]'
         if val is not None:
             s += '[data-val="'+val+'"]'
         page.locator(s).first.click()
+    page.goto(BASE+"#coach")
+    expect(page.locator("#coachEngine")).to_have_text("Gemini AI · Online")
+    page.locator("#problem").fill("Engagement scope ile audit scope arasındaki fark nedir?")
+    page.route("https://www.gstatic.com/firebasejs/13.4.0/**", lambda r:r.abort())
+    click("quick-send","main")
+    expect(page.locator("#quickStatus-main")).to_contain_text("Gemini error:",timeout=15000)
+    expect(page.locator(".quick-topic")).to_have_count(0)
+    page.unroute("https://www.gstatic.com/firebasejs/13.4.0/**")
     route("home", ".mode-grid")
     expect(page.locator("h1")).to_have_text("Modes")
     route("coach", "#problem")
