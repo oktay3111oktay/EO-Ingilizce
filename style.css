@@ -546,3 +546,12 @@ body:has(#nav.open) main>.be-pager{visibility:hidden}
 .my-vocabulary-link,.my-vocabulary-banner{--personal-orange:#a94e0a}
 :root[data-theme="dark"] .my-vocabulary-link,:root[data-theme="dark"] .my-vocabulary-banner{--personal-orange:#f59e42}
 .my-vocabulary-link strong,.my-vocabulary-link .be-archive-icon,.my-vocabulary-banner h2,.my-vocabulary-banner>span{color:var(--personal-orange)}
+
+/* Profile and release controls use the existing visual language. */
+#profileButton{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;padding:6px 8px}
+.account-dialog h2{color:var(--accent);margin-top:0}
+.account-dialog button{margin:5px 4px 5px 0}
+.account-dialog hr{border:0;border-top:1px solid var(--border);margin:15px 0}
+.release-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.release-actions button{white-space:normal}
+@media(max-width:480px){#profileButton{max-width:70px;font-size:11px;padding:4px}.release-notice{flex-wrap:wrap}.release-actions{justify-content:flex-start}}
