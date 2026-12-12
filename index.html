@@ -1,8 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081524"><meta name="english-release" content="0.3.113"><title>Business English | FMCG &amp; Retail</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg?v=131"><link rel="apple-touch-icon" href="icon-premium-192.png"><link rel="stylesheet" href="style.css?v=143"></head><body><header><div class="brand release-brand"><a href="#home">BUSINESS ENGLISH</a> <button type="button" id="releaseCheck" title="Check for updates" aria-label="Check for application updates. Current version 0.3.113">0.3.113</button></div><span id="micStatus" role="status">● Mic off</span><button id="themeToggle" aria-label="Switch to dark theme">☾</button><button id="menuToggle" aria-label="Menu">☰</button></header><div id="releaseNotice" class="release-notice" hidden><span id="releaseText" role="status" aria-live="polite"></span><button id="releaseApply" type="button" class="primary" hidden>Update now</button></div><div class="shell"><nav id="nav" aria-label="Main menu"></nav><main id="main" tabindex="-1"><section class="card" id="startupStatus" role="status"><h2>Opening English…</h2><p>Your learning data is stored on this device. If the screen does not open, use the retry button. Do not clear site data.</p><button id="startupRetry" type="button">Retry opening</button></section></main></div><span id="ttsStatus" class="speech-status-sr" role="status" aria-live="polite"></span><div id="notice" role="status" aria-live="polite"></div><script src="vendor/jszip.min.js"></script><script type="module">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081524"><meta name="english-release" content="0.3.114"><title>Business English | FMCG &amp; Retail</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg?v=131"><link rel="apple-touch-icon" href="icon-premium-192.png"><link rel="stylesheet" href="style.css?v=144"></head><body><header><div class="brand release-brand"><a href="#home">BUSINESS ENGLISH</a> <button type="button" id="releaseCheck" title="Check for updates" aria-label="Check for application updates. Current version 0.3.114">0.3.114</button></div><span id="micStatus" role="status">● Mic off</span><button type="button" id="profileButton" hidden aria-label="Manage local profile">Profile</button><button id="themeToggle" aria-label="Switch to dark theme">☾</button><button id="menuToggle" aria-label="Menu">☰</button></header><div id="releaseNotice" class="release-notice" hidden><span id="releaseText" role="status" aria-live="polite"></span><div class="release-actions"><button id="releaseApply" type="button" class="primary" hidden>Update now</button><button id="releaseLater" type="button" hidden>Remind me later</button><button id="releaseSkip" type="button" hidden>Skip this version</button></div></div><div class="shell"><nav id="nav" aria-label="Main menu"></nav><main id="main" tabindex="-1"><section class="card" id="startupStatus" role="status"><h2>Opening English…</h2><p>Your learning data is stored on this device. If the screen does not open, use the retry button. Do not clear site data.</p><button id="startupRetry" type="button">Retry opening</button></section></main></div><span id="ttsStatus" class="speech-status-sr" role="status" aria-live="polite"></span><div id="notice" role="status" aria-live="polite"></div><script src="vendor/jszip.min.js"></script><script type="module">
 
 const currentRelease=document.querySelector('meta[name="english-release"]').content;
-const releaseCheck=document.getElementById('releaseCheck'),releaseNotice=document.getElementById('releaseNotice'),releaseText=document.getElementById('releaseText'),releaseApply=document.getElementById('releaseApply');
-let availableRelease=null,checkingRelease=false;
+const releaseCheck=document.getElementById('releaseCheck'),releaseNotice=document.getElementById('releaseNotice'),releaseText=document.getElementById('releaseText'),releaseApply=document.getElementById('releaseApply'),releaseLater=document.getElementById('releaseLater'),releaseSkip=document.getElementById('releaseSkip');
+let availableRelease=null,checkingRelease=false,applyingRelease=false;
+const preferenceKey='english-release-reminder-v1';
+function preference(){try{return JSON.parse(localStorage.getItem(preferenceKey)||'{}')||{}}catch{return {}}}
+function savePreference(value){try{localStorage.setItem(preferenceKey,JSON.stringify(value))}catch{}}
 function newerRelease(a,b){
  if(!/^\d+\.\d+\.\d+$/.test(a)||!/^\d+\.\d+\.\d+$/.test(b))return false;
  const x=a.split('.').map(Number),y=b.split('.').map(Number);
@@ -10,11 +13,13 @@ function newerRelease(a,b){
  return false;
 }
 function releaseMessage(text,canApply=false){
- releaseText.textContent=text;releaseNotice.hidden=false;releaseApply.hidden=!canApply;
+ releaseText.textContent=text;releaseNotice.hidden=false;
+ for(const button of [releaseApply,releaseLater,releaseSkip])button.hidden=!canApply;
 }
+function isDeferred(version){const p=preference();return p.version===version&&(p.skip===true||Number(p.until)>Date.now())}
 async function checkLiveRelease(manual=false){
- if(checkingRelease)return;checkingRelease=true;
- if(manual){releaseCheck.disabled=true;releaseMessage('Checking the live version…',!!availableRelease)}
+ if(checkingRelease||applyingRelease)return;checkingRelease=true;
+ if(manual){releaseCheck.disabled=true;releaseMessage('Checking the live version…')}
  try{
   const url=new URL('./index.html',location.href);url.searchParams.set('release-check',String(Date.now()));
   const response=await fetch(url,{cache:'no-store',credentials:'same-origin'});
@@ -23,24 +28,50 @@ async function checkLiveRelease(manual=false){
   const version=doc.querySelector('meta[name="english-release"]')?.content||'';
   if(!/^\d+\.\d+\.\d+$/.test(version))throw Error('Release metadata unavailable');
   if(newerRelease(version,currentRelease)){
-   availableRelease=version;releaseMessage('Version '+version+' is live. Update when ready.',true);
-  }else if(availableRelease){releaseMessage('Version '+availableRelease+' was detected. Check again before updating.',true)}
-  else if(manual){releaseMessage('You have version '+currentRelease+'. No newer live version found.')}
+   availableRelease=version;
+   if(manual||!isDeferred(version))releaseMessage('Version '+version+' is available. Update when ready.',true);
+   else releaseNotice.hidden=true;
+  }else{availableRelease=null;if(manual)releaseMessage('You have version '+currentRelease+'. No newer live version found.');else releaseNotice.hidden=true}
  }catch(error){if(manual)releaseMessage('Unable to check the live version. Your saved data is safe.',!!availableRelease)}
  finally{checkingRelease=false;releaseCheck.disabled=false}
 }
+function askWorkerToSelect(version){
+ return new Promise((resolve,reject)=>{
+  const worker=navigator.serviceWorker.controller;if(!worker){reject(Error('The offline application is not ready. Reopen the installed app and try again.'));return}
+  const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();reject(Error('Release selection did not respond.'))},3500);
+  channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();e.data?.ok?resolve():reject(Error(e.data?.error||'Release not ready.'))};
+  worker.postMessage({type:'SELECT_RELEASE',version},[channel.port2]);
+ });
+}
 releaseCheck.onclick=()=>checkLiveRelease(true);
-releaseApply.onclick=()=>{
- if(!availableRelease)return;
- if(!confirm('Open the new version? Your saved learning data stays. An unfinished test or unsaved input may be interrupted.'))return;
- const url=new URL(location.href);url.searchParams.set('release',availableRelease);url.searchParams.set('refresh',String(Date.now()));location.replace(url.href);
+releaseLater.onclick=()=>{if(availableRelease)savePreference({version:availableRelease,until:Date.now()+86400000});releaseNotice.hidden=true};
+releaseSkip.onclick=()=>{if(availableRelease)savePreference({version:availableRelease,skip:true});releaseNotice.hidden=true};
+releaseApply.onclick=async()=>{
+ if(!availableRelease||applyingRelease)return;
+ if(!confirm('Open the new version? Saved learning data stays. Close other tabs first; unfinished tests or unsaved input may be interrupted.'))return;
+ const version=availableRelease;applyingRelease=true;releaseApply.disabled=true;releaseLater.disabled=true;releaseSkip.disabled=true;
+ try{
+  releaseMessage('Preparing version '+version+'…');
+  if(!navigator.serviceWorker?.controller)throw Error('Offline application is not ready.');
+  const reg=await navigator.serviceWorker.getRegistration();if(!reg)throw Error('Application worker unavailable.');
+  await reg.update();
+  let lastError;
+  for(let i=0;i<15;i++){
+   try{await askWorkerToSelect(version);lastError=null;break}catch(e){lastError=e;await new Promise(r=>setTimeout(r,1000))}
+  }
+  if(lastError)throw lastError;
+  savePreference({});
+  const url=new URL(location.href);for(const key of ['release','refresh','reload','release-recover'])url.searchParams.delete(key);url.searchParams.set('refresh',String(Date.now()));location.replace(url.href);
+ }catch(error){releaseMessage('Update not applied: '+String(error.message||error)+' Your current version stays selected.',true)}
+ finally{applyingRelease=false;releaseApply.disabled=false;releaseLater.disabled=false;releaseSkip.disabled=false}
 };
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkLiveRelease()});
 window.addEventListener('online',()=>checkLiveRelease());
 setInterval(()=>{if(document.visibilityState==='visible')checkLiveRelease()},60000);
 checkLiveRelease();
+const cleanUrl=new URL(location.href);if(cleanUrl.searchParams.has('release-recover')){cleanUrl.searchParams.delete('release-recover');history.replaceState(history.state,'',cleanUrl.href)}
 
 const retry=document.getElementById('startupRetry');
 retry.onclick=()=>{const u=new URL(location.href);u.searchParams.set('reload',Date.now().toString());location.replace(u.href)};
-try{await import('./src/app.js?v=143')}catch(error){console.error('English startup',error);const main=document.getElementById('main');const section=document.createElement('section');section.className='card warn';const h=document.createElement('h2');h.textContent='Application could not start';const p=document.createElement('p');p.textContent='Your saved data has not been cleared. Retry opening or send a screenshot of this error.';const detail=document.createElement('small');detail.textContent=String(error?.message||error);section.append(h,p,retry,document.createElement('p'),detail);main.replaceChildren(section)}
+try{const {initializeProfiles}=await import('./src/profile-ui.js?v=144');await initializeProfiles();await import('./src/app.js?v=144')}catch(error){console.error('English startup',error);const main=document.getElementById('main');const section=document.createElement('section');section.className='card warn';const h=document.createElement('h2');h.textContent='Application could not start';const p=document.createElement('p');p.textContent='Your saved data has not been cleared. Retry opening or send a screenshot of this error.';const detail=document.createElement('small');detail.textContent=String(error?.message||error);section.append(h,p,retry,document.createElement('p'),detail);main.replaceChildren(section)}
 </script></body></html>
