@@ -30,7 +30,7 @@ function chooseProfile(list){
  return new Promise(resolve=>{
   const {dialog,form,status,close}=profileDialog('Sign in to a local profile');
   dialog.addEventListener('cancel',e=>e.preventDefault());
-  const select=element('select');for(const p of list){const option=element('option',p.name);option.value=p.id;select.append(option)}
+  const select=element('select');select.id='localProfileSelect';select.setAttribute('aria-label','Username');for(const p of list){const option=element('option',p.name);option.value=p.id;select.append(option)}
   const label=element('label','Username');label.append(select);form.append(label);
   const password=input(form,'Password','password');
   const signin=button(form,'Sign in',()=>guarded(signin,status,async()=>{
