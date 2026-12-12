@@ -1,13 +1,18 @@
+import {DEFAULT_PROFILE,profileStateKey,profileConsentKey} from './local-profiles.js?v=144';
 import {validatePersonalVocabulary} from './personal-vocabulary.js?v=141';
 import {validateReviewCopies} from './review-copies.js?v=127';
 import {validateSavedLessons} from './coach-archive.js?v=127';
-const DB='erkan-ingilizce-independent-v1',STORE='state';let dbPromise;
+const DB='erkan-ingilizce-independent-v1',STORE='state';let dbPromise;let activeProfile=DEFAULT_PROFILE;let profileBound=false;
+export function bindProfile(id){if(profileBound&&activeProfile!==id)throw Error('Profile cannot be switched without reloading.');activeProfile=id;profileBound=true}
+export function currentProfileId(){return activeProfile}
+export async function readProfileRegistry(){const db=await connect();return new Promise((res,rej)=>{const r=db.transaction(STORE).objectStore(STORE).get('local-profiles-v1');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+export async function writeProfileRegistry(profiles){const db=await connect();return new Promise((res,rej)=>{const t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put(profiles,'local-profiles-v1');t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
 function connect(){return dbPromise||=new Promise((resolve,reject)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-export async function load(){let db=await connect();return new Promise((res,rej)=>{let r=db.transaction(STORE).objectStore(STORE).get('app');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-export async function save(state){let db=await connect();return new Promise((res,rej)=>{let t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put(state,'app');t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
+export async function load(){let db=await connect();return new Promise((res,rej)=>{let r=db.transaction(STORE).objectStore(STORE).get(profileStateKey(activeProfile));r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+export async function save(state){let db=await connect();return new Promise((res,rej)=>{let t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put(state,profileStateKey(activeProfile));t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
 // Device permission is separate from learning records and is never included in backups.
-export async function loadCoachSpeechConsent(){const db=await connect();return new Promise((res,rej)=>{const r=db.transaction(STORE).objectStore(STORE).get('coach-speech-consent');r.onsuccess=()=>res(typeof r.result==='boolean'?r.result:null);r.onerror=()=>rej(r.error)})}
-export async function saveCoachSpeechConsent(allowed){const db=await connect();return new Promise((res,rej)=>{const t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put(allowed===true,'coach-speech-consent');t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
+export async function loadCoachSpeechConsent(){const db=await connect();return new Promise((res,rej)=>{const r=db.transaction(STORE).objectStore(STORE).get(profileConsentKey(activeProfile));r.onsuccess=()=>res(typeof r.result==='boolean'?r.result:null);r.onerror=()=>rej(r.error)})}
+export async function saveCoachSpeechConsent(allowed){const db=await connect();return new Promise((res,rej)=>{const t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put(allowed===true,profileConsentKey(activeProfile));t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
 export async function pack(state,includeAudio){let zip=new JSZip(),copy=structuredClone(state);for(const s of copy.sources){if(s.blob){if(!includeAudio&&s.kind==='audio'){delete s.blob;s.omitted=true;continue}zip.file('source/'+s.id,s.blob);delete s.blob;s.fileRef=true}}for(const a of copy.recordings){if(a.blob&&includeAudio){zip.file('audio/'+a.id,a.blob);a.fileRef=true}delete a.blob}if(!includeAudio)copy.recordings=[];zip.file('state.json',JSON.stringify({format:'erkan-ingilizce-backup',schema:1,state:copy}));return zip.generateAsync({type:'blob',compression:'DEFLATE'})}
 export function validateBackupState(s){
  if(!s||typeof s!=='object'||Array.isArray(s))throw Error('Invalid backup state.');
