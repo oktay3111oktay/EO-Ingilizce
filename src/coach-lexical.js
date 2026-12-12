@@ -21,15 +21,21 @@ function distance(a,b){
 function knownTerms(catalog){
  return [...new Set([...comparisons.flatMap(p=>[...p.terms,...(p.aliases||[])]),...catalog.map(w=>typeof w==='string'?w:w?.en||'')].map(fold).filter(t=>/^[a-z][a-z' -]{2,60}$/.test(t)))];
 }
-export function correctLexicalQuestion(question,catalog=[]){
+export function correctLexicalQuestion(question,catalog=[],{context=''}={}){
  const original=String(question||''),q=fold(original),terms=knownTerms(catalog),set=new Set(terms);
  // Turkish connective typos are interpreted only inside an explicit comparison.
- if(!compare(q)&&!explain(q))return {question:original,corrections:[]};
+ if(!context&&!compare(q)&&!explain(q))return {question:original,corrections:[]};
  const slots=[];
  const match=q.match(/^\s*(?:what is the difference between\s+|difference between\s+)?([a-z][a-z' -]{2,60}?)\s+(?:ile|ise|ve|and|vs\.?|versus|\/)\s+([a-z][a-z' -]{2,60}?)(?:\s+arasindaki|\s+arasinda|\s+fark|\s+difference|[?!.,]*$)/);
  if(match&&compare(q)){slots.push(match[1].trim(),match[2].trim())}
  else {const single=q.match(/^([a-z][a-z' -]{2,60}?)\s+(?:ne demek|anlami|meaning|definition)\b/);if(single)slots.push(single[1].trim())}
  const corrections=[];
+ const prior=fold(context),priorTerms=terms.filter(t=>contains(prior,t));
+ if(context)for(const token of q.match(/\b[a-z]{6,60}\b/g)||[]){
+  if(set.has(token)||slots.includes(token))continue;
+  const candidates=priorTerms.filter(t=>!t.includes(' ')&&Math.abs(t.length-token.length)<=2&&distance(token,t)<=(token.length>=9?2:1));
+  if(candidates.length===1&&!corrections.some(x=>x.from===token))corrections.push({from:token,to:candidates[0]});
+ }
  function resolve(token,other){
  if(set.has(token)||token.length<5)return null;
  const candidates=terms.filter(t=>Math.abs(t.length-token.length)<=2&&t.split(' ').length===token.split(' ').length).map(t=>({t,d:distance(token,t)})).filter(x=>x.d<=(token.length>=9?2:1)).sort((a,b)=>a.d-b.d);
@@ -41,7 +47,7 @@ export function correctLexicalQuestion(question,catalog=[]){
  }
  for(const [i,token] of slots.entries()){const to=resolve(token,slots[1-i]);if(to)corrections.push({from:token,to})}
  let corrected=q;
- for(const {from,to} of corrections){const at=corrected.indexOf(from);if(at>=0)corrected=corrected.slice(0,at)+to+corrected.slice(at+from.length)}
+ for(const {from,to} of corrections){const pattern=new RegExp('\\b'+from.replace(/[.*+?^$(){}|[\]\\]/g,'\\for(const {from,to} of corrections){const at=corrected.indexOf(from);if(at>=0)corrected=corrected.slice(0,at)+to+corrected.slice(at+from.length)}')+'\\b','g');corrected=corrected.replace(pattern,to)}
  return {question:corrections.length?corrected:original,corrections};
 }
 
@@ -58,3 +64,22 @@ export function lexicalCoach(question,catalog=[],{fallback=false}={}){
  return rows;
 }
 export const lexicalQuestion=q=>compare(fold(q))||explain(fold(q));
+
+// Reviewed contextual answer for applying misconduct terminology to workplace scenarios.
+export function lexicalFollowup(question,previousQuestion='',previousSections=[]){
+ const q=fold(question),prior=fold(previousQuestion+' '+previousSections.map(s=>s.title+' '+s.explanation).join(' '));
+ const both=t=>contains(t,'misconduct')&&(contains(t,'misbehaviour')||contains(t,'misbehavior'));
+ if(!both(prior)&&!both(q))return [];
+ if(/sadece ornek|only examples|aciklamasiz|without explanation|cevir|translate/.test(q))return [];
+ const late=/ise gec|gec gel|gec kal|lateness|late for work|tardiness|devamsiz/.test(q);
+ const breaks=/mola|break time|break policy/.test(q);
+ const money=/zimmet|embezzl|para cal|steal money|misappropriat/.test(q);
+ if(!late&&!breaks&&!money)return [];
+ const examples=[],parts=['Bu ayrım kesin değildir. Misbehaviour genel uygunsuz davranışı, misconduct ise özellikle işyeri kurallarına veya mesleki yükümlülüklere aykırı davranışı anlatır.'];
+ if(late){parts.push('İşe geç gelme, özellikle tekrarlanıyor veya kuralları ihlal ediyorsa, misconduct olarak da adlandırılabilir.');examples.push(['Repeated lateness may be treated as misconduct.','Tekrarlanan işe geç gelme, disiplin ihlali olarak değerlendirilebilir.'])}
+ if(breaks){parts.push('Mola kurallarına uymamak da işyeri politikasına bağlı olarak misconduct olabilir.');examples.push(['Ignoring the company’s break policy may constitute misconduct.','Şirketin mola kurallarına uymamak disiplin ihlali sayılabilir.'])}
+ if(money){parts.push('Zimmete para geçirmek embezzlement veya misappropriation of funds olarak ifade edilir; genellikle gross misconduct (ağır disiplin ihlali) niteliğindedir.');examples.push(['The employee was dismissed for gross misconduct involving embezzlement.','Çalışan zimmete para geçirmeyi içeren ağır disiplin ihlali nedeniyle işten çıkarıldı.'])}
+ if(examples.length<2)examples.push(['Misbehaviour is a broader everyday term, whereas misconduct is common in formal disciplinary contexts.','Misbehaviour günlük dilde daha geniş bir terimken misconduct resmî disiplin bağlamlarında yaygındır.']);
+ parts.push('Önemli olan sadece davranışın ağırlığı değil, bağlamı ve hangi kuralın ihlal edildiğidir; yaptırım şirket politikası ve geçerli hukuka bağlıdır.');
+ return [{title:'Misconduct vs misbehaviour — workplace examples',explanation:parts.join(' '),examples,lexical:true}];
+}
