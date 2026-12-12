@@ -22,7 +22,7 @@ with sync_playwright() as p:
           terminate(){this.dead=true;this.timers.forEach(clearTimeout);}
         };""")
         def route(name):
-            page.goto(BASE+"#"+name)
+            page.goto(BASE+"?gemini=0#"+name)
             expect(page.locator("main")).to_have_attribute("data-page",name)
             expect(page.locator("main")).to_have_attribute("aria-label",ROUTES[name])
             expect(page.locator(".player")).to_have_count(0)
@@ -357,7 +357,7 @@ with sync_playwright() as p:
     };
     navigator.mediaDevices.getUserMedia=async()=>{const ac=new AudioContext();await ac.resume();const o=ac.createOscillator(),g=ac.createGain(),dest=ac.createMediaStreamDestination();g.gain.value=.04;o.connect(g);g.connect(dest);o.start();window.__testAudio=[ac,o];return dest.stream};
     """)
-    page.goto(BASE+"#coach")
+    page.goto(BASE+"?gemini=0#coach")
     page.locator(".quick-speech-options summary").click()
     page.locator('[data-act="quick-model"][data-val="mixed"]').click()
     mic=page.locator('[data-act="quick-voice"][data-val="main"]')
@@ -407,7 +407,7 @@ with sync_playwright() as p:
       start(){window.__speechLanguage=this.lang;this.onstart?.();setTimeout(()=>{const segment=[{transcript:'buld have ve coult ev arasındaki farkı anlamıyorum',confidence:.9}];segment.isFinal=true;this.onresult?.({results:[segment]});this.onend?.()},100)}
       stop(){this.onend?.()}
     }""")
-    page.goto(BASE+"#coach")
+    page.goto(BASE+"?gemini=0#coach")
     page.locator(".quick-speech-options summary").click()
     page.locator('[data-act="quick-model"][data-val="phone-tr"]').click()
     assert page.evaluate("localStorage.getItem('english-coach-browser-consent')")=="yes"
