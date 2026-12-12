@@ -58,8 +58,8 @@ with sync_playwright() as p:
                 expect(page.locator(".be-depts .be-dept")).to_have_count(22)
                 expect(page.locator(".be-dept .premium-icon")).to_have_count(22)
                 assert page.evaluate("""() => {const ids=[...document.querySelectorAll(\'.premium-icon [id]\')].map(x=>x.id);return new Set(ids).size===ids.length}""")
-                expect(page.locator('.be-bottom-archive[href="#archive"]')).to_be_visible()
-                expect(page.locator('.be-bottom-personal[href="#my-vocabulary"]')).to_be_visible()
+                expect(page.locator('.be-header-archive[href="#archive"]')).to_be_visible()
+                expect(page.locator('.be-header-personal[href="#my-vocabulary"]')).to_be_visible()
                 expect(page.locator("main h1")).to_have_count(0)
                 expect(page.locator("main .back-link")).to_be_visible()
             elif name in ("coach","review"):
