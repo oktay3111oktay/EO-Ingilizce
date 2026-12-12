@@ -312,6 +312,26 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
         expect(page.locator('main a[href="#visuals"]')).to_be_visible()
         layout_ctx.close()
     print("PASS: heading shortcuts, equal vertical spacing, single-line labels at 320, 360, 390 and 768 px; preserved credits and advanced tools.")
+    # Standard learners: all three release actions fit side by side on small and wide screens.
+    for width in (320,360,390,768):
+        learner_ctx=b.new_context(viewport={"width":width,"height":844},is_mobile=True,has_touch=True)
+        page=learner_ctx.new_page()
+        page.route("**/index.html?release-check=*",lambda r:r.fulfill(status=200,content_type="text/html",body='<meta name="english-release" content="9.9.9">'))
+        route("home",".mode-grid")
+        for selector in ("#releaseApply","#releaseLater","#releaseSkip"):
+            expect(page.locator(selector)).to_be_visible()
+        expect(page.locator("#releaseApply")).to_have_text("Update now")
+        assert page.locator(".release-actions").evaluate("""e=>{const b=[...e.querySelectorAll('button')],r=b.map(x=>x.getBoundingClientRect()),p=e.getBoundingClientRect();return r.length===3&&r.every(x=>Math.abs(x.top-r[0].top)<1&&x.right<=p.right+1)&&r[0].right<=r[1].left&&r[1].right<=r[2].left&&b.every(x=>x.scrollWidth<=x.clientWidth+1&&getComputedStyle(x).whiteSpace==='nowrap')}""")
+        page.locator("#releaseLater").click()
+        expect(page.locator("#releaseNotice")).not_to_be_visible()
+        assert page.evaluate("JSON.parse(localStorage.getItem('english-release-reminder-v1')).until > Date.now()")
+        page.locator("#releaseCheck").click()
+        expect(page.locator("#releaseSkip")).to_be_visible()
+        page.locator("#releaseSkip").click()
+        expect(page.locator("#releaseNotice")).not_to_be_visible()
+        assert page.evaluate("JSON.parse(localStorage.getItem('english-release-reminder-v1')).skip === true")
+        learner_ctx.close()
+    print("PASS: three update actions in a single row at 320, 360, 390 and 768 px; later and skip work.")
     # Owner display preference is local; other profiles keep the normal header and update choices.
     owner_ctx=b.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
     page=owner_ctx.new_page()
