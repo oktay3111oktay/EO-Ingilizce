@@ -8,8 +8,45 @@ const comparisons=[
 const compare=q=>/\b(?:fark\w*|difference\w*|versus|vs|compare|comparison|karsilastir\w*|ayni anlam\w*)\b/.test(q);
 const contains=(q,term)=>(' '+q.replace(/[^a-z0-9' -]/g,' ').replace(/\s+/g,' ')+' ').includes(' '+fold(term)+' ');
 const explain=q=>/\b(?:ne demek|anlami|meaning|define|definition|what does|what is)\b/.test(q);
+
+// Context-aware spelling: only repair unambiguous vocabulary in explicit term slots.
+function distance(a,b){
+ const d=Array.from({length:a.length+1},(_,i)=>[i]);
+ for(let j=0;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+ d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+ if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+ }return d[a.length][b.length];
+}
+function knownTerms(catalog){
+ return [...new Set([...comparisons.flatMap(p=>[...p.terms,...(p.aliases||[])]),...catalog.map(w=>typeof w==='string'?w:w?.en||'')].map(fold).filter(t=>/^[a-z][a-z' -]{2,60}$/.test(t)))];
+}
+export function correctLexicalQuestion(question,catalog=[]){
+ const original=String(question||''),q=fold(original),terms=knownTerms(catalog),set=new Set(terms);
+ // Turkish connective typos are interpreted only inside an explicit comparison.
+ if(!compare(q)&&!explain(q))return {question:original,corrections:[]};
+ const slots=[];
+ const match=q.match(/^\s*(?:what is the difference between\s+|difference between\s+)?([a-z][a-z' -]{2,60}?)\s+(?:ile|ise|ve|and|vs\.?|versus|\/)\s+([a-z][a-z' -]{2,60}?)(?:\s+arasindaki|\s+arasinda|\s+fark|\s+difference|[?!.,]*$)/);
+ if(match&&compare(q)){slots.push(match[1].trim(),match[2].trim())}
+ else {const single=q.match(/^([a-z][a-z' -]{2,60}?)\s+(?:ne demek|anlami|meaning|definition)\b/);if(single)slots.push(single[1].trim())}
+ const corrections=[];
+ function resolve(token,other){
+ if(set.has(token)||token.length<5)return null;
+ const candidates=terms.filter(t=>Math.abs(t.length-token.length)<=2&&t.split(' ').length===token.split(' ').length).map(t=>({t,d:distance(token,t)})).filter(x=>x.d<=(token.length>=9?2:1)).sort((a,b)=>a.d-b.d);
+ if(!candidates.length)return null;
+ const min=candidates[0].d,best=candidates.filter(x=>x.d===min);
+ const related=best.filter(x=>comparisons.some(p=>p.terms.includes(x.t)&&[...p.terms,...(p.aliases||[])].includes(other)));
+ if(related.length===1)return related[0].t;
+ return best.length===1?best[0].t:null;
+ }
+ for(const [i,token] of slots.entries()){const to=resolve(token,slots[1-i]);if(to)corrections.push({from:token,to})}
+ let corrected=q;
+ for(const {from,to} of corrections){const at=corrected.indexOf(from);if(at>=0)corrected=corrected.slice(0,at)+to+corrected.slice(at+from.length)}
+ return {question:corrections.length?corrected:original,corrections};
+}
+
 export function lexicalCoach(question,catalog=[],{fallback=false}={}){
- const q=fold(question);if(/sadece ornek|only examples|aciklamasiz|without explanation/.test(q))return [];
+ const q=fold(correctLexicalQuestion(question,catalog).question);if(/sadece ornek|only examples|aciklamasiz|without explanation/.test(q))return [];
  if(compare(q))for(const p of comparisons){if(contains(q,p.terms[0])&&[p.terms[1],...(p.aliases||[])].some(t=>contains(q,t)))return [{title:p.terms.join(' vs '),explanation:p.explanation,examples:p.examples.map(x=>[...x]),lexical:true}]}
  if(!fallback||!(compare(q)||explain(q)))return [];
  const words=[...catalog].filter(w=>w?.en&&w.tr&&w.definition&&contains(q,w.en)).sort((a,b)=>b.en.length-a.en.length);
