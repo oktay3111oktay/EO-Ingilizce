@@ -2,7 +2,7 @@ import {lexicalCoach,lexicalQuestion,correctLexicalQuestion,lexicalFollowup} fro
 import {reviewedRelations,validateRelations,relationPrompt,parseRelations} from './word-relations.js?v=159';
 import {cloudConfigured,cloudHead,cloudUpload,cloudDownload,cloudAdminUsers} from './cloud-service.js?v=144';
 import {profilePreferenceKey} from './local-profiles.js?v=144';
-import {vocabularyKey,validTerm,reviewedPersonalWord,personalWordFromCatalog,parsePersonalWord,validPersonalContent,personalExamples,personalExampleRows,findPersonalWord,savePersonalWord,personalCard} from './personal-vocabulary.js?v=162';
+import {vocabularyKey,validTerm,reviewedPersonalWord,personalWordFromCatalog,parsePersonalWord,validPersonalContent,personalExamples,personalExampleRows,findPersonalWord,savePersonalWord,personalCard} from './personal-vocabulary.js?v=163';
 import {reviewedBusinessExamples,businessExamplePrompt,validatedBusinessExamples} from './business-examples.js?v=140';
 import {reviewFolders,syncReviewCopies,removeReviewCopy,findReviewCopies} from './review-copies.js?v=141';
 import {reviewArt} from './review-art.js?v=127';
@@ -18,7 +18,7 @@ import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsP
 import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,coachManualReviewSpans,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=127';
 import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=127';
 import {createOCR} from './ocr.js?v=127';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=162';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent,currentProfileId}from './db.js?v=162';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=163';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent,currentProfileId}from './db.js?v=163';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
 const scopedStorage=storage=>({getItem:key=>storage.getItem(profilePreferenceKey(currentProfileId(),key)),setItem:(key,value)=>storage.setItem(profilePreferenceKey(currentProfileId(),key),value),removeItem:key=>storage.removeItem(profilePreferenceKey(currentProfileId(),key))});
 const profileLocal=scopedStorage(localStorage),profileSession=scopedStorage(sessionStorage);
 let lessons=[...builtInLessons];
@@ -1846,14 +1846,14 @@ async function openPersonalWord(p){
   if(!validTerm(draft.en)){status('Enter an English word or expression first.');return}
   const key=vocabularyKey(draft.en);
   if(preparedTerm!==key){resetForChangedTerm();return prepare(useAI)}
-  const known=findPersonalWord(S.personalVocabulary,draft.en),local=reviewedPersonalWord(draft.en),cat=matchCatalogWord(draft.en,draft.department);
+  const known=findPersonalWord(S.personalVocabulary,draft.en),local=reviewedPersonalWord(draft.en,{minimum:4}),cat=matchCatalogWord(draft.en,draft.department);
   const contexts=cardContexts(draft.en);
   const complete=()=>{const x=personalDraftFromForm(dialog);return validPersonalContent(x.tr)&&validPersonalContent(x.definition)&&personalExampleRows(x.en,contexts,x.examples).length>=4};
   if(known||local||cat){
    if(known)fillPersonalForm(dialog,known,true,contexts);
    if(local||cat)fillPersonalForm(dialog,local||personalWordFromCatalog(cat),false,contexts);
    if(known||cat)dialog.querySelector('#pvDept').value=known?.department||cat.department;
-   if(complete()){status('Review the card, then save or choose a learning level.');return}
+   if(complete()){status(known?'Already in your vocabulary. Review the card and save to update it.':'Review the card, then save or choose a learning level.');return}
   }
   if(!useAI){status('Tap Prepare word card for AI suggestions, or save your word and meaning now.');return}
   if(localChatPending||quickBusy||whisperRecording||whisperPending){status('Another AI or speech task is running. Retry when it finishes.');return}
