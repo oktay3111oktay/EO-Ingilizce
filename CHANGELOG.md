@@ -1,3 +1,8 @@
+## 0.3.111
+- Tap words in Learning Coach or Vocabulary examples, or use Add to Archive in Translator, to prepare a personal vocabulary card.
+- Preserve original example context, avoid duplicate personal entries, and save cards under the existing three learning levels. Rename Archive (Kumbara) to Archive.
+- Keep personal records in a separate, backward-compatible top-level backup field without changing department pack targets.
+
 ## 0.3.110 — Original Vocabulary More examples
 
 - Remove shared sentence templates. Reviewed examples for 16 audit terms; other cards generate five meaning-specific examples on demand using the existing on-device AI, with duplicate and format rejection and retry instead of template fallback. Generated examples are not editorially verified. Ratings and existing examples are unchanged.
