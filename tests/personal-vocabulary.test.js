@@ -22,3 +22,21 @@ test('AI draft requires three translated distinct examples',()=>{
  assert.equal(parsePersonalWord(source,'impartially').examples.length,3);
  assert.throws(()=>parsePersonalWord(source.split('\n').slice(0,4).join('\n'),'impartially'));
 });
+
+test('instruction echo never becomes a personal vocabulary meaning',()=>{
+ const raw='MEANING: Turkish meaning; DEFINITION: English definition; TYPE: part of speech\nEXAMPLE: a distinct English sentence using the exact expression ||| accurate Turkish translation';
+ const parsed=parsePersonalWord(raw,'maintained',{partial:true});
+ assert.equal(parsed.tr,undefined);assert.equal(parsed.definition,undefined);assert.deepEqual(parsed.examples,[]);
+ assert.throws(()=>savePersonalWord({}, {en:'maintained',tr:'Turkish meaning; DEFINITION: English definition',department:'audit'},null,()=> 'bad',1,{allowIncomplete:true}));
+});
+test('maintained has a reviewed bilingual card and old hidden metadata is retained',()=>{
+ const row=reviewedPersonalWord('maintained');assert.equal(row.examples.length,3);assert.match(row.tr,/korudu/);assert.ok(row.definition);
+ const draft={en:'maintained',department:'audit',...row,partOfSpeech:'Verb',pronunciation:'old',family:'maintain'};
+ const old=savePersonalWord({},draft,null,()=> 'personal-maintained',1);
+ const next=savePersonalWord(old,{en:'maintained',department:'audit',...row},null,()=> 'other',2);
+ assert.equal(next['personal-maintained'].family,'maintain');assert.equal(next['personal-maintained'].partOfSpeech,'Verb');assert.equal(next['personal-maintained'].added,1);
+});
+test('inline labeled fields are parsed without copying the next label into the meaning',()=>{
+ const result=parsePersonalWord('MEANING: korudu; DEFINITION: Kept something in good condition.\nEXAMPLE: We maintained the system. ||| Sistemi koruduk.','maintained',{partial:true});
+ assert.equal(result.tr,'korudu');assert.equal(result.definition,'Kept something in good condition.');assert.equal(result.examples.length,1);
+});
