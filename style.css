@@ -535,3 +535,5 @@ body:has(#nav.open) main>.be-pager{visibility:hidden}
 .personal-example-tr,.personal-context-label,.personal-added{display:block;color:var(--muted);font-size:13px}
 .personal-context-label{color:var(--accent);margin-bottom:4px}
 #pvStatus{color:var(--accent);font-size:13px;min-height:1em}
+
+.personal-phrase::before{content:'＋'}
