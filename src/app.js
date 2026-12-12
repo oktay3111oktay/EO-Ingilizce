@@ -11,14 +11,14 @@ import {reviewedCoach,parseCoachSections,parseCoachExamples,uniqueExamples} from
 import {contextualCoach,explicitCoachMatches,coachConversationContext,coachWantsExplanation,coachExplanationRows,extraContextExamples,completeCoachAlternatives,originalExampleCount,nextExampleVisibility,isCoachOverview,completeCoachOverview,coachExampleBatchSize} from './coach-context.js?v=139';
 import {onlineTranslation} from './online-translation.js?v=127';
 import {tutorVocabulary,tutorMessages,tutorCue,tutorIntroduction,guidedTutorQuestion,tutorCommand,parseTutorReply,transcriptTutorIssues} from './personal-tutor.js?v=127';
-import {departments,newBusinessState,availableWords,businessStats,activeWords,canUnlockExtra,setRating,restoreWord,unlockExtra,departmentTarget,extraBatchSize,coreTarget} from './business-catalog.js?v=127';
+import {departments,newBusinessState,availableWords,businessStats,activeWords,canUnlockExtra,setRating,restoreWord,unlockExtra,departmentTarget,extraBatchSize,coreTarget} from './business-catalog.js?v=157';
 import {phonemeAlignment,referencePhones,syllableEvidence} from './audio-study.js?v=127';
 import {parseScreenshots} from './ocr-structure.js?v=127';
 import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsPhoto,photoUpgradeAllowed,commonsPhotoCandidate,photoSearchQueries,photoRelevance,openversePhotoCandidate,photoMeaningMatches,diversePhotoCandidates,reviewedPhotoTitles,businessPhotoIdentity,unseenBusinessPhotos,distinctBusinessPhotoSet,businessPhotoSearchScenes,businessPhotoChoiceCount,businessPhotoQueryRound,stockPhotoSearchLinks,pexelsBusinessPhoto} from './card-visuals.js?v=127';
 import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,coachManualReviewSpans,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=127';
 import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=127';
 import {createOCR} from './ocr.js?v=127';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=156';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent,currentProfileId}from './db.js?v=144';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=157';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent,currentProfileId}from './db.js?v=144';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
 const scopedStorage=storage=>({getItem:key=>storage.getItem(profilePreferenceKey(currentProfileId(),key)),setItem:(key,value)=>storage.setItem(profilePreferenceKey(currentProfileId(),key),value),removeItem:key=>storage.removeItem(profilePreferenceKey(currentProfileId(),key))});
 const profileLocal=scopedStorage(localStorage),profileSession=scopedStorage(sessionStorage);
 let lessons=[...builtInLessons];
@@ -1835,11 +1835,13 @@ async function openPersonalWord(p){
  dialog.addEventListener('close',()=>{if(current())personalDialogSerial++;dialog.remove()});
  let busy=false,saving=false;
  let preparedTerm=vocabularyKey(term);
+ const resetForChangedTerm=()=>{const key=vocabularyKey(dialog.querySelector('#pvTerm').value);if(key===preparedTerm)return;for(const id of ['pvMeaning','pvDefinition','pvType','pvIPA','pvSynonyms','pvFamily','pvExamples'])dialog.querySelector('#'+id).value='';preparedTerm=key;status('Word changed. Prepare the new card or enter its meaning.');};
+ dialog.querySelector('#pvTerm').addEventListener('input',resetForChangedTerm);
  const prepare=async(useAI=true)=>{
   const draft=personalDraftFromForm(dialog);
   if(!validTerm(draft.en)){status('Enter an English word or expression first.');return}
   const key=vocabularyKey(draft.en);
-  if(preparedTerm!==key){if(preparedTerm){for(const id of ['pvDefinition','pvType','pvIPA','pvSynonyms','pvFamily','pvExamples'])dialog.querySelector('#'+id).value=''}preparedTerm=key}
+  if(preparedTerm!==key){resetForChangedTerm();return prepare(useAI)}
   const known=findPersonalWord(S.personalVocabulary,draft.en),local=reviewedPersonalWord(draft.en),cat=matchCatalogWord(draft.en,draft.department);
   if(known||local||cat){fillPersonalForm(dialog,known||local||personalWordFromCatalog(cat),!known?.draft);if(known||cat)dialog.querySelector('#pvDept').value=known?.department||cat.department;if(known?.draft){if(local||cat)fillPersonalForm(dialog,local||personalWordFromCatalog(cat));const loaded=personalDraftFromForm(dialog);if(!useAI||loaded.tr&&loaded.definition&&loaded.examples.length>=3){status('Saved draft loaded. Complete or review the card, then save.');return}}else{status(known?'Already in your vocabulary. New context will be added to the existing card.':'Review the card, then save or choose a learning level.');return}}
   if(!useAI){status('Tap Prepare word card for AI suggestions, or save your word and meaning now.');return}
@@ -1860,7 +1862,7 @@ async function openPersonalWord(p){
   if(action!=='save'||saving)return;
   saving=true;b.disabled=true;
   try{
-   const draft=personalDraftFromForm(dialog),cat=matchCatalogWord(draft.en,draft.department);
+   resetForChangedTerm();const draft=personalDraftFromForm(dialog),cat=matchCatalogWord(draft.en,draft.department);
    // The suggested department can be changed before saving.
    draft.contexts=p.en?[[p.en,p.tr||'']]:[];
    if(!bd(draft.department))throw Error('Choose a valid department.');
