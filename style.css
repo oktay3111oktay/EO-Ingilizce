@@ -611,3 +611,6 @@ main[data-page="vocab"] .be-dept{min-height:126px;gap:5px;padding:9px 5px}
 main[data-page="vocab"] .be-dept-count{white-space:nowrap;line-height:1.35}
 @media(max-width:720px){main[data-page="vocab"] .be-dept{min-height:114px}}
 @media(max-width:340px){main[data-page="vocab"] .be-dept{min-height:105px}}
+
+/* Personal word editor: visible feedback and reachable save controls. */
+.personal-dialog .pv-status{color:var(--accent);font-size:.88rem;margin:8px 0;overflow-wrap:anywhere}.personal-dialog .pv-save-area{position:sticky;bottom:-16px;background:var(--card);padding:8px 0 10px;display:grid;gap:6px;border-top:1px solid var(--line);z-index:2}.personal-dialog .pv-save-active{width:100%}.personal-dialog .pv-save-area>small{color:var(--muted);text-align:center}.personal-dialog .pv-save-area .be-rating{margin:0}.personal-dialog .pv-save-area .be-rate{min-height:44px;padding:5px}.personal-dialog .pv-save-area .be-rate b{font-size:1.1rem}
