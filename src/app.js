@@ -1,6 +1,6 @@
 import {lexicalCoach,lexicalQuestion,correctLexicalQuestion,lexicalFollowup} from './coach-lexical.js?v=156';
 import {reviewedRelations,validateRelations,relationPrompt,parseRelations} from './word-relations.js?v=159';
-import {cloudConfigured,cloudHead,cloudUpload,cloudDownload,cloudAdminUsers} from './cloud-service.js?v=144';
+import {cloudConfigured,cloudHead,cloudUpload,cloudDownload,cloudAdminUsers,cloudCoachEnabled,cloudCoachRequest} from './cloud-service.js?v=166';
 import {profilePreferenceKey} from './local-profiles.js?v=144';
 import {vocabularyKey,validTerm,reviewedPersonalWord,personalWordFromCatalog,parsePersonalWord,validPersonalContent,personalExamples,personalExampleRows,corpusPersonalExamples,parsePersonalExampleLines,cleanPersonalSynonyms,findPersonalWord,savePersonalWord,personalCard} from './personal-vocabulary.js?v=164';
 import {reviewedBusinessExamples,businessExamplePrompt,validatedBusinessExamples} from './business-examples.js?v=140';
@@ -18,7 +18,7 @@ import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsP
 import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,coachManualReviewSpans,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=127';
 import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=127';
 import {createOCR} from './ocr.js?v=127';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=165';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent,currentProfileId}from './db.js?v=164';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=166';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent,currentProfileId}from './db.js?v=164';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
 const scopedStorage=storage=>({getItem:key=>storage.getItem(profilePreferenceKey(currentProfileId(),key)),setItem:(key,value)=>storage.setItem(profilePreferenceKey(currentProfileId(),key),value),removeItem:key=>storage.removeItem(profilePreferenceKey(currentProfileId(),key))});
 const profileLocal=scopedStorage(localStorage),profileSession=scopedStorage(sessionStorage);
 let lessons=[...builtInLessons];
@@ -906,7 +906,7 @@ async function quickAI(prompt,format='json',timeout,onProgress){
 async function quickSend(key){
  if(quickBusy||quickVoice){quickStatus(key,quickVoice?'Finish or cancel the microphone first.':'A question is being prepared. Cancel it before retrying.');return}
  const el=$(key==='follow'?'#coachQuickFollow':'#problem'),original=el?.value.trim();if(!original){quickStatus(key,'Write or speak a question.');return}
- const prior=key==='follow'?quickQuestion+' '+quickSections.map(s=>s.title).join(' '):'';const spelling=correctLexicalQuestion(original,departments.flatMap(d=>d.words),{context:prior});const q=spelling.question;
+ const prior=key==='follow'?quickQuestion+' '+quickSections.map(s=>s.title).join(' '):'';const spelling=correctLexicalQuestion(original,departments.flatMap(d=>d.words),{context:prior});const q=cloudCoachEnabled?original:spelling.question;
  if(key==='main')coachDraft=original;else quickFollow=original;
  quickReview.delete(key);paintQuickReview(key);
  const serial=++quickSerial;quickBusy=true;quickActiveKey=key;quickStatus(key,'Preparing your exact question…');$('#quickCancel')?.remove();$('#quickCopy-'+key)?.remove();$('#quickRetry-'+key)?.remove();const statusEl=$('#quickStatus-'+key);if(statusEl){const cancel=document.createElement('button');cancel.type='button';cancel.id='quickCancel';cancel.textContent='Cancel';cancel.dataset.act='quick-cancel';statusEl.after(cancel)}
@@ -914,10 +914,18 @@ async function quickSend(key){
   const combined=key==='follow'&&quickQuestion?quickQuestion+' / Follow-up: '+original:original;
   const matches=explicitCoachMatches(q,[...detect(q),...lessons.filter(l=>l.id.startsWith('custom-')&&norm(q).includes(norm(l.title)))]);
   const showExplanation=coachWantsExplanation(q,key);
-  let rows=key==='follow'?lexicalFollowup(q,quickQuestion,quickSections):[];if(!rows.length)rows=lexicalCoach(q);if(!rows.length&&navigator.onLine===false)rows=lexicalCoach(q,archiveBusinessWords(bs()),{fallback:true});if(!rows.length)rows=showExplanation?coachExplanationRows(q,quickSections):[];
+  let rows=[];
+  if(cloudCoachEnabled){
+   quickStatus(key,'ChatGPT is preparing your answer…');
+   const question=key==='follow'?coachConversationContext(quickQuestion,quickSections,original):original.slice(0,6000);
+   const data=await cloudCoachRequest(currentProfileId(),question,'answer');if(!quickValid(serial))return;
+   rows=parseCoachSections(JSON.stringify(data.sections));
+  }else{
+  rows=key==='follow'?lexicalFollowup(q,quickQuestion,quickSections):[];if(!rows.length)rows=lexicalCoach(q);if(!rows.length&&navigator.onLine===false)rows=lexicalCoach(q,archiveBusinessWords(bs()),{fallback:true});if(!rows.length)rows=showExplanation?coachExplanationRows(q,quickSections):[];
   if(!rows.length)rows=contextualCoach(q,key==='follow'?quickQuestion:'',key==='follow'?quickSections:[]);
   if(!rows.length)rows=reviewedCoach(q,lessons,matches);
-  let generated=!rows.length;
+    }
+  let generated=cloudCoachEnabled||!rows.length;
   if(!rows.length){
    const question=key==='follow'?coachConversationContext(quickQuestion,quickSections,q):q.slice(0,1600);
    quickStatus(key,key==='follow'?'Reading your previous answer · preparing follow-up…':'Preparing AI answer…');
@@ -929,9 +937,9 @@ async function quickSend(key){
    }catch(error){if(!quickValid(serial))return;rows=lexicalCoach(q,archiveBusinessWords(bs()),{fallback:true});if(!rows.length)throw error;generated=false;}
   }
   if(!quickValid(serial))return;
-  if(spelling.corrections.length&&rows[0])rows[0]={...rows[0],explanation:'Yazım yorumu: '+spelling.corrections.map(x=>x.from+' → '+x.to).join(', ')+'. '+rows[0].explanation};
-  const lexical=spelling.corrections.length>0||rows.some(s=>s.lexical)||generated&&lexicalQuestion(q)&&!/ornek|example/i.test(q);rows=completeCoachAlternatives(rows);if(key==='main'&&!showExplanation&&!lexical)rows=completeCoachOverview(rows);
-  quickGenerated=key==='main'?generated:quickGenerated||generated;if(key==='main'){quickSavedId=null;quickTitleDraft='';const requested=q.match(/(?:^|\s)(üç|uc|three|3)\s+(?:tane\s+)?(?:örnek|examples?)/iu);quickSections=rows.map((s,i)=>({...s,showExplanation:lexical,shown:isCoachOverview(s)?originalExampleCount(s):requested&&rows.length<=3?Math.max(2,Math.min(originalExampleCount(s),Math.floor(3/rows.length)+(i<3%rows.length?1:0))):Math.min(3,originalExampleCount(s))}));quickQuestion=original}else{quickSections.push(...rows.map(s=>({...s,showExplanation:showExplanation||lexical,shown:isCoachOverview(s)?originalExampleCount(s):Math.min(3,originalExampleCount(s))})));quickQuestion=combined}quickFollow='';await syncSaved();paintQuick();updateSavedLink();quickStatus(key,rows.some(s=>s.offlineReference)?'Offline dictionary answer · AI connection unavailable.':generated?'AI-generated answer · check important details.':'Answer ready.');if(key==='follow'){const firstNew=main.querySelector('[data-topic="'+(quickSections.length-rows.length)+'"]');firstNew?.scrollIntoView({block:'start',behavior:'smooth'})}
+  if(!cloudCoachEnabled&&spelling.corrections.length&&rows[0])rows[0]={...rows[0],explanation:'Yazım yorumu: '+spelling.corrections.map(x=>x.from+' → '+x.to).join(', ')+'. '+rows[0].explanation};
+  const lexical=cloudCoachEnabled||spelling.corrections.length>0||rows.some(s=>s.lexical)||generated&&lexicalQuestion(q)&&!/ornek|example/i.test(q);if(!cloudCoachEnabled){rows=completeCoachAlternatives(rows);if(key==='main'&&!showExplanation&&!lexical)rows=completeCoachOverview(rows);}
+  quickGenerated=key==='main'?generated:quickGenerated||generated;if(key==='main'){quickSavedId=null;quickTitleDraft='';const requested=q.match(/(?:^|\s)(üç|uc|three|3)\s+(?:tane\s+)?(?:örnek|examples?)/iu);quickSections=rows.map((s,i)=>({...s,showExplanation:lexical,shown:isCoachOverview(s)?originalExampleCount(s):requested&&rows.length<=3?Math.max(2,Math.min(originalExampleCount(s),Math.floor(3/rows.length)+(i<3%rows.length?1:0))):Math.min(3,originalExampleCount(s))}));quickQuestion=original}else{quickSections.push(...rows.map(s=>({...s,showExplanation:showExplanation||lexical,shown:isCoachOverview(s)?originalExampleCount(s):Math.min(3,originalExampleCount(s))})));quickQuestion=combined}quickFollow='';await syncSaved();paintQuick();updateSavedLink();quickStatus(key,rows.some(s=>s.offlineReference)?'Offline dictionary answer · AI connection unavailable.':cloudCoachEnabled?'ChatGPT answer · check important details.':generated?'AI-generated answer · check important details.':'Answer ready.');if(key==='follow'){const firstNew=main.querySelector('[data-topic="'+(quickSections.length-rows.length)+'"]');firstNew?.scrollIntoView({block:'start',behavior:'smooth'})}
  }catch(e){if(quickValid(serial)){console.warn('Coach lesson generation:',e);quickStatus(key,(/network|fetch|download|load|connection|offline/i.test(String(e.message||e))?'AI model connection unavailable. Your question is kept. Check your connection and tap Retry.':'Answer unavailable: '+String(e.message||e).slice(0,220)+'. Your question is kept.'));const out=$('#quickStatus-'+key);if(out){const old=$('#quickCopy-'+key);old?.remove();const b=document.createElement('button');b.id='quickCopy-'+key;b.type='button';b.textContent='Copy for ChatGPT';b.dataset.act='quick-copy-question';b.dataset.val=key;const retry=document.createElement('button');retry.id='quickRetry-'+key;retry.type='button';retry.textContent='Retry';retry.dataset.act='quick-send';retry.dataset.val=key;$('#quickRetry-'+key)?.remove();out.after(retry,b)}}}
  finally{quickBusy=false;quickActiveKey='';$('#quickCancel')?.remove()}
 }
@@ -957,7 +965,7 @@ async function quickMore(i){
  const s=quickSections[i];if(!s||quickVoice||quickMoreIndex===i)return;
  // Hidden examples are retained; reopen all before generating anything new.
  const next=nextExampleVisibility(s,true);if(next!==null){s.shown=next;paintQuickCard(i);await saveQuickExamples();return}
- const local=uniqueExamples(extraContextExamples(s),s.examples);
+ const local=cloudCoachEnabled?[]:uniqueExamples(extraContextExamples(s),s.examples);
  if(local.length){s.examples=[...s.examples,...local];s.shown=s.examples.length;paintQuickCard(i);await saveQuickExamples();return}
  if(quickBusy||localChatPending){quickMoreStatus(i,'Another AI request is running. Try again when it finishes.');return}
  const serial=quickSerial;quickBusy=true;quickMoreIndex=i;paintQuickCard(i);
@@ -966,7 +974,7 @@ async function quickMore(i){
   const existing=s.examples.map(x=>x[0]).join(' | ').slice(-1600);
   const summary=isCoachOverview(s),count=coachExampleBatchSize(s);
   const context='Topic: '+s.title+'. Explanation: '+s.explanation.slice(0,500)+'\nGrammar patterns to match (not subject or vocabulary): '+s.examples.slice(0,originalExampleCount(s)).map(e=>e[0]).join(' | ')+'\nAlready used: '+existing;
-  const output=await quickAI(context+'\nWrite exactly '+count+' NEW bilingual examples as EXAMPLE: English sentence ||| Turkish translation. Preserve the grammatical construction, tense, voice and question type, but change the subject, main verb and meaning of every example. Use genuinely different business or everyday scenarios, not the same sentence with another time phrase. '+(summary?'Give one new example for every original grammatical construction in order, including all relevant alternative word orders, modal verbs and question forms. ':'')+'No explanations or markdown.','lines',45000);
+  const output=cloudCoachEnabled?JSON.stringify((await cloudCoachRequest(currentProfileId(),context,'examples',count)).examples):await quickAI(context+'\nWrite exactly '+count+' NEW bilingual examples as EXAMPLE: English sentence ||| Turkish translation. Preserve the grammatical construction, tense, voice and question type, but change the subject, main verb and meaning of every example. Use genuinely different business or everyday scenarios, not the same sentence with another time phrase. '+(summary?'Give one new example for every original grammatical construction in order, including all relevant alternative word orders, modal verbs and question forms. ':'')+'No explanations or markdown.','lines',45000);
   if(!quickValid(serial)||quickSections[i]!==s)return;
   const extra=parseCoachExamples(output,s.examples,count);
   s.examples=[...s.examples,...extra];s.shown=s.examples.length;await saveQuickExamples();
