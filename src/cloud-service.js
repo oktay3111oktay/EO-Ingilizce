@@ -1,4 +1,5 @@
-import {firebaseConfig} from './firebase-config.js?v=144';
+import {firebaseConfig,openAICoachEnabled} from './firebase-config.js?v=166';
+export const cloudCoachEnabled=openAICoachEnabled===true;
 export const cloudConfigured=!!(firebaseConfig?.apiKey&&firebaseConfig?.projectId&&firebaseConfig?.authDomain&&firebaseConfig?.storageBucket);
 let pending;
 async function services(){
@@ -8,7 +9,7 @@ async function services(){
   const [appSDK,authSDK,dbSDK,storageSDK]=await Promise.all(['firebase-app.js','firebase-auth.js','firebase-firestore.js','firebase-storage.js'].map(f=>import(root+f)));
   const app=appSDK.initializeApp(firebaseConfig);
   const auth=authSDK.getAuth(app);await authSDK.setPersistence(auth,authSDK.browserSessionPersistence);await auth.authStateReady();
-  return {auth,authSDK,db:dbSDK.getFirestore(app),dbSDK,storage:storageSDK.getStorage(app),storageSDK};
+  return {app,auth,authSDK,db:dbSDK.getFirestore(app),dbSDK,storage:storageSDK.getStorage(app),storageSDK};
  })().catch(e=>{pending=null;throw e});
 }
 export async function cloudSignIn(email,password){
@@ -70,4 +71,11 @@ export async function cloudAdminUsers(profileId){
  const q=s.dbSDK.query(s.dbSDK.collection(s.db,'englishUsers'),s.dbSDK.limit(100));
  const result=await s.dbSDK.getDocsFromServer(q);
  return result.docs.map(d=>({id:d.id,...d.data()}));
+}
+
+export async function cloudCoachRequest(profileId,question,mode='answer',count=0){
+ if(!cloudCoachEnabled)throw Error('ChatGPT backend is not enabled.');
+ const s=await authenticated(profileId);const sdk=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js');
+ const callable=sdk.httpsCallable(sdk.getFunctions(s.app,'europe-west1'),'englishCoach',{timeout:75000});
+ const result=await callable({question,mode,count});return result.data;
 }
