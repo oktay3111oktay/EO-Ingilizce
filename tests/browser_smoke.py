@@ -291,6 +291,10 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
         expect(page.locator(".home-tools")).to_have_count(0)
         expect(page.locator('main a[href="#backup"],main a[href="#library"],main a[href="#visuals"]')).to_have_count(0)
         route("vocab",".be-depts")
+        assert page.locator(".be-depts .be-dept").evaluate_all("(els)=>els.map(e=>e.getAttribute('href').split('/').pop())") == ["audit","loss","risk","legal","store","sales","ecommerce","hr","logistics","supply","category","procurement","admin","it","finance","marketing","customer","construction","maintenance","merchandising","trade","quality"]
+        expect(page.locator(".be-depts .be-dept .premium-icon")).to_have_count(22)
+        expect(page.locator(".be-dept-count").first).to_have_text("0 / 200 known")
+        expect(page.locator(".be-depts")).not_to_contain_text("ready")
         expect(page.locator(".be-header-shortcuts .be-header-item")).to_have_count(2)
         expect(page.locator(".be-credit, .be-quick-links, .be-bottom-nav, #bePhotoBatchStatus, .be-catalog-note, .be-directory-head small")).to_have_count(0)
         expect(page.locator("main")).not_to_contain_text("Vocabulary photos")
