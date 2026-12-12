@@ -187,6 +187,9 @@ with sync_playwright() as p:
         page.locator("#wordRelationsDialog .wr-term").first.click()
         expect(page.locator("#personalWordDialog #pvTerm")).to_have_value("examination")
         expect(page.locator("#personalWordDialog #pvMeaning")).not_to_have_value("")
+        page.locator("#personalWordDialog #pvTerm").fill("unrelatedterm")
+        expect(page.locator("#personalWordDialog #pvMeaning")).to_have_value("")
+        expect(page.locator("#personalWordDialog #pvDefinition")).to_have_value("")
         page.locator("#personalWordDialog [data-pv='close']").click()
         expect(page.locator(".be-example-row .personal-phrase")).to_have_count(0)
         expect(page.locator(".be-examples > ol [data-act='be-example-audio']")).to_have_count(3)
@@ -289,41 +292,17 @@ with sync_playwright() as p:
     expect(page.locator('.be-stock-links a[href="https://www.pexels.com/search/audit/"]')).to_be_visible()
     expect(page.locator('.be-stock-links a[href="https://pixabay.com/photos/search/audit/"]')).to_be_visible()
     expect(page.locator('.be-stock-links a[href="https://unsplash.com/s/photos/audit"]')).to_be_visible()
-    expect(page.locator("#beStockFile")).to_be_visible()
-    pexels_rows=[{"alt":"Pexels audit sample "+str(n),"src":{"medium":"https://images.pexels.com/photos/"+str(n)+"/sample.jpeg"},"url":"https://www.pexels.com/photo/sample-"+str(n)+"/","photographer":"Test photographer","photographer_url":"https://www.pexels.com/@test/"} for n in range(20,24)]
-    def pexels_route(r):
-        headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization","Access-Control-Allow-Methods":"GET, OPTIONS"}
-        if r.request.method=="OPTIONS":
-            return r.fulfill(status=204,headers=headers)
-        assert r.request.headers.get("authorization")=="test-only-key"
-        return r.fulfill(json={"photos":pexels_rows},headers=headers)
-    page.route("https://api.pexels.com/v1/search?*",pexels_route)
-    page.route("https://images.pexels.com/photos/*/sample.jpeg",lambda r:r.fulfill(body=photo_png(int(r.request.url.split("/")[-2])),content_type="image/png",headers={"Access-Control-Allow-Origin":"*"}))
-    page.locator(".be-stock-api summary").click()
-    expect(page.locator("#bePexelsKey")).to_be_visible()
-    expect(page.locator("#bePexelsRemember")).to_be_checked()
-    page.locator("#bePexelsKey").fill("test-only-key")
-    page.locator('[data-act="be-pexels-search"]').click()
-    expect(page.locator(".be-photo-choice")).to_have_count(2,timeout=60000)
-    selected=page.locator(".be-photo-choice img").first.get_attribute("alt")
-    page.locator(".be-photo-choice").first.click()
-    expect(page.locator(".be-photo-image img")).to_have_attribute("alt",selected)
-    expect(page.locator(".be-pexels-credit")).to_contain_text("Pexels")
-    expect(page.locator("#beStockCredit")).to_have_count(0)
-    page.locator("#beStockFile").set_input_files({"name":"48378.png","mimeType":"image/png","buffer":photo_png(97)})
-    page.locator('[data-act="be-photo-upload"]').click()
+    # Current compact photo UI uses a native file chooser and direct stock-site links.
+    expect(page.locator("#beStockFile")).to_be_hidden()
+    expect(page.locator('[data-act="be-photo-upload"]')).to_be_visible()
+    expect(page.locator(".be-stock-api")).to_have_count(0)
+    with page.expect_file_chooser() as chooser:
+        page.locator('[data-act="be-photo-upload"]').click()
+    chooser.value.set_files({"name":"48378.png","mimeType":"image/png","buffer":photo_png(97)})
     expect(page.locator(".be-photo-image img")).to_have_attribute("alt","audit")
     expect(page.locator(".be-photo-choice")).to_have_count(0)
     page.reload()
     expect(page.locator(".be-photo-image img")).to_have_attribute("alt","audit")
-    expect(page.locator('[data-act="be-pexels-open"]')).to_be_visible()
-    assert page.evaluate("localStorage.getItem('be-pexels-device-key-v1')")=="test-only-key"
-    page.locator(".be-stock-api summary").click()
-    expect(page.locator(".be-stock-api")).to_contain_text("Remembered on this device")
-    page.locator('[data-act="be-pexels-disconnect"]').click()
-    assert page.evaluate("localStorage.getItem('be-pexels-device-key-v1')") is None
-    page.reload()
-    expect(page.locator('[data-act="be-pexels-open"]')).to_have_count(0)
     page.locator('[data-act="be-enlarge"]').click()
     expect(page.locator(".visual-dialog small")).to_contain_text("User-supplied photo")
     expect(page.locator(".visual-dialog small")).to_contain_text("48378.png")
