@@ -1,5 +1,5 @@
 import {DEFAULT_PROFILE,profileStateKey,profileConsentKey} from './local-profiles.js?v=144';
-import {validatePersonalVocabulary} from './personal-vocabulary.js?v=141';
+import {validatePersonalVocabulary} from './personal-vocabulary.js?v=151';
 import {validateReviewCopies} from './review-copies.js?v=127';
 import {validateSavedLessons} from './coach-archive.js?v=127';
 const DB='erkan-ingilizce-independent-v1',STORE='state';let dbPromise;let activeProfile=DEFAULT_PROFILE;let profileBound=false;
