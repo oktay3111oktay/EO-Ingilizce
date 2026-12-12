@@ -12,7 +12,7 @@ function newerRelease(a,b){
  for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i]}
  return false;
 }
-function simpleUpdates(){try{return localStorage.getItem('english-owner-update-style-v1')==='simple'}catch{return false}}
+function simpleUpdates(){return document.body.classList.contains('local-owner-mode')}
 function releaseMessage(text,canApply=false){
  releaseText.textContent=text;releaseNotice.hidden=false;
  releaseApply.hidden=!canApply;releaseApply.textContent=simpleUpdates()?'Update':'Update now';releaseLater.hidden=releaseSkip.hidden=!canApply||simpleUpdates();
