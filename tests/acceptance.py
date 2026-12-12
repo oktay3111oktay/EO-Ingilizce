@@ -18,7 +18,7 @@ with sync_playwright() as p:
         page.add_init_script("""const OriginalWorker=window.Worker;
         window.Worker=class {
           constructor(url,opts){if(!String(url).includes('local-chat-worker.js')&&!String(url).includes('translator-worker.js'))return new OriginalWorker(url,opts);this.translation=String(url).includes('translator-worker.js');this.dead=false;this.timers=[];}
-          postMessage(d){const t=setTimeout(()=>{if(!this.dead)this.onmessage?.({data:{id:d.id,type:d.type==='prepare'?'ready':'result',text:this.translation?(d.lang==='tr'?'Mock English translation':'Mock Turkish translation'):'Mock reply for UI test only.'}})},d.type==='prepare'?30:1000);this.timers.push(t);}
+          postMessage(d){const prompt=d.messages?.at(-1)?.content||'';let response='Mock reply for UI test only.';if(prompt.includes('"deciphered"')){response=prompt.startsWith('English vocabulary:')?['MEANING: çözdü; anlamını ortaya çıkardı','DEFINITION: Discovered the meaning of something difficult to understand.','SYNONYMS: decoded, interpreted'].join(String.fromCharCode(10)):['1. The analyst deciphered the damaged invoice.','2. The team deciphered the handwritten notes.','3. The investigator deciphered the coded message.','4. The accountant deciphered the old ledger entry.'].join(String.fromCharCode(10));}const t=setTimeout(()=>{if(!this.dead)this.onmessage?.({data:{id:d.id,type:d.type==='prepare'?'ready':'result',text:this.translation?(d.lang==='tr'?'Mock English translation':'Mock Turkish translation'):response}})},d.type==='prepare'?30:1000);this.timers.push(t);}
           terminate(){this.dead=true;this.timers.forEach(clearTimeout);}
         };""")
         def route(name):
@@ -201,6 +201,16 @@ with sync_playwright() as p:
         page.locator("#personalWordDialog #pvTerm").fill("unrelatedterm")
         expect(page.locator("#personalWordDialog #pvMeaning")).to_have_value("")
         expect(page.locator("#personalWordDialog #pvDefinition")).to_have_value("")
+        # Exercise the real UI orchestration with a simulated metadata-only response
+        # followed by a separate English-only, numbered example response.
+        page.locator("#pvTerm").fill("deciphered")
+        page.locator("#personalWordDialog [data-pv='prepare']").click()
+        expect(page.locator("#pvStatus")).to_contain_text("Card ready",timeout=15000)
+        expect(page.locator("#pvMeaning")).to_have_value("çözdü; anlamını ortaya çıkardı")
+        expect(page.locator("#pvDefinition")).to_have_value("Discovered the meaning of something difficult to understand.")
+        rows=page.locator("#pvExamples").input_value().splitlines()
+        assert len(rows)==4 and len(set(rows))==4 and all("deciphered" in row for row in rows)
+        expect(page.locator("#pvMeaning")).not_to_be_visible()
         page.locator("#personalWordDialog [data-pv='close']").click()
         expect(page.locator(".be-example-row .personal-phrase")).to_have_count(0)
         expect(page.locator(".be-examples > ol [data-act='be-example-audio']")).to_have_count(3)
