@@ -17,6 +17,7 @@ export function syncReviewCopies(state,departments=[],now=Date.now()){
  const seen=new Set(queue.seen),items=queue.items.slice();let changed=!prior;
  function add(row){if(seen.has(row.key))return;seen.add(row.key);items.push(row);changed=true}
  const ratings=state.businessLearning?.ratings||{};
+ for(const w of Object.values(state.personalVocabulary||{}))if(ratings[w.id]===100)add(make('word:'+w.id,'Vocabulary',w.en,departments.find(d=>d.id===w.department)?.name||'Personal vocabulary',{type:'word',en:w.en,tr:w.tr,definition:w.definition,examples:examples([...(w.contexts||[]),...(w.examples||[])]),photo:state.businessLearning?.photos?.[w.id]||null},now));
  for(const d of departments)for(const w of d.words||[])if(ratings[w.id]===100)add(make('word:'+w.id,'Vocabulary',w.en,d.name,{type:'word',en:w.en,tr:w.tr,definition:w.definition,examples:examples(w.examples),photo:state.businessLearning?.photos?.[w.id]||null},now));
  for(const c of state.cards||[]){
   if(c.status!=='approved'||!c.en||!(c.learning==='Tamamen öğrendim'||c.learning===100||c.learning==='100%'||c.rating===100))continue;
