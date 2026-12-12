@@ -1,3 +1,8 @@
+## 0.3.114
+- Add local, separately stored named profiles with optional password protection of the original profile. Password verifiers use salted PBKDF2; no server authentication or cloud synchronization is implied.
+- Preserve original learning records and scope new profile preferences, learning data, and speech permissions separately.
+- Pin selected application version in browser storage, retain complete downloaded shells, and provide update now, remind later, and skip version choices. Version pinning starts with 0.3.114 and depends on retained browser storage.
+
 ## 0.3.113
 - Add a separate My Vocabulary area for restored personal cards; keep the department catalog unchanged.
 - Personal cards in My Vocabulary use existing full card controls and return to Archive after rating.
