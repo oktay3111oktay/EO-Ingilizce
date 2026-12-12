@@ -1,0 +1,16 @@
+rules_version = '2';
+service firebase.storage {
+ match /b/{bucket}/o {
+  match /english-backups/{uid}/{object} {
+   function owner() {
+    return request.auth != null && request.auth.uid == uid && request.auth.token.email_verified == true;
+   }
+   allow get: if owner();
+   allow list, update: if false;
+   allow create: if owner() && object.matches('^[a-f0-9-]{36}[.]zip$')
+    && request.resource.size > 0 && request.resource.size <= 104857600
+    && request.resource.contentType == 'application/zip';
+   allow delete: if owner();
+  }
+ }
+}
