@@ -19,6 +19,11 @@ export function personalExamples(rows,term){
  }
  return out.slice(0,100);
 }
+// Keep the original context first; other saved sentences remain available.
+export function personalExampleRows(term,contexts=[],examples=[]){
+ const originals=personalExamples(contexts,term),rows=personalExamples(examples,term);
+ return personalExamples([...originals.slice(0,1),...rows,...originals.slice(1)],term);
+}
 export function personalWordFromCatalog(w){return {tr:w.tr,definition:w.definition,examples:(w.examples||[]).map(e=>[e,w.translations?.[e]||''])}}
 // Reject instruction echoes and placeholders before they enter the editable card.
 export function validPersonalContent(value){
@@ -46,12 +51,13 @@ export function savePersonalWord(rows,draft,existingCatalogId,makeId,now=Date.no
  const existing=findPersonalWord(rows,draft.en),id=existing?.id||existingCatalogId||makeId();
  const examples=personalExamples([...(existing?.examples||[]),...(draft.examples||[])],draft.en);
  if(!allowIncomplete&&examples.length<3)throw Error('Add at least three distinct examples containing the expression.');
- const contexts=personalExamples([...(existing?.contexts||[]),...(draft.contexts||[])],draft.en);
+ const contexts=personalExamples([...(draft.contexts||[]),...(existing?.contexts||[])],draft.en);
  const word={id,en:clean(existing?.en||draft.en,100),tr:clean(draft.tr),definition:clean(draft.definition),partOfSpeech:clean(draft.partOfSpeech??existing?.partOfSpeech,80),pronunciation:clean(draft.pronunciation??existing?.pronunciation,120),synonyms:clean(draft.synonyms),family:clean(draft.family??existing?.family),department:clean(draft.department,80),examples,contexts,...(!clean(draft.definition)||examples.length<3?{draft:true}:{}),added:existing?.added??now,updated:now};
  return {...rows,[id]:word};
 }
 export function personalCard(w,catalog){
- return {...catalog,...w,personal:true,kind:w.en.includes(' ')?'expression':'term',rank:catalog?.rank||0,photoQuery:catalog?.photoQuery||w.en,examples:personalExamples([...(w.contexts||[]),...(w.examples||[])],w.en).map(e=>e[0]),translations:Object.fromEntries([...(w.examples||[]),...(w.contexts||[])].filter(e=>e[1]).map(e=>[e[0],e[1]]))};
+ const rows=personalExampleRows(w.en,w.contexts,w.examples);
+ return {...catalog,...w,personal:true,kind:w.en.includes(' ')?'expression':'term',rank:catalog?.rank||0,photoQuery:catalog?.photoQuery||w.en,examples:rows.slice(0,4).map(e=>e[0]),additionalPersonalExamples:rows.slice(4).map(e=>e[0]),translations:Object.fromEntries(rows.filter(e=>e[1]))};
 }
 
 export function validatePersonalVocabulary(rows){
