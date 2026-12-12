@@ -595,3 +595,13 @@ main[data-page="vocab"] .be-directory-head h2{flex:1;min-width:0;margin:0;line-h
 .local-owner-mode .release-actions{width:auto}
 .local-owner-mode #releaseApply{flex:none;padding:7px 12px}
 @media(max-width:350px){.release-notice{padding:8px 9px}.release-actions{gap:4px}.release-actions button,#releaseApply{font-size:11px;padding:8px 3px}}
+
+/* Keep the version control reachable even when the mobile header is crowded. */
+@media(max-width:480px){
+  header .release-brand{flex:1 1 0;min-width:0;overflow:hidden;gap:4px}
+  header .release-brand a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(11px,3.25vw,16px)}
+  header #releaseCheck{flex:0 0 auto}
+  header #micStatus{flex:0 0 auto;pointer-events:none}
+  header #profileButton{flex:0 1 70px;min-width:0}
+}
+@media(max-width:350px){header #profileButton{max-width:50px;padding:4px 3px}header #micStatus{font-size:8px}header{gap:4px;padding-inline:7px}}
