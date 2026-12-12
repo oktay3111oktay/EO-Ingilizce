@@ -51,3 +51,4 @@ test('selected original sentence is first and four examples are displayed withou
  assert.equal(card.examples.length,4);assert.equal(card.examples[0],original);assert.equal(new Set(card.examples).size,4);
  assert.equal(card.translations[original],'Elektronik delillerin muhafaza zincirini koruduk.');
 });
+test('reviewed four-example cards work with and without original context, including duplicate context',()=>{for(const term of ["maintained","examination","handled","misbehaviour","reconciliation","impartially"]){const row=reviewedPersonalWord(term,{minimum:4});assert.equal(row.examples.length,4);const original=row.examples[0];const draft={en:term,department:'audit',...row,contexts:[original]};const saved=savePersonalWord({},draft,null,()=> 'personal-test',1);assert.equal(personalCard(saved['personal-test']).examples.length,4);assert.equal(personalCard(saved['personal-test']).examples[0],original[0]);}});
