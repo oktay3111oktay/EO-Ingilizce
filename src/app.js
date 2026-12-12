@@ -856,7 +856,7 @@ function quickEditSuspect(value){const [key,start,end]=value.split(':'),el=$(key
 function quickStatus(key,msg){const el=$('#quickStatus-'+key);if(el){el.textContent=msg;el.hidden=!msg}}
 function quickCards(){return quickSections.map(quickCard).join('')}
 function quickCard(s,i){
- return '<section class="card quick-topic" data-topic="'+i+'"><h2>'+E(s.title)+'</h2>'+(s.showExplanation===true?'<p class="quick-explanation">'+E(s.explanation)+'</p>':'')+'<div class="quick-example-head"><strong>Examples</strong><small>'+Math.min(s.shown,s.examples.length)+' examples</small></div>'+s.examples.slice(0,s.shown).map((x,j)=>'<div class="quick-example'+(j>=originalExampleCount(s)?' quick-example-extra':'')+'"><button class="quick-listen" data-act="say" data-val="'+attr(JSON.stringify({s:x[0],lang:'en-US'}))+'" aria-label="Listen">'+quickIcon('speaker')+'</button><div><strong>'+personalSentenceMarkup(x[0],x[1],'Learning Coach')+'</strong><small>'+E(x[1])+'</small></div></div>').join('')+'<button class="quick-more" data-act="quick-more" data-val="'+i+'"'+(quickMoreIndex===i?' disabled':'')+'>＋ More examples</button>'+(s.shown>2?'<button class="quick-less" data-act="quick-less" data-val="'+i+'">⌃ Show less</button>':'')+'<p class="quick-status" id="quickMore-'+i+'" role="status" aria-live="polite"'+(quickMoreIndex===i?'':' hidden')+'>'+(quickMoreIndex===i?'Preparing more examples…':'')+'</p>'+'</section>'
+ return '<section class="card quick-topic" data-topic="'+i+'"><h2>'+E(s.title)+'</h2>'+(s.showExplanation===true?'<p class="quick-explanation">'+E(s.explanation)+'</p>':'')+'<div class="quick-example-head"><strong>Examples</strong><small>'+Math.min(s.shown,s.examples.length)+' examples</small></div>'+s.examples.slice(0,s.shown).map((x,j)=>'<div class="quick-example'+(j>=originalExampleCount(s)?' quick-example-extra':'')+'"><button class="quick-listen" data-act="say" data-val="'+attr(JSON.stringify({s:x[0],lang:'en-US'}))+'" aria-label="Listen">'+quickIcon('speaker')+'</button><div><strong>'+personalSentenceMarkup(x[0],x[1],'Learning Coach')+'</strong><small>'+E(x[1]||'Türkçe çeviri çevrimdışı mevcut değil.')+'</small></div></div>').join('')+'<button class="quick-more" data-act="quick-more" data-val="'+i+'"'+(quickMoreIndex===i?' disabled':'')+'>＋ More examples</button>'+(s.shown>2?'<button class="quick-less" data-act="quick-less" data-val="'+i+'">⌃ Show less</button>':'')+'<p class="quick-status" id="quickMore-'+i+'" role="status" aria-live="polite"'+(quickMoreIndex===i?'':' hidden')+'>'+(quickMoreIndex===i?'Preparing more examples…':'')+'</p>'+'</section>'
 }
 
 function savedRows(){return S.savedLessons??=[]}
@@ -913,7 +913,7 @@ async function quickSend(key){
   const combined=key==='follow'&&quickQuestion?quickQuestion+' / Follow-up: '+q:q;
   const matches=explicitCoachMatches(q,[...detect(q),...lessons.filter(l=>l.id.startsWith('custom-')&&norm(q).includes(norm(l.title)))]);
   const showExplanation=coachWantsExplanation(q,key);
-  let rows=lexicalCoach(q);if(!rows.length)rows=showExplanation?coachExplanationRows(q,quickSections):[];
+  let rows=lexicalCoach(q);if(!rows.length&&navigator.onLine===false)rows=lexicalCoach(q,archiveBusinessWords(bs()),{fallback:true});if(!rows.length)rows=showExplanation?coachExplanationRows(q,quickSections):[];
   if(!rows.length)rows=contextualCoach(q,key==='follow'?quickQuestion:'',key==='follow'?quickSections:[]);
   if(!rows.length)rows=reviewedCoach(q,lessons,matches);
   let generated=!rows.length;
