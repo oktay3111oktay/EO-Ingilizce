@@ -202,7 +202,12 @@ with sync_playwright() as p:
         assert page.evaluate("window.__beSpoken[1]")==page.locator(".be-examples > ol > li p").first.text_content()
 
         expect(page.locator(".player")).to_have_count(0)
-        expect(page.locator(".be-progress")).to_contain_text("0 / 200 known")
+        expect(page.locator(".be-progress")).not_to_contain_text("0 / 200 known")
+        expect(page.locator(".be-progress")).not_to_contain_text("unseen")
+        expect(page.locator(".be-progress")).not_to_contain_text("Master this department")
+        expect(page.locator(".be-progress-foot small")).to_have_text("200 cards prepared")
+        expect(page.locator(".be-progress .be-review-tab")).to_have_text(["100% · 0","50% · 0","0% · 0"])
+        assert page.locator(".be-progress").evaluate("""el=>{const p=el.querySelector('progress'),tabs=el.querySelectorAll('.be-review-tab'),a=tabs[0].getBoundingClientRect(),b=tabs[2].getBoundingClientRect(),r=p.getBoundingClientRect();return r.top>=a.bottom&&Math.abs(r.left-a.left)<=1&&Math.abs(r.right-b.right)<=1&&r.height===8&&getComputedStyle(p).accentColor==='rgb(41, 153, 239)'}"""), "Progress bar must be blue, thin, and aligned below all three buttons"
         expect(page.locator(".be-extra")).to_be_disabled()
         click("be-rating")
         expect(page.locator(".be-word-head h2")).to_have_text("finding")
