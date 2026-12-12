@@ -1,3 +1,6 @@
+## 0.3.118
+- Place Archive and My Vocabulary beside the centered Departments heading, with equal spacing above and below. Remove the department count and retain original department artwork, order and learning statistics.
+
 ## 0.3.117
 - Two small fixed 3D shortcuts at the bottom of Vocabulary; departments start immediately below the unchanged hero. Remove photo summary and catalog footer.
 - Optional simple Update button without additional confirmation on the existing legacy device; invited users retain postpone and skip choices.
