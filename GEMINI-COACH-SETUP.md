@@ -17,3 +17,6 @@ Official docs:
 - https://ai.google.dev/gemini-api/docs/pricing
 
 The mocked request is not proof of a real API connection. No live Gemini response has yet been verified.
+
+## Pilot status
+Firebase console screenshots confirm Spark, Gemini API enabled, and production App Check enforcement. The browser key's website restriction was not saved on mobile; complete it on desktop. The public Firebase Web SDK configuration is now supplied. Gemini is opt-in with ?gemini=1#coach; regular users retain the previous local flow. A consent prompt precedes real requests. Confirm actual response on the intended origin before removing pilotOnly. No paid plan or billing account was enabled by this change.
