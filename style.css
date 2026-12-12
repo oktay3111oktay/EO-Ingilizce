@@ -542,3 +542,7 @@ body:has(#nav.open) main>.be-pager{visibility:hidden}
 .be-archive-personal{--personal-orange:#a94e0a}
 :root[data-theme="dark"] .be-archive-personal{--personal-orange:#f59e42}
 .be-archive-personal .be-archive-word strong,.be-archive-personal .be-archive-word small,.be-archive-personal .be-word-head h2,.be-archive-personal .be-word-meta{color:var(--personal-orange)}
+
+.my-vocabulary-link,.my-vocabulary-banner{--personal-orange:#a94e0a}
+:root[data-theme="dark"] .my-vocabulary-link,:root[data-theme="dark"] .my-vocabulary-banner{--personal-orange:#f59e42}
+.my-vocabulary-link strong,.my-vocabulary-link .be-archive-icon,.my-vocabulary-banner h2,.my-vocabulary-banner>span{color:var(--personal-orange)}
