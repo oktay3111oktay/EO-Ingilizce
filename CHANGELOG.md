@@ -1,3 +1,7 @@
+## 0.3.117
+- Two small fixed 3D shortcuts at the bottom of Vocabulary; departments start immediately below the unchanged hero. Remove photo summary and catalog footer.
+- Optional simple Update button without additional confirmation on the existing legacy device; invited users retain postpone and skip choices.
+
 ## 0.3.116
 - Compact side-by-side Archive and My Vocabulary shortcuts with unchanged premium 3D icons; keep My Vocabulary on one line.
 - Remove utility buttons from Modes. Retain Backup in menu and optional import/visual tools under Settings.
