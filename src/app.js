@@ -1,6 +1,6 @@
 import {vocabularyKey,validTerm,reviewedPersonalWord,personalWordFromCatalog,parsePersonalWord,findPersonalWord,savePersonalWord,personalCard} from './personal-vocabulary.js?v=141';
 import {reviewedBusinessExamples,businessExamplePrompt,validatedBusinessExamples} from './business-examples.js?v=140';
-import {reviewFolders,syncReviewCopies,removeReviewCopy,findReviewCopies} from './review-copies.js?v=127';
+import {reviewFolders,syncReviewCopies,removeReviewCopy,findReviewCopies} from './review-copies.js?v=141';
 import {reviewArt} from './review-art.js?v=127';
 import {lessonCategories,lessonTitle,savedSnapshot,searchLessons,displayLessonTitle,originalLessonQuestion,lessonSavedTime} from './coach-archive.js?v=138';
 import {reviewedCoach,parseCoachSections,parseCoachExamples,uniqueExamples} from './coach-quick.js?v=137';
