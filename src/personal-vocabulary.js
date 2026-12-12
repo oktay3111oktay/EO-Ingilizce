@@ -49,7 +49,7 @@ export function findPersonalWord(rows,term){const key=vocabularyKey(term);return
 export function savePersonalWord(rows,draft,existingCatalogId,makeId,now=Date.now(),{allowIncomplete=false}={}){
  if(!validTerm(draft.en)||!validPersonalContent(draft.tr)||(!allowIncomplete&&!clean(draft.definition))||(clean(draft.definition)&&!validPersonalContent(draft.definition))||!clean(draft.department))throw Error('Enter a word, its meaning, definition and department.');
  const existing=findPersonalWord(rows,draft.en),id=existing?.id||existingCatalogId||makeId();
- const examples=personalExamples([...(existing?.examples||[]),...(draft.examples||[])],draft.en);
+ const examples=personalExamples([...(draft.examples||[]),...(existing?.examples||[])],draft.en);
  if(!allowIncomplete&&examples.length<3)throw Error('Add at least three distinct examples containing the expression.');
  const contexts=personalExamples([...(draft.contexts||[]),...(existing?.contexts||[])],draft.en);
  const word={id,en:clean(existing?.en||draft.en,100),tr:clean(draft.tr),definition:clean(draft.definition),partOfSpeech:clean(draft.partOfSpeech??existing?.partOfSpeech,80),pronunciation:clean(draft.pronunciation??existing?.pronunciation,120),synonyms:clean(draft.synonyms),family:clean(draft.family??existing?.family),department:clean(draft.department,80),examples,contexts,...(!clean(draft.definition)||examples.length<3?{draft:true}:{}),added:existing?.added??now,updated:now};
