@@ -583,3 +583,6 @@ main[data-page="vocab"] .be-directory-head{margin-top:16px}
 .be-bottom-item:focus-visible{outline:2px solid #edcb81;outline-offset:-2px}
 body:has(main[data-page="vocab"]) #notice{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 #releaseText:empty{display:none}
+
+/* Explicitly override the common button display rule for hidden header controls. */
+#profileButton[hidden],#releaseLater[hidden],#releaseSkip[hidden],#releaseApply[hidden]{display:none!important}
