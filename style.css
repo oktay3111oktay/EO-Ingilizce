@@ -586,3 +586,12 @@ main[data-page="vocab"] .be-directory-head h2{flex:1;min-width:0;margin:0;line-h
 
 /* Explicitly override the common button display rule for hidden header controls. */
 #profileButton[hidden],#releaseLater[hidden],#releaseSkip[hidden],#releaseApply[hidden]{display:none!important}
+
+/* Keep all three learner update actions on one row, even on narrow phones. */
+.release-notice{flex-wrap:wrap}
+.release-notice #releaseText:not(:empty){flex:1 1 100%}
+.release-actions{display:flex;flex-wrap:nowrap;gap:6px;min-width:0;max-width:100%;width:100%;justify-content:flex-start}
+.release-actions button,#releaseApply{flex:1 1 0;min-width:0;white-space:nowrap;font-size:clamp(11px,3.1vw,13px);padding:8px 4px;line-height:1.25}
+.local-owner-mode .release-actions{width:auto}
+.local-owner-mode #releaseApply{flex:none;padding:7px 12px}
+@media(max-width:350px){.release-notice{padding:8px 9px}.release-actions{gap:4px}.release-actions button,#releaseApply{font-size:11px;padding:8px 3px}}
