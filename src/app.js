@@ -1775,7 +1775,7 @@ const bs=()=>newBusinessState(S.businessLearning);
 async function saveBusiness(next){const prev=S.businessLearning;S.businessLearning=next;try{await persist()}catch(e){S.businessLearning=prev;throw e}}
 function personalSentenceMarkup(en,tr,source){
  const context={en,tr,source};
- return String(en).split(/([A-Za-z]+(?:['’-][A-Za-z]+)*)/).map((part,i)=>i%2?'<span class="personal-token" role="button" tabindex="0" data-act="personal-word" data-val="'+attr(JSON.stringify({...context,term:part}))+'">'+E(part)+'</span>':E(part)).join('')+' <button type="button" class="personal-phrase" data-act="personal-word" data-val="'+attr(JSON.stringify({...context,term:''}))+'" aria-label="Save a phrase from this sentence" title="Save a phrase">＋</button>';
+ return String(en).split(/([A-Za-z]+(?:['’-][A-Za-z]+)*)/).map((part,i)=>i%2?'<span class="personal-token" role="button" tabindex="0" data-act="personal-word" data-val="'+attr(JSON.stringify({...context,term:part}))+'">'+E(part)+'</span>':E(part)).join('')+'<button type="button" class="personal-phrase" data-act="personal-word" data-val="'+attr(JSON.stringify({...context,term:''}))+'" aria-label="Save a phrase from this sentence" title="Save a phrase"></button>';
 }
 let personalDialogSerial=0;
 function personalDraftFromForm(dialog){
