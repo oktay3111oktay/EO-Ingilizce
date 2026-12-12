@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function owner(uid) {
+   return request.auth != null && request.auth.uid == uid && request.auth.token.email_verified == true;
+  }
+  function admin() {
+   return request.auth != null && request.auth.token.admin == true && request.auth.token.email_verified == true;
+  }
+  match /englishUsers/{uid} {
+   allow get: if owner(uid) || admin();
+   allow list: if admin();
+   allow create, update: if owner(uid)
+      && request.resource.data.keys().hasOnly(['name','version','updatedAt'])
+      && request.resource.data.name is string && request.resource.data.name.size() <= 80
+      && request.resource.data.version is string && request.resource.data.version.size() <= 30
+      && request.resource.data.updatedAt == request.time;
+   allow delete: if false;
+   match /sync/{doc} {
+    allow get: if owner(uid) && doc == 'head';
+    allow list, delete: if false;
+    allow create, update: if owner(uid) && doc == 'head'
+     && request.resource.data.keys().hasOnly(['revision','object','sha256','size','version','updatedAt'])
+     && request.resource.data.revision is int
+     && request.resource.data.revision == (resource == null ? 1 : resource.data.revision + 1)
+     && request.resource.data.object is string && request.resource.data.object.matches('^[a-f0-9-]{36}[.]zip$')
+     && request.resource.data.sha256 is string && request.resource.data.sha256.matches('^[a-f0-9]{64}$')
+     && request.resource.data.size is int && request.resource.data.size > 0 && request.resource.data.size <= 104857600
+     && request.resource.data.version is string && request.resource.data.version.size() <= 30
+     && request.resource.data.updatedAt == request.time;
+   }
+  }
+ }
+}
