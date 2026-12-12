@@ -1,3 +1,4 @@
+import {cloudConfigured,cloudSignIn,cloudRegister,cloudReset,cloudResume,cloudSignOut} from './cloud-service.js?v=144';
 import {DEFAULT_PROFILE,defaultProfiles,createLocalProfile,renameLocalProfile,verifyPassword,normalizeUsername} from './local-profiles.js?v=144';
 import {bindProfile,readProfileRegistry,writeProfileRegistry} from './db.js?v=144';
 
@@ -26,6 +27,25 @@ async function guarded(button,status,fn){
 }
 function activate(profile){storeSession(profile.id);current=profile;bindProfile(profile.id);const b=document.getElementById('profileButton');b.textContent=profile.name;b.title='Manage local profile';b.hidden=false}
 function reloadForProfile(id){storeSession(id);location.reload()}
+function addCloudLogin(form,status,onSignedIn){
+ if(!cloudConfigured){form.append(element('p','Cloud accounts are not enabled by the owner yet.'));return}
+ form.append(element('hr'),element('h3','Online account'));
+ const email=input(form,'Email address','email');email.maxLength=254;email.autocomplete='email';
+ const password=input(form,'Online password','password');password.autocomplete='current-password';
+ const signin=button(form,'Sign in online',()=>guarded(signin,status,async()=>{
+  const p=await cloudSignIn(email.value.trim(),password.value);await onSignedIn(p);
+ }));
+ const name=input(form,'Online display name');name.maxLength=80;
+ const create=button(form,'Create online account',()=>guarded(create,status,async()=>{
+  if(name.value.trim().length<3)throw Error('Enter a display name.');
+  if(password.value.length<8)throw Error('Use at least 8 characters.');
+  await cloudRegister(name.value.trim(),email.value.trim(),password.value);password.value='';
+  status.textContent='Check your email, verify your address, then sign in online.';
+ }));
+ const reset=button(form,'Reset online password',()=>guarded(reset,status,async()=>{
+  await cloudReset(email.value.trim());status.textContent='If the account exists, a reset email will be sent.';
+ }));
+}
 function chooseProfile(list){
  return new Promise(resolve=>{
   const {dialog,form,status,close}=profileDialog('Sign in to a local profile');
@@ -43,12 +63,14 @@ function chooseProfile(list){
    const latest=await registry(),next=await createLocalProfile(latest,name.value,newPassword.value);
    await writeProfileRegistry(next,latest);activate(next.at(-1));close();resolve(next.at(-1));
   }));
+  addCloudLogin(form,status,async p=>{activate(p);close();resolve(p)});
  });
 }
 async function manageProfile(){
- const list=await registry(),p=list.find(x=>x.id===current?.id);if(!p)throw Error('Profile unavailable.');
+ const list=await registry(),p=list.find(x=>x.id===current?.id)||current;if(!p)throw Error('Profile unavailable.');
  const {dialog,form,status,close}=profileDialog('My profile');
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ if(p.cloud){form.append(element('p','Online account: '+p.name));button(form,'Cloud backup / Administration',()=>{close();location.hash='settings'});const signout=button(form,'Sign out',()=>guarded(signout,status,async()=>{if(!confirm('Sign out? Saved local records stay on this device.'))return;await cloudSignOut();reloadForProfile('signed-out')}));button(form,'Close',close);return}
  const username=input(form,'Username','text',p.name);
  const oldPassword=p.password?input(form,'Current password','password'):null;
  const password=input(form,'New password (optional)','password');
@@ -66,11 +88,13 @@ async function manageProfile(){
   const latest=await registry(),next=await createLocalProfile(latest,newName.value,newPassword.value);await writeProfileRegistry(next,latest);reloadForProfile(next.at(-1).id);
  }));
  button(form,'Switch profile / Sign out',()=>{if(confirm('Sign out? Your saved learning records stay on this device.'))reloadForProfile('signed-out')});
+ addCloudLogin(form,status,async p=>{reloadForProfile(p.id)});
  button(form,'Close',close);
 }
 export async function initializeProfiles(){
  const list=await registry(),session=readSession();
- const p=list.find(x=>x.id===session)||(session===null?list.find(x=>x.id===DEFAULT_PROFILE&&!x.password):null);
+ let p=list.find(x=>x.id===session)||(session===null?list.find(x=>x.id===DEFAULT_PROFILE&&!x.password):null);
+ if(!p&&cloudConfigured&&session?.startsWith('cloud-')){try{p=await cloudResume(session)}catch{}}
  if(p)activate(p);else await chooseProfile(list);
  const b=document.getElementById('profileButton');
  b.onclick=()=>manageProfile().catch(e=>alert(String(e.message||e)));
