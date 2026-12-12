@@ -1,3 +1,6 @@
+## 0.3.119
+- Keep the three learner release choices on a single row with concise labels. Owner retains a single Update button without confirmation.
+
 ## 0.3.118
 - Place compact original 3D Archive and My Vocabulary shortcuts to the right of Departments, centered vertically with symmetrical spacing. Remove department count and fixed bottom bar.
 
