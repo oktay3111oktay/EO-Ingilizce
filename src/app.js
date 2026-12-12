@@ -16,7 +16,7 @@ import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsP
 import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,coachManualReviewSpans,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=127';
 import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=127';
 import {createOCR} from './ocr.js?v=127';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=151';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent,currentProfileId}from './db.js?v=144';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=152';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent,currentProfileId}from './db.js?v=144';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
 const scopedStorage=storage=>({getItem:key=>storage.getItem(profilePreferenceKey(currentProfileId(),key)),setItem:(key,value)=>storage.setItem(profilePreferenceKey(currentProfileId(),key),value),removeItem:key=>storage.removeItem(profilePreferenceKey(currentProfileId(),key))});
 const profileLocal=scopedStorage(localStorage),profileSession=scopedStorage(sessionStorage);
 let lessons=[...builtInLessons];
@@ -1787,9 +1787,9 @@ function myVocabulary(){
 function rateBusinessWord(state,d,id,r){if(S.personalVocabulary?.[id]){if(S.personalVocabulary[id].draft)throw Error('Complete this word card before rating.');if(![0,50,100].includes(r))throw Error('Invalid rating');const next=newBusinessState(state);next.ratings[id]=r;return next}return setRating(state,d,id,r)}
 const bs=()=>newBusinessState(S.businessLearning);
 async function saveBusiness(next){const prev=S.businessLearning;S.businessLearning=next;try{await persist()}catch(e){S.businessLearning=prev;throw e}}
-function personalSentenceMarkup(en,tr,source){
+function personalSentenceMarkup(en,tr,source,showPhraseButton=true){
  const context={en,tr,source};
- return String(en).split(/([A-Za-z]+(?:['’-][A-Za-z]+)*)/).map((part,i)=>i%2?'<span class="personal-token" role="button" tabindex="0" data-act="personal-word" data-val="'+attr(JSON.stringify({...context,term:part}))+'">'+E(part)+'</span>':E(part)).join('')+'<button type="button" class="personal-phrase" data-act="personal-word" data-val="'+attr(JSON.stringify({...context,term:''}))+'" aria-label="Save a phrase from this sentence" title="Save a phrase"></button>';
+ return String(en).split(/([A-Za-z]+(?:['’-][A-Za-z]+)*)/).map((part,i)=>i%2?'<span class="personal-token" role="button" tabindex="0" data-act="personal-word" data-val="'+attr(JSON.stringify({...context,term:part}))+'">'+E(part)+'</span>':E(part)).join('')+(showPhraseButton?'<button type="button" class="personal-phrase" data-act="personal-word" data-val="'+attr(JSON.stringify({...context,term:''}))+'" aria-label="Save a phrase from this sentence" title="Save a phrase"></button>':'');
 }
 let personalDialogSerial=0;
 function personalDraftFromForm(dialog){
@@ -1927,7 +1927,7 @@ function beSpeakButton(action,value,label){
  return '<button type="button" class="be-audio" data-act="'+attr(action)+'" data-val="'+attr(value)+'" aria-label="'+attr(label)+'" title="'+attr(label)+'">🔊</button>';
 }
 function beExampleRow(text,w,index,extra=false){
- return '<li class="be-audio-row be-example-row"><p>'+(w.personal&&w.contexts?.some(e=>e[0]===text)?'<small class="personal-context-label">Original sentence</small>':'')+personalSentenceMarkup(text,w.translations?.[text]||'',w.department)+(w.translations?.[text]?'<small class="personal-example-tr">'+E(w.translations[text])+'</small>':'')+'</p>'+beSpeakButton('be-example-audio',JSON.stringify({id:w.id,index,extra}),'Listen to this example')+'</li>';
+ return '<li class="be-audio-row be-example-row"><p>'+(w.personal&&w.contexts?.some(e=>e[0]===text)?'<small class="personal-context-label">Original sentence</small>':'')+personalSentenceMarkup(text,w.translations?.[text]||'',w.department,false)+(w.translations?.[text]?'<small class="personal-example-tr">'+E(w.translations[text])+'</small>':'')+'</p>'+beSpeakButton('be-example-audio',JSON.stringify({id:w.id,index,extra}),'Listen to this example')+'</li>';
 }
 function beCard(w,state,archived=false){
  const d=bd(w.department),r=state.ratings[w.id],examples=w.examples||[];
