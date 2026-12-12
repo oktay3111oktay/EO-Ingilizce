@@ -1,3 +1,4 @@
+import {lexicalCoach,lexicalQuestion} from './coach-lexical.js?v=154';
 import {reviewedRelations,validateRelations,relationPrompt,parseRelations} from './word-relations.js?v=153';
 import {cloudConfigured,cloudHead,cloudUpload,cloudDownload,cloudAdminUsers} from './cloud-service.js?v=144';
 import {profilePreferenceKey} from './local-profiles.js?v=144';
@@ -17,7 +18,7 @@ import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsP
 import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,coachManualReviewSpans,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=127';
 import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=127';
 import {createOCR} from './ocr.js?v=127';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=153';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent,currentProfileId}from './db.js?v=144';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=154';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent,currentProfileId}from './db.js?v=144';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
 const scopedStorage=storage=>({getItem:key=>storage.getItem(profilePreferenceKey(currentProfileId(),key)),setItem:(key,value)=>storage.setItem(profilePreferenceKey(currentProfileId(),key),value),removeItem:key=>storage.removeItem(profilePreferenceKey(currentProfileId(),key))});
 const profileLocal=scopedStorage(localStorage),profileSession=scopedStorage(sessionStorage);
 let lessons=[...builtInLessons];
@@ -907,27 +908,28 @@ async function quickSend(key){
  const el=$(key==='follow'?'#coachQuickFollow':'#problem'),q=el?.value.trim();if(!q){quickStatus(key,'Write or speak a question.');return}
  if(key==='main')coachDraft=q;else quickFollow=q;
  quickReview.delete(key);paintQuickReview(key);
- const serial=++quickSerial;quickBusy=true;quickActiveKey=key;quickStatus(key,'Preparing your exact question…');$('#quickCancel')?.remove();$('#quickCopy-'+key)?.remove();const statusEl=$('#quickStatus-'+key);if(statusEl){const cancel=document.createElement('button');cancel.type='button';cancel.id='quickCancel';cancel.textContent='Cancel';cancel.dataset.act='quick-cancel';statusEl.after(cancel)}
+ const serial=++quickSerial;quickBusy=true;quickActiveKey=key;quickStatus(key,'Preparing your exact question…');$('#quickCancel')?.remove();$('#quickCopy-'+key)?.remove();$('#quickRetry-'+key)?.remove();const statusEl=$('#quickStatus-'+key);if(statusEl){const cancel=document.createElement('button');cancel.type='button';cancel.id='quickCancel';cancel.textContent='Cancel';cancel.dataset.act='quick-cancel';statusEl.after(cancel)}
  try{
   const combined=key==='follow'&&quickQuestion?quickQuestion+' / Follow-up: '+q:q;
   const matches=explicitCoachMatches(q,[...detect(q),...lessons.filter(l=>l.id.startsWith('custom-')&&norm(q).includes(norm(l.title)))]);
   const showExplanation=coachWantsExplanation(q,key);
-  let rows=showExplanation?coachExplanationRows(q,quickSections):[];
+  let rows=lexicalCoach(q);if(!rows.length)rows=showExplanation?coachExplanationRows(q,quickSections):[];
   if(!rows.length)rows=contextualCoach(q,key==='follow'?quickQuestion:'',key==='follow'?quickSections:[]);
   if(!rows.length)rows=reviewedCoach(q,lessons,matches);
-  const generated=!rows.length;
+  let generated=!rows.length;
   if(!rows.length){
    const question=key==='follow'?coachConversationContext(quickQuestion,quickSections,q):q.slice(0,1600);
-   const output=await quickAI('Question: '+question+'\nReturn a JSON array of 1-5 lesson objects, each with title (English), explanation (Turkish), and examples (array of 2 [English, Turkish] pairs). Answer the CURRENT question directly. Preserve the exact scenario and sentence type. If asked for questions, give questions, not generic tense lessons. Cover all grammatical constructions relevant to the exact request, including differences in tense, modality, negation, question words and word order when applicable. Include materially relevant equivalent grammatical alternatives with the same meaning as separate lesson objects (e.g. If + had vs Had inversion, If + should vs Should inversion, If + were vs Were inversion when applicable). Distinguish alternatives from structures with different meanings. Include the formula and meaning. No placeholders or other text.');
+   try{const output=await quickAI('Question: '+question+'\nReturn a JSON array of 1-5 lesson objects, each with title (English), explanation (Turkish), and examples (array of 2 [English, Turkish] pairs). Answer the CURRENT question directly. Preserve the exact scenario and sentence type. If asked for questions, give questions, not generic tense lessons. Cover all grammatical constructions relevant to the exact request, including differences in tense, modality, negation, question words and word order when applicable. Include materially relevant equivalent grammatical alternatives with the same meaning as separate lesson objects (e.g. If + had vs Had inversion, If + should vs Should inversion, If + were vs Were inversion when applicable). Distinguish alternatives from structures with different meanings. Include the formula and meaning. No placeholders or other text.');
    try{rows=parseCoachSections(output)}catch{
     if(!quickValid(serial))return;quickStatus(key,'Checking lesson format · retrying…');
     rows=parseCoachSections(await quickAI('Question: '+question+'\nWrite each topic as four lines: TITLE: topic, EXPLANATION: Turkish explanation, EXAMPLE: English sentence ||| Turkish translation, EXAMPLE: another English sentence ||| Turkish translation. Answer only the current question, preserve the exact scenario and requested sentence type. Include relevant equivalent grammatical alternatives as separate topics, including conditional inversion when applicable. Use real content, no JSON, no markdown.','lines'));
    }
+   }catch(error){if(!quickValid(serial))return;rows=lexicalCoach(q,archiveBusinessWords(bs()),{fallback:true});if(!rows.length)throw error;generated=false;}
   }
   if(!quickValid(serial))return;
-  rows=completeCoachAlternatives(rows);if(key==='main'&&!showExplanation)rows=completeCoachOverview(rows);
-  quickGenerated=key==='main'?generated:quickGenerated||generated;if(key==='main'){quickSavedId=null;quickTitleDraft='';const requested=q.match(/(?:^|\s)(üç|uc|three|3)\s+(?:tane\s+)?(?:örnek|examples?)/iu);quickSections=rows.map((s,i)=>({...s,showExplanation:false,shown:isCoachOverview(s)?originalExampleCount(s):requested&&rows.length<=3?Math.max(2,Math.min(originalExampleCount(s),Math.floor(3/rows.length)+(i<3%rows.length?1:0))):Math.min(3,originalExampleCount(s))}));quickQuestion=q}else{quickSections.push(...rows.map(s=>({...s,showExplanation,shown:isCoachOverview(s)?originalExampleCount(s):Math.min(3,originalExampleCount(s))})));quickQuestion=combined}quickFollow='';await syncSaved();paintQuick();updateSavedLink();quickStatus(key,generated?'AI-generated answer · check important details.':'Answer ready.');if(key==='follow'){const firstNew=main.querySelector('[data-topic="'+(quickSections.length-rows.length)+'"]');firstNew?.scrollIntoView({block:'start',behavior:'smooth'})}
- }catch(e){if(quickValid(serial)){console.warn('Coach lesson generation:',e);quickStatus(key,'Answer unavailable: '+String(e.message||e).slice(0,220)+'. Your question is kept. Retry or use Copy for ChatGPT.');const out=$('#quickStatus-'+key);if(out){const old=$('#quickCopy-'+key);old?.remove();const b=document.createElement('button');b.id='quickCopy-'+key;b.type='button';b.textContent='Copy for ChatGPT';b.dataset.act='quick-copy-question';b.dataset.val=key;out.after(b)}}}
+  const lexical=rows.some(s=>s.lexical)||generated&&lexicalQuestion(q)&&!/ornek|example/i.test(q);rows=completeCoachAlternatives(rows);if(key==='main'&&!showExplanation&&!lexical)rows=completeCoachOverview(rows);
+  quickGenerated=key==='main'?generated:quickGenerated||generated;if(key==='main'){quickSavedId=null;quickTitleDraft='';const requested=q.match(/(?:^|\s)(üç|uc|three|3)\s+(?:tane\s+)?(?:örnek|examples?)/iu);quickSections=rows.map((s,i)=>({...s,showExplanation:lexical,shown:isCoachOverview(s)?originalExampleCount(s):requested&&rows.length<=3?Math.max(2,Math.min(originalExampleCount(s),Math.floor(3/rows.length)+(i<3%rows.length?1:0))):Math.min(3,originalExampleCount(s))}));quickQuestion=q}else{quickSections.push(...rows.map(s=>({...s,showExplanation:showExplanation||lexical,shown:isCoachOverview(s)?originalExampleCount(s):Math.min(3,originalExampleCount(s))})));quickQuestion=combined}quickFollow='';await syncSaved();paintQuick();updateSavedLink();quickStatus(key,rows.some(s=>s.offlineReference)?'Offline dictionary answer · AI connection unavailable.':generated?'AI-generated answer · check important details.':'Answer ready.');if(key==='follow'){const firstNew=main.querySelector('[data-topic="'+(quickSections.length-rows.length)+'"]');firstNew?.scrollIntoView({block:'start',behavior:'smooth'})}
+ }catch(e){if(quickValid(serial)){console.warn('Coach lesson generation:',e);quickStatus(key,(/network|fetch|download|load|connection|offline/i.test(String(e.message||e))?'AI model connection unavailable. Your question is kept. Check your connection and tap Retry.':'Answer unavailable: '+String(e.message||e).slice(0,220)+'. Your question is kept.'));const out=$('#quickStatus-'+key);if(out){const old=$('#quickCopy-'+key);old?.remove();const b=document.createElement('button');b.id='quickCopy-'+key;b.type='button';b.textContent='Copy for ChatGPT';b.dataset.act='quick-copy-question';b.dataset.val=key;const retry=document.createElement('button');retry.id='quickRetry-'+key;retry.type='button';retry.textContent='Retry';retry.dataset.act='quick-send';retry.dataset.val=key;$('#quickRetry-'+key)?.remove();out.after(retry,b)}}}
  finally{quickBusy=false;quickActiveKey='';$('#quickCancel')?.remove()}
 }
 function paintQuickCard(i){
@@ -1616,12 +1618,12 @@ function stopLocalChat(reason='Local AI stopped.'){
 function localChatRequest(type,messages,timeout){
  if(localChatPending)throw Error('Local AI is busy.');
  if(!localChatWorker){
-  localChatWorker=new Worker('./src/local-chat-worker.js?v=127',{type:'module'});
+  localChatWorker=new Worker('./src/local-chat-worker.js?v=154',{type:'module'});
   localChatWorker.onmessage=({data:d})=>{
    const p=localChatPending;if(!p||d.id!==p.id)return;
    if(d.type==='progress'){chatStatus('Model download: '+d.file+' · '+(d.percent??'…')+'%');return}if(d.type==='status'){chatStatus(d.message);return}
    localChatPending=null;clearTimeout(p.timer);
-   if(d.type==='error')p.reject(Error(d.message));else p.resolve(d);
+   if(d.type==='error'){if(/network|fetch|download|load|connection|offline/i.test(String(d.message))){localChatWorker?.terminate();localChatWorker=null;localChatReady=false}p.reject(Error(d.message))}else p.resolve(d);
   };
   localChatWorker.onerror=e=>stopLocalChat('Local AI could not start: '+(e.message||'worker error'));
  }
