@@ -570,13 +570,16 @@ body.invite-mode>header,body.invite-mode>.shell,body.invite-mode>#releaseNotice{
 #installContinue{background:transparent;border:1px solid #53677b;color:#f3f5f9}
 #installStatus:empty{display:none}
 
-/* Compact shortcuts: retain premium artwork, gradients and depth. */
-.be-quick-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px 0 20px}
-.be-quick-links .be-archive-link{min-width:0;margin:0;padding:9px 8px;gap:6px;min-height:64px;box-sizing:border-box;border-radius:14px}
-.be-quick-links .be-archive-icon{width:clamp(27px,9vw,48px);height:clamp(27px,9vw,48px);flex:none}
-.be-quick-links .be-quick-label{min-width:0;flex:1}
-.be-quick-links strong{font-size:clamp(11px,3.45vw,17px);white-space:nowrap;line-height:1.25;letter-spacing:-.025em}
-.be-quick-links small{font-size:clamp(9px,2.8vw,13px);line-height:1.3;margin-top:3px;white-space:nowrap}
-.be-quick-links .be-archive-link>span:last-child{font-size:18px;line-height:1;flex:none}
-@media(max-width:440px){.be-quick-links .be-archive-link>span:last-child{display:none}}
-@media(max-width:350px){.be-quick-links{gap:6px}.be-quick-links .be-archive-link{padding:7px 5px;gap:4px}.be-quick-links .be-archive-icon{width:25px;height:25px}.be-quick-links strong{font-size:11px}.be-quick-links small{font-size:9px}}
+
+/* Vocabulary-only bottom navigation; retain original 3D artwork. */
+main[data-page="vocab"]{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+main[data-page="vocab"] .be-directory-head{margin-top:16px}
+.be-bottom-nav{position:fixed;z-index:3;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,920px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px));gap:5px;background:linear-gradient(155deg,#20384b,#102537 75%);border:1px solid #58738b;border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 -5px 18px #050e1a60}
+.be-bottom-item{min-width:0;min-height:52px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;color:#eef4fa;text-decoration:none;border:1px solid transparent;border-radius:9px;padding:2px 1px}
+.be-bottom-icon{width:29px;height:29px;display:block;filter:drop-shadow(0 3px 2px #050d18a0)}
+.be-bottom-icon svg{width:100%;height:100%;display:block}
+.be-bottom-item strong{font-size:clamp(11px,3vw,14px);line-height:1.3;white-space:nowrap;letter-spacing:-.02em}
+.be-bottom-personal{color:#f59e42}
+.be-bottom-item:focus-visible{outline:2px solid #edcb81;outline-offset:-2px}
+body:has(main[data-page="vocab"]) #notice{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+#releaseText:empty{display:none}
