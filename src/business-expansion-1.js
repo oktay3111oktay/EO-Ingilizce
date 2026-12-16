@@ -20,7 +20,7 @@ export const part1={
   "risk": [
     [
       "risk",
-      "operational risk|operasyonel risk|Potential loss from failed processes or systems\nstrategic risk|stratejik risk|Threat to long-term business objectives\nfinancial risk|finansal risk|Potential adverse financial outcomes\ncredit risk|kredi riski|Potential loss from a counterparty default\nliquidity risk|likidite riski|Inability to meet financial obligations on time\nmarket risk|piyasa riski|Exposure to changes in market prices\nreputational risk|itibar riski|Potential damage to public confidence\ncyber risk|siber risk|Exposure to adverse information-security events\nconcentration risk|yoğunlaşma riski|Excessive exposure to one source or counterparty\nregulatory risk|mevzuat riski|Exposure arising from legal or regulatory requirements"
+      "operational risk|operasyonel risk|Risk of loss resulting from inadequate or failed internal processes, people and systems or from external events\nstrategic risk|stratejik risk|Threat to long-term business objectives\nfinancial risk|finansal risk|Potential adverse financial outcomes\ncredit risk|kredi riski|Risk of loss arising from a borrower or counterparty failing to meet obligations or deteriorating in creditworthiness\nliquidity risk|likidite riski|Inability to meet financial obligations on time\nmarket risk|piyasa riski|Exposure to changes in market prices\nreputational risk|itibar riski|Potential damage to public confidence\ncyber risk|siber risk|Exposure to adverse information-security events\nconcentration risk|yoğunlaşma riski|Excessive exposure to one source or counterparty\nregulatory risk|mevzuat riski|Exposure arising from legal or regulatory requirements"
     ],
     [
       "document",

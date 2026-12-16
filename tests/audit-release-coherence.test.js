@@ -14,6 +14,12 @@ test('release metadata and changed asset URLs are coherent',()=>{
   assert.ok(match,asset);
   assert.ok(sw.includes('./src/'+match[0]),asset);
  }
+ const catalog=read('src/business-catalog.js'), expansion=read('src/business-expansion.js');
+ for(const [source,asset,expected] of [[catalog,'catalog-reviewed-examples',158],[catalog,'business-expansion',128],[expansion,'business-expansion-1',128]]){
+  const ref=asset+'.js?v='+expected;
+  assert.ok(source.includes(ref),ref);
+  assert.ok(sw.includes('./src/'+ref),ref);
+ }
  const coreRef=app.match(/core\.js\?v=\d+/)[0];
  assert.ok(sw.includes("FILES.indexOf('./src/"+coreRef+"')"));
 });

@@ -1,4 +1,4 @@
-import {part1} from './business-expansion-1.js?v=127';
+import {part1} from './business-expansion-1.js?v=128';
 import {part2} from './business-expansion-2.js?v=127';
 import {part3} from './business-expansion-3.js?v=127';
 import {part4} from './business-expansion-4.js?v=127';
