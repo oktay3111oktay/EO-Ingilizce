@@ -1,5 +1,14 @@
 // Manually reviewed business examples; exact headwords and persistent card IDs remain unchanged.
 const examples={
+  "strategic risk": ["Entering an unfamiliar market without local expertise increases strategic risk.","The board considered strategic risk before approving the acquisition.","A shift in consumer preferences can turn a profitable business model into a strategic risk."],
+  "financial risk": ["The treasury team hedges foreign currency exposure to manage financial risk.","High fixed costs amplify financial risk when revenue falls.","The finance director quantified financial risk under three demand scenarios."],
+  "credit risk": ["The lender reassesses credit risk when a borrower misses a payment.","Trade credit insurance can limit credit risk on wholesale receivables.","The bank prices credit risk into the interest rate offered to borrowers."],
+  "liquidity risk": ["A sudden withdrawal of deposits can increase liquidity risk.","Treasury maintains a cash buffer to manage liquidity risk.","The stress test measures liquidity risk during a prolonged funding shortage."],
+  "market risk": ["Rising interest rates increase market risk in the bond portfolio.","The dealer uses position limits to control market risk.","Daily valuation captures market risk arising from exchange rate movements."],
+  "reputational risk": ["Misleading advertising exposes the retailer to reputational risk.","Prompt disclosure of a product recall may reduce reputational risk.","The communications team assessed reputational risk before responding to the allegations."],
+  "cyber risk": ["Unpatched servers increase cyber risk across the network.","The security team evaluates cyber risk before connecting a new supplier.","An incident response exercise helps management understand cyber risk."],
+  "concentration risk": ["Reliance on a single supplier creates concentration risk.","The bank limits concentration risk by diversifying its loan portfolio.","The committee reviewed concentration risk across geographic regions."],
+  "regulatory risk": ["New consumer protection rules may increase regulatory risk for lenders.","Legal counsel assessed regulatory risk before the product launch.","The compliance team tracks proposed legislation to anticipate regulatory risk."],
   "audit charter": [
     "The board approved the audit charter at its quarterly meeting.",
     "Does the audit charter guarantee unrestricted access to records?",
