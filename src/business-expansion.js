@@ -28,6 +28,88 @@ const noArticle=/^(?:risk-based auditing|continuous auditing|fraud detection|dat
 const object=en=>noArticle.test(en)?en:'the '+en;
 const slug=en=>en.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
 const decap=s=>/^[A-Z]{2,}/.test(s)?s:lower(s);
+const reviewedRiskAssess = {
+  "assess the operational risk": {
+    "tr": "operasyonel riski değerlendirmek",
+    "examples": [
+      "Assess the operational risk of running the warehouse with one loading dock closed.",
+      "Before outsourcing deliveries, assess the operational risk of losing direct control over dispatch.",
+      "Assess the operational risk associated with manual stock adjustments."
+    ]
+  },
+  "assess the strategic risk": {
+    "tr": "stratejik riski değerlendirmek",
+    "examples": [
+      "Assess the strategic risk of entering a market dominated by discount retailers.",
+      "The board asked management to assess the strategic risk of relying on a single sales channel.",
+      "Assess the strategic risk before committing capital to the new store format."
+    ]
+  },
+  "assess the financial risk": {
+    "tr": "finansal riski değerlendirmek",
+    "examples": [
+      "Assess the financial risk of funding the expansion with short-term debt.",
+      "Use cash-flow forecasts to assess the financial risk of the proposed acquisition.",
+      "Assess the financial risk if supplier costs rise faster than retail prices."
+    ]
+  },
+  "assess the credit risk": {
+    "tr": "kredi riskini değerlendirmek",
+    "examples": [
+      "Assess the credit risk before extending payment terms to a new wholesale customer.",
+      "Use the customer's payment history to assess the credit risk of the proposed limit.",
+      "Assess the credit risk of receivables concentrated in financially distressed customers."
+    ]
+  },
+  "assess the liquidity risk": {
+    "tr": "likidite riskini değerlendirmek",
+    "examples": [
+      "Assess the liquidity risk before scheduling large seasonal inventory purchases.",
+      "Treasury must assess the liquidity risk under a scenario of delayed customer payments.",
+      "Assess the liquidity risk of refinancing debt during a period of restricted bank lending."
+    ]
+  },
+  "assess the market risk": {
+    "tr": "piyasa riskini değerlendirmek",
+    "examples": [
+      "Assess the market risk of unhedged foreign-currency purchase commitments.",
+      "Use sensitivity analysis to assess the market risk of the bond portfolio.",
+      "Assess the market risk arising from changes in commodity prices."
+    ]
+  },
+  "assess the reputational risk": {
+    "tr": "itibar riskini değerlendirmek",
+    "examples": [
+      "Assess the reputational risk before renewing a contract with a supplier accused of labour violations.",
+      "The communications team must assess the reputational risk of a delayed product recall.",
+      "Assess the reputational risk of publishing an unsupported sustainability claim."
+    ]
+  },
+  "assess the cyber risk": {
+    "tr": "siber riski değerlendirmek",
+    "examples": [
+      "Assess the cyber risk before connecting the new payment terminal to the store network.",
+      "Review vendor access privileges to assess the cyber risk of remote maintenance.",
+      "Assess the cyber risk of retaining customer data in an unsupported system."
+    ]
+  },
+  "assess the concentration risk": {
+    "tr": "yoğunlaşma riskini değerlendirmek",
+    "examples": [
+      "Assess the concentration risk of sourcing most private-label products from one manufacturer.",
+      "Treasury should assess the concentration risk of holding cash with a single bank.",
+      "Assess the concentration risk created by dependence on one distribution centre."
+    ]
+  },
+  "assess the regulatory risk": {
+    "tr": "mevzuat riskini değerlendirmek",
+    "examples": [
+      "Assess the regulatory risk before launching a promotion involving customer data.",
+      "Legal counsel must assess the regulatory risk of the proposed cross-border sales model.",
+      "Assess the regulatory risk of selling products with outdated mandatory labels."
+    ]
+  }
+};
 function buildTerm(dept,type,en,tr,definition){
  const a=actions[type],obj=object(en),team=dept.name.replace(/\s*\([^)]*\)/g,'')+' team';
  const phrases=a.map(([verb])=>verb+' '+obj);
@@ -43,6 +125,10 @@ function buildTerm(dept,type,en,tr,definition){
    'We should '+phrases[i]+' and discuss the next steps.'
   ]
  }));
+ if(dept.id==='risk' && type==='risk') for(const expression of expressions){
+  const reviewed=reviewedRiskAssess[expression.en];
+  if(reviewed) Object.assign(expression,reviewed);
+ }
  return {noun,expressions};
 }
 export function expandDepartment(dept){
