@@ -188,6 +188,166 @@ const reviewedRiskAssess = {
       "Monitor the regulatory risk of cross-border sales through local compliance reviews.",
       "Monitor the regulatory risk of personal data processing by reviewing enforcement decisions."
     ]
+  },
+  "reduce the operational risk": {
+    "tr": "operasyonel riski azaltmak",
+    "examples": [
+      "Cross-train cashiers to reduce the operational risk of unexpected absences.",
+      "Install redundant network links to reduce the operational risk of checkout failures.",
+      "Separate stock adjustment duties to reduce the operational risk of manual errors."
+    ]
+  },
+  "report the operational risk": {
+    "tr": "operasyonel riski raporlamak",
+    "examples": [
+      "Report the operational risk of repeated conveyor failures to the warehouse director.",
+      "Report the operational risk identified during the disaster recovery exercise.",
+      "Report the operational risk associated with inadequate shift coverage in the monthly dashboard."
+    ]
+  },
+  "reduce the strategic risk": {
+    "tr": "stratejik riski azaltmak",
+    "examples": [
+      "Pilot the new store format to reduce the strategic risk of nationwide expansion.",
+      "Diversify sales channels to reduce the strategic risk of dependence on marketplaces.",
+      "Use staged investment commitments to reduce the strategic risk of entering an unfamiliar market."
+    ]
+  },
+  "report the strategic risk": {
+    "tr": "stratejik riski raporlamak",
+    "examples": [
+      "Report the strategic risk of declining market share to the board.",
+      "Report the strategic risk of a competitor's acquisition in the annual planning review.",
+      "Report the strategic risk arising from a failed integration milestone to the steering committee."
+    ]
+  },
+  "reduce the financial risk": {
+    "tr": "finansal riski azaltmak",
+    "examples": [
+      "Renegotiate fixed costs to reduce the financial risk of falling sales.",
+      "Phase capital expenditure to reduce the financial risk of the expansion.",
+      "Maintain adequate insurance to reduce the financial risk of major property damage."
+    ]
+  },
+  "report the financial risk": {
+    "tr": "finansal riski raporlamak",
+    "examples": [
+      "Report the financial risk of a projected covenant breach to the CFO.",
+      "Report the financial risk associated with rising supplier costs in the budget review.",
+      "Report the financial risk of an uninsured loss to the audit committee."
+    ]
+  },
+  "reduce the credit risk": {
+    "tr": "kredi riskini azaltmak",
+    "examples": [
+      "Require collateral to reduce the credit risk of a large customer exposure.",
+      "Set customer credit limits to reduce the credit risk of wholesale sales.",
+      "Obtain a bank guarantee to reduce the credit risk of deferred payment terms."
+    ]
+  },
+  "report the credit risk": {
+    "tr": "kredi riskini raporlamak",
+    "examples": [
+      "Report the credit risk of a deteriorating receivables portfolio to the credit committee.",
+      "Report the credit risk arising from a customer's insolvency to finance.",
+      "Report the credit risk of an overdue counterparty exposure in the monthly risk report."
+    ]
+  },
+  "reduce the liquidity risk": {
+    "tr": "likidite riskini azaltmak",
+    "examples": [
+      "Arrange a committed credit line to reduce the liquidity risk of seasonal purchases.",
+      "Stagger supplier payments to reduce the liquidity risk of clustered maturities.",
+      "Maintain a cash reserve to reduce the liquidity risk of delayed collections."
+    ]
+  },
+  "report the liquidity risk": {
+    "tr": "likidite riskini raporlamak",
+    "examples": [
+      "Report the liquidity risk revealed by the cash-flow stress test to treasury.",
+      "Report the liquidity risk of a funding shortfall before the next debt maturity.",
+      "Report the liquidity risk arising from restricted cash balances to the finance director."
+    ]
+  },
+  "reduce the market risk": {
+    "tr": "piyasa riskini azaltmak",
+    "examples": [
+      "Use currency forwards to reduce the market risk of foreign-currency purchase commitments.",
+      "Shorten bond duration to reduce the market risk of rising interest rates.",
+      "Hedge commodity exposures to reduce the market risk of volatile input prices."
+    ]
+  },
+  "report the market risk": {
+    "tr": "piyasa riskini raporlamak",
+    "examples": [
+      "Report the market risk of unhedged currency positions to the treasury committee.",
+      "Report the market risk of the bond portfolio after the interest-rate shock.",
+      "Report the market risk associated with commodity derivatives against approved limits."
+    ]
+  },
+  "reduce the reputational risk": {
+    "tr": "itibar riskini azaltmak",
+    "examples": [
+      "Verify sustainability claims to reduce the reputational risk of misleading advertising.",
+      "Respond promptly to complaints to reduce the reputational risk of poor service.",
+      "Publish accurate recall notices to reduce the reputational risk of withholding safety information."
+    ]
+  },
+  "report the reputational risk": {
+    "tr": "itibar riskini raporlamak",
+    "examples": [
+      "Report the reputational risk of adverse media coverage to communications.",
+      "Report the reputational risk arising from supplier labour violations to the ethics committee.",
+      "Report the reputational risk of unresolved customer complaints in the executive briefing."
+    ]
+  },
+  "reduce the cyber risk": {
+    "tr": "siber riski azaltmak",
+    "examples": [
+      "Require multifactor authentication to reduce the cyber risk of stolen credentials.",
+      "Patch exposed servers to reduce the cyber risk of known vulnerabilities.",
+      "Segment payment networks to reduce the cyber risk of lateral movement."
+    ]
+  },
+  "report the cyber risk": {
+    "tr": "siber riski raporlamak",
+    "examples": [
+      "Report the cyber risk of unsupported software to the security officer.",
+      "Report the cyber risk identified in the penetration test to the system owner.",
+      "Report the cyber risk of excessive vendor privileges to the risk committee."
+    ]
+  },
+  "reduce the concentration risk": {
+    "tr": "yoğunlaşma riskini azaltmak",
+    "examples": [
+      "Qualify alternative suppliers to reduce the concentration risk of single-source purchasing.",
+      "Spread deposits across approved banks to reduce the concentration risk of treasury balances.",
+      "Develop new customer segments to reduce the concentration risk of revenue dependence."
+    ]
+  },
+  "report the concentration risk": {
+    "tr": "yoğunlaşma riskini raporlamak",
+    "examples": [
+      "Report the concentration risk of relying on one distribution centre to operations.",
+      "Report the concentration risk of deposits exceeding a counterparty limit to treasury.",
+      "Report the concentration risk of sales to the largest customer in the portfolio review."
+    ]
+  },
+  "reduce the regulatory risk": {
+    "tr": "mevzuat riskini azaltmak",
+    "examples": [
+      "Review mandatory labels before printing to reduce the regulatory risk of product launches.",
+      "Train staff on data retention rules to reduce the regulatory risk of unlawful processing.",
+      "Obtain legal clearance to reduce the regulatory risk of cross-border promotions."
+    ]
+  },
+  "report the regulatory risk": {
+    "tr": "mevzuat riskini raporlamak",
+    "examples": [
+      "Report the regulatory risk of outdated product labels to compliance.",
+      "Report the regulatory risk arising from new packaging requirements to procurement.",
+      "Report the regulatory risk of an overdue licence renewal to the legal department."
+    ]
   }
 };
 function buildTerm(dept,type,en,tr,definition){
