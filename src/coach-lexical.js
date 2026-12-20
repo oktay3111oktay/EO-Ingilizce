@@ -47,7 +47,7 @@ export function correctLexicalQuestion(question,catalog=[],{context=''}={}){
  }
  for(const [i,token] of slots.entries()){const to=resolve(token,slots[1-i]);if(to)corrections.push({from:token,to})}
  let corrected=q;
- for(const {from,to} of corrections){const pattern=new RegExp('\\b'+from.replace(/[.*+?^$(){}|[\]\\]/g,'\\for(const {from,to} of corrections){const at=corrected.indexOf(from);if(at>=0)corrected=corrected.slice(0,at)+to+corrected.slice(at+from.length)}')+'\\b','g');corrected=corrected.replace(pattern,to)}
+ for(const {from,to} of corrections){const pattern=new RegExp('\\b'+from+'\\b','g');corrected=corrected.replace(pattern,to)}
  return {question:corrections.length?corrected:original,corrections};
 }
 
