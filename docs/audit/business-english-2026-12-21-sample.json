@@ -1,0 +1,4735 @@
+{
+  "auditDate": "2026-12-21",
+  "sourceCommit": "c16941335814d2b499fb5c6ce054969998220030",
+  "seed": "BE-release-audit-2026-12-21",
+  "method": "Within each department SHA-256(seed|card-id) order: first 20 core (rank 1–200), first 5 extra (rank 201–250). Exactly 10% of each stratum; no replacement.",
+  "criterion": "All three examples match the generic noun or expression structures in buildTerm. A non-match is NOT a semantic pass. Population expansion performed since all 22 department samples failed the same control.",
+  "totalCards": 5500,
+  "sampleCards": 550,
+  "sampleFailure": 533,
+  "populationTemplateMatches": 5301,
+  "scope": "Automated structural screening only; image accuracy, translations, definitions, contextual sentence authenticity, pronunciation and physical-device/live services require separate verification.",
+  "departments": [
+    {
+      "department": "audit",
+      "name": "Audit",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 22,
+      "populationTemplateMatches": 216,
+      "selections": [
+        {
+          "id": "audit-exception",
+          "rank": 11,
+          "kind": "term",
+          "term": "exception",
+          "templateFailure": false,
+          "status": "PENDING_SEMANTIC_AND_VISUAL_REVIEW"
+        },
+        {
+          "id": "audit-allegation",
+          "rank": 20,
+          "kind": "term",
+          "term": "allegation",
+          "templateFailure": false,
+          "status": "PENDING_SEMANTIC_AND_VISUAL_REVIEW"
+        },
+        {
+          "id": "audit-misconduct",
+          "rank": 24,
+          "kind": "term",
+          "term": "misconduct",
+          "templateFailure": false,
+          "status": "PENDING_SEMANTIC_AND_VISUAL_REVIEW"
+        },
+        {
+          "id": "audit-audit-budget",
+          "rank": 37,
+          "kind": "term",
+          "term": "audit budget",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "audit-kickback",
+          "rank": 66,
+          "kind": "term",
+          "term": "kickback",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "audit-resource-plan",
+          "rank": 76,
+          "kind": "term",
+          "term": "resource plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "audit-operating-cost",
+          "rank": 78,
+          "kind": "term",
+          "term": "operating cost",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "audit-review-the-engagement-scope",
+          "rank": 89,
+          "kind": "expression",
+          "term": "review the engagement scope",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "audit-review-the-engagement-letter",
+          "rank": 103,
+          "kind": "expression",
+          "term": "review the engagement letter",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "audit-identify-the-cash-shortage",
+          "rank": 119,
+          "kind": "expression",
+          "term": "identify the cash shortage",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "audit-identify-the-fictitious-supplier",
+          "rank": 123,
+          "kind": "expression",
+          "term": "identify the fictitious supplier",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "audit-review-the-procedure-manual",
+          "rank": 129,
+          "kind": "expression",
+          "term": "review the procedure manual",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "audit-review-the-work-schedule",
+          "rank": 131,
+          "kind": "expression",
+          "term": "review the work schedule",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "audit-track-the-completion-rate",
+          "rank": 136,
+          "kind": "expression",
+          "term": "track the completion rate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "audit-track-the-processing-time",
+          "rank": 137,
+          "kind": "expression",
+          "term": "track the processing time",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "audit-prepare-the-audit-charter",
+          "rank": 142,
+          "kind": "expression",
+          "term": "prepare the audit charter",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "audit-prepare-the-engagement-scope",
+          "rank": 145,
+          "kind": "expression",
+          "term": "prepare the engagement scope",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "audit-document-fraud-detection",
+          "rank": 168,
+          "kind": "expression",
+          "term": "document fraud detection",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "audit-investigate-collusion",
+          "rank": 178,
+          "kind": "expression",
+          "term": "investigate collusion",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "audit-document-the-staff-training",
+          "rank": 196,
+          "kind": "expression",
+          "term": "document the staff training",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "audit-verify-the-process-map",
+          "rank": 211,
+          "kind": "expression",
+          "term": "verify the process map",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "audit-improve-inventory-verification",
+          "rank": 226,
+          "kind": "expression",
+          "term": "improve inventory verification",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "audit-address-collusion",
+          "rank": 234,
+          "kind": "expression",
+          "term": "address collusion",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "audit-address-the-unsupported-expense",
+          "rank": 236,
+          "kind": "expression",
+          "term": "address the unsupported expense",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "audit-update-the-work-schedule",
+          "rank": 243,
+          "kind": "expression",
+          "term": "update the work schedule",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "risk",
+      "name": "Risk & Compliance",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 20,
+      "populationTemplateMatches": 205,
+      "selections": [
+        {
+          "id": "risk-policy",
+          "rank": 3,
+          "kind": "term",
+          "term": "policy",
+          "templateFailure": false,
+          "status": "PENDING_SEMANTIC_AND_VISUAL_REVIEW"
+        },
+        {
+          "id": "risk-due-diligence",
+          "rank": 7,
+          "kind": "term",
+          "term": "due diligence",
+          "templateFailure": false,
+          "status": "PENDING_SEMANTIC_AND_VISUAL_REVIEW"
+        },
+        {
+          "id": "risk-breach",
+          "rank": 8,
+          "kind": "term",
+          "term": "breach",
+          "templateFailure": false,
+          "status": "PENDING_SEMANTIC_AND_VISUAL_REVIEW"
+        },
+        {
+          "id": "risk-risk-assessment-report",
+          "rank": 27,
+          "kind": "term",
+          "term": "risk assessment report",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "risk-scenario-analysis",
+          "rank": 39,
+          "kind": "term",
+          "term": "scenario analysis",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "risk-stress-testing",
+          "rank": 40,
+          "kind": "term",
+          "term": "stress testing",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "risk-risk-exposure",
+          "rank": 46,
+          "kind": "term",
+          "term": "risk exposure",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "risk-key-risk-indicator",
+          "rank": 48,
+          "kind": "term",
+          "term": "key risk indicator",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "risk-action-plan",
+          "rank": 60,
+          "kind": "term",
+          "term": "action plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "risk-staff-training",
+          "rank": 70,
+          "kind": "term",
+          "term": "staff training",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "risk-assess-the-market-risk",
+          "rank": 77,
+          "kind": "expression",
+          "term": "assess the market risk",
+          "templateFailure": false,
+          "status": "PENDING_SEMANTIC_AND_VISUAL_REVIEW"
+        },
+        {
+          "id": "risk-review-the-risk-identification",
+          "rank": 92,
+          "kind": "expression",
+          "term": "review the risk identification",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "risk-track-the-incident-frequency",
+          "rank": 108,
+          "kind": "expression",
+          "term": "track the incident frequency",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "risk-track-the-risk-concentration",
+          "rank": 111,
+          "kind": "expression",
+          "term": "track the risk concentration",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "risk-track-the-performance-indicator",
+          "rank": 121,
+          "kind": "expression",
+          "term": "track the performance indicator",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "risk-monitor-the-market-risk",
+          "rank": 133,
+          "kind": "expression",
+          "term": "monitor the market risk",
+          "templateFailure": false,
+          "status": "PENDING_SEMANTIC_AND_VISUAL_REVIEW"
+        },
+        {
+          "id": "risk-document-the-control-monitoring",
+          "rank": 156,
+          "kind": "expression",
+          "term": "document the control monitoring",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "risk-analyse-the-control-effectiveness",
+          "rank": 161,
+          "kind": "expression",
+          "term": "analyse the control effectiveness",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "risk-document-the-staff-training",
+          "rank": 182,
+          "kind": "expression",
+          "term": "document the staff training",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "risk-reduce-the-cyber-risk",
+          "rank": 191,
+          "kind": "expression",
+          "term": "reduce the cyber risk",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "risk-compare-the-risk-exposure",
+          "rank": 214,
+          "kind": "expression",
+          "term": "compare the risk exposure",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "risk-verify-the-meeting-agenda",
+          "rank": 225,
+          "kind": "expression",
+          "term": "verify the meeting agenda",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "risk-improve-the-quality-review",
+          "rank": 237,
+          "kind": "expression",
+          "term": "improve the quality review",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "risk-report-the-financial-risk",
+          "rank": 242,
+          "kind": "expression",
+          "term": "report the financial risk",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "risk-report-the-credit-risk",
+          "rank": 243,
+          "kind": "expression",
+          "term": "report the credit risk",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        }
+      ]
+    },
+    {
+      "department": "category",
+      "name": "Category Management",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 24,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "category-assortment",
+          "rank": 2,
+          "kind": "term",
+          "term": "assortment",
+          "templateFailure": false,
+          "status": "PENDING_SEMANTIC_AND_VISUAL_REVIEW"
+        },
+        {
+          "id": "category-promotional-calendar",
+          "rank": 19,
+          "kind": "term",
+          "term": "promotional calendar",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "category-seasonal-assortment",
+          "rank": 20,
+          "kind": "term",
+          "term": "seasonal assortment",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-product-launch-plan",
+          "rank": 23,
+          "kind": "term",
+          "term": "product launch plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-range-architecture",
+          "rank": 24,
+          "kind": "term",
+          "term": "range architecture",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-processing-time",
+          "rank": 57,
+          "kind": "term",
+          "term": "processing time",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-progress-monitoring",
+          "rank": 61,
+          "kind": "term",
+          "term": "progress monitoring",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-review-the-demand-analysis",
+          "rank": 88,
+          "kind": "expression",
+          "term": "review the demand analysis",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "category-review-the-approval-record",
+          "rank": 104,
+          "kind": "expression",
+          "term": "review the approval record",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-review-the-resource-plan",
+          "rank": 108,
+          "kind": "expression",
+          "term": "review the resource plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-track-the-operating-cost",
+          "rank": 110,
+          "kind": "expression",
+          "term": "track the operating cost",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-analyse-the-sales-mix",
+          "rank": 122,
+          "kind": "expression",
+          "term": "analyse the sales mix",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-analyse-the-price-elasticity",
+          "rank": 123,
+          "kind": "expression",
+          "term": "analyse the price elasticity",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-prepare-the-range-architecture",
+          "rank": 136,
+          "kind": "expression",
+          "term": "prepare the range architecture",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-document-the-product-delisting",
+          "rank": 142,
+          "kind": "expression",
+          "term": "document the product delisting",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-prepare-the-product-specification",
+          "rank": 148,
+          "kind": "expression",
+          "term": "prepare the product specification",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-prepare-the-supplier-proposal",
+          "rank": 149,
+          "kind": "expression",
+          "term": "prepare the supplier proposal",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-analyse-the-operating-cost",
+          "rank": 166,
+          "kind": "expression",
+          "term": "analyse the operating cost",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-compare-gross-profit",
+          "rank": 175,
+          "kind": "expression",
+          "term": "compare gross profit",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-improve-the-supplier-negotiation",
+          "rank": 199,
+          "kind": "expression",
+          "term": "improve the supplier negotiation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-improve-the-margin-optimisation",
+          "rank": 203,
+          "kind": "expression",
+          "term": "improve the margin optimisation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-verify-the-supplier-proposal",
+          "rank": 205,
+          "kind": "expression",
+          "term": "verify the supplier proposal",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-verify-the-promotion-brief",
+          "rank": 210,
+          "kind": "expression",
+          "term": "verify the promotion brief",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-report-the-category-performance",
+          "rank": 230,
+          "kind": "expression",
+          "term": "report the category performance",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "category-report-gross-profit",
+          "rank": 231,
+          "kind": "expression",
+          "term": "report gross profit",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "hr",
+      "name": "Human Resources",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 25,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "hr-payslip",
+          "rank": 11,
+          "kind": "term",
+          "term": "payslip",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "hr-exit-interview-report",
+          "rank": 15,
+          "kind": "term",
+          "term": "exit interview report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-orientation-programme",
+          "rank": 42,
+          "kind": "term",
+          "term": "orientation programme",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-review-the-payslip",
+          "rank": 67,
+          "kind": "expression",
+          "term": "review the payslip",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "hr-track-headcount",
+          "rank": 84,
+          "kind": "expression",
+          "term": "track headcount",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-review-the-action-plan",
+          "rank": 106,
+          "kind": "expression",
+          "term": "review the action plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-review-the-resource-plan",
+          "rank": 108,
+          "kind": "expression",
+          "term": "review the resource plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-prepare-the-employment-contract",
+          "rank": 119,
+          "kind": "expression",
+          "term": "prepare the employment contract",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-prepare-the-training-record",
+          "rank": 124,
+          "kind": "expression",
+          "term": "prepare the training record",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-prepare-the-disciplinary-notice",
+          "rank": 125,
+          "kind": "expression",
+          "term": "prepare the disciplinary notice",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-prepare-the-exit-interview-report",
+          "rank": 127,
+          "kind": "expression",
+          "term": "prepare the exit interview report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-analyse-the-time-to-hire",
+          "rank": 141,
+          "kind": "expression",
+          "term": "analyse the time to hire",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-analyse-the-training-hours",
+          "rank": 146,
+          "kind": "expression",
+          "term": "analyse the training hours",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-prepare-the-workforce-budget",
+          "rank": 156,
+          "kind": "expression",
+          "term": "prepare the workforce budget",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-analyse-the-processing-time",
+          "rank": 169,
+          "kind": "expression",
+          "term": "analyse the processing time",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-verify-the-training-record",
+          "rank": 180,
+          "kind": "expression",
+          "term": "verify the training record",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-improve-talent-acquisition",
+          "rank": 184,
+          "kind": "expression",
+          "term": "improve talent acquisition",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-improve-the-performance-management",
+          "rank": 188,
+          "kind": "expression",
+          "term": "improve the performance management",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-improve-the-job-evaluation",
+          "rank": 190,
+          "kind": "expression",
+          "term": "improve the job evaluation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-improve-payroll-processing",
+          "rank": 191,
+          "kind": "expression",
+          "term": "improve payroll processing",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-update-the-shift-schedule",
+          "rank": 205,
+          "kind": "expression",
+          "term": "update the shift schedule",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-update-the-compensation-strategy",
+          "rank": 208,
+          "kind": "expression",
+          "term": "update the compensation strategy",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-verify-the-approval-record",
+          "rank": 216,
+          "kind": "expression",
+          "term": "verify the approval record",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-evaluate-workforce-planning",
+          "rank": 242,
+          "kind": "expression",
+          "term": "evaluate workforce planning",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "hr-evaluate-employee-development",
+          "rank": 248,
+          "kind": "expression",
+          "term": "evaluate employee development",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "finance",
+      "name": "Finance",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 25,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "finance-income-statement",
+          "rank": 17,
+          "kind": "term",
+          "term": "income statement",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "finance-month-end-closing",
+          "rank": 32,
+          "kind": "term",
+          "term": "month-end closing",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-work-schedule",
+          "rank": 51,
+          "kind": "term",
+          "term": "work schedule",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-resource-plan",
+          "rank": 52,
+          "kind": "term",
+          "term": "resource plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-operating-cost",
+          "rank": 54,
+          "kind": "term",
+          "term": "operating cost",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-track-net-profit",
+          "rank": 63,
+          "kind": "expression",
+          "term": "track net profit",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "finance-track-the-return-on-investment",
+          "rank": 66,
+          "kind": "expression",
+          "term": "track the return on investment",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-record-the-customer-receipt",
+          "rank": 98,
+          "kind": "expression",
+          "term": "record the customer receipt",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-record-the-tax-payment",
+          "rank": 100,
+          "kind": "expression",
+          "term": "record the tax payment",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-record-the-inventory-adjustment",
+          "rank": 101,
+          "kind": "expression",
+          "term": "record the inventory adjustment",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-review-the-staff-training",
+          "rank": 116,
+          "kind": "expression",
+          "term": "review the staff training",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-analyse-operating-profit",
+          "rank": 118,
+          "kind": "expression",
+          "term": "analyse operating profit",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-analyse-working-capital",
+          "rank": 121,
+          "kind": "expression",
+          "term": "analyse working capital",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-analyse-ebitda",
+          "rank": 123,
+          "kind": "expression",
+          "term": "analyse EBITDA",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-prepare-the-credit-note",
+          "rank": 135,
+          "kind": "expression",
+          "term": "prepare the credit note",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-analyse-the-operating-cost",
+          "rank": 166,
+          "kind": "expression",
+          "term": "analyse the operating cost",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-analyse-the-performance-indicator",
+          "rank": 167,
+          "kind": "expression",
+          "term": "analyse the performance indicator",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-verify-the-cash-flow-statement",
+          "rank": 186,
+          "kind": "expression",
+          "term": "verify the cash flow statement",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-verify-the-credit-note",
+          "rank": 191,
+          "kind": "expression",
+          "term": "verify the credit note",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-improve-the-month-end-closing",
+          "rank": 200,
+          "kind": "expression",
+          "term": "improve the month-end closing",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-improve-the-quality-review",
+          "rank": 227,
+          "kind": "expression",
+          "term": "improve the quality review",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-report-operating-profit",
+          "rank": 230,
+          "kind": "expression",
+          "term": "report operating profit",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-report-the-return-on-investment",
+          "rank": 234,
+          "kind": "expression",
+          "term": "report the return on investment",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-report-the-cash-conversion-cycle",
+          "rank": 238,
+          "kind": "expression",
+          "term": "report the cash conversion cycle",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "finance-update-the-general-ledger",
+          "rank": 243,
+          "kind": "expression",
+          "term": "update the general ledger",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "trade",
+      "name": "Import & Export",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 25,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "trade-insurance-certificate",
+          "rank": 13,
+          "kind": "term",
+          "term": "insurance certificate",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "trade-import-clearance",
+          "rank": 16,
+          "kind": "term",
+          "term": "import clearance",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-exchange-rate",
+          "rank": 31,
+          "kind": "term",
+          "term": "exchange rate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-bulk-cargo",
+          "rank": 42,
+          "kind": "term",
+          "term": "bulk cargo",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-status-report",
+          "rank": 46,
+          "kind": "term",
+          "term": "status report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-action-plan",
+          "rank": 50,
+          "kind": "term",
+          "term": "action plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-review-the-air-waybill",
+          "rank": 70,
+          "kind": "expression",
+          "term": "review the air waybill",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "trade-review-the-export-documentation",
+          "rank": 80,
+          "kind": "expression",
+          "term": "review the export documentation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-inspect-the-consignment",
+          "rank": 92,
+          "kind": "expression",
+          "term": "inspect the consignment",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-inspect-the-perishable-goods",
+          "rank": 95,
+          "kind": "expression",
+          "term": "inspect the perishable goods",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-prepare-the-customs-declaration",
+          "rank": 121,
+          "kind": "expression",
+          "term": "prepare the customs declaration",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-document-the-tariff-classification",
+          "rank": 132,
+          "kind": "expression",
+          "term": "document the tariff classification",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-analyse-the-import-volume",
+          "rank": 139,
+          "kind": "expression",
+          "term": "analyse the import volume",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-analyse-the-transit-time",
+          "rank": 142,
+          "kind": "expression",
+          "term": "analyse the transit time",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-prepare-the-procedure-manual",
+          "rank": 161,
+          "kind": "expression",
+          "term": "prepare the procedure manual",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-document-the-quality-review",
+          "rank": 171,
+          "kind": "expression",
+          "term": "document the quality review",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-document-the-staff-training",
+          "rank": 172,
+          "kind": "expression",
+          "term": "document the staff training",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-document-the-progress-monitoring",
+          "rank": 173,
+          "kind": "expression",
+          "term": "document the progress monitoring",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-verify-the-packing-list",
+          "rank": 175,
+          "kind": "expression",
+          "term": "verify the packing list",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-verify-the-letter-of-credit",
+          "rank": 180,
+          "kind": "expression",
+          "term": "verify the letter of credit",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-compare-the-completion-rate",
+          "rank": 224,
+          "kind": "expression",
+          "term": "compare the completion rate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-update-the-commercial-invoice",
+          "rank": 230,
+          "kind": "expression",
+          "term": "update the commercial invoice",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-update-the-customs-declaration",
+          "rank": 233,
+          "kind": "expression",
+          "term": "update the customs declaration",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-update-the-import-licence",
+          "rank": 234,
+          "kind": "expression",
+          "term": "update the import licence",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "trade-evaluate-the-export-clearance",
+          "rank": 241,
+          "kind": "expression",
+          "term": "evaluate the export clearance",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "construction",
+      "name": "Construction (Store)",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 25,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "construction-site-diary",
+          "rank": 12,
+          "kind": "term",
+          "term": "site diary",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "construction-accessibility-plan",
+          "rank": 24,
+          "kind": "term",
+          "term": "accessibility plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-water-leakage",
+          "rank": 38,
+          "kind": "term",
+          "term": "water leakage",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-structural-defect",
+          "rank": 39,
+          "kind": "term",
+          "term": "structural defect",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-status-report",
+          "rank": 46,
+          "kind": "term",
+          "term": "status report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-meeting-agenda",
+          "rank": 47,
+          "kind": "term",
+          "term": "meeting agenda",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-procedure-manual",
+          "rank": 49,
+          "kind": "term",
+          "term": "procedure manual",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-review-the-as-built-drawing",
+          "rank": 70,
+          "kind": "expression",
+          "term": "review the as-built drawing",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "construction-review-the-site-layout",
+          "rank": 73,
+          "kind": "expression",
+          "term": "review the site layout",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-review-the-fire-safety-plan",
+          "rank": 79,
+          "kind": "expression",
+          "term": "review the fire safety plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-inspect-the-floor-finish",
+          "rank": 84,
+          "kind": "expression",
+          "term": "inspect the floor finish",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-inspect-the-emergency-exit",
+          "rank": 86,
+          "kind": "expression",
+          "term": "inspect the emergency exit",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-prepare-the-accessibility-plan",
+          "rank": 136,
+          "kind": "expression",
+          "term": "prepare the accessibility plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-check-the-suspended-ceiling",
+          "rank": 139,
+          "kind": "expression",
+          "term": "check the suspended ceiling",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-check-the-access-ramp",
+          "rank": 147,
+          "kind": "expression",
+          "term": "check the access ramp",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-investigate-the-cost-overrun",
+          "rank": 148,
+          "kind": "expression",
+          "term": "investigate the cost overrun",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-investigate-the-structural-defect",
+          "rank": 151,
+          "kind": "expression",
+          "term": "investigate the structural defect",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-investigate-the-installation-defect",
+          "rank": 152,
+          "kind": "expression",
+          "term": "investigate the installation defect",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-prepare-the-implementation-plan",
+          "rank": 165,
+          "kind": "expression",
+          "term": "prepare the implementation plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-analyse-the-completion-rate",
+          "rank": 168,
+          "kind": "expression",
+          "term": "analyse the completion rate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-address-the-safety-hazard",
+          "rank": 211,
+          "kind": "expression",
+          "term": "address the safety hazard",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-address-the-material-shortage",
+          "rank": 212,
+          "kind": "expression",
+          "term": "address the material shortage",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-update-the-cost-estimate",
+          "rank": 234,
+          "kind": "expression",
+          "term": "update the cost estimate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-update-the-method-statement",
+          "rank": 235,
+          "kind": "expression",
+          "term": "update the method statement",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "construction-implement-the-site-layout",
+          "rank": 241,
+          "kind": "expression",
+          "term": "implement the site layout",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "maintenance",
+      "name": "Maintenance",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 25,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "maintenance-fault-diagnosis",
+          "rank": 21,
+          "kind": "term",
+          "term": "fault diagnosis",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "maintenance-electrical-testing",
+          "rank": 24,
+          "kind": "term",
+          "term": "electrical testing",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-equipment-manual",
+          "rank": 28,
+          "kind": "term",
+          "term": "equipment manual",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-procedure-manual",
+          "rank": 49,
+          "kind": "term",
+          "term": "procedure manual",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-work-schedule",
+          "rank": 51,
+          "kind": "term",
+          "term": "work schedule",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-quality-review",
+          "rank": 59,
+          "kind": "term",
+          "term": "quality review",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-progress-monitoring",
+          "rank": 61,
+          "kind": "term",
+          "term": "progress monitoring",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-inspect-the-drive-belt",
+          "rank": 70,
+          "kind": "expression",
+          "term": "inspect the drive belt",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "maintenance-review-the-corrective-maintenance",
+          "rank": 72,
+          "kind": "expression",
+          "term": "review the corrective maintenance",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-review-condition-monitoring",
+          "rank": 74,
+          "kind": "expression",
+          "term": "review condition monitoring",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-review-the-equipment-commissioning",
+          "rank": 78,
+          "kind": "expression",
+          "term": "review the equipment commissioning",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-review-the-inspection-checklist",
+          "rank": 86,
+          "kind": "expression",
+          "term": "review the inspection checklist",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-identify-the-power-failure",
+          "rank": 93,
+          "kind": "expression",
+          "term": "identify the power failure",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-identify-the-temperature-deviation",
+          "rank": 101,
+          "kind": "expression",
+          "term": "identify the temperature deviation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-review-the-meeting-agenda",
+          "rank": 103,
+          "kind": "expression",
+          "term": "review the meeting agenda",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-prepare-the-implementation-plan",
+          "rank": 165,
+          "kind": "expression",
+          "term": "prepare the implementation plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-maintain-the-drive-belt",
+          "rank": 182,
+          "kind": "expression",
+          "term": "maintain the drive belt",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-improve-the-equipment-commissioning",
+          "rank": 190,
+          "kind": "expression",
+          "term": "improve the equipment commissioning",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-improve-the-electrical-testing",
+          "rank": 192,
+          "kind": "expression",
+          "term": "improve the electrical testing",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-verify-the-maintenance-log",
+          "rank": 194,
+          "kind": "expression",
+          "term": "verify the maintenance log",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-verify-the-approval-record",
+          "rank": 216,
+          "kind": "expression",
+          "term": "verify the approval record",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-update-the-work-schedule",
+          "rank": 219,
+          "kind": "expression",
+          "term": "update the work schedule",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-improve-the-quality-review",
+          "rank": 227,
+          "kind": "expression",
+          "term": "improve the quality review",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-evaluate-calibration",
+          "rank": 244,
+          "kind": "expression",
+          "term": "evaluate calibration",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "maintenance-evaluate-the-equipment-commissioning",
+          "rank": 246,
+          "kind": "expression",
+          "term": "evaluate the equipment commissioning",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "marketing",
+      "name": "Marketing",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 24,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "marketing-conversion-rate",
+          "rank": 5,
+          "kind": "term",
+          "term": "conversion rate",
+          "templateFailure": false,
+          "status": "PENDING_SEMANTIC_AND_VISUAL_REVIEW"
+        },
+        {
+          "id": "marketing-impressions",
+          "rank": 7,
+          "kind": "term",
+          "term": "impressions",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "marketing-click-through-rate",
+          "rank": 8,
+          "kind": "term",
+          "term": "click-through rate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-organic-traffic",
+          "rank": 14,
+          "kind": "term",
+          "term": "organic traffic",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-customer-persona",
+          "rank": 38,
+          "kind": "term",
+          "term": "customer persona",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-campaign-report",
+          "rank": 39,
+          "kind": "term",
+          "term": "campaign report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-customer-survey",
+          "rank": 45,
+          "kind": "term",
+          "term": "customer survey",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-meeting-agenda",
+          "rank": 47,
+          "kind": "term",
+          "term": "meeting agenda",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-track-reach",
+          "rank": 62,
+          "kind": "expression",
+          "term": "track reach",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "marketing-track-the-engagement-rate",
+          "rank": 67,
+          "kind": "expression",
+          "term": "track the engagement rate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-review-the-content-calendar",
+          "rank": 74,
+          "kind": "expression",
+          "term": "review the content calendar",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-review-the-promotional-plan",
+          "rank": 79,
+          "kind": "expression",
+          "term": "review the promotional plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-review-the-customer-acquisition-strategy",
+          "rank": 81,
+          "kind": "expression",
+          "term": "review the customer acquisition strategy",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-review-the-market-segmentation",
+          "rank": 82,
+          "kind": "expression",
+          "term": "review the market segmentation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-review-the-approval-record",
+          "rank": 104,
+          "kind": "expression",
+          "term": "review the approval record",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-review-the-implementation-plan",
+          "rank": 109,
+          "kind": "expression",
+          "term": "review the implementation plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-analyse-the-cost-per-acquisition",
+          "rank": 121,
+          "kind": "expression",
+          "term": "analyse the cost per acquisition",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-prepare-the-brand-strategy",
+          "rank": 128,
+          "kind": "expression",
+          "term": "prepare the brand strategy",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-prepare-the-marketing-budget",
+          "rank": 131,
+          "kind": "expression",
+          "term": "prepare the marketing budget",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-document-the-progress-monitoring",
+          "rank": 173,
+          "kind": "expression",
+          "term": "document the progress monitoring",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-verify-the-brand-guidelines",
+          "rank": 205,
+          "kind": "expression",
+          "term": "verify the brand guidelines",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-verify-the-status-report",
+          "rank": 214,
+          "kind": "expression",
+          "term": "verify the status report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-report-the-click-through-rate",
+          "rank": 232,
+          "kind": "expression",
+          "term": "report the click-through rate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-report-the-customer-lifetime-value",
+          "rank": 237,
+          "kind": "expression",
+          "term": "report the customer lifetime value",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "marketing-implement-the-channel-strategy",
+          "rank": 248,
+          "kind": "expression",
+          "term": "implement the channel strategy",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "customer",
+      "name": "Customer Relations",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 24,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "customer-feedback",
+          "rank": 4,
+          "kind": "term",
+          "term": "feedback",
+          "templateFailure": false,
+          "status": "PENDING_SEMANTIC_AND_VISUAL_REVIEW"
+        },
+        {
+          "id": "customer-billing-error",
+          "rank": 7,
+          "kind": "term",
+          "term": "billing error",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "customer-incorrect-order",
+          "rank": 11,
+          "kind": "term",
+          "term": "incorrect order",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-customer-onboarding",
+          "rank": 17,
+          "kind": "term",
+          "term": "customer onboarding",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-case-history",
+          "rank": 37,
+          "kind": "term",
+          "term": "case history",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-customer-profile",
+          "rank": 43,
+          "kind": "term",
+          "term": "customer profile",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-service-feedback-form",
+          "rank": 44,
+          "kind": "term",
+          "term": "service feedback form",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-completion-rate",
+          "rank": 56,
+          "kind": "term",
+          "term": "completion rate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-identify-the-incorrect-order",
+          "rank": 67,
+          "kind": "expression",
+          "term": "identify the incorrect order",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "customer-identify-the-pricing-dispute",
+          "rank": 69,
+          "kind": "expression",
+          "term": "identify the pricing dispute",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-identify-the-unresolved-complaint",
+          "rank": 70,
+          "kind": "expression",
+          "term": "identify the unresolved complaint",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-track-the-abandonment-rate",
+          "rank": 87,
+          "kind": "expression",
+          "term": "track the abandonment rate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-track-the-service-level",
+          "rank": 90,
+          "kind": "expression",
+          "term": "track the service level",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-track-the-operating-cost",
+          "rank": 110,
+          "kind": "expression",
+          "term": "track the operating cost",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-investigate-the-pricing-dispute",
+          "rank": 125,
+          "kind": "expression",
+          "term": "investigate the pricing dispute",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-prepare-the-support-ticket",
+          "rank": 148,
+          "kind": "expression",
+          "term": "prepare the support ticket",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-prepare-the-case-history",
+          "rank": 149,
+          "kind": "expression",
+          "term": "prepare the case history",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-prepare-the-procedure-manual",
+          "rank": 161,
+          "kind": "expression",
+          "term": "prepare the procedure manual",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-analyse-the-performance-indicator",
+          "rank": 167,
+          "kind": "expression",
+          "term": "analyse the performance indicator",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-improve-the-customer-retention",
+          "rank": 188,
+          "kind": "expression",
+          "term": "improve the customer retention",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-verify-the-refund-policy",
+          "rank": 207,
+          "kind": "expression",
+          "term": "verify the refund policy",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-verify-the-knowledge-base-article",
+          "rank": 209,
+          "kind": "expression",
+          "term": "verify the knowledge base article",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-compare-the-completion-rate",
+          "rank": 224,
+          "kind": "expression",
+          "term": "compare the completion rate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-report-the-service-failure",
+          "rank": 230,
+          "kind": "expression",
+          "term": "report the service failure",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "customer-report-the-damaged-product",
+          "rank": 233,
+          "kind": "expression",
+          "term": "report the damaged product",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "it",
+      "name": "IT",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 24,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "it-user-acceptance-testing",
+          "rank": 5,
+          "kind": "term",
+          "term": "user acceptance testing",
+          "templateFailure": false,
+          "status": "PENDING_SEMANTIC_AND_VISUAL_REVIEW"
+        },
+        {
+          "id": "it-cpu-utilisation",
+          "rank": 43,
+          "kind": "term",
+          "term": "CPU utilisation",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "it-meeting-agenda",
+          "rank": 47,
+          "kind": "term",
+          "term": "meeting agenda",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-resource-plan",
+          "rank": 52,
+          "kind": "term",
+          "term": "resource plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-processing-time",
+          "rank": 57,
+          "kind": "term",
+          "term": "processing time",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-configure-the-application-server",
+          "rank": 66,
+          "kind": "expression",
+          "term": "configure the application server",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "it-configure-the-firewall",
+          "rank": 67,
+          "kind": "expression",
+          "term": "configure the firewall",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-configure-the-network-switch",
+          "rank": 68,
+          "kind": "expression",
+          "term": "configure the network switch",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-identify-the-memory-leak",
+          "rank": 89,
+          "kind": "expression",
+          "term": "identify the memory leak",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-test-the-firewall",
+          "rank": 123,
+          "kind": "expression",
+          "term": "test the firewall",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-document-the-patch-management",
+          "rank": 128,
+          "kind": "expression",
+          "term": "document the patch management",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-investigate-the-data-breach",
+          "rank": 140,
+          "kind": "expression",
+          "term": "investigate the data breach",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-analyse-the-response-time",
+          "rank": 149,
+          "kind": "expression",
+          "term": "analyse the response time",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-analyse-throughput",
+          "rank": 150,
+          "kind": "expression",
+          "term": "analyse throughput",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-analyse-the-recovery-time-objective",
+          "rank": 153,
+          "kind": "expression",
+          "term": "analyse the recovery time objective",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-prepare-the-status-report",
+          "rank": 158,
+          "kind": "expression",
+          "term": "prepare the status report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-monitor-the-application-server",
+          "rank": 178,
+          "kind": "expression",
+          "term": "monitor the application server",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-monitor-the-identity-management-system",
+          "rank": 181,
+          "kind": "expression",
+          "term": "monitor the identity management system",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-improve-the-disaster-recovery",
+          "rank": 191,
+          "kind": "expression",
+          "term": "improve the disaster recovery",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-address-the-network-congestion",
+          "rank": 197,
+          "kind": "expression",
+          "term": "address the network congestion",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-update-the-customer-relationship-management-system",
+          "rank": 232,
+          "kind": "expression",
+          "term": "update the customer relationship management system",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-update-the-monitoring-platform",
+          "rank": 238,
+          "kind": "expression",
+          "term": "update the monitoring platform",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-evaluate-the-release-management",
+          "rank": 242,
+          "kind": "expression",
+          "term": "evaluate the release management",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-evaluate-the-incident-management",
+          "rank": 243,
+          "kind": "expression",
+          "term": "evaluate the incident management",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "it-evaluate-the-data-migration",
+          "rank": 246,
+          "kind": "expression",
+          "term": "evaluate the data migration",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "admin",
+      "name": "Administrative Works",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 25,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "admin-vehicle-logbook",
+          "rank": 8,
+          "kind": "term",
+          "term": "vehicle logbook",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "admin-visitor-management",
+          "rank": 17,
+          "kind": "term",
+          "term": "visitor management",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-office-relocation",
+          "rank": 19,
+          "kind": "term",
+          "term": "office relocation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-fleet-scheduling",
+          "rank": 24,
+          "kind": "term",
+          "term": "fleet scheduling",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-property-management",
+          "rank": 25,
+          "kind": "term",
+          "term": "property management",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-business-travel-policy",
+          "rank": 42,
+          "kind": "term",
+          "term": "business travel policy",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-staff-training",
+          "rank": 60,
+          "kind": "term",
+          "term": "staff training",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-review-the-vehicle-logbook",
+          "rank": 64,
+          "kind": "expression",
+          "term": "review the vehicle logbook",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "admin-review-the-access-card-register",
+          "rank": 71,
+          "kind": "expression",
+          "term": "review the access card register",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-inspect-the-access-card-reader",
+          "rank": 86,
+          "kind": "expression",
+          "term": "inspect the access card reader",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-inspect-the-office-workstation",
+          "rank": 89,
+          "kind": "expression",
+          "term": "inspect the office workstation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-review-the-travel-budget",
+          "rank": 95,
+          "kind": "expression",
+          "term": "review the travel budget",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-prepare-the-meeting-minutes",
+          "rank": 123,
+          "kind": "expression",
+          "term": "prepare the meeting minutes",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-document-the-mail-handling",
+          "rank": 132,
+          "kind": "expression",
+          "term": "document the mail handling",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-prepare-the-cleaning-schedule",
+          "rank": 149,
+          "kind": "expression",
+          "term": "prepare the cleaning schedule",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-prepare-the-facility-budget",
+          "rank": 152,
+          "kind": "expression",
+          "term": "prepare the facility budget",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-analyse-the-operating-cost",
+          "rank": 166,
+          "kind": "expression",
+          "term": "analyse the operating cost",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-document-the-quality-review",
+          "rank": 171,
+          "kind": "expression",
+          "term": "document the quality review",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-improve-the-office-relocation",
+          "rank": 187,
+          "kind": "expression",
+          "term": "improve the office relocation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-maintain-the-meeting-room-equipment",
+          "rank": 199,
+          "kind": "expression",
+          "term": "maintain the meeting room equipment",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-update-the-cleaning-schedule",
+          "rank": 205,
+          "kind": "expression",
+          "term": "update the cleaning schedule",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-update-the-travel-budget",
+          "rank": 207,
+          "kind": "expression",
+          "term": "update the travel budget",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-update-the-asset-inventory",
+          "rank": 230,
+          "kind": "expression",
+          "term": "update the asset inventory",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-update-the-insurance-policy",
+          "rank": 233,
+          "kind": "expression",
+          "term": "update the insurance policy",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "admin-update-the-access-card-register",
+          "rank": 239,
+          "kind": "expression",
+          "term": "update the access card register",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "sales",
+      "name": "Sales",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 25,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "sales-account-strategy",
+          "rank": 18,
+          "kind": "term",
+          "term": "account strategy",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "sales-product-price-list",
+          "rank": 43,
+          "kind": "term",
+          "term": "product price list",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-status-report",
+          "rank": 46,
+          "kind": "term",
+          "term": "status report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-procedure-manual",
+          "rank": 49,
+          "kind": "term",
+          "term": "procedure manual",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-work-schedule",
+          "rank": 51,
+          "kind": "term",
+          "term": "work schedule",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-review-the-sales-proposal",
+          "rank": 93,
+          "kind": "expression",
+          "term": "review the sales proposal",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "sales-review-the-implementation-plan",
+          "rank": 109,
+          "kind": "expression",
+          "term": "review the implementation plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-review-the-staff-training",
+          "rank": 116,
+          "kind": "expression",
+          "term": "review the staff training",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-analyse-the-units-per-transaction",
+          "rank": 122,
+          "kind": "expression",
+          "term": "analyse the units per transaction",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-document-cross-selling",
+          "rank": 140,
+          "kind": "expression",
+          "term": "document cross-selling",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-document-upselling",
+          "rank": 141,
+          "kind": "expression",
+          "term": "document upselling",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-document-the-order-taking",
+          "rank": 144,
+          "kind": "expression",
+          "term": "document the order taking",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-document-the-sales-forecasting",
+          "rank": 145,
+          "kind": "expression",
+          "term": "document the sales forecasting",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-prepare-the-sales-presentation",
+          "rank": 156,
+          "kind": "expression",
+          "term": "prepare the sales presentation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-prepare-the-procedure-manual",
+          "rank": 161,
+          "kind": "expression",
+          "term": "prepare the procedure manual",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-prepare-the-implementation-plan",
+          "rank": 165,
+          "kind": "expression",
+          "term": "prepare the implementation plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-analyse-the-operating-cost",
+          "rank": 166,
+          "kind": "expression",
+          "term": "analyse the operating cost",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-compare-the-customer-acquisition-cost",
+          "rank": 182,
+          "kind": "expression",
+          "term": "compare the customer acquisition cost",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-update-the-account-strategy",
+          "rank": 186,
+          "kind": "expression",
+          "term": "update the account strategy",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-update-the-sales-incentive-scheme",
+          "rank": 188,
+          "kind": "expression",
+          "term": "update the sales incentive scheme",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-improve-the-customer-segmentation",
+          "rank": 203,
+          "kind": "expression",
+          "term": "improve the customer segmentation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-verify-the-sales-contract",
+          "rank": 208,
+          "kind": "expression",
+          "term": "verify the sales contract",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-compare-the-operating-cost",
+          "rank": 222,
+          "kind": "expression",
+          "term": "compare the operating cost",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-implement-the-territory-plan",
+          "rank": 241,
+          "kind": "expression",
+          "term": "implement the territory plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "sales-implement-the-sales-budget",
+          "rank": 243,
+          "kind": "expression",
+          "term": "implement the sales budget",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "legal",
+      "name": "Legal",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 23,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "legal-liability",
+          "rank": 3,
+          "kind": "term",
+          "term": "liability",
+          "templateFailure": false,
+          "status": "PENDING_SEMANTIC_AND_VISUAL_REVIEW"
+        },
+        {
+          "id": "legal-non-disclosure-agreement",
+          "rank": 6,
+          "kind": "term",
+          "term": "non-disclosure agreement",
+          "templateFailure": false,
+          "status": "PENDING_SEMANTIC_AND_VISUAL_REVIEW"
+        },
+        {
+          "id": "legal-contract-administration",
+          "rank": 23,
+          "kind": "term",
+          "term": "contract administration",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "legal-enforcement-risk",
+          "rank": 43,
+          "kind": "term",
+          "term": "enforcement risk",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-counterparty-risk",
+          "rank": 44,
+          "kind": "term",
+          "term": "counterparty risk",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-approval-record",
+          "rank": 48,
+          "kind": "term",
+          "term": "approval record",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-quality-review",
+          "rank": 59,
+          "kind": "term",
+          "term": "quality review",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-review-the-licence-agreement",
+          "rank": 64,
+          "kind": "expression",
+          "term": "review the licence agreement",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "legal-review-the-lease-contract",
+          "rank": 65,
+          "kind": "expression",
+          "term": "review the lease contract",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-review-the-contract-administration",
+          "rank": 79,
+          "kind": "expression",
+          "term": "review the contract administration",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-identify-the-payment-default",
+          "rank": 88,
+          "kind": "expression",
+          "term": "identify the payment default",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-assess-the-privacy-risk",
+          "rank": 95,
+          "kind": "expression",
+          "term": "assess the privacy risk",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-review-the-status-report",
+          "rank": 102,
+          "kind": "expression",
+          "term": "review the status report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-track-the-processing-time",
+          "rank": 113,
+          "kind": "expression",
+          "term": "track the processing time",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-prepare-the-power-of-attorney",
+          "rank": 123,
+          "kind": "expression",
+          "term": "prepare the power of attorney",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-prepare-the-board-resolution",
+          "rank": 127,
+          "kind": "expression",
+          "term": "prepare the board resolution",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-investigate-the-unlawful-disclosure",
+          "rank": 143,
+          "kind": "expression",
+          "term": "investigate the unlawful disclosure",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-improve-the-regulatory-compliance",
+          "rank": 188,
+          "kind": "expression",
+          "term": "improve the regulatory compliance",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-improve-the-contract-administration",
+          "rank": 191,
+          "kind": "expression",
+          "term": "improve the contract administration",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-address-the-unfair-dismissal",
+          "rank": 196,
+          "kind": "expression",
+          "term": "address the unfair dismissal",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-address-non-compliance",
+          "rank": 203,
+          "kind": "expression",
+          "term": "address non-compliance",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-reduce-the-litigation-risk",
+          "rank": 205,
+          "kind": "expression",
+          "term": "reduce the litigation risk",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-reduce-the-intellectual-property-risk",
+          "rank": 209,
+          "kind": "expression",
+          "term": "reduce the intellectual property risk",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-update-the-resource-plan",
+          "rank": 220,
+          "kind": "expression",
+          "term": "update the resource plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "legal-improve-the-quality-review",
+          "rank": 227,
+          "kind": "expression",
+          "term": "improve the quality review",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "procurement",
+      "name": "Procurement",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 25,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "procurement-supplier-catalogue",
+          "rank": 14,
+          "kind": "term",
+          "term": "supplier catalogue",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "procurement-order-expediting",
+          "rank": 22,
+          "kind": "term",
+          "term": "order expediting",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-total-cost-of-ownership",
+          "rank": 27,
+          "kind": "term",
+          "term": "total cost of ownership",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-sourcing-concentration-risk",
+          "rank": 44,
+          "kind": "term",
+          "term": "sourcing concentration risk",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-procedure-manual",
+          "rank": 49,
+          "kind": "term",
+          "term": "procedure manual",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-work-schedule",
+          "rank": 51,
+          "kind": "term",
+          "term": "work schedule",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-quality-review",
+          "rank": 59,
+          "kind": "term",
+          "term": "quality review",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-review-the-bid-comparison",
+          "rank": 68,
+          "kind": "expression",
+          "term": "review the bid comparison",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "procurement-review-the-strategic-sourcing",
+          "rank": 72,
+          "kind": "expression",
+          "term": "review the strategic sourcing",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-track-the-procurement-cycle-time",
+          "rank": 87,
+          "kind": "expression",
+          "term": "track the procurement cycle time",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-track-the-minimum-order-quantity",
+          "rank": 91,
+          "kind": "expression",
+          "term": "track the minimum order quantity",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-assess-the-procurement-fraud-risk",
+          "rank": 99,
+          "kind": "expression",
+          "term": "assess the procurement fraud risk",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-review-the-status-report",
+          "rank": 102,
+          "kind": "expression",
+          "term": "review the status report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-review-the-implementation-plan",
+          "rank": 109,
+          "kind": "expression",
+          "term": "review the implementation plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-prepare-the-supplier-evaluation-form",
+          "rank": 121,
+          "kind": "expression",
+          "term": "prepare the supplier evaluation form",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-document-the-strategic-sourcing",
+          "rank": 128,
+          "kind": "expression",
+          "term": "document the strategic sourcing",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-document-the-supplier-selection",
+          "rank": 129,
+          "kind": "expression",
+          "term": "document the supplier selection",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-document-the-competitive-bidding",
+          "rank": 131,
+          "kind": "expression",
+          "term": "document the competitive bidding",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-document-the-purchase-approval",
+          "rank": 133,
+          "kind": "expression",
+          "term": "document the purchase approval",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-document-the-staff-training",
+          "rank": 172,
+          "kind": "expression",
+          "term": "document the staff training",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-compare-the-minimum-order-quantity",
+          "rank": 203,
+          "kind": "expression",
+          "term": "compare the minimum order quantity",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-reduce-the-supplier-dependency",
+          "rank": 210,
+          "kind": "expression",
+          "term": "reduce the supplier dependency",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-compare-the-operating-cost",
+          "rank": 222,
+          "kind": "expression",
+          "term": "compare the operating cost",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-improve-the-staff-training",
+          "rank": 228,
+          "kind": "expression",
+          "term": "improve the staff training",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "procurement-evaluate-the-supplier-development",
+          "rank": 247,
+          "kind": "expression",
+          "term": "evaluate the supplier development",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "logistics",
+      "name": "Logistics",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 25,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "logistics-conveyor-belt",
+          "rank": 13,
+          "kind": "term",
+          "term": "conveyor belt",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "logistics-route-planning",
+          "rank": 21,
+          "kind": "term",
+          "term": "route planning",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-warehouse-receipt",
+          "rank": 28,
+          "kind": "term",
+          "term": "warehouse receipt",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-dispatch-checklist",
+          "rank": 35,
+          "kind": "term",
+          "term": "dispatch checklist",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-action-plan",
+          "rank": 50,
+          "kind": "term",
+          "term": "action plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-review-the-cycle-counting",
+          "rank": 80,
+          "kind": "expression",
+          "term": "review the cycle counting",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "logistics-review-the-transport-order",
+          "rank": 85,
+          "kind": "expression",
+          "term": "review the transport order",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-review-the-loading-manifest",
+          "rank": 87,
+          "kind": "expression",
+          "term": "review the loading manifest",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-review-the-dispatch-checklist",
+          "rank": 91,
+          "kind": "expression",
+          "term": "review the dispatch checklist",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-track-the-completion-rate",
+          "rank": 112,
+          "kind": "expression",
+          "term": "track the completion rate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-document-putaway",
+          "rank": 129,
+          "kind": "expression",
+          "term": "document putaway",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-document-the-load-consolidation",
+          "rank": 134,
+          "kind": "expression",
+          "term": "document the load consolidation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-prepare-the-route-sheet",
+          "rank": 142,
+          "kind": "expression",
+          "term": "prepare the route sheet",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-analyse-the-delivery-accuracy",
+          "rank": 148,
+          "kind": "expression",
+          "term": "analyse the delivery accuracy",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-analyse-the-warehouse-capacity",
+          "rank": 150,
+          "kind": "expression",
+          "term": "analyse the warehouse capacity",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-analyse-the-loading-time",
+          "rank": 155,
+          "kind": "expression",
+          "term": "analyse the loading time",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-prepare-the-action-plan",
+          "rank": 162,
+          "kind": "expression",
+          "term": "prepare the action plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-document-the-process-improvement",
+          "rank": 170,
+          "kind": "expression",
+          "term": "document the process improvement",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-document-the-progress-monitoring",
+          "rank": 173,
+          "kind": "expression",
+          "term": "document the progress monitoring",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-improve-the-goods-receiving",
+          "rank": 184,
+          "kind": "expression",
+          "term": "improve the goods receiving",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-verify-the-damage-report",
+          "rank": 201,
+          "kind": "expression",
+          "term": "verify the damage report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-update-the-action-plan",
+          "rank": 218,
+          "kind": "expression",
+          "term": "update the action plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-improve-the-process-improvement",
+          "rank": 226,
+          "kind": "expression",
+          "term": "improve the process improvement",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-replace-the-forklift",
+          "rank": 230,
+          "kind": "expression",
+          "term": "replace the forklift",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "logistics-replace-the-trailer",
+          "rank": 235,
+          "kind": "expression",
+          "term": "replace the trailer",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "supply",
+      "name": "Supply Chain",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 24,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "supply-stockout",
+          "rank": 4,
+          "kind": "term",
+          "term": "stockout",
+          "templateFailure": false,
+          "status": "PENDING_SEMANTIC_AND_VISUAL_REVIEW"
+        },
+        {
+          "id": "supply-service-level",
+          "rank": 8,
+          "kind": "term",
+          "term": "service level",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "supply-demand-plan",
+          "rank": 16,
+          "kind": "term",
+          "term": "demand plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-distribution-plan",
+          "rank": 22,
+          "kind": "term",
+          "term": "distribution plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-inventory-imbalance",
+          "rank": 44,
+          "kind": "term",
+          "term": "inventory imbalance",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-quality-review",
+          "rank": 59,
+          "kind": "term",
+          "term": "quality review",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-track-stock-availability",
+          "rank": 68,
+          "kind": "expression",
+          "term": "track stock availability",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "supply-review-the-allocation-plan",
+          "rank": 80,
+          "kind": "expression",
+          "term": "review the allocation plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-review-the-demand-planning",
+          "rank": 82,
+          "kind": "expression",
+          "term": "review the demand planning",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-identify-the-obsolete-inventory",
+          "rank": 93,
+          "kind": "expression",
+          "term": "identify the obsolete inventory",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-review-the-staff-training",
+          "rank": 116,
+          "kind": "expression",
+          "term": "review the staff training",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-analyse-the-demand-variability",
+          "rank": 127,
+          "kind": "expression",
+          "term": "analyse the demand variability",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-document-the-supply-planning",
+          "rank": 139,
+          "kind": "expression",
+          "term": "document the supply planning",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-document-the-inventory-segmentation",
+          "rank": 147,
+          "kind": "expression",
+          "term": "document the inventory segmentation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-prepare-the-status-report",
+          "rank": 158,
+          "kind": "expression",
+          "term": "prepare the status report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-prepare-the-resource-plan",
+          "rank": 164,
+          "kind": "expression",
+          "term": "prepare the resource plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-document-the-progress-monitoring",
+          "rank": 173,
+          "kind": "expression",
+          "term": "document the progress monitoring",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-update-the-demand-plan",
+          "rank": 184,
+          "kind": "expression",
+          "term": "update the demand plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-update-the-capacity-plan",
+          "rank": 189,
+          "kind": "expression",
+          "term": "update the capacity plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-improve-the-capacity-balancing",
+          "rank": 199,
+          "kind": "expression",
+          "term": "improve the capacity balancing",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-improve-the-order-allocation",
+          "rank": 201,
+          "kind": "expression",
+          "term": "improve the order allocation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-improve-the-inventory-segmentation",
+          "rank": 203,
+          "kind": "expression",
+          "term": "improve the inventory segmentation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-implement-the-production-plan",
+          "rank": 242,
+          "kind": "expression",
+          "term": "implement the production plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-implement-the-capacity-plan",
+          "rank": 245,
+          "kind": "expression",
+          "term": "implement the capacity plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "supply-evaluate-the-demand-planning",
+          "rank": 250,
+          "kind": "expression",
+          "term": "evaluate the demand planning",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "store",
+      "name": "Store Operations",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 25,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "store-storage-shelf",
+          "rank": 13,
+          "kind": "term",
+          "term": "storage shelf",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "store-self-checkout-terminal",
+          "rank": 15,
+          "kind": "term",
+          "term": "self-checkout terminal",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-cash-reconciliation",
+          "rank": 18,
+          "kind": "term",
+          "term": "cash reconciliation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-queue-management",
+          "rank": 22,
+          "kind": "term",
+          "term": "queue management",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-stock-adjustment-form",
+          "rank": 30,
+          "kind": "term",
+          "term": "stock adjustment form",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-store-inspection-report",
+          "rank": 32,
+          "kind": "term",
+          "term": "store inspection report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-resource-plan",
+          "rank": 52,
+          "kind": "term",
+          "term": "resource plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-inspect-the-cash-register",
+          "rank": 62,
+          "kind": "expression",
+          "term": "inspect the cash register",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "store-review-the-cash-reconciliation",
+          "rank": 74,
+          "kind": "expression",
+          "term": "review the cash reconciliation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-review-the-store-inspection-report",
+          "rank": 88,
+          "kind": "expression",
+          "term": "review the store inspection report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-track-the-average-basket-value",
+          "rank": 93,
+          "kind": "expression",
+          "term": "track the average basket value",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-review-the-status-report",
+          "rank": 102,
+          "kind": "expression",
+          "term": "review the status report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-review-the-work-schedule",
+          "rank": 107,
+          "kind": "expression",
+          "term": "review the work schedule",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-prepare-the-closing-checklist",
+          "rank": 139,
+          "kind": "expression",
+          "term": "prepare the closing checklist",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-analyse-the-performance-indicator",
+          "rank": 167,
+          "kind": "expression",
+          "term": "analyse the performance indicator",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-analyse-the-completion-rate",
+          "rank": 168,
+          "kind": "expression",
+          "term": "analyse the completion rate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-analyse-the-processing-time",
+          "rank": 169,
+          "kind": "expression",
+          "term": "analyse the processing time",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-maintain-the-cash-register",
+          "rank": 174,
+          "kind": "expression",
+          "term": "maintain the cash register",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-improve-the-cash-reconciliation",
+          "rank": 186,
+          "kind": "expression",
+          "term": "improve the cash reconciliation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-verify-the-closing-checklist",
+          "rank": 195,
+          "kind": "expression",
+          "term": "verify the closing checklist",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-verify-the-staff-roster",
+          "rank": 202,
+          "kind": "expression",
+          "term": "verify the staff roster",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-verify-the-approval-record",
+          "rank": 216,
+          "kind": "expression",
+          "term": "verify the approval record",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-update-the-resource-plan",
+          "rank": 220,
+          "kind": "expression",
+          "term": "update the resource plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-replace-the-shopping-trolley",
+          "rank": 232,
+          "kind": "expression",
+          "term": "replace the shopping trolley",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "store-update-the-opening-checklist",
+          "rank": 250,
+          "kind": "expression",
+          "term": "update the opening checklist",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "merchandising",
+      "name": "Merchandising",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 25,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "merchandising-price-rail",
+          "rank": 10,
+          "kind": "term",
+          "term": "price rail",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "merchandising-product-density",
+          "rank": 44,
+          "kind": "term",
+          "term": "product density",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-status-report",
+          "rank": 46,
+          "kind": "term",
+          "term": "status report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-approval-record",
+          "rank": 48,
+          "kind": "term",
+          "term": "approval record",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-inspect-the-display-stand",
+          "rank": 63,
+          "kind": "expression",
+          "term": "inspect the display stand",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "merchandising-inspect-the-shelf-divider",
+          "rank": 65,
+          "kind": "expression",
+          "term": "inspect the shelf divider",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-inspect-the-product-riser",
+          "rank": 70,
+          "kind": "expression",
+          "term": "inspect the product riser",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-review-the-category-space-plan",
+          "rank": 80,
+          "kind": "expression",
+          "term": "review the category space plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-review-the-space-optimisation",
+          "rank": 86,
+          "kind": "expression",
+          "term": "review the space optimisation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-track-the-shelf-capacity",
+          "rank": 96,
+          "kind": "expression",
+          "term": "track the shelf capacity",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-track-the-fixture-utilisation",
+          "rank": 101,
+          "kind": "expression",
+          "term": "track the fixture utilisation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-review-the-status-report",
+          "rank": 102,
+          "kind": "expression",
+          "term": "review the status report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-review-the-work-schedule",
+          "rank": 107,
+          "kind": "expression",
+          "term": "review the work schedule",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-track-the-completion-rate",
+          "rank": 112,
+          "kind": "expression",
+          "term": "track the completion rate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-document-the-space-optimisation",
+          "rank": 142,
+          "kind": "expression",
+          "term": "document the space optimisation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-document-the-display-replenishment",
+          "rank": 144,
+          "kind": "expression",
+          "term": "document the display replenishment",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-analyse-the-space-productivity",
+          "rank": 149,
+          "kind": "expression",
+          "term": "analyse the space productivity",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-prepare-the-meeting-agenda",
+          "rank": 159,
+          "kind": "expression",
+          "term": "prepare the meeting agenda",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-analyse-the-processing-time",
+          "rank": 169,
+          "kind": "expression",
+          "term": "analyse the processing time",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-improve-the-shelf-arrangement",
+          "rank": 194,
+          "kind": "expression",
+          "term": "improve the shelf arrangement",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-compare-the-space-productivity",
+          "rank": 205,
+          "kind": "expression",
+          "term": "compare the space productivity",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-compare-the-planogram-compliance",
+          "rank": 206,
+          "kind": "expression",
+          "term": "compare the planogram compliance",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-compare-the-product-density",
+          "rank": 212,
+          "kind": "expression",
+          "term": "compare the product density",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-compare-the-completion-rate",
+          "rank": 224,
+          "kind": "expression",
+          "term": "compare the completion rate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "merchandising-replace-the-display-cabinet",
+          "rank": 235,
+          "kind": "expression",
+          "term": "replace the display cabinet",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "loss",
+      "name": "Loss Prevention",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 25,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "loss-employee-theft",
+          "rank": 7,
+          "kind": "term",
+          "term": "employee theft",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "loss-alarm-panel",
+          "rank": 20,
+          "kind": "term",
+          "term": "alarm panel",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-loss-report",
+          "rank": 26,
+          "kind": "term",
+          "term": "loss report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-processing-time",
+          "rank": 57,
+          "kind": "term",
+          "term": "processing time",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-identify-the-refund-fraud",
+          "rank": 64,
+          "kind": "expression",
+          "term": "identify the refund fraud",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "loss-inspect-the-door-sensor",
+          "rank": 77,
+          "kind": "expression",
+          "term": "inspect the door sensor",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-review-the-transaction-log",
+          "rank": 87,
+          "kind": "expression",
+          "term": "review the transaction log",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-review-the-implementation-plan",
+          "rank": 109,
+          "kind": "expression",
+          "term": "review the implementation plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-check-the-electronic-article-surveillance-gate",
+          "rank": 130,
+          "kind": "expression",
+          "term": "check the electronic article surveillance gate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-check-the-tamper-evident-seal",
+          "rank": 135,
+          "kind": "expression",
+          "term": "check the tamper-evident seal",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-check-the-security-mirror",
+          "rank": 137,
+          "kind": "expression",
+          "term": "check the security mirror",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-prepare-the-case-file",
+          "rank": 139,
+          "kind": "expression",
+          "term": "prepare the case file",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-prepare-the-evidence-inventory",
+          "rank": 141,
+          "kind": "expression",
+          "term": "prepare the evidence inventory",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-prepare-the-security-incident-log",
+          "rank": 145,
+          "kind": "expression",
+          "term": "prepare the security incident log",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-prepare-the-stock-variance-report",
+          "rank": 146,
+          "kind": "expression",
+          "term": "prepare the stock variance report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-document-the-loss-analysis",
+          "rank": 148,
+          "kind": "expression",
+          "term": "document the loss analysis",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-prepare-the-status-report",
+          "rank": 158,
+          "kind": "expression",
+          "term": "prepare the status report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-maintain-the-alarm-panel",
+          "rank": 188,
+          "kind": "expression",
+          "term": "maintain the alarm panel",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-maintain-the-access-control-reader",
+          "rank": 190,
+          "kind": "expression",
+          "term": "maintain the access control reader",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-verify-the-transaction-log",
+          "rank": 199,
+          "kind": "expression",
+          "term": "verify the transaction log",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-verify-the-status-report",
+          "rank": 214,
+          "kind": "expression",
+          "term": "verify the status report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-verify-the-approval-record",
+          "rank": 216,
+          "kind": "expression",
+          "term": "verify the approval record",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-improve-the-staff-training",
+          "rank": 228,
+          "kind": "expression",
+          "term": "improve the staff training",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-replace-the-security-tag",
+          "rank": 241,
+          "kind": "expression",
+          "term": "replace the security tag",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "loss-replace-the-door-sensor",
+          "rank": 245,
+          "kind": "expression",
+          "term": "replace the door sensor",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "ecommerce",
+      "name": "E-commerce",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 23,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "ecommerce-online-order",
+          "rank": 1,
+          "kind": "term",
+          "term": "online order",
+          "templateFailure": false,
+          "status": "PENDING_SEMANTIC_AND_VISUAL_REVIEW"
+        },
+        {
+          "id": "ecommerce-cart-abandonment",
+          "rank": 3,
+          "kind": "term",
+          "term": "cart abandonment",
+          "templateFailure": false,
+          "status": "PENDING_SEMANTIC_AND_VISUAL_REVIEW"
+        },
+        {
+          "id": "ecommerce-content-management-system",
+          "rank": 8,
+          "kind": "term",
+          "term": "content management system",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "ecommerce-payment-processor",
+          "rank": 13,
+          "kind": "term",
+          "term": "payment processor",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-customer-portal",
+          "rank": 15,
+          "kind": "term",
+          "term": "customer portal",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-online-conversion-rate",
+          "rank": 16,
+          "kind": "term",
+          "term": "online conversion rate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-digital-sales-growth",
+          "rank": 25,
+          "kind": "term",
+          "term": "digital sales growth",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-order-fulfilment-error",
+          "rank": 45,
+          "kind": "term",
+          "term": "order fulfilment error",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-configure-the-product-information-management-system",
+          "rank": 66,
+          "kind": "expression",
+          "term": "configure the product information management system",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "ecommerce-track-the-cart-conversion-rate",
+          "rank": 74,
+          "kind": "expression",
+          "term": "track the cart conversion rate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-review-the-inventory-synchronisation",
+          "rank": 88,
+          "kind": "expression",
+          "term": "review the inventory synchronisation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-identify-the-order-fulfilment-error",
+          "rank": 101,
+          "kind": "expression",
+          "term": "identify the order fulfilment error",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-track-the-processing-time",
+          "rank": 113,
+          "kind": "expression",
+          "term": "track the processing time",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-prepare-the-implementation-plan",
+          "rank": 165,
+          "kind": "expression",
+          "term": "prepare the implementation plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-analyse-the-performance-indicator",
+          "rank": 167,
+          "kind": "expression",
+          "term": "analyse the performance indicator",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-document-the-quality-review",
+          "rank": 171,
+          "kind": "expression",
+          "term": "document the quality review",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-monitor-the-search-engine",
+          "rank": 180,
+          "kind": "expression",
+          "term": "monitor the search engine",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-compare-the-average-order-value",
+          "rank": 185,
+          "kind": "expression",
+          "term": "compare the average order value",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-compare-the-digital-sales-growth",
+          "rank": 193,
+          "kind": "expression",
+          "term": "compare the digital sales growth",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-improve-the-catalogue-management",
+          "rank": 195,
+          "kind": "expression",
+          "term": "improve the catalogue management",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-address-the-account-access-problem",
+          "rank": 210,
+          "kind": "expression",
+          "term": "address the account access problem",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-verify-the-approval-record",
+          "rank": 216,
+          "kind": "expression",
+          "term": "verify the approval record",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-update-the-implementation-plan",
+          "rank": 221,
+          "kind": "expression",
+          "term": "update the implementation plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-improve-the-staff-training",
+          "rank": 228,
+          "kind": "expression",
+          "term": "improve the staff training",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "ecommerce-update-the-recommendation-engine",
+          "rank": 235,
+          "kind": "expression",
+          "term": "update the recommendation engine",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    },
+    {
+      "department": "quality",
+      "name": "Quality & Food Safety",
+      "total": 250,
+      "core": 20,
+      "extra": 5,
+      "templateFailures": 25,
+      "populationTemplateMatches": 244,
+      "selections": [
+        {
+          "id": "quality-label-error",
+          "rank": 30,
+          "kind": "term",
+          "term": "label error",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "quality-corrective-action-closure-rate",
+          "rank": 44,
+          "kind": "term",
+          "term": "corrective action closure rate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-work-schedule",
+          "rank": 51,
+          "kind": "term",
+          "term": "work schedule",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-processing-time",
+          "rank": 57,
+          "kind": "term",
+          "term": "processing time",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-review-the-quality-control",
+          "rank": 73,
+          "kind": "expression",
+          "term": "review the quality control",
+          "templateFailure": true,
+          "status": "EXAMPLES_CORRECTED_NOT_FULL_VISUAL_OR_SEMANTIC_CERTIFICATION"
+        },
+        {
+          "id": "quality-review-the-traceability-testing",
+          "rank": 80,
+          "kind": "expression",
+          "term": "review the traceability testing",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-track-the-defect-rate",
+          "rank": 92,
+          "kind": "expression",
+          "term": "track the defect rate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-track-the-complaint-frequency",
+          "rank": 94,
+          "kind": "expression",
+          "term": "track the complaint frequency",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-review-the-implementation-plan",
+          "rank": 109,
+          "kind": "expression",
+          "term": "review the implementation plan",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-prepare-the-inspection-report",
+          "rank": 122,
+          "kind": "expression",
+          "term": "prepare the inspection report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-prepare-the-batch-record",
+          "rank": 123,
+          "kind": "expression",
+          "term": "prepare the batch record",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-document-the-quality-control",
+          "rank": 129,
+          "kind": "expression",
+          "term": "document the quality control",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-document-sanitation",
+          "rank": 133,
+          "kind": "expression",
+          "term": "document sanitation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-document-the-traceability-testing",
+          "rank": 136,
+          "kind": "expression",
+          "term": "document the traceability testing",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-investigate-the-quality-deviation",
+          "rank": 146,
+          "kind": "expression",
+          "term": "investigate the quality deviation",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-analyse-the-processing-time",
+          "rank": 169,
+          "kind": "expression",
+          "term": "analyse the processing time",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-document-the-progress-monitoring",
+          "rank": 173,
+          "kind": "expression",
+          "term": "document the progress monitoring",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-verify-the-inspection-report",
+          "rank": 178,
+          "kind": "expression",
+          "term": "verify the inspection report",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-verify-the-batch-record",
+          "rank": 179,
+          "kind": "expression",
+          "term": "verify the batch record",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-improve-the-traceability-testing",
+          "rank": 192,
+          "kind": "expression",
+          "term": "improve the traceability testing",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-compare-the-temperature-compliance-rate",
+          "rank": 207,
+          "kind": "expression",
+          "term": "compare the temperature compliance rate",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-verify-the-procedure-manual",
+          "rank": 217,
+          "kind": "expression",
+          "term": "verify the procedure manual",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-update-the-temperature-log",
+          "rank": 232,
+          "kind": "expression",
+          "term": "update the temperature log",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-update-the-corrective-action-record",
+          "rank": 237,
+          "kind": "expression",
+          "term": "update the corrective action record",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        },
+        {
+          "id": "quality-evaluate-the-product-testing",
+          "rank": 244,
+          "kind": "expression",
+          "term": "evaluate the product testing",
+          "templateFailure": true,
+          "status": "FAIL_REPEATED_EXAMPLE_TEMPLATE"
+        }
+      ]
+    }
+  ],
+  "changedCards": 73,
+  "sampleCardsCorrected": 47,
+  "remainingSampleTemplateFailures": 486,
+  "correctedIds": [
+    "audit-audit-budget",
+    "audit-review-the-engagement-scope",
+    "risk-risk-heatmap",
+    "risk-risk-assessment-report",
+    "risk-control-self-assessment",
+    "risk-compliance-checklist",
+    "risk-delegation-matrix",
+    "risk-conflict-disclosure",
+    "risk-incident-register",
+    "risk-risk-treatment-plan",
+    "risk-compliance-calendar",
+    "risk-business-continuity-plan",
+    "risk-review-the-risk-identification",
+    "risk-reduce-the-operational-risk",
+    "risk-reduce-the-strategic-risk",
+    "risk-reduce-the-financial-risk",
+    "risk-reduce-the-credit-risk",
+    "risk-reduce-the-liquidity-risk",
+    "risk-reduce-the-market-risk",
+    "risk-reduce-the-reputational-risk",
+    "risk-reduce-the-cyber-risk",
+    "risk-reduce-the-concentration-risk",
+    "risk-reduce-the-regulatory-risk",
+    "risk-report-the-operational-risk",
+    "risk-report-the-strategic-risk",
+    "risk-report-the-financial-risk",
+    "risk-report-the-credit-risk",
+    "risk-report-the-liquidity-risk",
+    "risk-report-the-market-risk",
+    "risk-report-the-reputational-risk",
+    "risk-report-the-cyber-risk",
+    "risk-report-the-concentration-risk",
+    "risk-report-the-regulatory-risk",
+    "category-promotional-calendar",
+    "category-review-the-demand-analysis",
+    "hr-payslip",
+    "hr-review-the-payslip",
+    "finance-income-statement",
+    "finance-track-net-profit",
+    "trade-insurance-certificate",
+    "trade-review-the-air-waybill",
+    "construction-site-diary",
+    "construction-review-the-as-built-drawing",
+    "maintenance-fault-diagnosis",
+    "maintenance-inspect-the-drive-belt",
+    "marketing-impressions",
+    "marketing-track-reach",
+    "customer-billing-error",
+    "customer-identify-the-incorrect-order",
+    "it-cpu-utilisation",
+    "it-configure-the-application-server",
+    "admin-vehicle-logbook",
+    "admin-review-the-vehicle-logbook",
+    "sales-account-strategy",
+    "sales-review-the-sales-proposal",
+    "legal-contract-administration",
+    "legal-review-the-licence-agreement",
+    "procurement-supplier-catalogue",
+    "procurement-review-the-bid-comparison",
+    "logistics-conveyor-belt",
+    "logistics-review-the-cycle-counting",
+    "supply-service-level",
+    "supply-track-stock-availability",
+    "store-storage-shelf",
+    "store-inspect-the-cash-register",
+    "merchandising-price-rail",
+    "merchandising-inspect-the-display-stand",
+    "loss-employee-theft",
+    "loss-identify-the-refund-fraud",
+    "ecommerce-content-management-system",
+    "ecommerce-configure-the-product-information-management-system",
+    "quality-label-error",
+    "quality-review-the-quality-control"
+  ],
+  "remainingPopulationTemplateMatches": 5228
+}
