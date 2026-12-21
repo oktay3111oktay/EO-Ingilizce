@@ -46,8 +46,12 @@ export function correctLexicalQuestion(question,catalog=[],{context=''}={}){
  return best.length===1?best[0].t:null;
  }
  for(const [i,token] of slots.entries()){const to=resolve(token,slots[1-i]);if(to)corrections.push({from:token,to})}
- let corrected=q;
- for(const {from,to} of corrections){const pattern=new RegExp('\\b'+from+'\\b','g');corrected=corrected.replace(pattern,to)}
+ let corrected=original;
+ // Match ASCII vocabulary only; preserve all surrounding user text and punctuation.
+ for(const {from,to} of corrections){
+  const pattern=new RegExp('(?<![\\p{L}\\p{M}\\p{N}_])'+from+'(?![\\p{L}\\p{M}\\p{N}_])','giu');
+  corrected=corrected.replace(pattern,match=>match===match.toUpperCase()?to.toUpperCase():/^[A-Z]/.test(match)?to[0].toUpperCase()+to.slice(1):to);
+ }
  return {question:corrections.length?corrected:original,corrections};
 }
 
