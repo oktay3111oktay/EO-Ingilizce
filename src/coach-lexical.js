@@ -46,9 +46,16 @@ export function correctLexicalQuestion(question,catalog=[],{context=''}={}){
  return best.length===1?best[0].t:null;
  }
  for(const [i,token] of slots.entries()){const to=resolve(token,slots[1-i]);if(to)corrections.push({from:token,to})}
- let corrected=q;
- for(const {from,to} of corrections){const pattern=new RegExp('\\b'+from.replace(/[.*+?^$(){}|[\]\\]/g,'\\for(const {from,to} of corrections){const at=corrected.indexOf(from);if(at>=0)corrected=corrected.slice(0,at)+to+corrected.slice(at+from.length)}')+'\\b','g');corrected=corrected.replace(pattern,to)}
- return {question:corrections.length?corrected:original,corrections};
+ let corrected=original;
+ const applied=[];
+ for(const {from,to} of corrections){
+  // Do not silently transliterate Turkish or claim a correction that was not applied.
+  const pattern=new RegExp('(?<![\\p{L}\\p{M}\\p{N}_])'+from+'(?![\\p{L}\\p{M}\\p{N}_])','giu');
+  let matched=false;
+  corrected=corrected.replace(pattern,match=>{matched=true;return match===match.toUpperCase()?to.toUpperCase():/^[A-Z]/.test(match)?to[0].toUpperCase()+to.slice(1):to});
+  if(matched)applied.push({from,to});
+ }
+ return {question:corrected,corrections:applied};
 }
 
 export function lexicalCoach(question,catalog=[],{fallback=false}={}){

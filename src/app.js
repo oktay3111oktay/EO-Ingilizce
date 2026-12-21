@@ -1,4 +1,4 @@
-import {lexicalCoach,lexicalQuestion,correctLexicalQuestion,lexicalFollowup} from './coach-lexical.js?v=156';
+import {lexicalCoach,lexicalQuestion,correctLexicalQuestion,lexicalFollowup} from './coach-lexical.js?v=172';
 import {reviewedRelations,validateRelations,relationPrompt,parseRelations} from './word-relations.js?v=159';
 import {geminiCoachEnabled,geminiCoachRequest} from './gemini-coach.js?v=167';
 import {cloudConfigured,cloudHead,cloudUpload,cloudDownload,cloudAdminUsers} from './cloud-service.js?v=144';
@@ -9,7 +9,7 @@ import {reviewFolders,syncReviewCopies,removeReviewCopy,findReviewCopies} from '
 import {reviewArt} from './review-art.js?v=127';
 import {lessonCategories,lessonTitle,savedSnapshot,searchLessons,displayLessonTitle,originalLessonQuestion,lessonSavedTime} from './coach-archive.js?v=138';
 import {reviewedCoach,parseCoachSections,parseCoachExamples,uniqueExamples} from './coach-quick.js?v=137';
-import {contextualCoach,explicitCoachMatches,coachConversationContext,coachWantsExplanation,coachExplanationRows,extraContextExamples,completeCoachAlternatives,originalExampleCount,nextExampleVisibility,isCoachOverview,completeCoachOverview,coachExampleBatchSize} from './coach-context.js?v=139';
+import {contextualCoach,explicitCoachMatches,coachConversationContext,coachWantsExplanation,coachExplanationRows,extraContextExamples,completeCoachAlternatives,originalExampleCount,nextExampleVisibility,isCoachOverview,completeCoachOverview,coachExampleBatchSize} from './coach-context.js?v=172';
 import {onlineTranslation} from './online-translation.js?v=127';
 import {tutorVocabulary,tutorMessages,tutorCue,tutorIntroduction,guidedTutorQuestion,tutorCommand,parseTutorReply,transcriptTutorIssues} from './personal-tutor.js?v=127';
 import {departments,newBusinessState,availableWords,businessStats,activeWords,canUnlockExtra,setRating,restoreWord,unlockExtra,departmentTarget,extraBatchSize,coreTarget} from './business-catalog.js?v=161';
@@ -19,7 +19,7 @@ import {validateCardVisual,visualCardSignature,cardVisualFor,visualMarkup,needsP
 import {studyCardMatches,reinforcementQuestion,cardDue,studyOrder,answerMatches,questionCount,sourceModeCards,writingCloze,coachPlan,validateCoachLesson,coachLiteralPattern,sourceNoteMatches,coachFollowup,coachReviewDays,coachQuizOrder,confirmedSpeakingCheck,coachRefreshTasks,coachGrammarMistakes,speechTiming,tutorDecision,coachSpeechSuggestion,coachManualReviewSpans,tutorFollowup,tutorPendingLesson,learningMistakes,learningPeriods,adaptiveDifficulty,adaptiveQuestion,shuffleStudy,pitchSummary,grammarRulePractice,scenarioPage,tutorBranch,localChatMessages,phonemePracticeWords,stressPracticeWords,phonemeOutput} from './study-ui.js?v=127';
 import {consolidationExamples,consolidationExampleKey,consolidationUniqueExamples,consolidationEligibleGroups,consolidationBuild} from './consolidation.js?v=127';
 import {createOCR} from './ocr.js?v=127';
-import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=171';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent,currentProfileId}from './db.js?v=164';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
+import {candidate,VERSION,categories,skills,id,norm,alignment,schedule,gradeLabel,makeQuestion,average,englishDefinition,canApprove} from './core.js?v=172';import{load,save,pack,unpack,loadCoachSpeechConsent,saveCoachSpeechConsent,currentProfileId}from './db.js?v=172';import{importFiles}from './importers.js?v=127';import{voices,normalizeLocale,selectVoice,speak,speakSeries,stopSpeech,recognize,recognitionAvailable,record,stopMic,onSpeechStatus}from './speech.js?v=127';import{lessons as builtInLessons,seedPlatforms,pairs,detect,coachPrompt,programScenes}from './lessons.js?v=127';
 const scopedStorage=storage=>({getItem:key=>storage.getItem(profilePreferenceKey(currentProfileId(),key)),setItem:(key,value)=>storage.setItem(profilePreferenceKey(currentProfileId(),key),value),removeItem:key=>storage.removeItem(profilePreferenceKey(currentProfileId(),key))});
 const profileLocal=scopedStorage(localStorage),profileSession=scopedStorage(sessionStorage);
 let lessons=[...builtInLessons];

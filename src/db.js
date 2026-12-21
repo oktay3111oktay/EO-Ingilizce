@@ -25,4 +25,40 @@ export function validateBackupState(s){
  if(s.savedLessons!=null)validateSavedLessons(s.savedLessons);validateReviewCopies(s.reviewCopies);validatePersonalVocabulary(s.personalVocabulary);
  return s;
 }
-export async function unpack(file){let zip=await JSZip.loadAsync(await file.arrayBuffer());let raw=zip.file('state.json');if(!raw)throw Error('Geçerli yedek değil.');const declared=raw._data?.uncompressedSize;if(Number.isFinite(declared)&&declared>100*1024*1024)throw Error('Backup metadata exceeds 100 MB.');let json=await raw.async('string');if(json.length>100*1024*1024)throw Error('Backup metadata exceeds 100 MB.');let p=JSON.parse(json);if(p.format!=='erkan-ingilizce-backup'||p.schema!==1)throw Error('Yedek sürümü desteklenmiyor.');let s=validateBackupState(p.state);for(const [list,dir] of [[s.sources,'source'],[s.recordings,'audio']])for(const x of list){if(x.fileRef){let f=zip.file(dir+'/'+x.id);if(!f)throw Error('Eksik dosya: '+x.id);x.blob=new Blob([await f.async('uint8array')],{type:x.mime||'application/octet-stream'});delete x.fileRef}}return s}
+// Enforce both declared and actual output size before parsing or restoring data.
+// A malicious archive can lie about its declared uncompressed size.
+const MiB=1024*1024, MAX_METADATA=100*MiB, MAX_BACKUP=512*MiB;
+export async function readBackupEntry(entry,limit){
+ const declared=entry._data?.uncompressedSize;
+ if(Number.isFinite(declared)&&declared>limit)throw Error('Backup exceeds safe decompression limit.');
+ return new Promise((resolve,reject)=>{
+  const parts=[];let size=0,finished=false;
+  const stream=entry.internalStream('uint8array');
+  const fail=error=>{if(finished)return;finished=true;stream.pause();reject(error)};
+  stream.on('data',chunk=>{
+   if(finished)return;
+   size+=chunk.byteLength;
+   if(size>limit){fail(Error('Backup exceeds safe decompression limit.'));return}
+   parts.push(chunk);
+  }).on('error',fail).on('end',()=>{
+   if(finished)return;
+   finished=true;resolve(new Blob(parts));
+  }).resume();
+ });
+}
+export async function unpack(file){
+ if(file.size>MAX_BACKUP)throw Error('Backup exceeds 512 MB.');
+ const zip=await JSZip.loadAsync(await file.arrayBuffer()),raw=zip.file('state.json');
+ if(!raw)throw Error('Geçerli yedek değil.');
+ const metadata=await readBackupEntry(raw,MAX_METADATA),p=JSON.parse(await metadata.text());
+ if(p.format!=='erkan-ingilizce-backup'||p.schema!==1)throw Error('Yedek sürümü desteklenmiyor.');
+ const s=validateBackupState(p.state);let remaining=MAX_BACKUP-metadata.size;
+ for(const [list,dir] of [[s.sources,'source'],[s.recordings,'audio']])for(const x of list){
+  if(x.fileRef){
+   const f=zip.file(dir+'/'+x.id);if(!f)throw Error('Eksik dosya: '+x.id);
+   const blob=await readBackupEntry(f,remaining);remaining-=blob.size;
+   x.blob=new Blob([blob],{type:x.mime||'application/octet-stream'});delete x.fileRef;
+  }
+ }
+ return s;
+}

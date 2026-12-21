@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateBackupState,unpack} from '../src/db.js';
+import {validateBackupState,unpack,pack,readBackupEntry} from '../src/db.js';
 import {speak,stopSpeech,recognize,stopMic} from '../src/speech.js';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);globalThis.JSZip=require('../vendor/jszip.min.cjs');
@@ -9,3 +9,6 @@ test('backup shape validation rejects malformed and duplicated records',()=>{ass
 test('malformed zip fails before restore',async()=>{const z=new JSZip();z.file('state.json',JSON.stringify({format:'erkan-ingilizce-backup',schema:1,state:{...valid(),cards:[{id:'x',en:42}]}}));const bytes=await z.generateAsync({type:'uint8array'});await assert.rejects(unpack(new Blob([bytes])),/Invalid vocabulary card/)});
 test('stop resolves a pending speech promise even without browser cancel callback',async()=>{const old=globalThis.speechSynthesis,oldU=globalThis.SpeechSynthesisUtterance;globalThis.speechSynthesis={getVoices:()=>[{lang:'en-US',localService:true}],speak(){},cancel(){}};globalThis.SpeechSynthesisUtterance=class{};try{const pending=speak('hello',{accent:'en-US'});stopSpeech();assert.equal(await pending,false)}finally{globalThis.speechSynthesis=old;globalThis.SpeechSynthesisUtterance=oldU}});
 test('cancel before browser speech permission resolves',async()=>{const old=globalThis.SpeechRecognition;let resolve;globalThis.SpeechRecognition=class{static available(){return new Promise(r=>resolve=r)}};try{const pending=recognize('en-US',false,()=>{});stopMic();resolve('available');await assert.rejects(pending,/cancelled/)}finally{globalThis.SpeechRecognition=old}});
+
+test('valid backup retains source and audio bytes on round trip',async()=>{const s={...valid(),sources:[{id:'src',blob:new TextEncoder().encode('source'),mime:'text/plain'}],recordings:[{id:'rec',blob:new TextEncoder().encode('audio'),mime:'audio/webm'}]};const restored=await unpack(await pack(s,true));assert.equal(await restored.sources[0].blob.text(),'source');assert.equal(await restored.recordings[0].blob.text(),'audio');assert.equal(restored.cards[0].id,'card1')});
+test('decompression limit checks both declared and actual size',async()=>{const z=new JSZip();z.file('payload','x'.repeat(10000));const bytes=await z.generateAsync({type:'uint8array',compression:'DEFLATE'});const entry=(await JSZip.loadAsync(bytes)).file('payload');await assert.rejects(readBackupEntry(entry,100),/decompression limit/);entry._data.uncompressedSize=1;await assert.rejects(readBackupEntry(entry,100),/decompression limit/)});

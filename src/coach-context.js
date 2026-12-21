@@ -51,7 +51,7 @@ function patterns(t){
  ['Might '+x+' have been '+v+' already?',tr+' çoktan '+perfect+' olabilir mi?'],
  ['Must '+x+' have been '+v+' before the meeting?',tr+' toplantıdan önce '+perfect+' olması şart mıydı?'],
  ['Would '+x+' have been '+v+' without our help?',tr+' yardımımız olmadan '+perfect+' olur muydu?']);
- p.regret.explanation+=' Could/Might have been geçmiş olasılığı; Must have been güçlü çıkarım veya bağlamda zorunluluk; Would have been varsayımsal sonucu ifade eder.';
+ p.regret.explanation+=' Could/Might have been geçmiş olasılığı; Must have been geçmişe ilişkin güçlü çıkarım; Would have been varsayımsal sonucu ifade eder.';
  p.negative.examples.push(
  ["Isn't "+x+" "+v+" regularly?",tr+' düzenli olarak '+routine.replace(/ır$|ir$|ur$|ür$/,'')+' mı?'],
  ["Won't "+x+" be "+v+" tomorrow?",tr+' yarın '+future.replace(/acak$|ecek$/,'')+' olmayacak mı?'],
