@@ -405,6 +405,162 @@ const sampledCorrections={
     "The supplier investigated the label error and introduced an independent artwork check."
   ]
 };
+const expandedSampleCorrections={
+  "audit-identify-the-duplicate-payment": [
+    "mükerrer ödemeyi tespit etmek",
+    "To detect a payment that has been made more than once for the same obligation.",
+    "The auditor compared invoice references to identify the duplicate payment.",
+    "Could you identify the duplicate payment in the supplier's reconciliation statement?",
+    "Matching bank transactions to approved invoices helped finance identify the duplicate payment before requesting a refund."
+  ],
+  "risk-improve-the-risk-identification": [
+    "risk belirleme sürecini iyileştirmek",
+    "To make the process of identifying risks more thorough and effective.",
+    "Lessons from the system outage will help improve the risk identification process.",
+    "The facilitator asked each business unit how to improve the risk identification stage of the workshop.",
+    "To improve the risk identification process for new products, invite specialists from legal and operations."
+  ],
+  "category-improve-the-product-delisting": [
+    "ürünleri listeden çıkarma sürecini iyileştirmek",
+    "To make the process of removing products from an assortment more effective.",
+    "The buyer introduced stock clearance deadlines to improve the product delisting process.",
+    "Could supplier notifications improve the product delisting procedure?",
+    "To avoid obsolete listings online, improve the product delisting workflow across sales channels."
+  ],
+  "hr-improve-grievance-handling": [
+    "çalışan şikâyetlerinin ele alınmasını iyileştirmek",
+    "To make the process of receiving, investigating and resolving employee grievances more effective.",
+    "HR introduced confidential reporting channels to improve grievance handling.",
+    "Training supervisors to listen impartially can improve grievance handling.",
+    "The employee survey identified several opportunities to improve grievance handling."
+  ],
+  "finance-improve-budgeting": [
+    "bütçeleme sürecini iyileştirmek",
+    "To make financial planning and forecasting more accurate and effective.",
+    "Finance introduced rolling forecasts to improve budgeting.",
+    "How could more reliable cost data improve budgeting for new branches?",
+    "Department managers used prior-year variances to improve budgeting for seasonal expenses."
+  ],
+  "trade-improve-the-progress-monitoring": [
+    "ilerleme takibini iyileştirmek",
+    "To make the tracking of progress against planned milestones more effective.",
+    "The freight forwarder proposed automated shipment updates to improve the progress monitoring process.",
+    "To improve the progress monitoring of customs clearance, define a completion milestone for each declaration.",
+    "The import manager asked whether shared carrier data could improve the progress monitoring of delayed orders."
+  ],
+  "construction-identify-the-structural-defect": [
+    "yapısal kusuru tespit etmek",
+    "To determine the location or nature of a defect in a building's structural elements.",
+    "A qualified engineer inspected the damaged beam to identify the structural defect.",
+    "The survey helped the design team identify the structural defect before repair work was approved.",
+    "If cracks reappear after refurbishment, ask a structural specialist to identify the structural defect."
+  ],
+  "maintenance-identify-the-bearing-wear": [
+    "rulman aşınmasını tespit etmek",
+    "To detect or recognise deterioration of a bearing through appropriate inspection or monitoring.",
+    "The technician examined vibration readings to identify the bearing wear.",
+    "Regular condition monitoring can help engineers identify the bearing wear before the motor fails.",
+    "The maintenance report describes how to identify the bearing wear using approved diagnostic methods."
+  ],
+  "marketing-improve-the-consumer-research": [
+    "tüketici araştırmasını iyileştirmek",
+    "To increase the relevance, reliability or usefulness of research into consumer behaviour.",
+    "The agency expanded its interview sample to improve the consumer research.",
+    "Could additional shopper feedback improve the consumer research for the new packaging design?",
+    "The marketing team revised its questionnaire to improve the consumer research before product development began."
+  ],
+  "customer-identify-the-delivery-complaint": [
+    "teslimatla ilgili şikâyeti tespit etmek",
+    "To recognise or locate a specific customer complaint concerning delivery.",
+    "Use the tracking reference to identify the delivery complaint in the service database.",
+    "The agent asked for the order number to identify the delivery complaint accurately.",
+    "Search the customer's previous messages to identify the delivery complaint before contacting the carrier."
+  ],
+  "it-configure-the-enterprise-resource-planning-system": [
+    "kurumsal kaynak planlama sistemini yapılandırmak",
+    "To set up an enterprise resource planning system according to an organisation's approved requirements.",
+    "The implementation team will configure the enterprise resource planning system for the new legal entity.",
+    "Before data migration, configure the enterprise resource planning system using the approved chart of accounts.",
+    "How should we configure the enterprise resource planning system to support separate warehouse locations?"
+  ],
+  "admin-improve-the-facility-inspection": [
+    "tesis denetim sürecini iyileştirmek",
+    "To make the inspection of facilities more thorough, consistent or effective.",
+    "The facilities manager added a condition checklist to improve the facility inspection process.",
+    "To improve the facility inspection report, include photographs of defects and clear follow-up dates.",
+    "The team proposed refresher training to improve the facility inspection of leased offices."
+  ],
+  "sales-improve-the-account-management": [
+    "müşteri hesap yönetimini iyileştirmek",
+    "To make the management of ongoing customer account relationships more effective.",
+    "The sales director introduced quarterly customer reviews to improve the account management process.",
+    "Shared records of customer preferences can help improve the account management of major clients.",
+    "The team agreed on escalation responsibilities to improve the account management workflow."
+  ],
+  "legal-identify-the-unlawful-disclosure": [
+    "hukuka aykırı bilgi ifşasını tespit etmek",
+    "To establish or detect a disclosure of information that is contrary to applicable legal requirements.",
+    "Legal counsel reviewed the incident evidence to identify the unlawful disclosure.",
+    "The internal inquiry examined the recipient list to identify the unlawful disclosure of confidential information.",
+    "Access records may help the investigators identify the unlawful disclosure, subject to applicable privacy requirements."
+  ],
+  "procurement-improve-the-purchase-approval": [
+    "satın alma onay sürecini iyileştirmek",
+    "To make the process of authorising purchases more consistent, efficient or effective.",
+    "Procurement introduced value-based approval limits to improve the purchase approval process.",
+    "Electronic signatures could improve the purchase approval workflow without removing necessary controls.",
+    "To improve the purchase approval process for urgent orders, define authorised exceptions and document subsequent review."
+  ],
+  "logistics-improve-packing": [
+    "paketleme işlemlerini iyileştirmek",
+    "To make the preparation and protection of goods for shipment more effective.",
+    "The warehouse changed its carton sizes to improve packing and reduce empty space.",
+    "Could better protective materials improve packing for breakable products?",
+    "The distribution centre analysed damage claims to improve packing before the next peak season."
+  ],
+  "supply-identify-the-delivery-delay": [
+    "teslimat gecikmesini tespit etmek",
+    "To determine which planned delivery has been or is likely to be late.",
+    "The transport planner compared actual and scheduled arrival times to identify the delivery delay.",
+    "A missed carrier scan helped the supply team identify the delivery delay before stock ran out.",
+    "To identify the delivery delay, check the estimated arrival time against the latest supplier commitment."
+  ],
+  "store-improve-the-shelf-replenishment": [
+    "raf ikmal sürecini iyileştirmek",
+    "To make the restocking of sales shelves more timely and effective.",
+    "The store rearranged backroom stock to improve the shelf replenishment process.",
+    "Real-time stock alerts can improve the shelf replenishment of fast-selling products.",
+    "The manager revised shift assignments to improve the shelf replenishment routine before busy periods."
+  ],
+  "merchandising-inspect-the-display-cabinet": [
+    "teşhir dolabını kontrol etmek",
+    "To examine a cabinet used to display merchandise for condition, cleanliness or suitability.",
+    "Before installing the new collection, inspect the display cabinet for scratches.",
+    "The visual merchandising team will inspect the display cabinet to confirm that the lighting works properly.",
+    "If a customer reports damage, ask the store supervisor to inspect the display cabinet."
+  ],
+  "loss-identify-shoplifting": [
+    "mağaza hırsızlığını tespit etmek",
+    "To recognise or establish that merchandise has been stolen by a shopper, based on appropriate evidence.",
+    "Staff are trained to identify shoplifting indicators without making unsupported accusations.",
+    "The security team reviewed authorised incident records to identify shoplifting patterns across branches.",
+    "Reliable evidence is necessary to identify shoplifting rather than merely assuming that stock discrepancies are theft."
+  ],
+  "ecommerce-configure-the-order-management-system": [
+    "sipariş yönetim sistemini yapılandırmak",
+    "To set the rules and options of a system that processes and tracks orders.",
+    "The project team will configure the order management system to route orders to available warehouses.",
+    "Before the pilot, configure the order management system for authorised cancellation and refund workflows.",
+    "How can we configure the order management system to send accurate delivery notifications?"
+  ],
+  "quality-identify-the-packaging-defect": [
+    "ambalaj kusurunu tespit etmek",
+    "To recognise or locate a flaw in a product's packaging.",
+    "Quality inspectors sampled the affected batch to identify the packaging defect.",
+    "The plant manager asked the supplier to identify the packaging defect before replacing the materials.",
+    "A seal integrity test helped the quality team identify the packaging defect responsible for the leakage."
+  ]
+};
 export function applyReviewedCatalogExamples(dept){
- return {...dept,words:dept.words.map(w=>{const correction=sampledCorrections[w.id];if(correction)return {...w,tr:correction[0],examples:correction.slice(1)};return Object.hasOwn(examples,w.en.toLowerCase())?{...w,examples:[...examples[w.en.toLowerCase()]]}:w})};
+ return {...dept,words:dept.words.map(w=>{const expanded=expandedSampleCorrections[w.id];if(expanded)return {...w,tr:expanded[0],definition:expanded[1],examples:expanded.slice(2)};const correction=sampledCorrections[w.id];if(correction)return {...w,tr:correction[0],examples:correction.slice(1)};return Object.hasOwn(examples,w.en.toLowerCase())?{...w,examples:[...examples[w.en.toLowerCase()]]}:w})};
 }

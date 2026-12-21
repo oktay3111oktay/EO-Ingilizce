@@ -15,7 +15,7 @@ test('release metadata and changed asset URLs are coherent',()=>{
   assert.ok(sw.includes('./src/'+match[0]),asset);
  }
  const catalog=read('src/business-catalog.js'), expansion=read('src/business-expansion.js');
- for(const [source,asset,expected] of [[catalog,'catalog-reviewed-examples',173],[catalog,'business-expansion',173],[expansion,'business-expansion-1',128]]){
+ for(const [source,asset,expected] of [[catalog,'catalog-reviewed-examples',174],[catalog,'business-expansion',173],[expansion,'business-expansion-1',128]]){
   const ref=asset+'.js?v='+expected;
   assert.ok(source.includes(ref),ref);
   assert.ok(sw.includes('./src/'+ref),ref);
