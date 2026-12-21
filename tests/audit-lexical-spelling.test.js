@@ -13,3 +13,12 @@ test('contextual typo replacement preserves whole word boundaries',()=>{
 test('unprompted spelling is not changed',()=>{
  assert.equal(correctLexicalQuestion('miscondcut').question,'miscondcut');
 });
+
+test('lexical correction preserves original Turkish text, casing and punctuation',()=>{
+ const r=correctLexicalQuestion('Miscondcut ne demek? Türkçe açıklar mısın?');
+ assert.equal(r.question,'Misconduct ne demek? Türkçe açıklar mısın?');
+});
+test('contextual correction preserves uppercase and adjacent punctuation',()=>{
+ const r=correctLexicalQuestion('MISCONDCUT, lütfen açıkla.',[],{context:'misconduct'});
+ assert.equal(r.question,'MISCONDUCT, lütfen açıkla.');
+});
